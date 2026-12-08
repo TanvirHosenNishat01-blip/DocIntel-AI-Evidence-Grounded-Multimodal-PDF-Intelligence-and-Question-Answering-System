@@ -1,6 +1,6 @@
 # DocIntel AI
 
-DocIntel AI is an evidence-grounded multimodal PDF intelligence and question answering project for the NidusLab AI Software Engineer Intern Home Task. Phase 01 extracts structured text, tables, vector figure crops, and formulas from the 48-page reference book; Phase 02 adds independently audited tables and formulas, offline visually verified descriptions for all 18 figures (including a deterministic JSON decision tree for Figure 7.1.1), and a structure-aware retrieval-ready knowledge corpus.
+DocIntel AI is an evidence-grounded PDF Q&A service for the NidusLab AI Software Engineer Intern Home Task. It retrieves from the 48-page reference book using local BGE embeddings, BM25, and exact labels. It answers structured questions with local definitions, tables, figure descriptions, decision trees, and Python calculations. Gemini handles evidence-grounded synthesis.
 
 ## Run locally on Windows
 
@@ -31,7 +31,7 @@ curl.exe --fail http://127.0.0.1:8000/health
 
 The health check returns HTTP 200 with `{"status":"ok","project":"DocIntel AI"}`. It runs without an API key, a local `.env` file, or PDFs. Stop the server with Ctrl+C.
 
-`requirements.txt` includes planned later-phase dependencies (FAISS, Sentence Transformers, BM25, SymPy, Gemini SDK). Install only `requirements-phase01.txt` after Windows setup when running Phase 01 extraction and Phase 02 chunking. See `.env.example` for configuration placeholders. Store credentials in your local environment or an ignored `.env` file.
+Install `requirements-phase01.txt` for extraction and corpus generation. For `/ask` install the Phase 03 runtime and build the index as described below. Store credentials in your local environment or an ignored `.env` file. See `.env.example` for supported settings.
 
 ## Source documents
 
@@ -56,9 +56,31 @@ Place the originals at these paths before starting ingestion. Both paths are exc
 - **Formulas & Worked Examples (29 formulas, 10 worked examples):** Each formula is kept atomic alongside its printed expression, normalized expression, variables, units, restrictions, and surrounding explanation. All 10 worked examples remain indivisible atomic chunks linked to their corresponding formulas.
 - **Structure-Aware Chunking:** Ordinary prose and definitions are packed within section boundaries (~250–380 est. tokens, ~40–60 token intra-section sentence overlap), cross-page records retain every contributing physical PDF page, dot-leader `Contents` pages (pp. 3–4) are excluded from the retrieval corpus, and oversized atomic parents (> 450 est. tokens) are paired with compact linked retrieval children for safe BGE embedding in Phase 03.
 
-### What is not implemented yet
+## Phase 03 chatbot
 
-Hybrid retrieval (BM25 + FAISS/BGE embeddings), runtime LLM answer generation, the Python mathematical reasoning engine, `POST /ask`, and the web UI are scheduled for Phases 03–05.
+After the Windows bootstrap and corpus generation above, run from the repo root:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: torch==2.15.0+cpu --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements-phase03.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -X utf8 -m app.retrieval.vector_store build
+.\.venv\Scripts\python.exe -X utf8 -m app.retrieval.vector_store verify
+.\scripts\run.ps1
+```
+
+The index build downloads the pinned public model to the ignored local cache on its first run. The API loads the cache and index on the first `/ready` or `/ask` request. Use the corpus manifest path printed by Phase 02 if it differs from the default. The supplied launcher binds to `127.0.0.1:8000`. Visit `/docs` for Swagger.
+
+```powershell
+$body = @{ question = 'Which algorithms are slow to scale to big data?' } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/ask -ContentType 'application/json' -Body $body
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.phase03_diagnostics --output data/indexes/phase03/diagnostics.json
+.\.venv\Scripts\python.exe -X utf8 -m pytest -q -ra
+```
+
+For synthesis, configure both an authorized `GEMINI_API_KEY` and a supported `GEMINI_MODEL`. Run `.\.venv\Scripts\python.exe -X utf8 -m evaluation.phase03_diagnostics --probe-gemini` to check access. Provider-free routes use the same local corpus and API. The documented Windows run used NumPy exact search because Application Control blocked native FAISS. On a compatible host use `VECTOR_BACKEND=faiss` and `app.retrieval.vector_store rebuild`.
+
+Live Gemini behavior and native FAISS persistence remain unverified on this host. The Phase 04 held-out evaluation and later interface work remain pending.
 
 ### Documentation
 
@@ -66,3 +88,4 @@ Hybrid retrieval (BM25 + FAISS/BGE embeddings), runtime LLM answer generation, t
 - [Phase 01 report](docs/PHASE_01_REPORT.md) & [Phase 01 handoff](docs/PHASE_01_HANDOFF.md)
 - [Independent extraction audit](docs/EXTRACTION_AUDIT.md), [Figure analysis](docs/FIGURE_ANALYSIS.md), [Formula audit](docs/FORMULA_AUDIT.md), & [Chunking report](docs/CHUNKING_REPORT.md)
 - [Phase 02 report](docs/PHASE_02_REPORT.md) & [Phase 02 handoff](docs/PHASE_02_HANDOFF.md)
+- [Phase 03 report](docs/PHASE_03_REPORT.md), [API reference](docs/API_REFERENCE.md), and [Phase 03 handoff](docs/PHASE_03_HANDOFF.md)

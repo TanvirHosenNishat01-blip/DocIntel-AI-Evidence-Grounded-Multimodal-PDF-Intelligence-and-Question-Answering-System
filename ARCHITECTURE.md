@@ -1,11 +1,11 @@
 # Architecture
 
-The current FastAPI service exposes `GET /health`. Offline ingestion and multimodal knowledge-corpus preparation (Phases 01–02) run independently of FastAPI and produce hashed, Pydantic-validated local artifacts for downstream retrieval and grounded answering.
+FastAPI exposes `GET /health`, `GET /ready`, and `POST /ask`. Offline ingestion and multimodal knowledge-corpus preparation (Phases 01–02) produce hashed, Pydantic-validated local artifacts for retrieval and grounded answering.
 
 - **Ingestion & Multimodal Intelligence (Phases 01–02, implemented):** Extracts text, tables, vector figure crops, and formulas from `Machine_Learning_Essentials.pdf`, verifies figure descriptions and decision trees offline, normalizes table line-wrap hyphens without mutating raw tables, and builds a structure-aware parent-child knowledge corpus with explicit evidence relationships and exact-label lookup.
-- **Retrieval (Phase 03, planned):** Will combine BM25 keyword search (over all 176 chunks) with dense BGE embedding similarity in a local FAISS index (over the 157 chunks within the safe token budget, expanding linked child hits back to their atomic parent records) plus exact-label lookup.
-- **Reasoning (Phase 04, planned):** Will generate answers grounded strictly in retrieved evidence, cite physical PDF pages via `chunk.citation()`, traverse structured decision trees deterministically, and compute verified formulas in Python.
-- **Evaluation & Interface (Phase 05, planned):** Will evaluate 20+ multi-category questions and expose `POST /ask` plus a lightweight inspection interface.
+- **Retrieval (Phase 03):** Combines BM25 over 176 chunks, exact dense search over 157 normalized BGE vectors, exact label lookup, and complete parent expansion. The Windows run used a NumPy inner-product backend after the native FAISS import was blocked.
+- **Reasoning and API (Phase 03):** Uses deterministic table comparisons, figure facts, decision-tree paths and audited calculations. Gemini handles structured synthesis when configured. Backend citations come from `chunk.all_citations()`.
+- **Evaluation and interface:** Phase 03 includes focused diagnostics. Held-out evaluation and interface changes belong to later phases.
 
 ## Phase 00.1 baseline
 
@@ -32,3 +32,5 @@ flowchart LR
 - **Source isolation:** `docs/task/NidusLab_AI_Software_Engineer_Intern_Task.pdf` and evaluator gold answers are strictly excluded from ingestion and verified absent by automated tests.
 
 See [PDF_EXTRACTION.md](docs/PDF_EXTRACTION.md), [CHUNKING_REPORT.md](docs/CHUNKING_REPORT.md), and [PHASE_02_HANDOFF.md](docs/PHASE_02_HANDOFF.md).
+
+See [the Phase 03 runtime architecture](docs/RAG_ARCHITECTURE.md) for the index, ranked fusion, evidence selection, provider boundary, and API flow.

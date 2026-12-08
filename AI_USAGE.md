@@ -25,3 +25,9 @@ Google Antigravity (Gemini 4 Neon) executed the independent Phase 01 audit, dire
 2. **Benchmark example wording inside curated notes:** During self-audit of the first corpus build (`f99828eca3f48d82`), review of `data/verified/figure_descriptions.json` (Figure 7.1.1) and `data/verified/audit_corrections.json` (`house-price`) caught illustrative mentions of the task benchmark's specific values (`"debt ratio 0.5"` and `"$179,500"`). Both strings were removed so the searchable corpus contains pure source-book knowledge only, the corpus was cleanly regenerated (`289bab1e0d429903`), and `test_exclusion_of_non_reference_documents_and_contents_noise` was tightened to assert neither string appears anywhere in the serialized `knowledge_corpus.json`.
 
 See [the Phase 02 report](docs/PHASE_02_REPORT.md) for complete verification details.
+
+## Phase 03
+
+OpenAI Codex implemented and verified the hybrid retriever, local model and index workflow, deterministic handlers, Gemini integration, FastAPI contract, tests, and handoff. It reused the Phase 02 source audit, descriptions, and decision-tree data. No new external factual sources entered the corpus.
+
+Codex initially chose the newer Transformers 5.27.0 and Sentence Transformers 6.3.0 pins. Actual import exposed a Windows Application Control failure in the additional Rust kernel dependency. The runtime now uses Transformers 4.57.6 and Sentence Transformers 5.2.2, which ran the pinned BGE model on the existing CPU environment. The two attempted native FAISS wheels were also blocked. The runtime reports the exact NumPy fallback and retains the native implementation for a compatible host. Codex used injected Gemini test responses to test the validation boundary and recorded live Gemini as blocked because runtime configuration was absent.

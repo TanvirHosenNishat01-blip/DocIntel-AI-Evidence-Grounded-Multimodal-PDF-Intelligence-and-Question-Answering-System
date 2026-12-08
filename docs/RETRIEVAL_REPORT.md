@@ -1,0 +1,9 @@
+# Hybrid retrieval
+
+BM25 indexes all 176 Phase 02 chunks, including the 19 full atomic parents omitted from dense embedding. Search uses the normalized Phase 02 table representations and saved figure facts. Tokenization retains dotted labels, technical terms, numeric thresholds and negations, folds accents, and maps selected spelling or inflection variants. The code and task are outside the index.
+
+Initial defaults are 15 semantic hits, 15 lexical hits, reciprocal rank fusion constant 60, six complete evidence items, and a 22,000-character evidence budget. Each ranking collapses child hits to the parent before fusion so multiple children cannot inflate a modality's vote. Exact labels lead the ranking. A relevance-filtered one-hop relationship may add a related definition, example, formula, or explanation. Scores break ties by stable IDs. These development defaults remain candidates for held-out tuning.
+
+For figures and tables, a `figure_facts` or `table_rows` hit always resolves to its complete atomic parent. Duplicate parents are removed, all source pages survive, and an oversized essential item produces a controlled limitation. Table A.1.1 retains all eight rows after a child hit. An exact name or identifier reaches the same verified source through the Phase 02 lookup. Section numbers are matched against the section heading metadata. The tests exercise a semantic and a lexical match for the appendix scaling query, Figure 7.1.1, Table A.1.1, section 5.4, Equation 4.1.1, all 27 child links, and cross-page citations.
+
+Before invoking the provider, the answer layer checks for exact labels or meaningful overlapping terms. This is a conservative heuristic. Specialized vocabulary or heavy paraphrasing can cause false abstentions, while an overlapping term cannot establish answerability. No universal similarity threshold decides whether an answer exists. Review ranking and grounding separately in Phase 04.

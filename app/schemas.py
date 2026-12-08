@@ -44,6 +44,11 @@ class Citation(StrictModel):
         return self
 
 
+class AskResponse(StrictModel):
+    answer: str = Field(min_length=1)
+    sources: list[Citation]
+
+
 class Record(StrictModel):
     content_id: str = Field(min_length=1)
     type: ContentType

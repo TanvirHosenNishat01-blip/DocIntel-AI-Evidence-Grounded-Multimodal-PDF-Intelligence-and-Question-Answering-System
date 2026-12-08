@@ -1,0 +1,54 @@
+# Local environments and secrets
+.venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python and tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.vscode/
+.idea/
+
+# Temporary files and caches
+*.tmp
+*.swp
+*~
+*.log
+logs/
+.cache/
+.cache_huggingface/
+model_cache/
+models/
+
+# Source documents and generated content
+*.[pP][dD][fF]
+/docs/task/*
+!/docs/task/.gitkeep
+/data/raw/*
+!/data/raw/.gitkeep
+/confidential/
+/restricted/
+/data/processed/*
+!/data/processed/.gitkeep
+/data/tables/*
+!/data/tables/.gitkeep
+/data/figures/*
+!/data/figures/.gitkeep
+/data/formulas/*
+!/data/formulas/.gitkeep
+/data/chunks/*
+!/data/chunks/.gitkeep
+/data/indexes/*
+!/data/indexes/.gitkeep
+*.faiss

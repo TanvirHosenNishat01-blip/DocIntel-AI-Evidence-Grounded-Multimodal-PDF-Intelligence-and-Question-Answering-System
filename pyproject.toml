@@ -1,0 +1,22 @@
+[project]
+name = "docintel-ai"
+version = "0.1.0"
+description = "Evidence-grounded multimodal PDF intelligence and question answering"
+requires-python = ">=3.12,<3.14"
+dynamic = ["dependencies"]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app", "app.*"]
+
+[tool.setuptools.package-data]
+app = ["static/*"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements-foundation.txt"]}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,1035 @@
+{
+  "schema_version": "1.0",
+  "source_pdf_sha256": "0ad5b52fa4b2788ce6e1d288882eab3b000ba5b307be7e7d0881de3834ab954e",
+  "phase01_run_id": "7a4021f0172eb239",
+  "figures": [
+    {
+      "figure_id": "0ad5b52fa4b2:figure-1.5.1",
+      "figure_label": "Figure 1.5.1",
+      "original_caption": "The iterative machine learning workflow. The test set is used only once, after all tuning is complete.",
+      "chapter": "What Is Machine Learning?",
+      "section": "1.5 The Machine Learning Workflow",
+      "page": 8,
+      "printed_page": "4",
+      "figure_category": "workflow_diagram",
+      "crop_image_path": "figures/phase01/7a4021f0172eb239/figure-1.5.1.png",
+      "crop_sha256": "12d773b851ecc13ac447b5c3eeccd746f5d74b92df7eb6eddbd9f5987f8637da",
+      "factual_visual_description": "A two-row, eight-box horizontal flowchart showing the iterative machine learning workflow. The top row flows left to right across four blue-tinted rounded boxes: 'Define problem' -> 'Collect & clean data' -> 'Engineer features' -> 'Train model'. A vertical arrow descends from 'Train model' to the bottom-right box 'Evaluate on validation set', after which the bottom row flows right to left through 'Tune hyper-parameters' -> 'Final test set check' -> 'Deploy & monitor' (highlighted with an orange border and warm cream fill). Two feedback loops are drawn: a solid curved blue arrow from 'Tune hyper-parameters' back up to 'Train model', and a dashed curved orange arrow labeled 'new data' from 'Deploy & monitor' back up to 'Collect & clean data'.",
+      "explicit_labels_and_annotations": [
+        "Define problem",
+        "Collect & clean data",
+        "Engineer features",
+        "Train model",
+        "Evaluate on validation set",
+        "Tune hyper-parameters",
+        "Final test set check",
+        "Deploy & monitor",
+        "new data"
+      ],
+      "axes_and_units": [],
+      "legend_entries": [],
+      "curves_and_relationships": [
+        "Linear progression: Define problem -> Collect & clean data -> Engineer features -> Train model -> Evaluate on validation set -> Tune hyper-parameters -> Final test set check -> Deploy & monitor.",
+        "Inner tuning loop (solid curved arrow): Tune hyper-parameters -> Train model (before final test set check).",
+        "Outer deployment feedback loop (dashed orange curved arrow labeled 'new data'): Deploy & monitor -> Collect & clean data."
+      ],
+      "trends_and_comparisons": [
+        "Tuning iterates between training, validation evaluation, and hyperparameter tuning without touching the final test set.",
+        "Only after hyperparameter tuning finishes does the workflow proceed to 'Final test set check' and then 'Deploy & monitor'."
+      ],
+      "visible_numerical_values": [],
+      "visual_only_facts": [
+        "The inner iteration loop returns specifically from 'Tune hyper-parameters' directly to 'Train model' (skipping 'Define problem', 'Collect & clean data', and 'Engineer features').",
+        "The outer feedback loop returns from 'Deploy & monitor' specifically to 'Collect & clean data' along a dashed orange path labeled 'new data'.",
+        "'Deploy & monitor' is visually distinguished from the seven blue-styled boxes by an orange outline and light orange fill."
+      ],
+      "ambiguities_and_limitations": [
+        "Diagram shows schematic stages and arrow directions only; no durations, metrics, or stopping criteria are printed."
+      ],
+      "verification_method": "Direct visual inspection of 250 DPI PNG crop (figure-1.5.1.png) and full original PDF page 8.",
+      "verification_status": "visually_verified"
+    },
+    {
+      "figure_id": "0ad5b52fa4b2:figure-2.2.1",
+      "figure_label": "Figure 2.2.1",
+      "original_caption": "Left: Gaussian curves with different means and spreads. Right: contours of a two-dimensional Gaussian with strongly correlated features.",
+      "chapter": "Foundations: Data, Probability and Optimisation",
+      "section": "2.2 Probability and Uncertainty",
+      "page": 12,
+      "printed_page": "8",
+      "figure_category": "probability_plot",
+      "crop_image_path": "figures/phase01/7a4021f0172eb239/figure-2.2.1.png",
+      "crop_sha256": "2220e7ed441dd356b0586c8ff024da0355117e38effaad2d118095d48452a809",
+      "factual_visual_description": "A two-panel figure comparing univariate and bivariate Gaussian distributions. The left panel ('Univariate Gaussian densities') plots three symmetric bell-shaped density curves over x from -6 to 6: a blue curve centered at μ = 0 with σ = 1 (peak near 0.4), a wider, flatter orange curve centered at μ = 0 with σ = 2 (peak near 0.2), and a narrower, taller green curve shifted right to μ = 2 with σ = 0.7 (peak above 0.5, just under 0.6). The right panel ('Bivariate Gaussian, ρ = 0.7') displays concentric shaded blue elliptical density contours over x₁ and x₂ from -3 to 3, centered at (0, 0) and tilted diagonally from bottom-left to top-right, with darkest blue at the center and fading outward.",
+      "explicit_labels_and_annotations": [
+        "Univariate Gaussian densities",
+        "Bivariate Gaussian, ρ = 0.7",
+        "μ = 0, σ = 1",
+        "μ = 0, σ = 2",
+        "μ = 2, σ = 0.7"
+      ],
+      "axes_and_units": [
+        {
+          "panel": "Left (Univariate Gaussian densities)",
+          "x_label": "x",
+          "x_ticks": ["-6", "-4", "-2", "0", "2", "4", "6"],
+          "x_unit": null,
+          "y_label": null,
+          "y_ticks": ["0.0", "0.1", "0.2", "0.3", "0.4", "0.5"],
+          "y_unit": "probability density (unlabeled vertical axis)"
+        },
+        {
+          "panel": "Right (Bivariate Gaussian, ρ = 0.7)",
+          "x_label": "x₁",
+          "x_ticks": ["-2", "0", "2"],
+          "x_unit": null,
+          "y_label": "x₂",
+          "y_ticks": ["-3", "-2", "-1", "0", "1", "2", "3"],
+          "y_unit": null
+        }
+      ],
+      "legend_entries": [
+        "Blue curve: μ = 0, σ = 1",
+        "Orange curve: μ = 0, σ = 2",
+        "Green curve: μ = 2, σ = 0.7"
+      ],
+      "curves_and_relationships": [
+        "Increasing σ from 1 to 2 at μ = 0 widens the bell curve and halves its peak height (from ~0.40 to ~0.20).",
+        "Decreasing σ to 0.7 and shifting μ to 2 produces a taller, narrower peak centered at x = 2 (peak ~0.57).",
+        "Positive correlation ρ = 0.7 tilts the elliptical contours diagonally upward along x₁ ≈ x₂."
+      ],
+      "trends_and_comparisons": [
+        "Smaller standard deviation σ produces a taller, narrower peak; larger σ produces a shorter, wider spread.",
+        "Changing μ shifts the horizontal position of the peak without changing shape."
+      ],
+      "visible_numerical_values": [
+        {"value": "μ = 0, σ = 1", "context": "Blue univariate Gaussian curve parameter", "exactness": "exact_printed"},
+        {"value": "μ = 0, σ = 2", "context": "Orange univariate Gaussian curve parameter", "exactness": "exact_printed"},
+        {"value": "μ = 2, σ = 0.7", "context": "Green univariate Gaussian curve parameter", "exactness": "exact_printed"},
+        {"value": "ρ = 0.7", "context": "Correlation coefficient printed in right panel title", "exactness": "exact_printed"},
+        {"value": "~0.40, ~0.20, ~0.57", "context": "Approximate visual peak heights for σ = 1, σ = 2, and σ = 0.7 curves", "exactness": "approximate_visual"}
+      ],
+      "visual_only_facts": [
+        "The specific parameter sets (μ = 0, σ = 1), (μ = 0, σ = 2), (μ = 2, σ = 0.7), and correlation ρ = 0.7 appear only inside Figure 2.2.1.",
+        "The bivariate Gaussian is positively correlated (major axis slopes upward from bottom-left to top-right) and centered at (0, 0)."
+      ],
+      "ambiguities_and_limitations": [
+        "The left panel vertical axis has numeric ticks (0.0 to 0.5) but no printed axis title; the right panel shaded contours have no printed colorbar scale."
+      ],
+      "verification_method": "Direct visual inspection of 250 DPI PNG crop (figure-2.2.1.png) and full original PDF page 12.",
+      "verification_status": "visually_verified"
+    },
+    {
+      "figure_id": "0ad5b52fa4b2:figure-2.3.1",
+      "figure_label": "Figure 2.3.1",
+      "original_caption": "Gradient descent on a long, narrow valley. A modest learning rate (left) converges smoothly to the minimum (star); a large one (right) zig-zags across the valley.",
+      "chapter": "Foundations: Data, Probability and Optimisation",
+      "section": "2.3 Optimisation",
+      "page": 13,
+      "printed_page": "9",
+      "figure_category": "optimisation_plot",
+      "crop_image_path": "figures/phase01/7a4021f0172eb239/figure-2.3.1.png",
+      "crop_sha256": "8c28edd1381a92e1fcfee249009f0eb8492de33d4f7128e4ac53f8b895eadacc",
+      "factual_visual_description": "A two-panel contour plot comparing gradient descent trajectories on the same vertically elongated blue elliptical objective contours over parameters w₁ and w₂ (both spanning -3 to 3), with a red star marking the global minimum at (0, 0). Both panels start from the same upper-right point near (w₁ ≈ 2.6, w₂ ≈ 2.4). The left panel ('Learning rate η = 0.1') shows an orange trajectory of connected dots curving smoothly down and inward toward the red star at (0, 0) without oscillating across w₁ = 0. The right panel ('Learning rate η = 0.6') shows an orange trajectory jumping violently across the narrow w₁ axis—from positive w₁ to negative w₁ ≈ -2.1, then back to positive w₁ ≈ +1.7, and continuing to oscillate side to side with shrinking amplitude while approaching the star near (0, 0).",
+      "explicit_labels_and_annotations": [
+        "Learning rate η = 0.1",
+        "Learning rate η = 0.6",
+        "w₁",
+        "w₂"
+      ],
+      "axes_and_units": [
+        {
+          "panel": "Left (Learning rate η = 0.1)",
+          "x_label": "w₁",
+          "x_ticks": ["-3", "-2", "-1", "0", "1", "2", "3"],
+          "x_unit": null,
+          "y_label": "w₂",
+          "y_ticks": ["-3", "-2", "-1", "0", "1", "2", "3"],
+          "y_unit": null
+        },
+        {
+          "panel": "Right (Learning rate η = 0.6)",
+          "x_label": "w₁",
+          "x_ticks": ["-3", "-2", "-1", "0", "1", "2", "3"],
+          "x_unit": null,
+          "y_label": "w₂",
+          "y_ticks": ["-3", "-2", "-1", "0", "1", "2", "3"],
+          "y_unit": null
+        }
+      ],
+      "legend_entries": [],
+      "curves_and_relationships": [
+        "Contour ellipses are compressed horizontally (steep along w₁) and elongated vertically (shallow along w₂), centered at the minimum (0, 0) marked by a red star.",
+        "With η = 0.1, steps move monotonically inward along a smooth curved path to the minimum.",
+        "With η = 0.6, steps overshoot across the steep w₁ direction, producing alternating left-right zig-zagging while still decaying toward (0, 0)."
+      ],
+      "trends_and_comparisons": [
+        "η = 0.1 converges smoothly without sign flips in w₁; η = 0.6 oscillates back and forth across w₁ = 0 while dropping rapidly in w₂."
+      ],
+      "visible_numerical_values": [
+        {"value": "η = 0.1", "context": "Modest learning rate shown in left panel title", "exactness": "exact_printed"},
+        {"value": "η = 0.6", "context": "Large learning rate shown in right panel title", "exactness": "exact_printed"},
+        {"value": "(0, 0)", "context": "Location of the red star marking the objective minimum", "exactness": "approximate_visual"},
+        {"value": "(w₁ ≈ 2.6, w₂ ≈ 2.4)", "context": "Approximate shared starting point of both trajectories", "exactness": "approximate_visual"}
+      ],
+      "visual_only_facts": [
+        "The two concrete learning rates compared are η = 0.1 and η = 0.6.",
+        "The minimum marked by the red star sits at (w₁, w₂) = (0, 0), and the valley is narrow along w₁ and long along w₂.",
+        "Even at η = 0.6, the plotted trajectory still spirals/zig-zags inward toward (0, 0) rather than diverging off the grid."
+      ],
+      "ambiguities_and_limitations": [
+        "Exact numerical objective values for the contour levels and exact iteration counts are not printed."
+      ],
+      "verification_method": "Direct visual inspection of 250 DPI PNG crop (figure-2.3.1.png) and full original PDF page 13.",
+      "verification_status": "visually_verified"
+    },
+    {
+      "figure_id": "0ad5b52fa4b2:figure-3.2.1",
+      "figure_label": "Figure 3.2.1",
+      "original_caption": "A least-squares line fitted to 30 noisy observations. The dotted segments are residuals; the fitted line makes the sum of their squares as small as possible.",
+      "chapter": "Linear Models for Regression",
+      "section": "3.2 Fitting by Least Squares",
+      "page": 16,
+      "printed_page": "12",
+      "figure_category": "regression_plot",
+      "crop_image_path": "figures/phase01/7a4021f0172eb239/figure-3.2.1.png",
+      "crop_sha256": "db40c858f68bcc59a9a86f013febeee353a5bde42cead395ade2ca9f10156b47",
+      "factual_visual_description": "A scatter plot of 30 blue circular data points ('Observations') across Feature x from 0 to 10 and Target y from roughly 4 to 26, overlaid with a rising orange straight regression line labeled in the legend as 'Fit: ŷ = 1.91x + 3.43'. Thin vertical grey dotted line segments connect each blue observation vertically to the orange fitted line, visually representing the residuals (both positive above the line and negative below the line).",
+      "explicit_labels_and_annotations": [
+        "Feature x",
+        "Target y",
+        "Observations",
+        "Fit: ŷ = 1.91x + 3.43"
+      ],
+      "axes_and_units": [
+        {
+          "panel": "main",
+          "x_label": "Feature x",
+          "x_ticks": ["0", "2", "4", "6", "8", "10"],
+          "x_unit": null,
+          "y_label": "Target y",
+          "y_ticks": ["5", "10", "15", "20", "25"],
+          "y_unit": null
+        }
+      ],
+      "legend_entries": [
+        "Blue dot: Observations",
+        "Orange solid line: Fit: ŷ = 1.91x + 3.43"
+      ],
+      "curves_and_relationships": [
+        "Linear relationship ŷ = 1.91x + 3.43 rises steadily from y ≈ 3.43 at x = 0 to y ≈ 22.53 at x = 10.",
+        "Vertical dotted segments measure each point's residual (y − ŷ) directly along the y-axis."
+      ],
+      "trends_and_comparisons": [
+        "Target y increases roughly linearly with Feature x, with noisy scatter above and below the fitted line across the full x range [0, 10]."
+      ],
+      "visible_numerical_values": [
+        {"value": "ŷ = 1.91x + 3.43", "context": "Fitted least-squares regression equation printed in the legend", "exactness": "exact_printed"},
+        {"value": "30", "context": "Number of noisy observations stated in caption", "exactness": "exact_printed"}
+      ],
+      "visual_only_facts": [
+        "The fitted least-squares equation printed inside Figure 3.2.1 is ŷ = 1.91x + 3.43 (slope 1.91, intercept 3.43), which appears only in the figure legend and not in the surrounding prose.",
+        "Residuals are strictly vertical segments (along Target y), not perpendicular distances to the line."
+      ],
+      "ambiguities_and_limitations": [
+        "Exact (x, y) coordinates of the 30 individual observations are not tabulated."
+      ],
+      "verification_method": "Direct visual inspection of 250 DPI PNG crop (figure-3.2.1.png) and full original PDF page 16.",
+      "verification_status": "visually_verified"
+    },
+    {
+      "figure_id": "0ad5b52fa4b2:figure-3.3.1",
+      "figure_label": "Figure 3.3.1",
+      "original_caption": "Polynomial regression of increasing degree. The dashed curve is the true underlying pattern.",
+      "chapter": "Linear Models for Regression",
+      "section": "3.3 Flexibility, Underfitting and Overfitting",
+      "page": 17,
+      "printed_page": "13",
+      "figure_category": "regression_plot",
+      "crop_image_path": "figures/phase01/7a4021f0172eb239/figure-3.3.1.png",
+      "crop_sha256": "946dc581e5c07f2848d73b0ed028c575d1935222edf3ff81a707a99cedf74bab",
+      "factual_visual_description": "A three-panel comparison of polynomial regression fits (orange solid curves) on the same 15 blue noisy data points drawn from a single-cycle sine-like dashed grey wave over x in [0.0, 1.0] and y roughly between -1 and 1 (peaking near +1 at x ≈ 0.25, crossing 0 near x = 0.5, and troughing near -1 at x ≈ 0.75). Left panel ('Degree 1 (underfit)'): a downward-sloping orange straight line fails to follow the wave's peak and trough. Middle panel ('Degree 3 (good fit)'): a smooth cubic orange curve closely tracks the dashed true wave across most of [0, 1] with mild deviation near the edges. Right panel ('Degree 12 (overfit)'): a wildly oscillating orange curve bends sharply to chase individual data points and shoots far outside the plotted y range near x = 0.0, between x ≈ 0.7–0.9, and near x = 1.0.",
+      "explicit_labels_and_annotations": [
+        "Degree 1 (underfit)",
+        "Degree 3 (good fit)",
+        "Degree 12 (overfit)",
+        "x",
+        "y"
+      ],
+      "axes_and_units": [
+        {
+          "panel": "All three panels (shared y-axis ticks on left panel)",
+          "x_label": "x",
+          "x_ticks": ["0.0", "0.5", "1.0"],
+          "x_unit": null,
+          "y_label": "y",
+          "y_ticks": ["-1", "0", "1"],
+          "y_unit": null
+        }
+      ],
+      "legend_entries": [],
+      "curves_and_relationships": [
+        "Dashed grey curve: true underlying sine-like wave with amplitude ~1 over x in [0, 1].",
+        "Degree 1 orange line: linear underfit with high systematic error across peak and trough.",
+        "Degree 3 orange curve: closely matches the dashed true pattern.",
+        "Degree 12 orange curve: passes near/through training points but exhibits severe Runge-like oscillations and extreme vertical excursions off-plot."
+      ],
+      "trends_and_comparisons": [
+        "Increasing polynomial degree from 1 to 3 eliminates underfitting; increasing further to 12 causes severe overfitting with wild swings between observations."
+      ],
+      "visible_numerical_values": [
+        {"value": "Degree 1, Degree 3, Degree 12", "context": "Exact polynomial degrees compared in the three panel titles", "exactness": "exact_printed"},
+        {"value": "x in [0.0, 1.0], y ticks -1, 0, 1", "context": "Printed axis ranges and tick marks", "exactness": "exact_printed"}
+      ],
+      "visual_only_facts": [
+        "The three exact polynomial degrees illustrated are Degree 1 (underfit), Degree 3 (good fit), and Degree 12 (overfit).",
+        "In the Degree 12 panel, the fitted curve leaves the visible vertical plotting window both upward (near x = 0 and x = 1) and downward (between x ≈ 0.7 and x ≈ 0.9)."
+      ],
+      "ambiguities_and_limitations": [
+        "No legend is printed inside the panels (meaning of dashed curve is stated in the caption; blue dots are the 15 noisy samples noted in surrounding prose).",
+        "Exact coordinates of the 15 data points and fitted polynomial coefficients are not printed."
+      ],
+      "verification_method": "Direct visual inspection of 250 DPI PNG crop (figure-3.3.1.png) and full original PDF page 17.",
+      "verification_status": "visually_verified"
+    },
+    {
+      "figure_id": "0ad5b52fa4b2:figure-3.4.1",
+      "figure_label": "Figure 3.4.1",
+      "original_caption": "As complexity grows, bias falls and variance rises. Error on new data is lowest in between.",
+      "chapter": "Linear Models for Regression",
+      "section": "3.4 The Bias–Variance Trade-off",
+      "page": 18,
+      "printed_page": "14",
+      "figure_category": "tradeoff_curve",
+      "crop_image_path": "figures/phase01/7a4021f0172eb239/figure-3.4.1.png",
+      "crop_sha256": "c4308a30fa966f442330e632a2c384f23d52f30abcdaa4caa42e21c851fa3d68",
+      "factual_visual_description": "A single-panel conceptual trade-off plot with horizontal axis 'Model complexity →' (no numeric ticks) and vertical axis 'Error' (ticks 0.0 to 1.4 in steps of 0.2). Four curves are plotted: (1) a monotonically decreasing blue curve labeled 'Bias²' starting high near 1.25 on the left and falling close to 0.05 on the right; (2) a monotonically increasing orange curve labeled 'Variance' starting near 0.03 on the left and rising past 1.1 on the right; (3) a flat horizontal grey dotted line labeled 'Irreducible noise' just below 0.1; and (4) a U-shaped red curve labeled 'Expected test error' lying above the other curves, falling from ~1.36 on the left to a minimum near ~0.70 in the middle before rising again toward ~1.26 on the right. A vertical black dashed line marks the minimum of the red 'Expected test error' curve (which coincides visually with the intersection of Bias² and Variance near Error ≈ 0.3). Near the top-center of this vertical dashed line, the annotation text 'sweet spot' visibly collides with and overlaps the legend label 'Expected test error' in the original PDF.",
+      "explicit_labels_and_annotations": [
+        "Model complexity →",
+        "Error",
+        "Bias²",
+        "Variance",
+        "Expected test error",
+        "Irreducible noise",
+        "sweet spot"
+      ],
+      "axes_and_units": [
+        {
+          "panel": "main",
+          "x_label": "Model complexity →",
+          "x_ticks": [],
+          "x_unit": null,
+          "y_label": "Error",
+          "y_ticks": ["0.0", "0.2", "0.4", "0.6", "0.8", "1.0", "1.2", "1.4"],
+          "y_unit": null
+        }
+      ],
+      "legend_entries": [
+        "Blue solid line: Bias²",
+        "Orange solid line: Variance",
+        "Red solid line: Expected test error (partially overlapped by 'sweet spot' annotation in original source)",
+        "Grey dotted horizontal line: Irreducible noise"
+      ],
+      "curves_and_relationships": [
+        "Bias² decreases monotonically as model complexity increases.",
+        "Variance increases monotonically as model complexity increases.",
+        "Irreducible noise remains constant across all model complexity levels (horizontal dotted line below 0.1).",
+        "Expected test error is U-shaped, combining bias, variance, and irreducible noise, reaching its lowest value at the vertical dashed 'sweet spot' line in the middle complexity region."
+      ],
+      "trends_and_comparisons": [
+        "At low complexity (left), expected test error is dominated by high Bias² while Variance is near zero.",
+        "At high complexity (right), expected test error is dominated by high Variance while Bias² is near zero.",
+        "At the vertical dashed line ('sweet spot'), Bias² and Variance cross and Expected test error attains its minimum."
+      ],
+      "visible_numerical_values": [
+        {"value": "0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4", "context": "Printed vertical Error axis tick marks", "exactness": "exact_printed"},
+        {"value": "just below 0.1 (approx 0.08)", "context": "Approximate visual height of the flat Irreducible noise line", "exactness": "approximate_visual"},
+        {"value": "approx 0.70", "context": "Approximate visual minimum height of the U-shaped Expected test error curve at the vertical dashed line", "exactness": "approximate_visual"}
+      ],
+      "visual_only_facts": [
+        "The blue legend entry is explicitly printed as 'Bias²' (squared bias), not plain 'Bias'.",
+        "A vertical dashed line marks the optimal complexity region labeled 'sweet spot', aligned with the trough of the red Expected test error curve and the visual crossing of Bias² and Variance.",
+        "Source-PDF typography overlap confirmed at 250 DPI, 500 DPI, and via PDF text span bounding boxes: 'sweet spot' (bbox x=271.1–306.9, y=85.8–95.4) directly overlaps 'Expected test error' (bbox x=236.0–308.4, y=87.4–98.1)."
+      ],
+      "ambiguities_and_limitations": [
+        "SOURCE OVERLAP AMBIGUITY: In the original PDF, the annotation 'sweet spot' beside the vertical dashed line physically overlaps the legend text 'Expected test error'. Both strings were verified via 500 DPI visual inspection and PDF span geometry, so neither string is lost, but their printed rendering collides.",
+        "No numeric scale or tick marks appear on the horizontal 'Model complexity →' axis; exact curve equations and coordinates are not printed and should not be inferred."
+      ],
+      "verification_method": "Direct visual inspection of 250 DPI PNG crop (figure-3.4.1.png), 500 DPI high-resolution re-render, full original PDF page 18, and PDF glyph-span bounding boxes.",
+      "verification_status": "visually_verified_with_source_ambiguity"
+    },
+    {
+      "figure_id": "0ad5b52fa4b2:figure-4.1.1",
+      "figure_label": "Figure 4.1.1",
+      "original_caption": "Left: the sigmoid function. Right: probability of class 1 predicted by logistic regression on two groups of points; the black line is the decision boundary at probability one half.",
+      "chapter": "Linear Models for Classification",
+      "section": "4.1 Logistic Regression",
+      "page": 21,
+      "printed_page": "17",
+      "figure_category": "classification_plot",
+      "crop_image_path": "figures/phase01/7a4021f0172eb239/figure-4.1.1.png",
+      "crop_sha256": "e951e34ac8cea96d0ccb9f2afd8e1985c79ebe611b387bafb40e39e1d0adade1",
+      "factual_visual_description": "A two-panel figure illustrating logistic regression. Left panel ('Sigmoid σ(z) = 1/(1 + e⁻ᶻ)'): an S-shaped blue curve over z from roughly -8 to +8 (ticks at -5, 0, 5) and vertical axis from 0.0 to 1.0 (ticks every 0.2). Grey dotted crosshairs intersect at (z = 0, σ(z) = 0.5), showing the curve asymptotically approaching 0 for large negative z and 1 for large positive z. Right panel ('Logistic regression: P(y = 1 | x)'): a 2D feature plane (x₁ and x₂ from roughly -4.5 to +4.5, ticks -4, -2, 0, 2, 4) shaded smoothly from blue (low probability near 0.00) in the lower-left to white around 0.50 to dark red/pink (high probability near 0.90+) in the upper-right, with a colorbar on the right labeled 0.00, 0.15, 0.30, 0.45, 0.60, 0.75, 0.90. Two slightly overlapping clusters of points (blue dots mostly bottom-left, red dots mostly top-right) are separated by a straight diagonal black decision-boundary line where P(y = 1 | x) = 0.5.",
+      "explicit_labels_and_annotations": [
+        "Sigmoid σ(z) = 1/(1 + e⁻ᶻ)",
+        "Logistic regression: P(y = 1 | x)",
+        "z",
+        "x₁",
+        "x₂"
+      ],
+      "axes_and_units": [
+        {
+          "panel": "Left (Sigmoid)",
+          "x_label": "z",
+          "x_ticks": ["-5", "0", "5"],
+          "x_unit": null,
+          "y_label": null,
+          "y_ticks": ["0.0", "0.2", "0.4", "0.6", "0.8", "1.0"],
+          "y_unit": null
+        },
+        {
+          "panel": "Right (Logistic regression)",
+          "x_label": "x₁",
+          "x_ticks": ["-4", "-2", "0", "2", "4"],
+          "x_unit": null,
+          "y_label": "x₂",
+          "y_ticks": ["-4", "-2", "0", "2", "4"],
+          "y_unit": null,
+          "colorbar_label": "P(y = 1 | x) (from panel title)",
+          "colorbar_ticks": ["0.00", "0.15", "0.30", "0.45", "0.60", "0.75", "0.90"]
+        }
+      ],
+      "legend_entries": [],
+      "curves_and_relationships": [
+        "Sigmoid σ(z) passes through (0, 0.5), rises steeply around z = 0, and saturates near 0 for z <= -5 and near 1 for z >= +5.",
+        "Logistic regression produces parallel linear probability contours in 2D feature space, with a straight-line decision boundary at P(y = 1 | x) = 0.5."
+      ],
+      "trends_and_comparisons": [
+        "Points further from the linear decision boundary receive predicted probabilities closer to 0 (deep blue) or 1 (deep red); points near the boundary fall in the pale transition band around 0.5.",
+        "A few points lie near or slightly on the opposite side of the straight boundary, showing the two classes are not perfectly linearly separable."
+      ],
+      "visible_numerical_values": [
+        {"value": "σ(z) = 1/(1 + e⁻ᶻ)", "context": "Sigmoid formula printed in left panel title", "exactness": "exact_printed"},
+        {"value": "(0, 0.5)", "context": "Crosshair intersection of dotted reference lines on sigmoid plot", "exactness": "exact_printed"},
+        {"value": "0.00, 0.15, 0.30, 0.45, 0.60, 0.75, 0.90", "context": "Colorbar tick values for P(y = 1 | x)", "exactness": "exact_printed"}
+      ],
+      "visual_only_facts": [
+        "The dotted reference crosshairs on the left panel explicitly highlight z = 0 mapping to σ(0) = 0.5.",
+        "The right panel probability gradient changes continuously in parallel bands perpendicular to the straight black decision boundary, demonstrating why logistic regression is a linear classifier."
+      ],
+      "ambiguities_and_limitations": [
+        "No explicit scatter-point legend labels blue vs red dots as class 0 vs class 1 inside the panel, though the colorbar and title identify red high-probability regions with class 1 (y = 1)."
+      ],
+      "verification_method": "Direct visual inspection of 250 DPI PNG crop (figure-4.1.1.png) and full original PDF page 21.",
+      "verification_status": "visually_verified"
+    },
+    {
+      "figure_id": "0ad5b52fa4b2:figure-5.2.1",
+      "figure_label": "Figure 5.2.1",
+      "original_caption": "Five-fold cross-validation. Every example is used for validation exactly once.",
+      "chapter": "Model Evaluation and Selection",
+      "section": "5.2 Cross-Validation",
+      "page": 25,
+      "printed_page": "21",
+      "figure_category": "cross_validation_diagram",
+      "crop_image_path": "figures/phase01/7a4021f0172eb239/figure-5.2.1.png",
+      "crop_sha256": "cdf4bc377dfee12f86a3741eb35bf048178b212de6dc06e1e8176d701c540b4b",
+      "factual_visual_description": "A schematic horizontal bar diagram illustrating 5-fold cross-validation across five rows labeled 'Round 1' through 'Round 5' on the left and yielding 'score 1' through 'score 5' on the right. Each row is divided into 5 equal horizontal rectangular segments: 4 grey-blue segments ('training fold') and 1 orange segment ('validation fold'). The orange validation fold shifts one position right in each consecutive round—fold 1 in Round 1, fold 2 in Round 2, fold 3 in Round 3, fold 4 in Round 4, and fold 5 in Round 5—forming a diagonal. Below the five rows is the centered formula text: 'Cross-validation score = average of the five scores'.",
+      "explicit_labels_and_annotations": [
+        "training fold",
+        "validation fold",
+        "Round 1",
+        "Round 2",
+        "Round 3",
+        "Round 4",
+        "Round 5",
+        "score 1",
+        "score 2",
+        "score 3",
+        "score 4",
+        "score 5",
+        "Cross-validation score = average of the five scores"
+      ],
+      "axes_and_units": [],
+      "legend_entries": [
+        "Grey-blue rectangle: training fold",
+        "Orange rectangle: validation fold"
+      ],
+      "curves_and_relationships": [
+        "In each of the 5 rounds, 4 folds (80%) serve as training folds and 1 distinct fold (20%) serves as the validation fold.",
+        "Across all 5 rounds, every fold serves as the validation fold exactly once and as a training fold 4 times.",
+        "The final cross-validation score is the arithmetic average of score 1 through score 5."
+      ],
+      "trends_and_comparisons": [
+        "Each round uses a mutually exclusive validation fold, covering 100% of the data for validation over 5 rounds."
+      ],
+      "visible_numerical_values": [
+        {"value": "5 rounds (Round 1 to Round 5), 5 equal folds", "context": "Structure of 5-fold cross-validation", "exactness": "exact_printed"},
+        {"value": "Cross-validation score = average of the five scores", "context": "Aggregation rule printed below the bars", "exactness": "exact_printed"}
+      ],
+      "visual_only_facts": [
+        "The diagram explicitly prints the summary formula 'Cross-validation score = average of the five scores' and shows the diagonal rotation of the single held-out validation fold across Rounds 1–5."
+      ],
+      "ambiguities_and_limitations": [
+        "Schematic diagram only; no numeric example scores are shown."
+      ],
+      "verification_method": "Direct visual inspection of 250 DPI PNG crop (figure-5.2.1.png) and full original PDF page 25.",
+      "verification_status": "visually_verified"
+    },
+    {
+      "figure_id": "0ad5b52fa4b2:figure-5.3.1",
+      "figure_label": "Figure 5.3.1",
+      "original_caption": "ROC curves for two classifiers on the same test data.",
+      "chapter": "Model Evaluation and Selection",
+      "section": "5.3 Measuring Classification Performance",
+      "page": 27,
+      "printed_page": "23",
+      "figure_category": "roc_curve",
+      "crop_image_path": "figures/phase01/7a4021f0172eb239/figure-5.3.1.png",
+      "crop_sha256": "59bb2d1a805088005fd942676da0780fd5dea0b32a9152aac6d4eb27ae90ac7a",
+      "factual_visual_description": "A single-panel ROC plot with horizontal axis 'False positive rate' (0.0 to 1.0 in steps of 0.2) and vertical axis 'True positive rate' (0.0 to 1.0 in steps of 0.2). Three curves start at (0.0, 0.0) and end at (1.0, 1.0): (1) a grey dashed diagonal baseline labeled 'Random guess' connecting (0, 0) to (1, 1); (2) a blue stepped curve labeled 'Logistic regression (AUC=0.86)' bowing well above the diagonal; and (3) an orange piecewise curve labeled 'k-NN (k=15) (AUC=0.95)' bowing even closer to the top-left corner (0.0, 1.0) and remaining strictly above or equal to the logistic regression curve across essentially the entire FPR range.",
+      "explicit_labels_and_annotations": [
+        "False positive rate",
+        "True positive rate",
+        "Logistic regression (AUC=0.86)",
+        "k-NN (k=15) (AUC=0.95)",
+        "Random guess"
+      ],
+      "axes_and_units": [
+        {
+          "panel": "main",
+          "x_label": "False positive rate",
+          "x_ticks": ["0.0", "0.2", "0.4", "0.6", "0.8", "1.0"],
+          "x_unit": null,
+          "y_label": "True positive rate",
+          "y_ticks": ["0.0", "0.2", "0.4", "0.6", "0.8", "1.0"],
+          "y_unit": null
+        }
+      ],
+      "legend_entries": [
+        "Blue solid line: Logistic regression (AUC=0.86)",
+        "Orange solid line: k-NN (k=15) (AUC=0.95)",
+        "Grey dashed line: Random guess"
+      ],
+      "curves_and_relationships": [
+        "Both classifiers substantially outperform the diagonal 'Random guess' line (AUC = 0.5).",
+        "k-NN (k=15) reaches higher true positive rates at every low-to-moderate false positive rate than logistic regression (e.g., at FPR ≈ 0.2, k-NN TPR is above 0.9 while logistic regression TPR is around 0.78)."
+      ],
+      "trends_and_comparisons": [
+        "On this test dataset, k-NN (k=15) achieves higher AUC (0.95) than Logistic regression (0.86), indicating superior ranking/discrimination."
+      ],
+      "visible_numerical_values": [
+        {"value": "AUC=0.86", "context": "Logistic regression area under the ROC curve", "exactness": "exact_printed"},
+        {"value": "k=15, AUC=0.95", "context": "k-NN hyperparameter and area under the ROC curve", "exactness": "exact_printed"},
+        {"value": "0.0 to 1.0 (step 0.2)", "context": "Printed ticks on both False positive rate and True positive rate axes", "exactness": "exact_printed"}
+      ],
+      "visual_only_facts": [
+        "The two specific models compared in Figure 5.3.1 are Logistic regression (AUC=0.86) and k-NN with k=15 (AUC=0.95); these model names, k value, and AUC scores appear only inside the figure.",
+        "k-NN (k=15) dominates Logistic regression on this test set (AUC 0.95 vs 0.86)."
+      ],
+      "ambiguities_and_limitations": [
+        "The test dataset identity, sample size, and specific decision thresholds along the ROC curves are not printed."
+      ],
+      "verification_method": "Direct visual inspection of 250 DPI PNG crop (figure-5.3.1.png) and full original PDF page 27.",
+      "verification_status": "visually_verified"
+    },
+    {
+      "figure_id": "0ad5b52fa4b2:figure-5.5.1",
+      "figure_label": "Figure 5.5.1",
+      "original_caption": "Training and validation loss during training. The widening gap after the dashed line signals overfitting.",
+      "chapter": "Model Evaluation and Selection",
+      "section": "5.5 Diagnosing Problems",
+      "page": 27,
+      "printed_page": "23",
+      "figure_category": "learning_curve",
+      "crop_image_path": "figures/phase01/7a4021f0172eb239/figure-5.5.1.png",
+      "crop_sha256": "9585481a335071546c627e557e312a33c3db37edbf9480ec5f7d701b726e284c",
+      "factual_visual_description": "A single-panel loss-versus-epoch learning curve plot with horizontal axis 'Epoch' (ticks 0, 20, 40, 60, 80, 100) and vertical axis 'Loss' (ticks 0.0 to 1.2 in steps of 0.2). Two curves start near Loss ≈ 1.2–1.25 at Epoch 1: the blue 'Training loss' curve decreases smoothly and monotonically across all 100 epochs down to roughly 0.05; the orange 'Validation loss' curve stays slightly above training loss, decreases to a flat minimum around Loss ≈ 0.17 near Epoch 76, and then curves gently upward toward ~0.18–0.19 by Epoch 100. A vertical black dashed line placed near Epoch 76 is annotated 'early stop' just to its right.",
+      "explicit_labels_and_annotations": [
+        "Epoch",
+        "Loss",
+        "Training loss",
+        "Validation loss",
+        "early stop"
+      ],
+      "axes_and_units": [
+        {
+          "panel": "main",
+          "x_label": "Epoch",
+          "x_ticks": ["0", "20", "40", "60", "80", "100"],
+          "x_unit": "epochs",
+          "y_label": "Loss",
+          "y_ticks": ["0.0", "0.2", "0.4", "0.6", "0.8", "1.0", "1.2"],
+          "y_unit": null
+        }
+      ],
+      "legend_entries": [
+        "Blue solid line: Training loss",
+        "Orange solid line: Validation loss"
+      ],
+      "curves_and_relationships": [
+        "Both training loss and validation loss fall rapidly from Epoch 1 to ~Epoch 40.",
+        "Training loss continues decreasing monotonically through Epoch 100.",
+        "Validation loss reaches its minimum at the vertical dashed 'early stop' line (~Epoch 76) and begins rising slightly thereafter while training loss keeps dropping, widening the generalization gap."
+      ],
+      "trends_and_comparisons": [
+        "Validation loss remains above training loss throughout training; after the early-stopping epoch (~76), further epochs reduce training loss slightly while hurting validation loss (overfitting)."
+      ],
+      "visible_numerical_values": [
+        {"value": "0, 20, 40, 60, 80, 100", "context": "Printed Epoch axis ticks", "exactness": "exact_printed"},
+        {"value": "0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2", "context": "Printed Loss axis ticks", "exactness": "exact_printed"},
+        {"value": "approx Epoch 75–77", "context": "Approximate visual position of the vertical dashed 'early stop' line", "exactness": "approximate_visual"},
+        {"value": "approx 0.17 (validation) vs approx 0.07 (training)", "context": "Approximate visual loss values at the early stop line", "exactness": "approximate_visual"}
+      ],
+      "visual_only_facts": [
+        "Training runs for 100 epochs, and the dashed 'early stop' vertical line occurs around Epoch 75–77 where validation loss stops decreasing.",
+        "The upward turn in validation loss after the early-stop point is gradual rather than dramatic, while the gap between validation and training loss visibly widens."
+      ],
+      "ambiguities_and_limitations": [
+        "The exact integer epoch of the 'early stop' dashed line is not printed as a number (visually just below 80, around 76)."
+      ],
+      "verification_method": "Direct visual inspection of 250 DPI PNG crop (figure-5.5.1.png) and full original PDF page 27.",
+      "verification_status": "visually_verified"
+    },
+    {
+      "figure_id": "0ad5b52fa4b2:figure-6.1.1",
+      "figure_label": "Figure 6.1.1",
+      "original_caption": "Decision regions of k-NN on two interleaved crescents. One neighbour overfits; seventy-five oversmooth.",
+      "chapter": "Nearest Neighbours and Naïve Bayes",
+      "section": "6.1 k-Nearest Neighbours",
+      "page": 29,
+      "printed_page": "25",
+      "figure_category": "decision_boundary_plot",
+      "crop_image_path": "figures/phase01/7a4021f0172eb239/figure-6.1.1.png",
+      "crop_sha256": "16594e9f1f5f8c96847001577d58ac244adf15dd2e95ebc279eb075e1bb70211",
+      "factual_visual_description": "A three-panel 2D classification plot showing k-nearest neighbours decision regions (shaded pale blue and pale pink/red) overlaid with the same two noisy interleaved crescent-shaped clusters of dark blue dots (upper-left arc) and dark red dots (lower-right arc). Left panel ('k = 1'): jagged, complex boundary with isolated small pink islands inside the blue region around stray red points and narrow peninsulas chasing single points (overfitting). Middle panel ('k = 15'): a smooth, S-curved boundary that cleanly follows the curved interface between the two crescents while ignoring isolated noisy points. Right panel ('k = 75'): an overly smoothed, nearly diagonal straight boundary that cuts across the tips of both interleaved crescents, misclassifying curved end regions (oversmoothing/underfitting).",
+      "explicit_labels_and_annotations": [
+        "k = 1",
+        "k = 15",
+        "k = 75"
+      ],
+      "axes_and_units": [
+        {
+          "panel": "All three panels",
+          "x_label": null,
+          "x_ticks": [],
+          "x_unit": null,
+          "y_label": null,
+          "y_ticks": [],
+          "y_unit": null
+        }
+      ],
+      "legend_entries": [],
+      "curves_and_relationships": [
+        "k = 1 creates tiny localized islands around outlier/noisy points, giving zero training error at the cost of a highly irregular boundary.",
+        "k = 15 captures the curved two-crescent geometry smoothly.",
+        "k = 75 averages over too large a neighbourhood, flattening the curved boundary into an almost straight diagonal line."
+      ],
+      "trends_and_comparisons": [
+        "Increasing k from 1 -> 15 -> 75 progressively smooths the decision boundary from noisy overfitting (k = 1) through well-matched nonlinear separation (k = 15) to excessive smoothing (k = 75)."
+      ],
+      "visible_numerical_values": [
+        {"value": "k = 1, k = 15, k = 75", "context": "Exact values of number of neighbours k printed above the three panels", "exactness": "exact_printed"}
+      ],
+      "visual_only_facts": [
+        "The middle balanced setting shown between k = 1 and k = 75 is specifically k = 15 (the caption mentions 1 and 75, whereas k = 15 appears only inside the figure panel title).",
+        "In the k = 1 panel, isolated pink decision islands appear around red points embedded inside the blue cluster."
+      ],
+      "ambiguities_and_limitations": [
+        "Panels have blank unlabeled axes with no numeric ticks or scale bars; total point count is not printed."
+      ],
+      "verification_method": "Direct visual inspection of 250 DPI PNG crop (figure-6.1.1.png) and full original PDF page 29.",
+      "verification_status": "visually_verified"
+    },
+    {
+      "figure_id": "0ad5b52fa4b2:figure-7.1.1",
+      "figure_label": "Figure 7.1.1",
+      "original_caption": "A two-level decision tree for loan approval. Every path from the root to a leaf is a readable rule.",
+      "chapter": "Trees, Ensembles and Support Vector Machines",
+      "section": "7.1 Decision Trees",
+      "page": 33,
+      "printed_page": "29",
+      "figure_category": "decision_tree",
+      "crop_image_path": "figures/phase01/7a4021f0172eb239/figure-7.1.1.png",
+      "crop_sha256": "ad2edccd8949f68139fa4965c535e4692edd25a5cbbecfdd5df608dc57ed9d81",
+      "factual_visual_description": "An upside-down two-level binary decision tree for loan approval with three light-blue rounded decision nodes and four light-orange rectangular leaf nodes connected by directed arrows labeled 'yes' or 'no'. The root node at the top asks 'Income above 40k?'. Taking the left branch labeled 'no' leads to internal node 'Has guarantor?', whose left 'yes' branch leads to leaf 'Approve' and right 'no' branch leads to leaf 'Reject'. Taking the right branch from the root labeled 'yes' leads to internal node 'Debt ratio above 0.45?', whose left 'yes' branch leads to leaf 'Reject' and right 'no' branch leads to leaf 'Approve'.",
+      "explicit_labels_and_annotations": [
+        "Income above 40k?",
+        "Has guarantor?",
+        "Debt ratio above 0.45?",
+        "yes",
+        "no",
+        "Approve",
+        "Reject"
+      ],
+      "axes_and_units": [],
+      "legend_entries": [],
+      "curves_and_relationships": [
+        "Path 1: Income above 40k? -> no -> Has guarantor? -> yes -> Approve.",
+        "Path 2: Income above 40k? -> no -> Has guarantor? -> no -> Reject.",
+        "Path 3: Income above 40k? -> yes -> Debt ratio above 0.45? -> yes -> Reject.",
+        "Path 4: Income above 40k? -> yes -> Debt ratio above 0.45? -> no -> Approve."
+      ],
+      "trends_and_comparisons": [
+        "High-income applicants (income above 40k) are evaluated solely on debt ratio (approved if debt ratio is not above 0.45; rejected if debt ratio is above 0.45).",
+        "Lower-income applicants (income not above 40k) are evaluated solely on whether they have a guarantor (approved with a guarantor; rejected without one)."
+      ],
+      "visible_numerical_values": [
+        {"value": "40k", "context": "Income threshold in root node 'Income above 40k?'", "exactness": "exact_printed"},
+        {"value": "0.45", "context": "Debt ratio threshold in right internal node 'Debt ratio above 0.45?'", "exactness": "exact_printed"}
+      ],
+      "visual_only_facts": [
+        "Every threshold, feature name, branch condition, and leaf outcome of the loan approval tree appears exclusively inside Figure 7.1.1 and nowhere in the surrounding prose.",
+        "The four complete root-to-leaf rules are: (1) income <= 40k and has guarantor -> Approve; (2) income <= 40k and no guarantor -> Reject; (3) income > 40k and debt ratio > 0.45 -> Reject; (4) income > 40k and debt ratio <= 0.45 -> Approve.",
+        "The tree has 1 root node, 2 internal decision nodes, 4 leaf nodes (2 Approve, 2 Reject), and 4 complete root-to-leaf paths."
+      ],
+      "ambiguities_and_limitations": [
+        "No currency symbol is printed on '40k'.",
+        "Strict phrasing 'above' implies '>' for 'yes' and '<=' for 'no', though exact boundary values (40k or 0.45) are not separately annotated."
+      ],
+      "verification_method": "Direct visual inspection of 250 DPI PNG crop (figure-7.1.1.png), full original PDF page 33, and deterministic traversal verification against structured JSON tree.",
+      "verification_status": "visually_verified"
+    },
+    {
+      "figure_id": "0ad5b52fa4b2:figure-7.1.2",
+      "figure_label": "Figure 7.1.2",
+      "original_caption": "Three impurity measures for a two-class group, as the proportion of one class varies.",
+      "chapter": "Trees, Ensembles and Support Vector Machines",
+      "section": "7.1 Decision Trees",
+      "page": 34,
+      "printed_page": "30",
+      "figure_category": "impurity_curve",
+      "crop_image_path": "figures/phase01/7a4021f0172eb239/figure-7.1.2.png",
+      "crop_sha256": "8fad30150d71612b47213e58680da4f9ef3a1185e09d5386fddf92b6a45a49be",
+      "factual_visual_description": "A single-panel plot comparing three symmetric two-class impurity curves over horizontal axis 'Proportion of class 1, p' (0.0 to 1.0 in steps of 0.2) and vertical axis 'Impurity' (0.0 to 1.0 in steps of 0.2). All three curves equal 0.0 at pure groups p = 0.0 and p = 1.0 and reach their peaks at an even split p = 0.5. The blue arch ('Entropy (bits)') peaks at 1.0 at p = 0.5 and lies slightly above the orange arch ('Gini ×2'), which also peaks at 1.0 at p = 0.5 (since unscaled binary Gini peaks at 0.5, scaling by 2 aligns the peaks at 1.0). The green tent-shaped piecewise-linear curve ('Misclassification') rises linearly from 0.0 at p = 0.0 to a sharp peak at 0.5 when p = 0.5, then falls linearly to 0.0 at p = 1.0.",
+      "explicit_labels_and_annotations": [
+        "Proportion of class 1, p",
+        "Impurity",
+        "Entropy (bits)",
+        "Gini ×2",
+        "Misclassification"
+      ],
+      "axes_and_units": [
+        {
+          "panel": "main",
+          "x_label": "Proportion of class 1, p",
+          "x_ticks": ["0.0", "0.2", "0.4", "0.6", "0.8", "1.0"],
+          "x_unit": "proportion",
+          "y_label": "Impurity",
+          "y_ticks": ["0.0", "0.2", "0.4", "0.6", "0.8", "1.0"],
+          "y_unit": "bits (for Entropy); dimensionless (for Gini ×2 and Misclassification)"
+        }
+      ],
+      "legend_entries": [
+        "Blue curve: Entropy (bits)",
+        "Orange curve: Gini ×2",
+        "Green tent curve: Misclassification"
+      ],
+      "curves_and_relationships": [
+        "All three impurity measures are symmetric around p = 0.5, equal 0 at p = 0 and p = 1, and peak at p = 0.5.",
+        "Entropy (bits) and Gini ×2 are smooth, strictly concave curves peaking at 1.0 at p = 0.5, with Entropy slightly higher than Gini ×2 everywhere except p ∈ {0, 0.5, 1}.",
+        "Misclassification error is piecewise linear (triangular tent) peaking at 0.5 at p = 0.5."
+      ],
+      "trends_and_comparisons": [
+        "Entropy and scaled Gini (Gini ×2) track each other closely across all p in [0, 1], whereas misclassification error is linear on each side of p = 0.5 and reaches half the scaled peak height (0.5)."
+      ],
+      "visible_numerical_values": [
+        {"value": "p = 0.0, 0.5, 1.0", "context": "Pure endpoints (impurity 0.0) and maximum-impurity midpoint (p = 0.5)", "exactness": "exact_printed"},
+        {"value": "1.0", "context": "Peak value of Entropy (bits) and Gini ×2 at p = 0.5", "exactness": "exact_printed"},
+        {"value": "0.5", "context": "Peak value of Misclassification curve at p = 0.5", "exactness": "approximate_visual"},
+        {"value": "×2", "context": "Scaling factor applied to Gini in legend ('Gini ×2')", "exactness": "exact_printed"}
+      ],
+      "visual_only_facts": [
+        "The plot specifically rescales Gini by ×2 ('Gini ×2') so its peak at p = 0.5 aligns with Entropy's peak of 1.0 bit, and includes Misclassification error (peaking at 0.5) even though surrounding prose only discusses entropy and Gini index."
+      ],
+      "ambiguities_and_limitations": [
+        "Closed-form algebraic equations for entropy, Gini, and misclassification error are not printed in the figure or prose."
+      ],
+      "verification_method": "Direct visual inspection of 250 DPI PNG crop (figure-7.1.2.png) and full original PDF page 34.",
+      "verification_status": "visually_verified"
+    },
+    {
+      "figure_id": "0ad5b52fa4b2:figure-7.3.1",
+      "figure_label": "Figure 7.3.1",
+      "original_caption": "Left: a linear SVM with its margin (dashed) and support vectors (circled). Right: a kernel SVM drawing a curved boundary between two interleaved crescents.",
+      "chapter": "Trees, Ensembles and Support Vector Machines",
+      "section": "7.3 Support Vector Machines",
+      "page": 36,
+      "printed_page": "32",
+      "figure_category": "svm_plot",
+      "crop_image_path": "figures/phase01/7a4021f0172eb239/figure-7.3.1.png",
+      "crop_sha256": "946e31c3a7486a7f8e13d7dc6ec86f547d703aaed765534f0e2b6101a7708862",
+      "factual_visual_description": "A two-panel illustration of linear and nonlinear SVMs. Left panel ('Maximum-margin hyperplane'): two linearly separable clusters of points in (x₁, x₂) from -4 to 4—blue points in the lower-left quadrant and red points in the upper-right quadrant—separated by a solid black diagonal decision boundary line flanked symmetrically by two parallel grey dashed margin lines. Exactly three training points are highlighted with black outer circles as support vectors lying on the dashed margin edges: one blue point on the lower-left dashed line near (-0.9, -0.3) and two red points on the upper-right dashed line near (0.3, 1.0) and (1.0, 0.1). Right panel ('RBF kernel boundary'): two interleaved crescents of blue points (upper crescent) and red points (lower crescent) over x₁ from roughly -1.5 to 2.5 and x₂ from -1.0 to 1.5, separated by a smooth S-shaped black nonlinear decision curve dividing a pale blue region from a pale pink/red region.",
+      "explicit_labels_and_annotations": [
+        "Maximum-margin hyperplane",
+        "RBF kernel boundary",
+        "x₁",
+        "x₂"
+      ],
+      "axes_and_units": [
+        {
+          "panel": "Left (Maximum-margin hyperplane)",
+          "x_label": "x₁",
+          "x_ticks": ["-4", "-2", "0", "2", "4"],
+          "x_unit": null,
+          "y_label": "x₂",
+          "y_ticks": ["-4", "-3", "-2", "-1", "0", "1", "2", "3", "4"],
+          "y_unit": null
+        },
+        {
+          "panel": "Right (RBF kernel boundary)",
+          "x_label": "x₁",
+          "x_ticks": ["-1", "0", "1", "2"],
+          "x_unit": null,
+          "y_label": null,
+          "y_ticks": ["-1.0", "-0.5", "0.0", "0.5", "1.0", "1.5"],
+          "y_unit": null
+        }
+      ],
+      "legend_entries": [],
+      "curves_and_relationships": [
+        "Left: the solid linear decision boundary sits midway between the two parallel dashed margin boundaries, which touch exactly 3 circled support vectors (1 blue, 2 red).",
+        "Right: an RBF kernel SVM creates a smooth curved boundary separating two nonlinearly interleaved crescent classes."
+      ],
+      "trends_and_comparisons": [
+        "A linear SVM produces a straight hyperplane determined only by the 3 circled support vectors on the margin, whereas an RBF kernel SVM bends smoothly around interleaved nonlinear clusters."
+      ],
+      "visible_numerical_values": [
+        {"value": "3 support vectors (1 blue, 2 red)", "context": "Count of circled training points on the dashed margin lines in the left panel", "exactness": "exact_printed"},
+        {"value": "x₁, x₂ in [-4, 4] (left); x₁ ticks -1..2, y ticks -1.0..1.5 (right)", "context": "Printed axis tick ranges", "exactness": "exact_printed"}
+      ],
+      "visual_only_facts": [
+        "Exactly 3 circled support vectors define the linear SVM margin in the left panel: 1 blue point on the left dashed margin and 2 red points on the right dashed margin.",
+        "The kernel used in the right panel is specifically labeled 'RBF kernel boundary' (radial basis function kernel)."
+      ],
+      "ambiguities_and_limitations": [
+        "Hyperparameters C and gamma used to generate the plots and exact coordinates of the support vectors are not printed."
+      ],
+      "verification_method": "Direct visual inspection of 250 DPI PNG crop (figure-7.3.1.png) and full original PDF page 36.",
+      "verification_status": "visually_verified"
+    },
+    {
+      "figure_id": "0ad5b52fa4b2:figure-8.1.1",
+      "figure_label": "Figure 8.1.1",
+      "original_caption": "A fully connected network with three inputs, two hidden layers of four units, and two outputs. Every arrow carries its own learned weight—46 parameters in all, including biases.",
+      "chapter": "Neural Networks",
+      "section": "8.1 From Neurons to Networks",
+      "page": 39,
+      "printed_page": "35",
+      "figure_category": "network_diagram",
+      "crop_image_path": "figures/phase01/7a4021f0172eb239/figure-8.1.1.png",
+      "crop_sha256": "3f2479f88fca4303313f45b920b9c7d60718ffa5abd3ee8851a89dc6ea4b41fa",
+      "factual_visual_description": "A feed-forward multi-layer perceptron (MLP) architecture diagram with four vertical columns of circular nodes flowing left to right via grey directed arrows. Column 1 ('Input', blue label): 3 light-blue circular nodes. Column 2 ('Hidden 1', blue label): 4 light-blue circular nodes, fully connected from all 3 input nodes (3 × 4 = 12 arrows). Column 3 ('Hidden 2', blue label): 4 light-blue circular nodes, fully connected from all 4 Hidden 1 nodes (4 × 4 = 16 arrows). Column 4 ('Output', orange label): 2 light-orange circular nodes, fully connected from all 4 Hidden 2 nodes (4 × 2 = 8 arrows). All connections are strictly forward-directed from each layer to the next with no skip or recurrent arrows. Total weights = 12 + 16 + 8 = 36, plus 4 + 4 + 2 = 10 biases = 46 learned parameters as stated in the caption.",
+      "explicit_labels_and_annotations": [
+        "Input",
+        "Hidden 1",
+        "Hidden 2",
+        "Output"
+      ],
+      "axes_and_units": [],
+      "legend_entries": [],
+      "curves_and_relationships": [
+        "Layer architecture: 3 Input -> 4 Hidden 1 -> 4 Hidden 2 -> 2 Output (fully connected feed-forward topology).",
+        "Directed arrows flow exclusively left-to-right between adjacent layers (36 directed weight arrows total)."
+      ],
+      "trends_and_comparisons": [
+        "Input and hidden units are styled in blue while output units and the 'Output' header are styled in orange to distinguish network outputs."
+      ],
+      "visible_numerical_values": [
+        {"value": "3 inputs, 4 Hidden 1 units, 4 Hidden 2 units, 2 outputs", "context": "Layer node counts visually verified in diagram and stated in caption", "exactness": "exact_printed"},
+        {"value": "46 parameters", "context": "Total learned parameters (36 weights + 10 biases) stated in caption", "exactness": "exact_printed"}
+      ],
+      "visual_only_facts": [
+        "The layer labels above the four node columns are explicitly 'Input', 'Hidden 1', 'Hidden 2', and 'Output'.",
+        "Bias terms are included in the caption's 46-parameter count (3×4 + 4 + 4×4 + 4 + 4×2 + 2 = 46) but are not drawn as separate bias circles in the diagram.",
+        "Every pair of adjacent layers is densely connected with no skip connections or backward arrows."
+      ],
+      "ambiguities_and_limitations": [
+        "No activation function names, numeric weight values, or explicit bias nodes are drawn inside the diagram."
+      ],
+      "verification_method": "Direct visual inspection of 250 DPI PNG crop (figure-8.1.1.png), full original PDF page 39, and parameter count arithmetic verification (36 weights + 10 biases = 46).",
+      "verification_status": "visually_verified"
+    },
+    {
+      "figure_id": "0ad5b52fa4b2:figure-8.2.1",
+      "figure_label": "Figure 8.2.1",
+      "original_caption": "Common activation functions.",
+      "chapter": "Neural Networks",
+      "section": "8.2 Activation Functions",
+      "page": 39,
+      "printed_page": "35",
+      "figure_category": "activation_plot",
+      "crop_image_path": "figures/phase01/7a4021f0172eb239/figure-8.2.1.png",
+      "crop_sha256": "4242e194b61db77e1f9d2765b1e34ed981933d0c586f862ea839fb6e968d678b",
+      "factual_visual_description": "A single-panel plot comparing four neural-network activation functions over horizontal axis z from -4 to 4 (integer ticks -4 to 4) and vertical axis from -1 to 3 (integer ticks -1, 0, 1, 2, 3), with thin grey reference lines at z = 0 and y = 0. The four curves are: (1) 'Sigmoid' (solid blue), smoothly rising from near 0 at z = -4 through 0.5 at z = 0 to near 1 at z = 4; (2) 'tanh' (solid orange), smoothly rising from near -1 at z = -4 through 0 at z = 0 to near +1 at z = 4; (3) 'ReLU' (solid green), flat at exactly 0 for z <= 0 and linear with slope 1 (y = z) for z >= 0 (reaching y = 3 at z = 3); and (4) 'Leaky ReLU' (dashed purple), matching ReLU exactly for z >= 0 (dashed purple overlays green line) while having a small positive slope for z < 0 (visually about 0.1, reaching roughly -0.4 at z = -4 instead of flattening to 0).",
+      "explicit_labels_and_annotations": [
+        "z",
+        "Sigmoid",
+        "tanh",
+        "ReLU",
+        "Leaky ReLU"
+      ],
+      "axes_and_units": [
+        {
+          "panel": "main",
+          "x_label": "z",
+          "x_ticks": ["-4", "-3", "-2", "-1", "0", "1", "2", "3", "4"],
+          "x_unit": null,
+          "y_label": null,
+          "y_ticks": ["-1", "0", "1", "2", "3"],
+          "y_unit": null
+        }
+      ],
+      "legend_entries": [
+        "Blue solid line: Sigmoid",
+        "Orange solid line: tanh",
+        "Green solid line: ReLU",
+        "Purple dashed line: Leaky ReLU"
+      ],
+      "curves_and_relationships": [
+        "Sigmoid maps z into (0, 1) with Sigmoid(0) = 0.5 and saturates at both ends.",
+        "tanh maps z into (-1, 1) with tanh(0) = 0, steeper around z = 0 than Sigmoid, and saturates at ±1.",
+        "ReLU equals 0 for all z <= 0 and equals z for all z > 0 (unbounded above, non-saturating for z > 0).",
+        "Leaky ReLU coincides with ReLU for z >= 0 and has a small negative-region linear slope (visually ~0.1) for z < 0."
+      ],
+      "trends_and_comparisons": [
+        "For large positive z, Sigmoid and tanh flatten near 1 while ReLU and Leaky ReLU grow linearly with slope 1.",
+        "For negative z, ReLU stays strictly at 0 whereas Leaky ReLU stays slightly negative with non-zero slope, avoiding dead zero-gradient units."
+      ],
+      "visible_numerical_values": [
+        {"value": "z in [-4, 4], output ticks -1, 0, 1, 2, 3", "context": "Printed axis ranges", "exactness": "exact_printed"},
+        {"value": "Sigmoid(0) = 0.5, tanh(0) = 0, ReLU(0) = 0, Leaky ReLU(0) = 0", "context": "Values at the vertical reference line z = 0", "exactness": "approximate_visual"},
+        {"value": "approx -0.4 at z = -4 (slope approx 0.1)", "context": "Approximate visual negative slope of Leaky ReLU curve", "exactness": "approximate_visual"}
+      ],
+      "visual_only_facts": [
+        "The four activation functions plotted together are Sigmoid, tanh, ReLU, and Leaky ReLU (Softmax is in Table 8.2.1 but not plotted in Figure 8.2.1).",
+        "In the plot, Leaky ReLU is drawn with an approximate negative slope of 0.1 (reaching ~-0.4 at z = -4) and overlays ReLU identically for z >= 0."
+      ],
+      "ambiguities_and_limitations": [
+        "The vertical axis has numeric ticks (-1 to 3) without a printed axis label; the exact Leaky ReLU negative slope parameter is not printed as a number."
+      ],
+      "verification_method": "Direct visual inspection of 250 DPI PNG crop (figure-8.2.1.png) and full original PDF page 39.",
+      "verification_status": "visually_verified"
+    },
+    {
+      "figure_id": "0ad5b52fa4b2:figure-9.1.1",
+      "figure_label": "Figure 9.1.1",
+      "original_caption": "k-means with three clusters. Crosses mark the centroids after 1, 2 and 10 rounds; starting from a poor position, they quickly migrate to the true groups.",
+      "chapter": "Unsupervised Learning",
+      "section": "9.1 Clustering",
+      "page": 43,
+      "printed_page": "39",
+      "figure_category": "clustering_plot",
+      "crop_image_path": "figures/phase01/7a4021f0172eb239/figure-9.1.1.png",
+      "crop_sha256": "ea262e2960622b92c7d935ad9e7d13788cf6e9df2440883d4a2fe80b5e1034fe",
+      "factual_visual_description": "A three-panel 2D scatter plot sequence showing k-means clustering with k = 3 on three well-separated point blobs (top blob, lower-left blob, lower-right blob), with point colors indicating cluster assignment (grey, lime-green, teal) and thick black 'X' crosses marking the three centroids. Left panel ('After 1 iteration'): centroids are poorly positioned—the teal centroid sits near the extreme bottom-right corner capturing only part of the lower-right blob, while the lime-green centroid sits between the lower-left and lower-right blobs, causing the lime-green cluster to spill into the left edge of the lower-right blob. Middle panel ('After 2 iterations'): centroids have shifted substantially toward the three true blob centers, leaving only a few boundary points misassigned. Right panel ('After 10 iterations'): all three centroids sit squarely at the centers of the top (grey), lower-left (lime-green), and lower-right (teal) clusters with clean separation.",
+      "explicit_labels_and_annotations": [
+        "After 1 iteration",
+        "After 2 iterations",
+        "After 10 iterations"
+      ],
+      "axes_and_units": [
+        {
+          "panel": "All three panels",
+          "x_label": null,
+          "x_ticks": [],
+          "x_unit": null,
+          "y_label": null,
+          "y_ticks": [],
+          "y_unit": null
+        }
+      ],
+      "legend_entries": [],
+      "curves_and_relationships": [
+        "Iteration 1 -> Iteration 2 shows the largest centroid migration and cluster-assignment correction.",
+        "Iteration 2 -> Iteration 10 completes fine centering of the three centroids onto the three natural point clusters."
+      ],
+      "trends_and_comparisons": [
+        "Even from a poor initial centroid placement (Iteration 1), k-means converges rapidly on three compact, well-separated clusters within a small number of iterations."
+      ],
+      "visible_numerical_values": [
+        {"value": "3 clusters; 1, 2, and 10 iterations", "context": "Cluster count and iteration snapshots printed in titles and caption", "exactness": "exact_printed"}
+      ],
+      "visual_only_facts": [
+        "After 1 iteration, the lower-right centroid is displaced far toward the bottom-right corner and the green cluster captures points belonging to the lower-right group; by iteration 2 most points are already assigned to their true clusters, and by iteration 10 the centroids sit centered in the three distinct blobs."
+      ],
+      "ambiguities_and_limitations": [
+        "No axis labels, numeric coordinates, point counts, or inertia/WCSS values are printed."
+      ],
+      "verification_method": "Direct visual inspection of 250 DPI PNG crop (figure-9.1.1.png) and full original PDF page 43.",
+      "verification_status": "visually_verified"
+    },
+    {
+      "figure_id": "0ad5b52fa4b2:figure-9.3.1",
+      "figure_label": "Figure 9.3.1",
+      "original_caption": "Left: the two principal directions of correlated two-dimensional data. Right: explained variance for small images of handwritten digits; about 20 of the 64 components retain 90% of the variation.",
+      "chapter": "Unsupervised Learning",
+      "section": "9.3 Dimensionality Reduction",
+      "page": 45,
+      "printed_page": "41",
+      "figure_category": "pca_plot",
+      "crop_image_path": "figures/phase01/7a4021f0172eb239/figure-9.3.1.png",
+      "crop_sha256": "b16a1d50480f18e363d085b848ccb0697c09facf9f33af65da3c5f38af50b56e",
+      "factual_visual_description": "A two-panel figure illustrating Principal Component Analysis (PCA). Left panel ('Principal directions'): a positively correlated elongated cloud of blue scatter points over x₁ (ticks -4, -2, 0, 2, 4, 6) and x₂ (ticks -2, 0, 2, 4) centered near (0, 0), with two perpendicular arrows originating at the center: a long red arrow labeled 'PC1' pointing along the primary diagonal direction of maximum spread (down-left toward roughly (-3, -2.5)), and a much shorter orange arrow labeled 'PC2' pointing orthogonally along the narrower spread direction (down-right toward roughly (0.6, -0.7)). Right panel ('Scree plot (8×8 digit images)'): plots 'Explained variance ratio' (0.0 to 1.0 in steps of 0.2) against 'Component' (0 to 60 in steps of 10, covering all 64 components). Blue vertical bars ('Individual') start near ~0.15 for component 1 and drop rapidly toward near zero past component 20; an orange rising curve ('Cumulative') climbs steeply and crosses a horizontal grey dotted reference line at 0.90 around Component 20–21 before leveling off near 1.0 by Component 40–50.",
+      "explicit_labels_and_annotations": [
+        "Principal directions",
+        "PC1",
+        "PC2",
+        "Scree plot (8×8 digit images)",
+        "Explained variance ratio",
+        "Component",
+        "Cumulative",
+        "Individual",
+        "x₁",
+        "x₂"
+      ],
+      "axes_and_units": [
+        {
+          "panel": "Left (Principal directions)",
+          "x_label": "x₁",
+          "x_ticks": ["-4", "-2", "0", "2", "4", "6"],
+          "x_unit": null,
+          "y_label": "x₂",
+          "y_ticks": ["-2", "0", "2", "4"],
+          "y_unit": null
+        },
+        {
+          "panel": "Right (Scree plot (8×8 digit images))",
+          "x_label": "Component",
+          "x_ticks": ["0", "10", "20", "30", "40", "50", "60"],
+          "x_unit": "principal component index",
+          "y_label": "Explained variance ratio",
+          "y_ticks": ["0.0", "0.2", "0.4", "0.6", "0.8", "1.0"],
+          "y_unit": "ratio (0 to 1)"
+        }
+      ],
+      "legend_entries": [
+        "Orange solid curve: Cumulative",
+        "Blue vertical bars: Individual"
+      ],
+      "curves_and_relationships": [
+        "PC1 aligns with the direction of greatest variance in the 2D correlated data; PC2 is perpendicular to PC1 and far shorter, reflecting much smaller variance.",
+        "In the 8×8 (64-pixel) digit images scree plot, individual component variance decays steeply while cumulative variance rises rapidly to 0.90 (dotted threshold) around component 20–21 and approaches 1.0 around component 45–50."
+      ],
+      "trends_and_comparisons": [
+        "Most data variation is concentrated in the first ~20 principal components (90% of total variance from ~1/3 of the 64 dimensions), while components 30–64 contribute very little additional variance."
+      ],
+      "visible_numerical_values": [
+        {"value": "8×8 digit images", "context": "Image dimensions (64 pixels) printed in right panel title", "exactness": "exact_printed"},
+        {"value": "about 20 of 64 components -> 90%", "context": "Cumulative variance threshold stated in caption and shown by dotted line at 0.90", "exactness": "exact_printed"},
+        {"value": "approx 0.15", "context": "Approximate visual height of the first individual component bar", "exactness": "approximate_visual"},
+        {"value": "0.90", "context": "Horizontal grey dotted reference line height on the scree plot", "exactness": "approximate_visual"}
+      ],
+      "visual_only_facts": [
+        "The scree plot title specifically identifies the dataset as '8×8 digit images' (matching 64 pixel features in the adjacent worked example).",
+        "A horizontal dotted reference line sits at Explained variance ratio = 0.90, intersecting the orange Cumulative curve near Component 20–21.",
+        "PC1 and PC2 are orthogonal arrows with PC1 several times longer than PC2, visually encoding the eigenvalue magnitude ratio."
+      ],
+      "ambiguities_and_limitations": [
+        "Exact individual explained-variance values per component and exact eigenvector coordinates for PC1/PC2 are not printed as a table."
+      ],
+      "verification_method": "Direct visual inspection of 250 DPI PNG crop (figure-9.3.1.png) and full original PDF page 45.",
+      "verification_status": "visually_verified"
+    }
+  ]
+}

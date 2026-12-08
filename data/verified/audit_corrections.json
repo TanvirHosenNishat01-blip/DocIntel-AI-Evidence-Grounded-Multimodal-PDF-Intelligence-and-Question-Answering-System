@@ -1,0 +1,623 @@
+{
+  "schema_version": "1.0",
+  "source_pdf_sha256": "0ad5b52fa4b2788ce6e1d288882eab3b000ba5b307be7e7d0881de3834ab954e",
+  "phase01_run_id": "7a4021f0172eb239",
+  "table_wrap_corrections": [
+    {
+      "table_label": "Table 1.3.1",
+      "page": 7,
+      "location": "row 3, col 2 (Training signal)",
+      "raw_text": "Rewards from ac-\ntions",
+      "normalized_text": "Rewards from actions",
+      "reason": "Rejoin discretionary line-wrap hyphenation of 'actions' for searchable retrieval while preserving raw Phase 01 cell."
+    },
+    {
+      "table_label": "Table 1.3.1",
+      "page": 7,
+      "location": "row 4, col 3 (Typical goal)",
+      "raw_text": "Learn reusable rep-\nresentations",
+      "normalized_text": "Learn reusable representations",
+      "reason": "Rejoin discretionary line-wrap hyphenation of 'representations'."
+    },
+    {
+      "table_label": "Table 1.3.1",
+      "page": 7,
+      "location": "row 4, col 4 (Example algorithms)",
+      "raw_text": "Masked-word prediction, con-\ntrastive learning",
+      "normalized_text": "Masked-word prediction, contrastive learning",
+      "reason": "Rejoin discretionary line-wrap hyphenation of 'contrastive' while retaining compound hyphen in 'Masked-word'."
+    },
+    {
+      "table_label": "Table 4.4.1",
+      "page": 22,
+      "location": "row 5, col 1 (row header)",
+      "raw_text": "Can create new exam-\nples",
+      "normalized_text": "Can create new examples",
+      "reason": "Rejoin discretionary line-wrap hyphenation of 'examples'."
+    },
+    {
+      "table_label": "Table 5.5.1",
+      "page": 28,
+      "location": "row 2, col 4 (Remedies)",
+      "raw_text": "more data, regularisation, simpler\nmodel, early stopping, augmenta-\ntion",
+      "normalized_text": "more data, regularisation, simpler model, early stopping, augmentation",
+      "reason": "Rejoin discretionary line-wrap hyphenation of 'augmentation' and flatten visual wrap newline."
+    },
+    {
+      "table_label": "Table 6.1.1",
+      "page": 30,
+      "location": "row 3, col 3 (Typical use)",
+      "raw_text": "documents, word and im-\nage embeddings",
+      "normalized_text": "documents, word and image embeddings",
+      "reason": "Rejoin discretionary line-wrap hyphenation of 'image'."
+    },
+    {
+      "table_label": "Table 7.3.1",
+      "page": 36,
+      "location": "row 2, col 2 (Effect)",
+      "raw_text": "boundaries built from feature inter-\nactions",
+      "normalized_text": "boundaries built from feature interactions",
+      "reason": "Rejoin discretionary line-wrap hyphenation of 'interactions'."
+    },
+    {
+      "table_label": "Table 7.3.1",
+      "page": 36,
+      "location": "row 3, col 1 (Kernel)",
+      "raw_text": "Radial basis func-\ntion",
+      "normalized_text": "Radial basis function",
+      "reason": "Rejoin discretionary line-wrap hyphenation of 'function'."
+    },
+    {
+      "table_label": "Table 9.3.1",
+      "page": 46,
+      "location": "row 1, col 2 (Output)",
+      "raw_text": "one cluster per exam-\nple",
+      "normalized_text": "one cluster per example",
+      "reason": "Rejoin discretionary line-wrap hyphenation of 'example'."
+    },
+    {
+      "table_label": "Table 9.3.1",
+      "page": 46,
+      "location": "row 2, col 2 (Output)",
+      "raw_text": "membership probabili-\nties",
+      "normalized_text": "membership probabilities",
+      "reason": "Rejoin discretionary line-wrap hyphenation of 'probabilities'."
+    },
+    {
+      "table_label": "Table 9.3.1",
+      "page": 46,
+      "location": "row 4, col 4 (Main choice)",
+      "raw_text": "number of compo-\nnents",
+      "normalized_text": "number of components",
+      "reason": "Rejoin discretionary line-wrap hyphenation of 'components'."
+    },
+    {
+      "table_label": "Table 9.3.1",
+      "page": 46,
+      "location": "row 5, col 4 (Main choice)",
+      "raw_text": "size of the bottle-\nneck",
+      "normalized_text": "size of the bottleneck",
+      "reason": "Rejoin discretionary line-wrap hyphenation of 'bottleneck'."
+    },
+    {
+      "table_label": "Table A.1.1",
+      "page": 47,
+      "location": "header, col 2",
+      "raw_text": "Interpret-\nability",
+      "normalized_text": "Interpretability",
+      "reason": "Rejoin discretionary line-wrap hyphenation in column header 'Interpretability'."
+    },
+    {
+      "table_label": "Table A.1.1",
+      "page": 47,
+      "location": "row 1, col 1 (Algorithm)",
+      "raw_text": "Linear / logistic re-\ngression",
+      "normalized_text": "Linear / logistic regression",
+      "reason": "Rejoin discretionary line-wrap hyphenation of 'regression'."
+    },
+    {
+      "table_label": "Table A.1.1",
+      "page": 47,
+      "location": "row 2, col 1 (Algorithm)",
+      "raw_text": "k-nearest neigh-\nbours",
+      "normalized_text": "k-nearest neighbours",
+      "reason": "Rejoin discretionary line-wrap hyphenation of 'neighbours' while preserving 'k-nearest'."
+    },
+    {
+      "table_label": "Table A.1.1",
+      "page": 47,
+      "location": "row 4, col 5 (Best suited for)",
+      "raw_text": "readable rules, mixed fea-\nture types",
+      "normalized_text": "readable rules, mixed feature types",
+      "reason": "Rejoin discretionary line-wrap hyphenation of 'feature'."
+    }
+  ],
+  "table_audits": [
+    {
+      "table_label": "Table 1.2.1",
+      "content_id": "0ad5b52fa4b2:table-1.2.1",
+      "page": 6,
+      "printed_page": "2",
+      "row_count": 5,
+      "column_count": 6,
+      "audit_status": "verified",
+      "semantic_errors_found": 0,
+      "notes": "All 5 housing rows, 6 headers (including superscript m²), numerical values, and caption match PDF page 6 verbatim."
+    },
+    {
+      "table_label": "Table 1.3.1",
+      "content_id": "0ad5b52fa4b2:table-1.3.1",
+      "page": 7,
+      "printed_page": "3",
+      "row_count": 4,
+      "column_count": 4,
+      "audit_status": "verified_with_normalization",
+      "semantic_errors_found": 0,
+      "notes": "All 4 paradigms and 16 cells match PDF page 7. Three discretionary wraps (actions, representations, contrastive) normalized for search while preserving compound hyphen 'long-term'."
+    },
+    {
+      "table_label": "Table 2.3.1",
+      "content_id": "0ad5b52fa4b2:table-2.3.1",
+      "page": 13,
+      "printed_page": "9",
+      "row_count": 5,
+      "column_count": 4,
+      "audit_status": "verified",
+      "semantic_errors_found": 0,
+      "notes": "All 5 optimisation methods and 20 cells match PDF page 13 verbatim; no discretionary wraps."
+    },
+    {
+      "table_label": "Table 3.5.1",
+      "content_id": "0ad5b52fa4b2:table-3.5.1",
+      "page": 18,
+      "printed_page": "14",
+      "row_count": 5,
+      "column_count": 4,
+      "audit_status": "verified",
+      "semantic_errors_found": 0,
+      "notes": "Independently verified against PDF page 18. Row 'Sets weights exactly to zero' accurately maps OLS=no, Ridge=no, Lasso=yes. All 5 comparison rows and blank top-left stub verified."
+    },
+    {
+      "table_label": "Table 4.4.1",
+      "content_id": "0ad5b52fa4b2:table-4.4.1",
+      "page": 22,
+      "printed_page": "18",
+      "row_count": 6,
+      "column_count": 3,
+      "audit_status": "verified_with_normalization",
+      "semantic_errors_found": 0,
+      "notes": "All 6 comparison rows match PDF page 22. One discretionary wrap ('exam-\\nples' -> 'examples') normalized for search."
+    },
+    {
+      "table_label": "Table 5.3.1",
+      "content_id": "0ad5b52fa4b2:table-5.3.1",
+      "page": 25,
+      "printed_page": "21",
+      "row_count": 2,
+      "column_count": 3,
+      "audit_status": "verified",
+      "semantic_errors_found": 0,
+      "notes": "Binary confusion matrix verified against PDF page 25, including rotated row_group='Actual', spanning column_group='Predicted', and all four TP/FN/FP/TN cells."
+    },
+    {
+      "table_label": "Table 5.3.2",
+      "content_id": "0ad5b52fa4b2:table-5.3.2",
+      "page": 26,
+      "printed_page": "22",
+      "row_count": 5,
+      "column_count": 3,
+      "audit_status": "verified",
+      "semantic_errors_found": 0,
+      "notes": "All 5 classification metric formulas and questions match PDF page 26 verbatim."
+    },
+    {
+      "table_label": "Table 5.5.1",
+      "content_id": "0ad5b52fa4b2:table-5.5.1",
+      "page": 28,
+      "printed_page": "24",
+      "row_count": 3,
+      "column_count": 4,
+      "audit_status": "verified_with_normalization",
+      "semantic_errors_found": 0,
+      "notes": "All 3 diagnosis rows match PDF page 28. One discretionary wrap ('augmenta-\\ntion' -> 'augmentation') normalized for search."
+    },
+    {
+      "table_label": "Table 6.1.1",
+      "content_id": "0ad5b52fa4b2:table-6.1.1",
+      "page": 30,
+      "printed_page": "26",
+      "row_count": 4,
+      "column_count": 3,
+      "audit_status": "verified_with_normalization",
+      "semantic_errors_found": 0,
+      "notes": "All 4 distance measures match PDF page 30. One discretionary wrap ('im-\\nage' -> 'image') normalized for search."
+    },
+    {
+      "table_label": "Table 6.2.1",
+      "content_id": "0ad5b52fa4b2:table-6.2.1",
+      "page": 31,
+      "printed_page": "27",
+      "row_count": 6,
+      "column_count": 3,
+      "audit_status": "verified",
+      "semantic_errors_found": 0,
+      "notes": "All 6 k-NN vs Naïve Bayes comparison rows (including Needs feature scaling: yes vs no) match PDF page 31 verbatim."
+    },
+    {
+      "table_label": "Table 7.2.1",
+      "content_id": "0ad5b52fa4b2:table-7.2.1",
+      "page": 35,
+      "printed_page": "31",
+      "row_count": 5,
+      "column_count": 3,
+      "audit_status": "verified",
+      "semantic_errors_found": 0,
+      "notes": "All 5 Bagging / random forest vs Gradient boosting rows match PDF page 35 verbatim."
+    },
+    {
+      "table_label": "Table 7.3.1",
+      "content_id": "0ad5b52fa4b2:table-7.3.1",
+      "page": 36,
+      "printed_page": "32",
+      "row_count": 3,
+      "column_count": 3,
+      "audit_status": "verified_with_normalization",
+      "semantic_errors_found": 0,
+      "notes": "All 3 kernel rows match PDF page 36. Two discretionary wraps ('inter-\\nactions', 'func-\\ntion') normalized for search."
+    },
+    {
+      "table_label": "Table 8.2.1",
+      "content_id": "0ad5b52fa4b2:table-8.2.1",
+      "page": 40,
+      "printed_page": "36",
+      "row_count": 5,
+      "column_count": 3,
+      "audit_status": "verified",
+      "semantic_errors_found": 0,
+      "notes": "All 5 activation functions and ranges (including Unicode minus in '−1 to 1') match PDF page 40 verbatim."
+    },
+    {
+      "table_label": "Table 9.3.1",
+      "content_id": "0ad5b52fa4b2:table-9.3.1",
+      "page": 46,
+      "printed_page": "42",
+      "row_count": 5,
+      "column_count": 4,
+      "audit_status": "verified_with_normalization",
+      "semantic_errors_found": 0,
+      "notes": "All 5 unsupervised methods match PDF page 46. Four discretionary wraps normalized ('example', 'probabilities', 'components', 'bottleneck'); compound/en-dash forms ('assign–update', 'expectation–maximisation', 'eigen-decomposition') preserved."
+    },
+    {
+      "table_label": "Table A.1.1",
+      "content_id": "0ad5b52fa4b2:table-A.1.1",
+      "page": 47,
+      "printed_page": "43",
+      "row_count": 8,
+      "column_count": 5,
+      "audit_status": "verified_with_normalization",
+      "semantic_errors_found": 0,
+      "notes": "Independently verified against PDF page 47. Exactly two algorithms ('k-nearest neighbours' and 'Kernel SVM') have 'Scales to big data' = 'slow'; the remaining six have 'yes'. Four discretionary wraps normalized ('Interpretability', 'regression', 'neighbours', 'feature'); compound hyphen 'high-dimensional' preserved."
+    }
+  ],
+  "formula_audits": [
+    {
+      "formula_id": "0ad5b52fa4b2:formula:dot-product",
+      "name": "Dot product",
+      "page": 10,
+      "printed_page": "6",
+      "source_form": "prose_rule",
+      "origin": "equivalently_derived",
+      "audit_status": "verified",
+      "additional_related_content_ids": [],
+      "notes": "Faithfully normalized from prose definition on PDF page 10 ('multiplying their corresponding entries and adding the results')."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:bayes-theorem",
+      "name": "Bayes’ theorem",
+      "page": 11,
+      "printed_page": "7",
+      "source_form": "numbered_equation",
+      "origin": "explicitly_stated",
+      "audit_status": "verified",
+      "additional_related_content_ids": ["0ad5b52fa4b2:text:11:07"],
+      "notes": "Explicitly printed as Equation (2.2.1) on PDF page 11. Linked additionally to Worked Example: A medical test (95/590 ≈ 16%)."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:expected-value",
+      "name": "Expected value",
+      "page": 11,
+      "printed_page": "7",
+      "source_form": "prose_rule",
+      "origin": "equivalently_derived",
+      "audit_status": "verified",
+      "additional_related_content_ids": [],
+      "notes": "Faithfully normalized for discrete random variables from prose on PDF page 11; continuous case uses density curve."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:standard-deviation",
+      "name": "Standard deviation",
+      "page": 11,
+      "printed_page": "7",
+      "source_form": "prose_rule",
+      "origin": "equivalently_derived",
+      "audit_status": "verified",
+      "additional_related_content_ids": ["0ad5b52fa4b2:formula:variance"],
+      "notes": "Directly reflects prose ('the square root of the variance') on PDF page 11."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:variance",
+      "name": "Variance",
+      "page": 11,
+      "printed_page": "7",
+      "source_form": "prose_rule",
+      "origin": "equivalently_derived",
+      "audit_status": "verified_with_nuance",
+      "additional_related_content_ids": ["0ad5b52fa4b2:formula:standard-deviation"],
+      "notes": "Matches literal prose ('average squared distance from the mean') for equally weighted observations with no Bessel n-1 correction; for general unequal probability weights p_i, probability-weighted expectation applies."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:gradient-descent",
+      "name": "Gradient descent update",
+      "page": 13,
+      "printed_page": "9",
+      "source_form": "numbered_equation",
+      "origin": "explicitly_stated",
+      "audit_status": "verified_with_nuance",
+      "additional_related_content_ids": ["0ad5b52fa4b2:figure-2.3.1"],
+      "notes": "Explicitly printed as Equation (2.3.1) on PDF page 13. Minor whitespace artifact in Phase 01 raw source_excerpt ('−learning'), while original_expression and normalized_expression are exact."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:multiple-regression",
+      "name": "Multiple linear regression",
+      "page": 15,
+      "printed_page": "11",
+      "source_form": "prose_rule",
+      "origin": "equivalently_derived",
+      "audit_status": "verified",
+      "additional_related_content_ids": ["0ad5b52fa4b2:text:16:01", "0ad5b52fa4b2:formula:house-price"],
+      "notes": "Faithfully derived from Definition 3.1.1 on PDF page 15 and instantiated in the page 16 house-price worked example."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:linear-regression",
+      "name": "Single-feature linear regression",
+      "page": 15,
+      "printed_page": "11",
+      "source_form": "numbered_equation",
+      "origin": "explicitly_stated",
+      "audit_status": "verified",
+      "additional_related_content_ids": ["0ad5b52fa4b2:figure-3.2.1"],
+      "notes": "Explicitly printed as Equation (3.1.1) on PDF page 15. Also illustrated visually on PDF page 16 in Figure 3.2.1 with fitted line ŷ = 1.91x + 3.43."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:residual",
+      "name": "Signed regression residual",
+      "page": 15,
+      "printed_page": "11",
+      "source_form": "prose_rule",
+      "origin": "equivalently_derived",
+      "audit_status": "verified",
+      "additional_related_content_ids": ["0ad5b52fa4b2:text:16:01", "0ad5b52fa4b2:figure-3.2.1"],
+      "notes": "Sign convention target - prediction confirmed by prose ('Positive residuals mean the model predicted too low') and page 16 worked example (actual 235 - predicted 220 = +15)."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:mse",
+      "name": "Mean squared error",
+      "page": 15,
+      "printed_page": "11",
+      "source_form": "prose_rule",
+      "origin": "equivalently_derived",
+      "audit_status": "verified",
+      "additional_related_content_ids": ["0ad5b52fa4b2:formula:residual", "0ad5b52fa4b2:formula:rmse"],
+      "notes": "Faithfully normalized from prose ('average of the squared residuals over a dataset') on PDF page 15."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:house-price",
+      "name": "Fitted house-price model",
+      "page": 16,
+      "printed_page": "12",
+      "source_form": "inline_calculation",
+      "origin": "equivalently_derived",
+      "audit_status": "verified_with_nuance",
+      "additional_related_content_ids": ["0ad5b52fa4b2:text:19:03"],
+      "notes": "Parameters explicitly stated on PDF page 16 (intercept 40, area weight 2.1 per m², age weight -1.5 per year; output in thousands of dollars). Original expression shows the printed 100 m², 20-year calculation (40 + 210 - 30 = 220 thousand dollars = $220,000; residual +15 for $235,000 sale). Normalized model applies generally to any area in m² and age in years, including Exercise 3.1 on PDF page 19."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:standardisation",
+      "name": "Feature standardisation",
+      "page": 18,
+      "printed_page": "14",
+      "source_form": "prose_rule",
+      "origin": "equivalently_derived",
+      "audit_status": "verified",
+      "additional_related_content_ids": ["0ad5b52fa4b2:text:18:04", "0ad5b52fa4b2:text:24:09"],
+      "notes": "Standard z-score rescaling faithfully derived from prose on PDF page 18; training-only fit restriction aligns with data-leakage guidance on PDF page 24."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:mae",
+      "name": "Mean absolute error",
+      "page": 18,
+      "printed_page": "14",
+      "source_form": "prose_rule",
+      "origin": "equivalently_derived",
+      "audit_status": "verified",
+      "additional_related_content_ids": ["0ad5b52fa4b2:formula:residual"],
+      "notes": "Faithfully normalized from prose ('average size of the residuals ignoring their sign') on PDF page 18."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:rmse",
+      "name": "Root mean squared error",
+      "page": 18,
+      "printed_page": "14",
+      "source_form": "prose_rule",
+      "origin": "equivalently_derived",
+      "audit_status": "verified",
+      "additional_related_content_ids": ["0ad5b52fa4b2:formula:mse"],
+      "notes": "Faithfully normalized from prose ('square root of the MSE') on PDF page 18."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:r-squared",
+      "name": "Coefficient of determination",
+      "page": 19,
+      "printed_page": "15",
+      "source_form": "prose_rule",
+      "origin": "equivalently_derived",
+      "audit_status": "verified_with_nuance",
+      "additional_related_content_ids": [],
+      "notes": "Faithful ratio normalization of prose on PDF page 19. Nuance: to permit negative R² (explicitly mentioned by the book), explained_variation means total_variation - residual_variation (1 - SS_res / SS_tot), which can be negative when the model is worse than the mean baseline."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:sigmoid",
+      "name": "Sigmoid",
+      "page": 20,
+      "printed_page": "16",
+      "source_form": "numbered_equation",
+      "origin": "explicitly_stated",
+      "audit_status": "verified",
+      "additional_related_content_ids": ["0ad5b52fa4b2:figure-4.1.1", "0ad5b52fa4b2:figure-8.2.1", "0ad5b52fa4b2:table-8.2.1"],
+      "notes": "Explicitly printed as Equation (4.1.1) on PDF page 20 and repeated in Figure 4.1.1 title on PDF page 21."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:log-odds",
+      "name": "Natural log-odds",
+      "page": 20,
+      "printed_page": "16",
+      "source_form": "prose_rule",
+      "origin": "equivalently_derived",
+      "audit_status": "verified",
+      "additional_related_content_ids": ["0ad5b52fa4b2:formula:odds", "0ad5b52fa4b2:text:21:05"],
+      "notes": "Faithfully derived from prose ('natural logarithm of the odds') on PDF page 20 and applied in Worked Example: Interpreting a credit model on PDF page 21."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:odds",
+      "name": "Odds from probability",
+      "page": 20,
+      "printed_page": "16",
+      "source_form": "prose_rule",
+      "origin": "equivalently_derived",
+      "audit_status": "verified",
+      "additional_related_content_ids": ["0ad5b52fa4b2:formula:log-odds", "0ad5b52fa4b2:text:21:05"],
+      "notes": "Faithfully derived from prose ('probability divided by the probability that it does not happen') on PDF page 20."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:cross-validation-mean",
+      "name": "Mean cross-validation score",
+      "page": 24,
+      "printed_page": "20",
+      "source_form": "prose_rule",
+      "origin": "equivalently_derived",
+      "audit_status": "verified",
+      "additional_related_content_ids": ["0ad5b52fa4b2:figure-5.2.1"],
+      "notes": "Faithfully derived from Definition 5.2.1 on PDF page 24 and explicitly illustrated in Figure 5.2.1 on PDF page 25 ('Cross-validation score = average of the five scores')."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:accuracy",
+      "name": "Accuracy",
+      "page": 26,
+      "printed_page": "22",
+      "source_form": "table_expression",
+      "origin": "explicitly_stated",
+      "audit_status": "verified",
+      "additional_related_content_ids": ["0ad5b52fa4b2:text:26:05", "0ad5b52fa4b2:table-5.3.1"],
+      "notes": "Explicitly printed as '(TP + TN) / all' in Table 5.3.2 on PDF page 26; verified with Worked Example: Why accuracy can mislead ((80 + 9860) / 10000 = 99.4%)."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:f1",
+      "name": "F1 score",
+      "page": 26,
+      "printed_page": "22",
+      "source_form": "table_expression",
+      "origin": "equivalently_derived",
+      "audit_status": "verified",
+      "additional_related_content_ids": ["0ad5b52fa4b2:text:26:05", "0ad5b52fa4b2:formula:precision", "0ad5b52fa4b2:formula:recall"],
+      "notes": "Table 5.3.2 states 'harmonic mean of precision and recall'; algebraically normalized as 2 * precision * recall / (precision + recall) and verified against fraud worked example (2 * (80/120) * (80/100) / (80/120 + 80/100) ≈ 72.7%, reported as 'about 73%')."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:precision",
+      "name": "Precision",
+      "page": 26,
+      "printed_page": "22",
+      "source_form": "table_expression",
+      "origin": "explicitly_stated",
+      "audit_status": "verified",
+      "additional_related_content_ids": ["0ad5b52fa4b2:text:26:05", "0ad5b52fa4b2:table-5.3.1"],
+      "notes": "Explicitly printed as 'TP / (TP + FP)' in Table 5.3.2 on PDF page 26; verified against fraud worked example (80 / 120 ≈ 66.7%, reported as 67%)."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:recall",
+      "name": "Recall",
+      "page": 26,
+      "printed_page": "22",
+      "source_form": "table_expression",
+      "origin": "explicitly_stated",
+      "audit_status": "verified",
+      "additional_related_content_ids": ["0ad5b52fa4b2:text:26:05", "0ad5b52fa4b2:table-5.3.1"],
+      "notes": "Explicitly printed as 'TP / (TP + FN)' in Table 5.3.2 on PDF page 26; verified against fraud worked example (80 / 100 = 80%)."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:specificity",
+      "name": "Specificity",
+      "page": 26,
+      "printed_page": "22",
+      "source_form": "table_expression",
+      "origin": "explicitly_stated",
+      "audit_status": "verified",
+      "additional_related_content_ids": ["0ad5b52fa4b2:table-5.3.1"],
+      "notes": "Explicitly printed as 'TN / (TN + FP)' in Table 5.3.2 on PDF page 26."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:euclidean-distance",
+      "name": "Euclidean distance",
+      "page": 30,
+      "printed_page": "26",
+      "source_form": "prose_rule",
+      "origin": "equivalently_derived",
+      "audit_status": "verified",
+      "additional_related_content_ids": ["0ad5b52fa4b2:table-6.1.1"],
+      "notes": "Standard straight-line distance formula derived from prose on PDF page 30 and Table 6.1.1."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:manhattan-distance",
+      "name": "Manhattan distance",
+      "page": 30,
+      "printed_page": "26",
+      "source_form": "prose_rule",
+      "origin": "equivalently_derived",
+      "audit_status": "verified",
+      "additional_related_content_ids": ["0ad5b52fa4b2:table-6.1.1"],
+      "notes": "Sum of absolute per-feature differences derived from prose on PDF page 30, Table 6.1.1, and non-negativity definition on PDF page 10."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:neighbour-vote",
+      "name": "Nearest-neighbour vote fraction",
+      "page": 30,
+      "printed_page": "26",
+      "source_form": "inline_calculation",
+      "origin": "equivalently_derived",
+      "audit_status": "verified",
+      "additional_related_content_ids": [],
+      "notes": "Derived from Worked Example: Classifying a new customer on PDF page 30 ('four in five—gives a rough confidence of 80%', k=5)."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:information-gain",
+      "name": "Information gain",
+      "page": 34,
+      "printed_page": "30",
+      "source_form": "prose_rule",
+      "origin": "equivalently_derived",
+      "audit_status": "verified",
+      "additional_related_content_ids": ["0ad5b52fa4b2:figure-7.1.2"],
+      "notes": "Faithfully normalized from Definition 7.1.2 on PDF page 34 ('impurity of the parent group minus the size-weighted average impurity of the child groups')."
+    },
+    {
+      "formula_id": "0ad5b52fa4b2:formula:within-cluster-ss",
+      "name": "Within-cluster sum of squares",
+      "page": 43,
+      "printed_page": "39",
+      "source_form": "prose_rule",
+      "origin": "equivalently_derived",
+      "audit_status": "verified",
+      "additional_related_content_ids": ["0ad5b52fa4b2:figure-9.1.1"],
+      "notes": "Faithfully normalized from prose on PDF page 43 ('adds up the squared distance from every example to the centroid of its cluster')."
+    }
+  ]
+}

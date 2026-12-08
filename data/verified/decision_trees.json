@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "source_pdf_sha256": "0ad5b52fa4b2788ce6e1d288882eab3b000ba5b307be7e7d0881de3834ab954e",
+  "trees": [
+    {
+      "tree_id": "loan-approval-tree-7.1.1",
+      "figure_id": "0ad5b52fa4b2:figure-7.1.1",
+      "figure_label": "Figure 7.1.1",
+      "section": "7.1 Decision Trees",
+      "page": 33,
+      "printed_page": "29",
+      "crop_sha256": "ad2edccd8949f68139fa4965c535e4692edd25a5cbbecfdd5df608dc57ed9d81",
+      "root_node_id": "root_income",
+      "nodes": [
+        {
+          "node_id": "root_income",
+          "node_type": "root",
+          "printed_text": "Income above 40k?",
+          "condition": {
+            "feature": "income_k",
+            "operator": ">",
+            "threshold": 40.0,
+            "unit": "thousands (currency unspecified in source)",
+            "printed_question": "Income above 40k?",
+            "boundary_note": "Strictly greater than 40k ('above 40k') takes the 'yes' branch; values at or below 40k (<= 40k) take the 'no' branch."
+          },
+          "yes_target": "node_debt_ratio",
+          "no_target": "node_guarantor",
+          "outcome": null
+        },
+        {
+          "node_id": "node_guarantor",
+          "node_type": "internal",
+          "printed_text": "Has guarantor?",
+          "condition": {
+            "feature": "has_guarantor",
+            "operator": "==",
+            "threshold": true,
+            "unit": "boolean",
+            "printed_question": "Has guarantor?",
+            "boundary_note": "Binary yes/no check; true takes 'yes', false takes 'no'."
+          },
+          "yes_target": "leaf_low_income_guarantor_approve",
+          "no_target": "leaf_low_income_no_guarantor_reject",
+          "outcome": null
+        },
+        {
+          "node_id": "node_debt_ratio",
+          "node_type": "internal",
+          "printed_text": "Debt ratio above 0.45?",
+          "condition": {
+            "feature": "debt_ratio",
+            "operator": ">",
+            "threshold": 0.45,
+            "unit": "ratio (dimensionless)",
+            "printed_question": "Debt ratio above 0.45?",
+            "boundary_note": "Strictly greater than 0.45 ('above 0.45') takes the 'yes' branch; values at or below 0.45 (<= 0.45) take the 'no' branch."
+          },
+          "yes_target": "leaf_high_income_high_debt_reject",
+          "no_target": "leaf_high_income_low_debt_approve",
+          "outcome": null
+        },
+        {
+          "node_id": "leaf_low_income_guarantor_approve",
+          "node_type": "leaf",
+          "printed_text": "Approve",
+          "condition": null,
+          "yes_target": null,
+          "no_target": null,
+          "outcome": "Approve"
+        },
+        {
+          "node_id": "leaf_low_income_no_guarantor_reject",
+          "node_type": "leaf",
+          "printed_text": "Reject",
+          "condition": null,
+          "yes_target": null,
+          "no_target": null,
+          "outcome": "Reject"
+        },
+        {
+          "node_id": "leaf_high_income_high_debt_reject",
+          "node_type": "leaf",
+          "printed_text": "Reject",
+          "condition": null,
+          "yes_target": null,
+          "no_target": null,
+          "outcome": "Reject"
+        },
+        {
+          "node_id": "leaf_high_income_low_debt_approve",
+          "node_type": "leaf",
+          "printed_text": "Approve",
+          "condition": null,
+          "yes_target": null,
+          "no_target": null,
+          "outcome": "Approve"
+        }
+      ],
+      "root_to_leaf_paths": [
+        {
+          "path_id": "path_1_no_yes_approve",
+          "conditions": [
+            "Income above 40k? -> no (income <= 40k)",
+            "Has guarantor? -> yes"
+          ],
+          "branches": ["no", "yes"],
+          "outcome": "Approve",
+          "readable_rule": "If income is not above 40k (<= 40k) AND applicant has a guarantor -> Approve."
+        },
+        {
+          "path_id": "path_2_no_no_reject",
+          "conditions": [
+            "Income above 40k? -> no (income <= 40k)",
+            "Has guarantor? -> no"
+          ],
+          "branches": ["no", "no"],
+          "outcome": "Reject",
+          "readable_rule": "If income is not above 40k (<= 40k) AND applicant does not have a guarantor -> Reject."
+        },
+        {
+          "path_id": "path_3_yes_yes_reject",
+          "conditions": [
+            "Income above 40k? -> yes (income > 40k)",
+            "Debt ratio above 0.45? -> yes (debt ratio > 0.45)"
+          ],
+          "branches": ["yes", "yes"],
+          "outcome": "Reject",
+          "readable_rule": "If income is above 40k (> 40k) AND debt ratio is above 0.45 (> 0.45) -> Reject."
+        },
+        {
+          "path_id": "path_4_yes_no_approve",
+          "conditions": [
+            "Income above 40k? -> yes (income > 40k)",
+            "Debt ratio above 0.45? -> no (debt ratio <= 0.45)"
+          ],
+          "branches": ["yes", "no"],
+          "outcome": "Approve",
+          "readable_rule": "If income is above 40k (> 40k) AND debt ratio is not above 0.45 (<= 0.45) -> Approve."
+        }
+      ],
+      "ambiguities_and_limitations": [
+        "No currency unit is printed next to '40k' in Figure 7.1.1.",
+        "Exact equality at thresholds (income == 40k or debt ratio == 0.45) is not explicitly annotated separately; literal reading of 'above' corresponds to strict inequality (>), routing equality to the 'no' branch.",
+        "The tree does not specify what happens if 'Has guarantor?' is consulted for high-income applicants or if 'Debt ratio' is consulted for low-income applicants; each branch tests only its own second-level attribute."
+      ],
+      "verification_status": "visually_verified"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Planned architecture
+# Architecture
 
 The current FastAPI service exposes `GET /health`.
 
@@ -10,4 +10,23 @@ The current FastAPI service exposes `GET /health`.
 
 ## Phase 00.1 baseline
 
-The recovered repository keeps the health endpoint and test from Phase 00. The ingestion, retrieval, reasoning, static interface, and evaluation files are placeholders for subsequent phases. The service binds to loopback through the Windows launchers. Original PDFs live under the ignored paths `data/raw/` and `docs/task/`, and provider credentials belong in local environment variables or an ignored `.env` file.
+The Phase 00.1 checkpoint restored the health endpoint, its test, and placeholders for later phases. The service binds to loopback through the Windows launchers. Original PDFs live under the ignored paths `data/raw/` and `docs/task/`, and provider credentials belong in local environment variables or an ignored `.env` file.
+
+## Phase 01 extraction
+
+```mermaid
+flowchart LR
+    Book["Local reference PDF"] --> Profile["Validate SHA-256 and open the 48 pages"]
+    Profile --> Text["PyMuPDF blocks and source hierarchy"]
+    Profile --> Table["pdfplumber glyphs and verified table grids"]
+    Profile --> Figure["PyMuPDF vector-page crops"]
+    Text --> Formula["Source-linked calculation registry"]
+    Table --> Formula
+    Text --> Schema["Pydantic records and page inventory"]
+    Table --> Schema
+    Figure --> Schema
+    Formula --> Schema
+    Schema --> Manifest["Local manifest and hashed artifacts"]
+```
+
+Source regions preserve physical pages, printed folios, and coordinates. Numbered displays, tables, and figures use their own records. Continuations preserve a source region per contributing page. Public citations use physical pages and the printed table or figure number where applicable. Formula normalizations are data for later calculator design. The document pipeline runs independently of FastAPI. See [the extraction guide](docs/PDF_EXTRACTION.md).

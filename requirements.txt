@@ -1,8 +1,7 @@
 -r requirements-foundation.txt
+-r requirements-phase01.txt
 
 # Planned dependencies for later phases
-pymupdf==2.2
-pdfplumber==0.11.11
 sentence-transformers==6.3.0
 faiss-cpu==1.16.1
 rank-bm25==0.2.2

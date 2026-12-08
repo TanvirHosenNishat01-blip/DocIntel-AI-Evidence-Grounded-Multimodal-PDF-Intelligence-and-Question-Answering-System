@@ -1,0 +1,423 @@
+{
+  "baseline_metrics": {
+    "split": "dev",
+    "dataset_sha256": "c892526ae3f689ec7c8ad407167e4648dc0085349cb4e88851c8b16d3b8c0647",
+    "readiness": {
+      "status": "ready",
+      "vector_backend": "numpy",
+      "provider": "unconfigured"
+    },
+    "total_questions": 30,
+    "completed_http_200": 21,
+    "request_completion_rate": 0.7,
+    "provider_error_count": 9,
+    "provider_error_rate": 0.3,
+    "overall_answer_correct": 17,
+    "overall_answer_accuracy": 0.5667,
+    "completed_answer_accuracy": 0.8095,
+    "overall_citation_correct": 21,
+    "overall_citation_accuracy": 0.7,
+    "completed_citation_accuracy": 1.0,
+    "mathematical_accuracy": {
+      "correct": 4,
+      "denominator": 6,
+      "rate": 0.6667
+    },
+    "decision_tree_accuracy": {
+      "correct": 2,
+      "denominator": 4,
+      "rate": 0.5
+    },
+    "unsupported_abstention": {
+      "correct": 2,
+      "denominator": 6,
+      "rate": 0.3333
+    },
+    "false_abstention": {
+      "count": 0,
+      "denominator": 24,
+      "rate": 0.0
+    },
+    "unsupported_claim_rate": {
+      "count": 0,
+      "denominator": 21,
+      "rate": 0.0
+    },
+    "api_schema_compliance_on_200": 1.0,
+    "latency_ms": {
+      "sample_count": 30,
+      "p50": 68.975,
+      "p95": 88.558,
+      "max": 118.75
+    },
+    "retrieval_metrics": {
+      "denominator": 24,
+      "recall_at_1": 0.8333,
+      "recall_at_3": 0.9167,
+      "recall_at_6": 1.0,
+      "mrr": 0.8889
+    },
+    "by_category": {
+      "text": {
+        "total": 6,
+        "completed_http_200": 3,
+        "provider_blocked_or_error": 3,
+        "answer_correct": 3,
+        "answer_accuracy_overall": 0.5,
+        "answer_accuracy_on_completed": 1.0,
+        "citation_correct": 3,
+        "citation_accuracy_overall": 0.5,
+        "citation_accuracy_on_completed": 1.0
+      },
+      "table": {
+        "total": 6,
+        "completed_http_200": 4,
+        "provider_blocked_or_error": 2,
+        "answer_correct": 4,
+        "answer_accuracy_overall": 0.6667,
+        "answer_accuracy_on_completed": 1.0,
+        "citation_correct": 4,
+        "citation_accuracy_overall": 0.6667,
+        "citation_accuracy_on_completed": 1.0
+      },
+      "figure": {
+        "total": 6,
+        "completed_http_200": 6,
+        "provider_blocked_or_error": 0,
+        "answer_correct": 4,
+        "answer_accuracy_overall": 0.6667,
+        "answer_accuracy_on_completed": 0.6667,
+        "citation_correct": 6,
+        "citation_accuracy_overall": 1.0,
+        "citation_accuracy_on_completed": 1.0
+      },
+      "calculation": {
+        "total": 6,
+        "completed_http_200": 6,
+        "provider_blocked_or_error": 0,
+        "answer_correct": 4,
+        "answer_accuracy_overall": 0.6667,
+        "answer_accuracy_on_completed": 0.6667,
+        "citation_correct": 6,
+        "citation_accuracy_overall": 1.0,
+        "citation_accuracy_on_completed": 1.0
+      },
+      "unsupported": {
+        "total": 6,
+        "completed_http_200": 2,
+        "provider_blocked_or_error": 4,
+        "answer_correct": 2,
+        "answer_accuracy_overall": 0.3333,
+        "answer_accuracy_on_completed": 1.0,
+        "citation_correct": 2,
+        "citation_accuracy_overall": 0.3333,
+        "citation_accuracy_on_completed": 1.0
+      }
+    }
+  },
+  "improved_metrics": {
+    "split": "dev",
+    "dataset_sha256": "c892526ae3f689ec7c8ad407167e4648dc0085349cb4e88851c8b16d3b8c0647",
+    "readiness": {
+      "status": "ready",
+      "vector_backend": "numpy",
+      "provider": "unconfigured"
+    },
+    "total_questions": 30,
+    "completed_http_200": 28,
+    "request_completion_rate": 0.9333,
+    "provider_error_count": 2,
+    "provider_error_rate": 0.0667,
+    "overall_answer_correct": 28,
+    "overall_answer_accuracy": 0.9333,
+    "completed_answer_accuracy": 1.0,
+    "overall_citation_correct": 28,
+    "overall_citation_accuracy": 0.9333,
+    "completed_citation_accuracy": 1.0,
+    "mathematical_accuracy": {
+      "correct": 6,
+      "denominator": 6,
+      "rate": 1.0
+    },
+    "decision_tree_accuracy": {
+      "correct": 4,
+      "denominator": 4,
+      "rate": 1.0
+    },
+    "unsupported_abstention": {
+      "correct": 6,
+      "denominator": 6,
+      "rate": 1.0
+    },
+    "false_abstention": {
+      "count": 0,
+      "denominator": 24,
+      "rate": 0.0
+    },
+    "unsupported_claim_rate": {
+      "count": 0,
+      "denominator": 28,
+      "rate": 0.0
+    },
+    "api_schema_compliance_on_200": 1.0,
+    "latency_ms": {
+      "sample_count": 30,
+      "p50": 49.41,
+      "p95": 62.36,
+      "max": 83.16
+    },
+    "retrieval_metrics": {
+      "denominator": 24,
+      "recall_at_1": 0.8333,
+      "recall_at_3": 0.9167,
+      "recall_at_6": 1.0,
+      "mrr": 0.8889
+    },
+    "by_category": {
+      "text": {
+        "total": 6,
+        "completed_http_200": 4,
+        "provider_blocked_or_error": 2,
+        "answer_correct": 4,
+        "answer_accuracy_overall": 0.6667,
+        "answer_accuracy_on_completed": 1.0,
+        "citation_correct": 4,
+        "citation_accuracy_overall": 0.6667,
+        "citation_accuracy_on_completed": 1.0
+      },
+      "table": {
+        "total": 6,
+        "completed_http_200": 6,
+        "provider_blocked_or_error": 0,
+        "answer_correct": 6,
+        "answer_accuracy_overall": 1.0,
+        "answer_accuracy_on_completed": 1.0,
+        "citation_correct": 6,
+        "citation_accuracy_overall": 1.0,
+        "citation_accuracy_on_completed": 1.0
+      },
+      "figure": {
+        "total": 6,
+        "completed_http_200": 6,
+        "provider_blocked_or_error": 0,
+        "answer_correct": 6,
+        "answer_accuracy_overall": 1.0,
+        "answer_accuracy_on_completed": 1.0,
+        "citation_correct": 6,
+        "citation_accuracy_overall": 1.0,
+        "citation_accuracy_on_completed": 1.0
+      },
+      "calculation": {
+        "total": 6,
+        "completed_http_200": 6,
+        "provider_blocked_or_error": 0,
+        "answer_correct": 6,
+        "answer_accuracy_overall": 1.0,
+        "answer_accuracy_on_completed": 1.0,
+        "citation_correct": 6,
+        "citation_accuracy_overall": 1.0,
+        "citation_accuracy_on_completed": 1.0
+      },
+      "unsupported": {
+        "total": 6,
+        "completed_http_200": 6,
+        "provider_blocked_or_error": 0,
+        "answer_correct": 6,
+        "answer_accuracy_overall": 1.0,
+        "answer_accuracy_on_completed": 1.0,
+        "citation_correct": 6,
+        "citation_accuracy_overall": 1.0,
+        "citation_accuracy_on_completed": 1.0
+      }
+    }
+  },
+  "changed_questions": [
+    {
+      "question_id": "DEV-TXT-01",
+      "category": "text",
+      "question": "What is machine learning?",
+      "before": {
+        "http": 503,
+        "answer_correct": false,
+        "citation_correct": false,
+        "answer": "This question requires a configured Gemini provider."
+      },
+      "after": {
+        "http": 200,
+        "answer_correct": true,
+        "citation_correct": true,
+        "answer": "Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer. A system is said to learn when, for a clearly defined task and a clearly defined measure of success, its measured performance improves as it is given more relevant data."
+      }
+    },
+    {
+      "question_id": "DEV-TBL-04",
+      "category": "table",
+      "question": "In Table 7.2.1, what does gradient boosting mainly reduce?",
+      "before": {
+        "http": 503,
+        "answer_correct": false,
+        "citation_correct": false,
+        "answer": "This question requires a configured Gemini provider."
+      },
+      "after": {
+        "http": 200,
+        "answer_correct": true,
+        "citation_correct": true,
+        "answer": "Mainly reduces — Gradient boosting: bias."
+      }
+    },
+    {
+      "question_id": "DEV-TBL-05",
+      "category": "table",
+      "question": "In Table 1.2.1, what is the price of House 3?",
+      "before": {
+        "http": 503,
+        "answer_correct": false,
+        "citation_correct": false,
+        "answer": "This question requires a configured Gemini provider."
+      },
+      "after": {
+        "http": 200,
+        "answer_correct": true,
+        "citation_correct": true,
+        "answer": "3 — Price ($1000): 190."
+      }
+    },
+    {
+      "question_id": "DEV-FIG-03",
+      "category": "figure",
+      "question": "In Figure 7.1.1, if income is 55k and debt ratio is above 0.45, what is the decision?",
+      "before": {
+        "http": 200,
+        "answer_correct": false,
+        "citation_correct": true,
+        "answer": "Income is on the high-income branch. Please provide the debt ratio."
+      },
+      "after": {
+        "http": 200,
+        "answer_correct": true,
+        "citation_correct": true,
+        "answer": "Reject. Income above 40k? Yes (income 55k). Debt ratio above 0.45? Yes (debt ratio stated as above 0.45)."
+      }
+    },
+    {
+      "question_id": "DEV-FIG-04",
+      "category": "figure",
+      "question": "In Figure 7.1.1, if an applicant has income of 35k and doesn't have a guarantor, what is the loan decision?",
+      "before": {
+        "http": 200,
+        "answer_correct": false,
+        "citation_correct": true,
+        "answer": "Income is on the lower-income branch. Please say whether the applicant has a guarantor."
+      },
+      "after": {
+        "http": 200,
+        "answer_correct": true,
+        "citation_correct": true,
+        "answer": "Reject. Income above 40k? No (income 35k). Has guarantor? No (no guarantor)."
+      }
+    },
+    {
+      "question_id": "DEV-CAL-03",
+      "category": "calculation",
+      "question": "Calculate precision when true positives are 80 and false positives are 40.",
+      "before": {
+        "http": 200,
+        "answer_correct": false,
+        "citation_correct": true,
+        "answer": "Please provide tp, fp."
+      },
+      "after": {
+        "http": 200,
+        "answer_correct": true,
+        "citation_correct": true,
+        "answer": "Precision: tp / (tp + fp). Using tp = 80, fp = 40, result ≈ 0.666666666667 (dimensionless)."
+      }
+    },
+    {
+      "question_id": "DEV-CAL-04",
+      "category": "calculation",
+      "question": "Compute sigmoid of 0.",
+      "before": {
+        "http": 200,
+        "answer_correct": false,
+        "citation_correct": true,
+        "answer": "Please provide z."
+      },
+      "after": {
+        "http": 200,
+        "answer_correct": true,
+        "citation_correct": true,
+        "answer": "Sigmoid: 1 / (1 + exp(-z)). Using z = 0, result ≈ 0.5 (dimensionless)."
+      }
+    },
+    {
+      "question_id": "DEV-UNS-02",
+      "category": "unsupported",
+      "question": "What is the AdamW decoupled weight decay update equation?",
+      "before": {
+        "http": 503,
+        "answer_correct": false,
+        "citation_correct": false,
+        "answer": "This question requires a configured Gemini provider."
+      },
+      "after": {
+        "http": 200,
+        "answer_correct": true,
+        "citation_correct": true,
+        "answer": "I don't know. The answer is not available in the provided book."
+      }
+    },
+    {
+      "question_id": "DEV-UNS-03",
+      "category": "unsupported",
+      "question": "How many parameters does GPT-3 have?",
+      "before": {
+        "http": 503,
+        "answer_correct": false,
+        "citation_correct": false,
+        "answer": "This question requires a configured Gemini provider."
+      },
+      "after": {
+        "http": 200,
+        "answer_correct": true,
+        "citation_correct": true,
+        "answer": "I don't know. The answer is not available in the provided book."
+      }
+    },
+    {
+      "question_id": "DEV-UNS-04",
+      "category": "unsupported",
+      "question": "What is the exact Bellman equation for Q-learning?",
+      "before": {
+        "http": 503,
+        "answer_correct": false,
+        "citation_correct": false,
+        "answer": "This question requires a configured Gemini provider."
+      },
+      "after": {
+        "http": 200,
+        "answer_correct": true,
+        "citation_correct": true,
+        "answer": "I don't know. The answer is not available in the provided book."
+      }
+    },
+    {
+      "question_id": "DEV-UNS-06",
+      "category": "unsupported",
+      "question": "What is the capital city of France?",
+      "before": {
+        "http": 503,
+        "answer_correct": false,
+        "citation_correct": false,
+        "answer": "This question requires a configured Gemini provider."
+      },
+      "after": {
+        "http": 200,
+        "answer_correct": true,
+        "citation_correct": true,
+        "answer": "I don't know. The answer is not available in the provided book."
+      }
+    }
+  ]
+}

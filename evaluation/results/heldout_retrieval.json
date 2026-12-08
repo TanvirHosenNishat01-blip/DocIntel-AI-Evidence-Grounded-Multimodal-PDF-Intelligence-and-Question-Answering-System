@@ -1,0 +1,310 @@
+{
+  "split": "heldout",
+  "dataset_sha256": "9336870a8993108340aff259a828d3c00070006bb379cd371ff7f273da2edc59",
+  "strategy": "hybrid_full_parent",
+  "params": {
+    "semantic_k": 15,
+    "lexical_k": 15,
+    "rrf_k": 60,
+    "top_k": 6,
+    "use_related": true
+  },
+  "sample_count": 16,
+  "direct_parent_recall_at_1": 0.875,
+  "direct_parent_recall_at_3": 1.0,
+  "direct_parent_recall_at_k": 1.0,
+  "direct_parent_mrr": 0.9375,
+  "parent_evidence_recovery_at_k": 1.0,
+  "latency_p50_ms": 49.084,
+  "latency_p95_ms": 86.719,
+  "per_question": [
+    {
+      "question_id": "HO-TXT-01",
+      "category": "text",
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01"
+      ],
+      "top_ids": [
+        "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+        "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+        "0ad5b52fa4b2:chunk:table:5.5.1",
+        "0ad5b52fa4b2:chunk:text:linear-models-for-regression-chapter-summary:01",
+        "0ad5b52fa4b2:chunk:table:7.2.1",
+        "0ad5b52fa4b2:chunk:figure:3.3.1"
+      ],
+      "direct_gold_rank": 2,
+      "parent_resolved_rank": 2,
+      "latency_ms": 83.997
+    },
+    {
+      "question_id": "HO-TXT-02",
+      "category": "text",
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02"
+      ],
+      "top_ids": [
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02",
+        "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01",
+        "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:02",
+        "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+        "0ad5b52fa4b2:chunk:figure:7.1.2",
+        "0ad5b52fa4b2:chunk:figure:1.5.1"
+      ],
+      "direct_gold_rank": 1,
+      "parent_resolved_rank": 1,
+      "latency_ms": 81.755
+    },
+    {
+      "question_id": "HO-TXT-03",
+      "category": "text",
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:a-3-responsible-machine-learning:01"
+      ],
+      "top_ids": [
+        "0ad5b52fa4b2:chunk:text:a-3-responsible-machine-learning:01",
+        "0ad5b52fa4b2:chunk:text:3-4-the-bias-variance-trade-off:01",
+        "0ad5b52fa4b2:chunk:figure:3.4.1",
+        "0ad5b52fa4b2:chunk:text:8-5-specialised-architectures:01",
+        "0ad5b52fa4b2:chunk:text:a-4-further-reading:01",
+        "0ad5b52fa4b2:chunk:text:1-1-defining-machine-learning:01"
+      ],
+      "direct_gold_rank": 1,
+      "parent_resolved_rank": 1,
+      "latency_ms": 37.445
+    },
+    {
+      "question_id": "HO-TXT-04",
+      "category": "text",
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01"
+      ],
+      "top_ids": [
+        "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+        "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+        "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+        "0ad5b52fa4b2:chunk:figure:8.1.1",
+        "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01",
+        "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01"
+      ],
+      "direct_gold_rank": 1,
+      "parent_resolved_rank": 1,
+      "latency_ms": 49.619
+    },
+    {
+      "question_id": "HO-TBL-01",
+      "category": "table",
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:table:6.2.1"
+      ],
+      "top_ids": [
+        "0ad5b52fa4b2:chunk:table:6.2.1",
+        "0ad5b52fa4b2:chunk:table:A.1.1",
+        "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+        "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+        "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02"
+      ],
+      "direct_gold_rank": 1,
+      "parent_resolved_rank": 1,
+      "latency_ms": 46.122
+    },
+    {
+      "question_id": "HO-TBL-02",
+      "category": "table",
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:table:8.2.1"
+      ],
+      "top_ids": [
+        "0ad5b52fa4b2:chunk:table:8.2.1",
+        "0ad5b52fa4b2:chunk:figure:8.2.1",
+        "0ad5b52fa4b2:chunk:table:9.3.1",
+        "0ad5b52fa4b2:chunk:text:8-2-activation-functions:01",
+        "0ad5b52fa4b2:chunk:formula:precision",
+        "0ad5b52fa4b2:chunk:formula:accuracy"
+      ],
+      "direct_gold_rank": 1,
+      "parent_resolved_rank": 1,
+      "latency_ms": 44.382
+    },
+    {
+      "question_id": "HO-TBL-03",
+      "category": "table",
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:table:7.3.1"
+      ],
+      "top_ids": [
+        "0ad5b52fa4b2:chunk:table:7.3.1",
+        "0ad5b52fa4b2:chunk:figure:7.3.1",
+        "0ad5b52fa4b2:chunk:table:A.1.1",
+        "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:02",
+        "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+        "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01"
+      ],
+      "direct_gold_rank": 1,
+      "parent_resolved_rank": 1,
+      "latency_ms": 52.752
+    },
+    {
+      "question_id": "HO-TBL-04",
+      "category": "table",
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:table:9.3.1"
+      ],
+      "top_ids": [
+        "0ad5b52fa4b2:chunk:table:9.3.1",
+        "0ad5b52fa4b2:chunk:text:9-2-gaussian-mixture-models:01",
+        "0ad5b52fa4b2:chunk:text:unsupervised-learning-chapter-summary:01",
+        "0ad5b52fa4b2:chunk:figure:2.2.1",
+        "0ad5b52fa4b2:chunk:figure:3.2.1",
+        "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model"
+      ],
+      "direct_gold_rank": 1,
+      "parent_resolved_rank": 1,
+      "latency_ms": 45.918
+    },
+    {
+      "question_id": "HO-FIG-01",
+      "category": "figure",
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:figure:7.1.1"
+      ],
+      "top_ids": [
+        "0ad5b52fa4b2:chunk:figure:7.1.1",
+        "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+        "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+        "0ad5b52fa4b2:chunk:figure:6.1.1",
+        "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+        "0ad5b52fa4b2:chunk:figure:9.3.1"
+      ],
+      "direct_gold_rank": 1,
+      "parent_resolved_rank": 1,
+      "latency_ms": 45.481
+    },
+    {
+      "question_id": "HO-FIG-02",
+      "category": "figure",
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:figure:8.1.1"
+      ],
+      "top_ids": [
+        "0ad5b52fa4b2:chunk:figure:8.1.1",
+        "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+        "0ad5b52fa4b2:chunk:figure:6.1.1",
+        "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+        "0ad5b52fa4b2:chunk:figure:4.1.1",
+        "0ad5b52fa4b2:chunk:text:linear-models-for-classification-chapter-summary:01"
+      ],
+      "direct_gold_rank": 1,
+      "parent_resolved_rank": 1,
+      "latency_ms": 40.334
+    },
+    {
+      "question_id": "HO-FIG-03",
+      "category": "figure",
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:figure:3.2.1"
+      ],
+      "top_ids": [
+        "0ad5b52fa4b2:chunk:figure:3.2.1",
+        "0ad5b52fa4b2:chunk:figure:7.1.2",
+        "0ad5b52fa4b2:chunk:formula:residual",
+        "0ad5b52fa4b2:chunk:figure:3.3.1",
+        "0ad5b52fa4b2:chunk:text:3-2-fitting-by-least-squares:01",
+        "0ad5b52fa4b2:chunk:figure:9.3.1"
+      ],
+      "direct_gold_rank": 1,
+      "parent_resolved_rank": 1,
+      "latency_ms": 44.69
+    },
+    {
+      "question_id": "HO-FIG-04",
+      "category": "figure",
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:figure:7.1.1"
+      ],
+      "top_ids": [
+        "0ad5b52fa4b2:chunk:figure:7.1.1",
+        "0ad5b52fa4b2:chunk:figure:6.1.1",
+        "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+        "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02"
+      ],
+      "direct_gold_rank": 1,
+      "parent_resolved_rank": 1,
+      "latency_ms": 94.885
+    },
+    {
+      "question_id": "HO-CAL-01",
+      "category": "calculation",
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:formula:house-price"
+      ],
+      "top_ids": [
+        "0ad5b52fa4b2:chunk:formula:house-price",
+        "0ad5b52fa4b2:chunk:table:1.2.1",
+        "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+        "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01",
+        "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+        "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words"
+      ],
+      "direct_gold_rank": 1,
+      "parent_resolved_rank": 1,
+      "latency_ms": 51.945
+    },
+    {
+      "question_id": "HO-CAL-02",
+      "category": "calculation",
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:formula:manhattan-distance"
+      ],
+      "top_ids": [
+        "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+        "0ad5b52fa4b2:chunk:formula:manhattan-distance",
+        "0ad5b52fa4b2:chunk:table:6.1.1",
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+        "0ad5b52fa4b2:chunk:table:1.2.1",
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02"
+      ],
+      "direct_gold_rank": 2,
+      "parent_resolved_rank": 2,
+      "latency_ms": 48.548
+    },
+    {
+      "question_id": "HO-CAL-03",
+      "category": "calculation",
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:formula:gradient-descent"
+      ],
+      "top_ids": [
+        "0ad5b52fa4b2:chunk:formula:gradient-descent",
+        "0ad5b52fa4b2:chunk:text:2-3-optimisation:02",
+        "0ad5b52fa4b2:chunk:figure:2.3.1",
+        "0ad5b52fa4b2:chunk:table:2.3.1",
+        "0ad5b52fa4b2:chunk:text:2-3-optimisation:01",
+        "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01"
+      ],
+      "direct_gold_rank": 1,
+      "parent_resolved_rank": 1,
+      "latency_ms": 51.678
+    },
+    {
+      "question_id": "HO-CAL-04",
+      "category": "calculation",
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:formula:f1"
+      ],
+      "top_ids": [
+        "0ad5b52fa4b2:chunk:formula:f1",
+        "0ad5b52fa4b2:chunk:table:5.3.2",
+        "0ad5b52fa4b2:chunk:worked_example:26:why-accuracy-can-mislead",
+        "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+        "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+        "0ad5b52fa4b2:chunk:figure:5.2.1"
+      ],
+      "direct_gold_rank": 1,
+      "parent_resolved_rank": 1,
+      "latency_ms": 57.526
+    }
+  ]
+}

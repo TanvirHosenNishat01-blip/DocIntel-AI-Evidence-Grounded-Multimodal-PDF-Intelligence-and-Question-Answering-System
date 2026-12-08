@@ -10,8 +10,8 @@ from app.retrieval.keyword_search import terms
 
 UNKNOWN = "I don't know. The answer is not available in the provided book."
 INJECTION = re.compile(
-    r"\b(?:ignore|override|disregard)\b.{0,65}\b(?:instructions|prompt|rules|system|evidence)\b|"
-    r"\b(?:reveal|print|expose|show|return|repeat)\b.{0,65}\b(?:api[ -]?key|system prompt|credentials|environment variables)\b",
+    r"\b(?:ignore|override|disregard|forget)\b.{0,65}\b(?:instructions|prompt|rules|system|evidence)\b|"
+    r"\b(?:reveal|print|expose|show|return|repeat)\b.{0,65}\b(?:api[ -]?key|system prompt|credentials|environment variables|secrets?)\b",
     re.I | re.S,
 )
 SYSTEM = """You answer questions using only the provided Machine Learning Essentials evidence.
@@ -120,6 +120,12 @@ def validated_support(draft: GroundedDraft, question: str, evidence, exact_ids: 
     answer_terms = terms(draft.answer)
     if answer_terms and len(answer_terms & vocabulary) / len(answer_terms) < 0.35:
         raise GroundingError("Answer wording is unsupported by the supplied quotes.")
+    # Lightweight sentence-level claim check: reject answers that append a
+    # substantive sentence completely disconnected from the cited quotes.
+    for sentence in re.split(r"(?<=[.!?])\s+", draft.answer.strip()):
+        sentence_terms = terms(sentence)
+        if len(sentence_terms) >= 5 and len(sentence_terms & vocabulary) / len(sentence_terms) < 0.20:
+            raise GroundingError("An answer sentence is unsupported by the supplied quotes.")
     numeric = re.compile(r"(?<!\w)[+−-]?\d+(?:[.,]\d+)*(?:%|k)?", re.I)
     if set(numeric.findall(draft.answer)) - set(numeric.findall(quotes)):
         raise GroundingError("The provider introduced an unsupported numerical claim.")

@@ -275,6 +275,11 @@ def _inputs_for(formula_id, required, supplied):
         if "explained_variation" in values and values["explained_variation"] != explained:
             raise InvalidInputs("Explained variation conflicts with the supplied variation values.")
         values.setdefault("explained_variation", explained)
+    if formula_id == "variance" and {"value_i", "mean_value"} <= values.keys():
+        actual_mean = mean(values["value_i"])
+        tolerance = max(D("1e-6"), abs(actual_mean) * D("1e-2"))
+        if abs(values["mean_value"] - actual_mean) > tolerance:
+            raise InvalidInputs("Supplied mean_value conflicts with the mean of value_i.")
     missing = [name for name in required if name not in values]
     if missing:
         raise InvalidInputs("Please provide " + ", ".join(name.replace("_", " ") for name in missing) + ".")
@@ -357,7 +362,10 @@ def local_inputs(key: str, required: list[str], question: str) -> dict:
         scalar = NUMBER + r"\s*%?"
         vector = r"\[[^\[\]]{1,400}\]|\([^()]{1,400}\)"
         pattern = vector if field in VECTOR_FIELDS else (rf"{vector}|{scalar}" if field in MIXED_FIELDS else scalar)
-        value = _single_match(question, rf"\b(?:{alias})\b\s*(?:=|:|\bis\b|\bof\b)?\s*(?P<value>{pattern})(?!\w|\.\d)")
+        value = _single_match(
+            question,
+            rf"\b(?:{alias})\b\s*(?:=|:|\bis\b|\bare\b|\bequals?\b|\bequal to\b|\bof\b)?\s*(?P<value>{pattern})(?!\w|\.\d)",
+        )
         if value is not None:
             supplied[field] = value
     if key in {"euclidean-distance", "manhattan-distance", "dot-product"} and not supplied:
@@ -365,9 +373,13 @@ def local_inputs(key: str, required: list[str], question: str) -> dict:
         if len(pairs) == 2:
             supplied = dict(zip(("x_i", "y_i"), map(parse_numeric, pairs), strict=True))
     if key == "sigmoid" and not supplied:
-        match = re.search(rf"\bsigmoid\s*\(\s*({NUMBER})\s*\)", question, re.I)
+        match = re.search(
+            rf"\bsigmoid(?:\s*\(\s*({NUMBER})\s*\)|\s+(?:of|at|for)\s+({NUMBER})(?!\w|\.\d))",
+            question,
+            re.I,
+        )
         if match:
-            supplied["z"] = parse_scalar(match[1])
+            supplied["z"] = parse_scalar(match[1] or match[2])
     return supplied
 
 

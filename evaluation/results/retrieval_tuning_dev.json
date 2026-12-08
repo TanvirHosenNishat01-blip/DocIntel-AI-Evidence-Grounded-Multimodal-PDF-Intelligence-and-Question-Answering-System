@@ -1,0 +1,139 @@
+{
+  "dataset_sha256": "c892526ae3f689ec7c8ad407167e4648dc0085349cb4e88851c8b16d3b8c0647",
+  "split": "dev",
+  "runs": [
+    {
+      "name": "baseline_15_15_rrf60_k6_rel1",
+      "strategy": "hybrid_full_parent",
+      "params": {
+        "semantic_k": 15,
+        "lexical_k": 15,
+        "rrf_k": 60,
+        "top_k": 6,
+        "use_related": true
+      },
+      "sample_count": 24,
+      "direct_parent_recall_at_1": 0.8333,
+      "direct_parent_recall_at_3": 0.9167,
+      "direct_parent_recall_at_k": 1.0,
+      "direct_parent_mrr": 0.8889,
+      "parent_evidence_recovery_at_k": 1.0,
+      "latency_p50_ms": 62.196,
+      "latency_p95_ms": 77.793
+    },
+    {
+      "name": "no_related_15_15_rrf60_k6",
+      "strategy": "hybrid_full_parent",
+      "params": {
+        "semantic_k": 15,
+        "lexical_k": 15,
+        "rrf_k": 60,
+        "top_k": 6,
+        "use_related": false
+      },
+      "sample_count": 24,
+      "direct_parent_recall_at_1": 0.8333,
+      "direct_parent_recall_at_3": 0.9167,
+      "direct_parent_recall_at_k": 1.0,
+      "direct_parent_mrr": 0.8889,
+      "parent_evidence_recovery_at_k": 1.0,
+      "latency_p50_ms": 60.541,
+      "latency_p95_ms": 75.196
+    },
+    {
+      "name": "narrow_10_10_rrf60_k6_rel1",
+      "strategy": "hybrid_full_parent",
+      "params": {
+        "semantic_k": 10,
+        "lexical_k": 10,
+        "rrf_k": 60,
+        "top_k": 6,
+        "use_related": true
+      },
+      "sample_count": 24,
+      "direct_parent_recall_at_1": 0.8333,
+      "direct_parent_recall_at_3": 0.9167,
+      "direct_parent_recall_at_k": 1.0,
+      "direct_parent_mrr": 0.8889,
+      "parent_evidence_recovery_at_k": 1.0,
+      "latency_p50_ms": 60.518,
+      "latency_p95_ms": 73.267
+    },
+    {
+      "name": "wide_25_25_rrf60_k6_rel1",
+      "strategy": "hybrid_full_parent",
+      "params": {
+        "semantic_k": 25,
+        "lexical_k": 25,
+        "rrf_k": 60,
+        "top_k": 6,
+        "use_related": true
+      },
+      "sample_count": 24,
+      "direct_parent_recall_at_1": 0.8333,
+      "direct_parent_recall_at_3": 0.9167,
+      "direct_parent_recall_at_k": 1.0,
+      "direct_parent_mrr": 0.8889,
+      "parent_evidence_recovery_at_k": 1.0,
+      "latency_p50_ms": 58.781,
+      "latency_p95_ms": 76.634
+    },
+    {
+      "name": "rrf30_15_15_k6_rel1",
+      "strategy": "hybrid_full_parent",
+      "params": {
+        "semantic_k": 15,
+        "lexical_k": 15,
+        "rrf_k": 30,
+        "top_k": 6,
+        "use_related": true
+      },
+      "sample_count": 24,
+      "direct_parent_recall_at_1": 0.8333,
+      "direct_parent_recall_at_3": 0.9167,
+      "direct_parent_recall_at_k": 1.0,
+      "direct_parent_mrr": 0.8889,
+      "parent_evidence_recovery_at_k": 1.0,
+      "latency_p50_ms": 60.664,
+      "latency_p95_ms": 91.582
+    },
+    {
+      "name": "compact_top4_15_15_rrf60",
+      "strategy": "hybrid_full_parent",
+      "params": {
+        "semantic_k": 15,
+        "lexical_k": 15,
+        "rrf_k": 60,
+        "top_k": 4,
+        "use_related": true
+      },
+      "sample_count": 24,
+      "direct_parent_recall_at_1": 0.8333,
+      "direct_parent_recall_at_3": 0.9167,
+      "direct_parent_recall_at_k": 1.0,
+      "direct_parent_mrr": 0.8889,
+      "parent_evidence_recovery_at_k": 1.0,
+      "latency_p50_ms": 82.909,
+      "latency_p95_ms": 174.431
+    },
+    {
+      "name": "expanded_top8_15_15_rrf60",
+      "strategy": "hybrid_full_parent",
+      "params": {
+        "semantic_k": 15,
+        "lexical_k": 15,
+        "rrf_k": 60,
+        "top_k": 8,
+        "use_related": true
+      },
+      "sample_count": 24,
+      "direct_parent_recall_at_1": 0.8333,
+      "direct_parent_recall_at_3": 0.9167,
+      "direct_parent_recall_at_k": 1.0,
+      "direct_parent_mrr": 0.8889,
+      "parent_evidence_recovery_at_k": 1.0,
+      "latency_p50_ms": 73.615,
+      "latency_p95_ms": 86.174
+    }
+  ]
+}

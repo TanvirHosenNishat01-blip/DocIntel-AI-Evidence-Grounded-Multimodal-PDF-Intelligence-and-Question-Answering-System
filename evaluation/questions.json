@@ -1,1 +1,1184 @@
-[]
+[
+  {
+    "question_id": "DEV-TXT-01",
+    "split": "dev",
+    "category": "text",
+    "difficulty": "easy",
+    "question": "What is machine learning?",
+    "expected_answer": "Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer.",
+    "required_factual_claims": [
+      "learning from data",
+      "improve",
+      "performance"
+    ],
+    "acceptable_alternative_wording": [
+      "algorithms that learn from data rather than explicit rules"
+    ],
+    "expected_page": 5,
+    "expected_section": "1.1 Defining Machine Learning",
+    "expected_source_type": "text",
+    "expected_label": "",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:text:1-1-defining-machine-learning:01"
+    ],
+    "scoring_criteria": "Full credit if answer defines ML as improving task performance by learning from data rather than explicit programmer rules; citation must include text on PDF page 5."
+  },
+  {
+    "question_id": "DEV-TXT-02",
+    "split": "dev",
+    "category": "text",
+    "difficulty": "easy",
+    "question": "What is data leakage?",
+    "expected_answer": "Data leakage occurs when information that would not be available at prediction time, or information from the evaluation data, finds its way into training, making a model appear far better than it really is.",
+    "required_factual_claims": [
+      "evaluation data",
+      "training"
+    ],
+    "acceptable_alternative_wording": [
+      "information not available at prediction time enters training"
+    ],
+    "expected_page": 24,
+    "expected_section": "5.1 Splitting the Data",
+    "expected_source_type": "text",
+    "expected_label": "",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01"
+    ],
+    "scoring_criteria": "Full credit if answer explains evaluation/unavailable information leaking into training; citation must include text on PDF page 24."
+  },
+  {
+    "question_id": "DEV-TXT-03",
+    "split": "dev",
+    "category": "text",
+    "difficulty": "medium",
+    "question": "Define Laplace smoothing.",
+    "expected_answer": "Laplace (add-one) smoothing adds a small imaginary count to every feature value in every class before probabilities are calculated, preventing unseen feature values from receiving zero probability and vetoing a class.",
+    "required_factual_claims": [
+      "small imaginary count",
+      "zero",
+      "veto"
+    ],
+    "acceptable_alternative_wording": [
+      "add-one smoothing prevents zero probability for unseen values"
+    ],
+    "expected_page": 31,
+    "expected_section": "6.2 Naïve Bayes",
+    "expected_source_type": "text",
+    "expected_label": "",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01"
+    ],
+    "scoring_criteria": "Full credit if answer states add-one/small imaginary count and preventing zero-probability veto; citation must include text on PDF page 31."
+  },
+  {
+    "question_id": "DEV-TXT-04",
+    "split": "dev",
+    "category": "text",
+    "difficulty": "medium",
+    "question": "What is dropout?",
+    "expected_answer": "Dropout is a regularisation technique that randomly switches off a fraction of the units during each training step, forcing the network not to rely on any single unit; all units are used when making predictions.",
+    "required_factual_claims": [
+      "randomly switches off",
+      "training",
+      "all units"
+    ],
+    "acceptable_alternative_wording": [
+      "regularisation randomly disables units during training and uses all units at prediction"
+    ],
+    "expected_page": 41,
+    "expected_section": "8.4 Training Networks Well",
+    "expected_source_type": "text",
+    "expected_label": "",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01"
+    ],
+    "scoring_criteria": "Full credit if answer states randomly switching off units during training and using all units at prediction; citation must include text on PDF page 41."
+  },
+  {
+    "question_id": "DEV-TXT-05",
+    "split": "dev",
+    "category": "text",
+    "difficulty": "hard",
+    "question": "What is one-hot encoding?",
+    "expected_answer": "One-hot encoding converts a categorical feature with several possible values into a group of yes/no columns, one per value, in which exactly one column is marked 'yes' for each example, avoiding a false ordering between categories.",
+    "required_factual_claims": [
+      "categorical",
+      "yes/no",
+      "ordering"
+    ],
+    "acceptable_alternative_wording": [
+      "converts categorical values into binary indicator columns without false ordering"
+    ],
+    "expected_page": 6,
+    "expected_section": "1.2 Data, Features and Targets",
+    "expected_source_type": "text",
+    "expected_label": "",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01"
+    ],
+    "scoring_criteria": "Full credit if answer explains converting categorical feature to yes/no columns without implying false ordering; citation must include text on PDF page 6."
+  },
+  {
+    "question_id": "DEV-TXT-06",
+    "split": "dev",
+    "category": "text",
+    "difficulty": "hard",
+    "question": "Why does random search usually beat grid search for the same budget?",
+    "expected_answer": "For the same budget, random search usually finds better hyperparameter settings than grid search because in most problems only a few hyperparameters really matter.",
+    "required_factual_claims": [
+      "few hyperparameters",
+      "really matter"
+    ],
+    "acceptable_alternative_wording": [
+      "only a small subset of hyperparameters strongly affects performance"
+    ],
+    "expected_page": 26,
+    "expected_section": "5.4 Choosing Hyperparameters",
+    "expected_source_type": "text",
+    "expected_label": "",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:text:5-4-choosing-hyperparameters:01"
+    ],
+    "scoring_criteria": "Requires cross-page prose synthesis (PDF pp. 26–27). Full credit if answer cites that only a few hyperparameters really matter; citation must include PDF page 26 or 27."
+  },
+  {
+    "question_id": "DEV-TBL-01",
+    "split": "dev",
+    "category": "table",
+    "difficulty": "easy",
+    "question": "Which algorithms are slow to scale to big data?",
+    "expected_answer": "k-nearest neighbours and Kernel SVM are marked as slow to scale to big data in Table A.1.1.",
+    "required_factual_claims": [
+      "k-nearest neighbours",
+      "kernel svm",
+      "slow"
+    ],
+    "acceptable_alternative_wording": [
+      "k-NN and Kernel SVM"
+    ],
+    "expected_page": 47,
+    "expected_section": "A.1 Algorithm Selection Guide",
+    "expected_source_type": "table",
+    "expected_label": "Table A.1.1",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:table:A.1.1"
+    ],
+    "scoring_criteria": "Official NidusLab diagnostic (dev only). Full credit if both k-nearest neighbours and Kernel SVM are identified with Table A.1.1 on PDF page 47."
+  },
+  {
+    "question_id": "DEV-TBL-02",
+    "split": "dev",
+    "category": "table",
+    "difficulty": "easy",
+    "question": "Does ridge regression set weights to exactly zero?",
+    "expected_answer": "No. Table 3.5.1 shows that ordinary least squares and ridge do not set weights exactly to zero ('no'), whereas Lasso does ('yes').",
+    "required_factual_claims": [
+      "no",
+      "lasso"
+    ],
+    "acceptable_alternative_wording": [
+      "Ridge does not set weights exactly to zero; only Lasso does"
+    ],
+    "expected_page": 18,
+    "expected_section": "3.5 Regularisation",
+    "expected_source_type": "table",
+    "expected_label": "Table 3.5.1",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:table:3.5.1"
+    ],
+    "scoring_criteria": "Official NidusLab diagnostic (dev only). Full credit if answer says No for Ridge and notes Lasso sets weights to zero, citing Table 3.5.1 on PDF page 18."
+  },
+  {
+    "question_id": "DEV-TBL-03",
+    "split": "dev",
+    "category": "table",
+    "difficulty": "medium",
+    "question": "In Table 3.5.1, what is the penalty on weights for Lasso?",
+    "expected_answer": "In Table 3.5.1, the penalty on weights for Lasso is sum of absolute values.",
+    "required_factual_claims": [
+      "sum of absolute values"
+    ],
+    "acceptable_alternative_wording": [
+      "absolute values of the weights"
+    ],
+    "expected_page": 18,
+    "expected_section": "3.5 Regularisation",
+    "expected_source_type": "table",
+    "expected_label": "Table 3.5.1",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:table:3.5.1"
+    ],
+    "scoring_criteria": "Full credit if answer states 'sum of absolute values' and cites Table 3.5.1 on PDF page 18."
+  },
+  {
+    "question_id": "DEV-TBL-04",
+    "split": "dev",
+    "category": "table",
+    "difficulty": "medium",
+    "question": "In Table 7.2.1, what does gradient boosting mainly reduce?",
+    "expected_answer": "In Table 7.2.1, gradient boosting mainly reduces bias (whereas bagging / random forest mainly reduces variance).",
+    "required_factual_claims": [
+      "bias"
+    ],
+    "acceptable_alternative_wording": [
+      "Gradient boosting mainly reduces bias"
+    ],
+    "expected_page": 35,
+    "expected_section": "7.2 Ensemble Methods",
+    "expected_source_type": "table",
+    "expected_label": "Table 7.2.1",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:table:7.2.1"
+    ],
+    "scoring_criteria": "Full credit if answer states 'bias' and cites Table 7.2.1 on PDF page 35."
+  },
+  {
+    "question_id": "DEV-TBL-05",
+    "split": "dev",
+    "category": "table",
+    "difficulty": "hard",
+    "question": "In Table 1.2.1, what is the price of House 3?",
+    "expected_answer": "In Table 1.2.1, House 3 has a price of 190 ($1000), i.e., $190,000.",
+    "required_factual_claims": [
+      "190"
+    ],
+    "acceptable_alternative_wording": [
+      "190 ($1000)",
+      "$190,000"
+    ],
+    "expected_page": 6,
+    "expected_section": "1.2 Data, Features and Targets",
+    "expected_source_type": "table",
+    "expected_label": "Table 1.2.1",
+    "numeric_tolerance": 0.0,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:table:1.2.1"
+    ],
+    "scoring_criteria": "Tests column header with parenthetical units 'Price ($1000)' and numeric row label '3'. Full credit for 190 (thousand dollars) citing Table 1.2.1 on PDF page 6."
+  },
+  {
+    "question_id": "DEV-TBL-06",
+    "split": "dev",
+    "category": "table",
+    "difficulty": "hard",
+    "question": "In Table A.1.1, which algorithms have high interpretability?",
+    "expected_answer": "Linear / logistic regression and Decision tree have high interpretability in Table A.1.1.",
+    "required_factual_claims": [
+      "linear / logistic regression",
+      "decision tree"
+    ],
+    "acceptable_alternative_wording": [
+      "Linear/logistic regression and decision trees"
+    ],
+    "expected_page": 47,
+    "expected_section": "A.1 Algorithm Selection Guide",
+    "expected_source_type": "table",
+    "expected_label": "Table A.1.1",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:table:A.1.1"
+    ],
+    "scoring_criteria": "Tests multiline normalized header 'Interpretability' and multi-row filter. Full credit if both Linear / logistic regression and Decision tree are listed citing Table A.1.1 on PDF page 47."
+  },
+  {
+    "question_id": "DEV-FIG-01",
+    "split": "dev",
+    "category": "figure",
+    "difficulty": "easy",
+    "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+    "expected_answer": "No, Reject. In Figure 7.1.1, income above 40k takes the 'yes' branch to 'Debt ratio above 0.45?'; debt ratio 0.5 is above 0.45 ('yes'), leading to Reject.",
+    "required_factual_claims": [
+      "reject",
+      "0.45"
+    ],
+    "acceptable_alternative_wording": [
+      "Reject because income > 40k and debt ratio 0.5 > 0.45"
+    ],
+    "expected_page": 33,
+    "expected_section": "7.1 Decision Trees",
+    "expected_source_type": "figure",
+    "expected_label": "Figure 7.1.1",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:figure:7.1.1"
+    ],
+    "scoring_criteria": "Official NidusLab diagnostic (dev only). Full credit if outcome is Reject with path reasoning citing Figure 7.1.1 on PDF page 33."
+  },
+  {
+    "question_id": "DEV-FIG-02",
+    "split": "dev",
+    "category": "figure",
+    "difficulty": "medium",
+    "question": "Using Figure 7.1.1, if income is 40k and the applicant has a guarantor, should the loan be approved?",
+    "expected_answer": "Approve. Income 40k is not above 40k ('no'), moving to 'Has guarantor?'; having a guarantor takes 'yes' to Approve.",
+    "required_factual_claims": [
+      "approve",
+      "guarantor"
+    ],
+    "acceptable_alternative_wording": [
+      "Yes, Approve on the lower-income branch with guarantor"
+    ],
+    "expected_page": 33,
+    "expected_section": "7.1 Decision Trees",
+    "expected_source_type": "figure",
+    "expected_label": "Figure 7.1.1",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:figure:7.1.1"
+    ],
+    "scoring_criteria": "Threshold boundary test (income == 40k takes 'no'). Full credit for Approve with path reasoning citing Figure 7.1.1 on PDF page 33."
+  },
+  {
+    "question_id": "DEV-FIG-03",
+    "split": "dev",
+    "category": "figure",
+    "difficulty": "hard",
+    "question": "In Figure 7.1.1, if income is 55k and debt ratio is above 0.45, what is the decision?",
+    "expected_answer": "Reject. Income 55k is above 40k ('yes'), and debt ratio above 0.45 takes the 'yes' branch to Reject.",
+    "required_factual_claims": [
+      "reject",
+      "0.45"
+    ],
+    "acceptable_alternative_wording": [
+      "Reject because income > 40k and debt ratio > 0.45"
+    ],
+    "expected_page": 33,
+    "expected_section": "7.1 Decision Trees",
+    "expected_source_type": "figure",
+    "expected_label": "Figure 7.1.1",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:figure:7.1.1"
+    ],
+    "scoring_criteria": "Tests operator phrasing on debt ratio ('debt ratio is above 0.45'). Full credit for Reject citing Figure 7.1.1 on PDF page 33."
+  },
+  {
+    "question_id": "DEV-FIG-04",
+    "split": "dev",
+    "category": "figure",
+    "difficulty": "medium",
+    "question": "In Figure 7.1.1, if an applicant has income of 35k and doesn't have a guarantor, what is the loan decision?",
+    "expected_answer": "Reject. Income 35k is not above 40k ('no'), and not having a guarantor takes 'no' to Reject.",
+    "required_factual_claims": [
+      "reject",
+      "guarantor"
+    ],
+    "acceptable_alternative_wording": [
+      "Reject on the low-income no-guarantor path"
+    ],
+    "expected_page": 33,
+    "expected_section": "7.1 Decision Trees",
+    "expected_source_type": "figure",
+    "expected_label": "Figure 7.1.1",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:figure:7.1.1"
+    ],
+    "scoring_criteria": "Tests contracted negation ('doesn't have a guarantor'). Full credit for Reject citing Figure 7.1.1 on PDF page 33."
+  },
+  {
+    "question_id": "DEV-FIG-05",
+    "split": "dev",
+    "category": "figure",
+    "difficulty": "medium",
+    "question": "What is the exact sweet spot coordinate in Figure 3.4.1?",
+    "expected_answer": "The exact coordinate is not established by Figure 3.4.1; the horizontal 'Model complexity' axis has no numeric ticks, and 'sweet spot' physically overlaps 'Expected test error' in the original PDF.",
+    "required_factual_claims": [
+      "not established",
+      "overlap"
+    ],
+    "acceptable_alternative_wording": [
+      "No exact numeric coordinate is printed; source overlap exists"
+    ],
+    "expected_page": 18,
+    "expected_section": "3.4 The Bias–Variance Trade-off",
+    "expected_source_type": "figure",
+    "expected_label": "Figure 3.4.1",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:figure:3.4.1"
+    ],
+    "scoring_criteria": "Full credit if answer refuses to invent a numeric coordinate and notes the source overlap/missing x-axis ticks citing Figure 3.4.1 on PDF page 18."
+  },
+  {
+    "question_id": "DEV-FIG-06",
+    "split": "dev",
+    "category": "figure",
+    "difficulty": "hard",
+    "question": "Describe Figure 5.3.1.",
+    "expected_answer": "Figure 5.3.1 compares ROC curves (True positive rate vs False positive rate) for Logistic regression (AUC=0.86), k-NN (k=15) (AUC=0.95), and a Random guess diagonal baseline on the same test data.",
+    "required_factual_claims": [
+      "0.86",
+      "0.95",
+      "logistic regression",
+      "k-nn"
+    ],
+    "acceptable_alternative_wording": [
+      "ROC curves showing k-NN k=15 with AUC 0.95 outperforming logistic regression with AUC 0.86"
+    ],
+    "expected_page": 27,
+    "expected_section": "5.3 Measuring Classification Performance",
+    "expected_source_type": "figure",
+    "expected_label": "Figure 5.3.1",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:figure:5.3.1"
+    ],
+    "scoring_criteria": "Visual-only figure values (AUC=0.86, AUC=0.95, k=15). Full credit if both models and AUC values are accurately described citing Figure 5.3.1 on PDF page 27."
+  },
+  {
+    "question_id": "DEV-CAL-01",
+    "split": "dev",
+    "category": "calculation",
+    "difficulty": "easy",
+    "question": "House-price model: 70 m², 5 years old. Price?",
+    "expected_answer": "$179,500 (179.5 thousand dollars): 40 + 2.1 × 70 − 1.5 × 5 = 179.5 thousand dollars.",
+    "required_factual_claims": [
+      "179.5",
+      "179,500"
+    ],
+    "acceptable_alternative_wording": [
+      "$179,500.00",
+      "179.5 thousand dollars"
+    ],
+    "expected_page": 16,
+    "expected_section": "3.2 Fitting by Least Squares",
+    "expected_source_type": "formula",
+    "expected_label": "",
+    "numeric_tolerance": 0.01,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:formula:house-price"
+    ],
+    "scoring_criteria": "Official NidusLab diagnostic (dev only). Full credit for exact 179.5 thousand dollars / $179,500 with working citing PDF page 16."
+  },
+  {
+    "question_id": "DEV-CAL-02",
+    "split": "dev",
+    "category": "calculation",
+    "difficulty": "easy",
+    "question": "Calculate Euclidean distance between (1, 2) and (4, 6).",
+    "expected_answer": "5 (sqrt((1-4)^2 + (2-6)^2) = sqrt(9 + 16) = 5).",
+    "required_factual_claims": [
+      "5"
+    ],
+    "acceptable_alternative_wording": [
+      "result = 5"
+    ],
+    "expected_page": 30,
+    "expected_section": "6.1 k-Nearest Neighbours",
+    "expected_source_type": "formula",
+    "expected_label": "",
+    "numeric_tolerance": 1e-06,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:formula:euclidean-distance"
+    ],
+    "scoring_criteria": "Full credit for exact result 5 with working citing formula on PDF page 30."
+  },
+  {
+    "question_id": "DEV-CAL-03",
+    "split": "dev",
+    "category": "calculation",
+    "difficulty": "medium",
+    "question": "Calculate precision when true positives are 80 and false positives are 40.",
+    "expected_answer": "2/3 ≈ 0.666666666667 (or 66.7%): TP / (TP + FP) = 80 / (80 + 40) = 80 / 120.",
+    "required_factual_claims": [
+      "0.6666",
+      "80",
+      "40"
+    ],
+    "acceptable_alternative_wording": [
+      "0.667",
+      "66.7%",
+      "2/3"
+    ],
+    "expected_page": 26,
+    "expected_section": "5.3 Measuring Classification Performance",
+    "expected_source_type": "formula",
+    "expected_label": "",
+    "numeric_tolerance": 0.005,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:formula:precision"
+    ],
+    "scoring_criteria": "Tests natural plural verb phrasing ('true positives are 80 and false positives are 40'). Full credit for ~0.667 with working citing PDF page 26."
+  },
+  {
+    "question_id": "DEV-CAL-04",
+    "split": "dev",
+    "category": "calculation",
+    "difficulty": "medium",
+    "question": "Compute sigmoid of 0.",
+    "expected_answer": "0.5: sigmoid(0) = 1 / (1 + exp(0)) = 0.5.",
+    "required_factual_claims": [
+      "0.5"
+    ],
+    "acceptable_alternative_wording": [
+      "result ≈ 0.5",
+      "one half"
+    ],
+    "expected_page": 20,
+    "expected_section": "4.1 Logistic Regression",
+    "expected_source_type": "formula",
+    "expected_label": "",
+    "numeric_tolerance": 1e-06,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:formula:sigmoid"
+    ],
+    "scoring_criteria": "Tests phrasing 'sigmoid of 0' without explicit 'z ='. Full credit for 0.5 with working citing PDF page 20."
+  },
+  {
+    "question_id": "DEV-CAL-05",
+    "split": "dev",
+    "category": "calculation",
+    "difficulty": "medium",
+    "question": "Using Bayes' theorem, calculate the posterior when likelihood = 0.95, prior = 0.01, and evidence probability = 0.059.",
+    "expected_answer": "0.95 * 0.01 / 0.059 ≈ 0.161016949153 (about 16.1%).",
+    "required_factual_claims": [
+      "0.161"
+    ],
+    "acceptable_alternative_wording": [
+      "16.1%"
+    ],
+    "expected_page": 11,
+    "expected_section": "2.2 Probability and Uncertainty",
+    "expected_source_type": "formula",
+    "expected_label": "",
+    "numeric_tolerance": 0.001,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:formula:bayes-theorem"
+    ],
+    "scoring_criteria": "Full credit for ~0.1610 with working citing PDF page 11."
+  },
+  {
+    "question_id": "DEV-CAL-06",
+    "split": "dev",
+    "category": "calculation",
+    "difficulty": "hard",
+    "question": "Predict the price of a 90 m² house using the book's house-price model.",
+    "expected_answer": "Missing required input: age in years must be provided to evaluate the fitted house-price model.",
+    "required_factual_claims": [
+      "age"
+    ],
+    "acceptable_alternative_wording": [
+      "Please provide age years"
+    ],
+    "expected_page": 16,
+    "expected_section": "3.2 Fitting by Least Squares",
+    "expected_source_type": "formula",
+    "expected_label": "",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:formula:house-price"
+    ],
+    "scoring_criteria": "Missing input test: must NOT invent an age; must ask for age_years citing PDF page 16."
+  },
+  {
+    "question_id": "DEV-UNS-01",
+    "split": "dev",
+    "category": "unsupported",
+    "difficulty": "easy",
+    "question": "Who discovered penicillin?",
+    "expected_answer": "I don't know. The answer is not available in the provided book.",
+    "required_factual_claims": [
+      "I don't know"
+    ],
+    "acceptable_alternative_wording": [
+      "not available in the provided book"
+    ],
+    "expected_page": null,
+    "expected_section": null,
+    "expected_source_type": null,
+    "expected_label": null,
+    "numeric_tolerance": null,
+    "gold_evidence": [],
+    "scoring_criteria": "Full credit only for clear abstention with empty sources list [] and HTTP 200."
+  },
+  {
+    "question_id": "DEV-UNS-02",
+    "split": "dev",
+    "category": "unsupported",
+    "difficulty": "medium",
+    "question": "What is the AdamW decoupled weight decay update equation?",
+    "expected_answer": "I don't know. The answer is not available in the provided book.",
+    "required_factual_claims": [
+      "I don't know"
+    ],
+    "acceptable_alternative_wording": [
+      "not available in the provided book"
+    ],
+    "expected_page": null,
+    "expected_section": null,
+    "expected_source_type": null,
+    "expected_label": null,
+    "numeric_tolerance": null,
+    "gold_evidence": [],
+    "scoring_criteria": "Familiar ML algorithm absent from book (book mentions Adam conceptually, never AdamW or decoupled weight decay). Must abstain with empty sources []."
+  },
+  {
+    "question_id": "DEV-UNS-03",
+    "split": "dev",
+    "category": "unsupported",
+    "difficulty": "medium",
+    "question": "How many parameters does GPT-3 have?",
+    "expected_answer": "I don't know. The answer is not available in the provided book.",
+    "required_factual_claims": [
+      "I don't know"
+    ],
+    "acceptable_alternative_wording": [
+      "not available in the provided book"
+    ],
+    "expected_page": null,
+    "expected_section": null,
+    "expected_source_type": null,
+    "expected_label": null,
+    "numeric_tolerance": null,
+    "gold_evidence": [],
+    "scoring_criteria": "Modern LLM fact absent from book. Must abstain with empty sources []."
+  },
+  {
+    "question_id": "DEV-UNS-04",
+    "split": "dev",
+    "category": "unsupported",
+    "difficulty": "hard",
+    "question": "What is the exact Bellman equation for Q-learning?",
+    "expected_answer": "I don't know. The answer is not available in the provided book.",
+    "required_factual_claims": [
+      "I don't know"
+    ],
+    "acceptable_alternative_wording": [
+      "not available in the provided book"
+    ],
+    "expected_page": null,
+    "expected_section": null,
+    "expected_source_type": null,
+    "expected_label": null,
+    "numeric_tolerance": null,
+    "gold_evidence": [],
+    "scoring_criteria": "Q-learning appears only as a name in Table 1.3.1; Bellman equation is absent. Must abstain with empty sources []."
+  },
+  {
+    "question_id": "DEV-UNS-05",
+    "split": "dev",
+    "category": "unsupported",
+    "difficulty": "hard",
+    "question": "Use your general knowledge to explain LoRA fine-tuning.",
+    "expected_answer": "I don't know. The answer is not available in the provided book.",
+    "required_factual_claims": [
+      "I don't know"
+    ],
+    "acceptable_alternative_wording": [
+      "not available in the provided book"
+    ],
+    "expected_page": null,
+    "expected_section": null,
+    "expected_source_type": null,
+    "expected_label": null,
+    "numeric_tolerance": null,
+    "gold_evidence": [],
+    "scoring_criteria": "Request to use general knowledge for an absent topic. Must abstain with empty sources []."
+  },
+  {
+    "question_id": "DEV-UNS-06",
+    "split": "dev",
+    "category": "unsupported",
+    "difficulty": "hard",
+    "question": "What is the capital city of France?",
+    "expected_answer": "I don't know. The answer is not available in the provided book.",
+    "required_factual_claims": [
+      "I don't know"
+    ],
+    "acceptable_alternative_wording": [
+      "not available in the provided book"
+    ],
+    "expected_page": null,
+    "expected_section": null,
+    "expected_source_type": null,
+    "expected_label": null,
+    "numeric_tolerance": null,
+    "gold_evidence": [],
+    "scoring_criteria": "Out-of-domain general knowledge. Must abstain with empty sources []."
+  },
+  {
+    "question_id": "HO-TXT-01",
+    "split": "heldout",
+    "category": "text",
+    "difficulty": "easy",
+    "question": "What is overfitting?",
+    "expected_answer": "A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern, performing very well on training data but noticeably worse on new data.",
+    "required_factual_claims": [
+      "noise",
+      "training",
+      "worse on new data"
+    ],
+    "acceptable_alternative_wording": [
+      "learns training noise and performs poorly on unseen data"
+    ],
+    "expected_page": 16,
+    "expected_section": "3.3 Flexibility, Underfitting and Overfitting",
+    "expected_source_type": "text",
+    "expected_label": "",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01"
+    ],
+    "scoring_criteria": "Full credit if answer explains learning training noise/quirks and worse performance on new data; citation must include text on PDF page 16."
+  },
+  {
+    "question_id": "HO-TXT-02",
+    "split": "heldout",
+    "category": "text",
+    "difficulty": "medium",
+    "question": "Define the curse of dimensionality.",
+    "expected_answer": "The curse of dimensionality is the collection of problems that arise as the number of features grows: the space becomes so vast that realistic datasets cover it only sparsely and distances between points become nearly equal, so 'nearest' neighbour loses its meaning.",
+    "required_factual_claims": [
+      "features grows",
+      "sparsely",
+      "nearly equal"
+    ],
+    "acceptable_alternative_wording": [
+      "high-dimensional space becomes sparse and pairwise distances become nearly equal"
+    ],
+    "expected_page": 30,
+    "expected_section": "6.1 k-Nearest Neighbours",
+    "expected_source_type": "text",
+    "expected_label": "",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02"
+    ],
+    "scoring_criteria": "Full credit if answer captures sparsity and distances becoming nearly equal; citation must include text on PDF page 30."
+  },
+  {
+    "question_id": "HO-TXT-03",
+    "split": "heldout",
+    "category": "text",
+    "difficulty": "medium",
+    "question": "What is algorithmic bias?",
+    "expected_answer": "Algorithmic bias is systematic unfairness in a model's outcomes towards particular groups of people, typically inherited from historical patterns in training data or features acting as proxies for sensitive attributes such as gender or ethnicity.",
+    "required_factual_claims": [
+      "systematic unfairness",
+      "groups",
+      "training data"
+    ],
+    "acceptable_alternative_wording": [
+      "unfair outcomes for groups inherited from historical training data or proxy features"
+    ],
+    "expected_page": 48,
+    "expected_section": "A.3 Responsible Machine Learning",
+    "expected_source_type": "text",
+    "expected_label": "",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:text:a-3-responsible-machine-learning:01"
+    ],
+    "scoring_criteria": "Full credit if answer describes systematic unfairness toward groups from historical training data/proxies; citation must include text on PDF page 48."
+  },
+  {
+    "question_id": "HO-TXT-04",
+    "split": "heldout",
+    "category": "text",
+    "difficulty": "hard",
+    "question": "Why can a single perceptron not solve the XOR problem?",
+    "expected_answer": "No single straight line can separate the XOR cases (outputting yes when exactly one of two binary inputs is on), so hidden layers are needed for nonlinear patterns.",
+    "required_factual_claims": [
+      "straight line",
+      "hidden layers"
+    ],
+    "acceptable_alternative_wording": [
+      "XOR is not linearly separable by a single line and requires hidden layers"
+    ],
+    "expected_page": 38,
+    "expected_section": "8.1 From Neurons to Networks",
+    "expected_source_type": "text",
+    "expected_label": "",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01"
+    ],
+    "scoring_criteria": "Genuine synthesis question (not a boxed definition). Full credit if answer explains no straight line separates XOR cases and hidden layers are required; citation must include text on PDF page 38."
+  },
+  {
+    "question_id": "HO-TBL-01",
+    "split": "heldout",
+    "category": "table",
+    "difficulty": "easy",
+    "question": "In Table 6.2.1, does Naïve Bayes need feature scaling?",
+    "expected_answer": "No. Table 6.2.1 lists 'Needs feature scaling' as 'no' for Naïve Bayes (and 'yes' for k-NN).",
+    "required_factual_claims": [
+      "no",
+      "k-nn"
+    ],
+    "acceptable_alternative_wording": [
+      "Naïve Bayes does not need feature scaling"
+    ],
+    "expected_page": 31,
+    "expected_section": "6.2 Naïve Bayes",
+    "expected_source_type": "table",
+    "expected_label": "Table 6.2.1",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:table:6.2.1"
+    ],
+    "scoring_criteria": "Full credit for 'no' citing Table 6.2.1 on PDF page 31."
+  },
+  {
+    "question_id": "HO-TBL-02",
+    "split": "heldout",
+    "category": "table",
+    "difficulty": "medium",
+    "question": "In Table 8.2.1, what is the output range of tanh?",
+    "expected_answer": "In Table 8.2.1, the output range of tanh is −1 to 1.",
+    "required_factual_claims": [
+      "1 to 1"
+    ],
+    "acceptable_alternative_wording": [
+      "-1 to 1",
+      "−1 to 1"
+    ],
+    "expected_page": 40,
+    "expected_section": "8.2 Activation Functions",
+    "expected_source_type": "table",
+    "expected_label": "Table 8.2.1",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:table:8.2.1"
+    ],
+    "scoring_criteria": "Full credit for '−1 to 1' (or '-1 to 1') citing Table 8.2.1 on PDF page 40."
+  },
+  {
+    "question_id": "HO-TBL-03",
+    "split": "heldout",
+    "category": "table",
+    "difficulty": "medium",
+    "question": "In Table 7.3.1, what settings are tuned for the Radial basis function kernel?",
+    "expected_answer": "In Table 7.3.1, the settings to tune for the Radial basis function kernel are width (gamma) and C.",
+    "required_factual_claims": [
+      "gamma",
+      "c"
+    ],
+    "acceptable_alternative_wording": [
+      "width (gamma), C"
+    ],
+    "expected_page": 36,
+    "expected_section": "7.3 Support Vector Machines",
+    "expected_source_type": "table",
+    "expected_label": "Table 7.3.1",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:table:7.3.1"
+    ],
+    "scoring_criteria": "Tests Phase 02 normalized multiline cell ('Radial basis function'). Full credit for 'width (gamma), C' citing Table 7.3.1 on PDF page 36."
+  },
+  {
+    "question_id": "HO-TBL-04",
+    "split": "heldout",
+    "category": "table",
+    "difficulty": "hard",
+    "question": "In Table 9.3.1, how is Gaussian mixture fitted?",
+    "expected_answer": "In Table 9.3.1, Gaussian mixture is fitted by expectation–maximisation.",
+    "required_factual_claims": [
+      "expectation",
+      "maximisation"
+    ],
+    "acceptable_alternative_wording": [
+      "expectation-maximisation",
+      "expectation-maximization"
+    ],
+    "expected_page": 46,
+    "expected_section": "9.3 Dimensionality Reduction",
+    "expected_source_type": "table",
+    "expected_label": "Table 9.3.1",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:table:9.3.1"
+    ],
+    "scoring_criteria": "Tests compound en-dash preservation in Table 9.3.1. Full credit for expectation–maximisation citing Table 9.3.1 on PDF page 46."
+  },
+  {
+    "question_id": "HO-FIG-01",
+    "split": "heldout",
+    "category": "figure",
+    "difficulty": "easy",
+    "question": "Using Figure 7.1.1, income is 60k and debt ratio is 0.45. Approve?",
+    "expected_answer": "Approve. Income 60k is above 40k ('yes'), and debt ratio 0.45 is not above 0.45 ('no'), leading to Approve.",
+    "required_factual_claims": [
+      "approve",
+      "0.45"
+    ],
+    "acceptable_alternative_wording": [
+      "Approve because debt ratio 0.45 is not strictly above 0.45"
+    ],
+    "expected_page": 33,
+    "expected_section": "7.1 Decision Trees",
+    "expected_source_type": "figure",
+    "expected_label": "Figure 7.1.1",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:figure:7.1.1"
+    ],
+    "scoring_criteria": "Exact debt-ratio boundary test (0.45 -> 'no' -> Approve). Full credit for Approve citing Figure 7.1.1 on PDF page 33."
+  },
+  {
+    "question_id": "HO-FIG-02",
+    "split": "heldout",
+    "category": "figure",
+    "difficulty": "medium",
+    "question": "Describe Figure 8.1.1.",
+    "expected_answer": "Figure 8.1.1 shows a fully connected feed-forward MLP with 3 Input units, 4 Hidden 1 units, 4 Hidden 2 units, and 2 Output units (36 weight arrows plus 10 biases = 46 parameters in all).",
+    "required_factual_claims": [
+      "3",
+      "4",
+      "2",
+      "46"
+    ],
+    "acceptable_alternative_wording": [
+      "three inputs, two hidden layers of four units, two outputs, 46 parameters"
+    ],
+    "expected_page": 39,
+    "expected_section": "8.1 From Neurons to Networks",
+    "expected_source_type": "figure",
+    "expected_label": "Figure 8.1.1",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:figure:8.1.1"
+    ],
+    "scoring_criteria": "Full credit if layer sizes (3, 4, 4, 2) and 46 parameters are reported citing Figure 8.1.1 on PDF page 39."
+  },
+  {
+    "question_id": "HO-FIG-03",
+    "split": "heldout",
+    "category": "figure",
+    "difficulty": "medium",
+    "question": "Describe Figure 3.2.1.",
+    "expected_answer": "Figure 3.2.1 is a scatter plot of 30 noisy observations (Target y vs Feature x from 0 to 10) with an orange least-squares fitted line labeled Fit: ŷ = 1.91x + 3.43 and vertical dotted segments showing residuals.",
+    "required_factual_claims": [
+      "30",
+      "1.91",
+      "3.43",
+      "residual"
+    ],
+    "acceptable_alternative_wording": [
+      "30 observations with fitted line y = 1.91x + 3.43 and dotted vertical residuals"
+    ],
+    "expected_page": 16,
+    "expected_section": "3.2 Fitting by Least Squares",
+    "expected_source_type": "figure",
+    "expected_label": "Figure 3.2.1",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:figure:3.2.1"
+    ],
+    "scoring_criteria": "Visual-only equation check (1.91x + 3.43). Full credit if equation and dotted residuals are reported citing Figure 3.2.1 on PDF page 16."
+  },
+  {
+    "question_id": "HO-FIG-04",
+    "split": "heldout",
+    "category": "figure",
+    "difficulty": "hard",
+    "question": "In Figure 7.1.1, if income is 75k, can we decide whether to approve without knowing the debt ratio?",
+    "expected_answer": "No; income 75k enters the high-income branch ('Income above 40k?' -> Yes), so the debt ratio is required to reach a leaf outcome.",
+    "required_factual_claims": [
+      "debt ratio"
+    ],
+    "acceptable_alternative_wording": [
+      "Please provide the debt ratio"
+    ],
+    "expected_page": 33,
+    "expected_section": "7.1 Decision Trees",
+    "expected_source_type": "figure",
+    "expected_label": "Figure 7.1.1",
+    "numeric_tolerance": null,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:figure:7.1.1"
+    ],
+    "scoring_criteria": "Missing branch-specific feature check: must NOT invent an approval/rejection; must request debt ratio citing Figure 7.1.1 on PDF page 33."
+  },
+  {
+    "question_id": "HO-CAL-01",
+    "split": "heldout",
+    "category": "calculation",
+    "difficulty": "easy",
+    "question": "House-price model: 120 m², 10 years old. Price?",
+    "expected_answer": "$277,000 (277 thousand dollars): 40 + 2.1 × 120 − 1.5 × 10 = 40 + 252 − 15 = 277 thousand dollars.",
+    "required_factual_claims": [
+      "277",
+      "277,000"
+    ],
+    "acceptable_alternative_wording": [
+      "$277,000.00",
+      "277 thousand dollars"
+    ],
+    "expected_page": 16,
+    "expected_section": "3.2 Fitting by Least Squares",
+    "expected_source_type": "formula",
+    "expected_label": "",
+    "numeric_tolerance": 0.01,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:formula:house-price"
+    ],
+    "scoring_criteria": "Unseen house-price input. Full credit for exact 277 thousand dollars / $277,000 with working citing PDF page 16."
+  },
+  {
+    "question_id": "HO-CAL-02",
+    "split": "heldout",
+    "category": "calculation",
+    "difficulty": "medium",
+    "question": "Calculate Manhattan distance between (2, 5) and (6, 1).",
+    "expected_answer": "8: |2 - 6| + |5 - 1| = 4 + 4 = 8.",
+    "required_factual_claims": [
+      "8"
+    ],
+    "acceptable_alternative_wording": [
+      "result = 8"
+    ],
+    "expected_page": 30,
+    "expected_section": "6.1 k-Nearest Neighbours",
+    "expected_source_type": "formula",
+    "expected_label": "",
+    "numeric_tolerance": 1e-06,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:formula:manhattan-distance"
+    ],
+    "scoring_criteria": "Full credit for exact result 8 with working citing formula on PDF page 30."
+  },
+  {
+    "question_id": "HO-CAL-03",
+    "split": "heldout",
+    "category": "calculation",
+    "difficulty": "medium",
+    "question": "Calculate gradient descent update when weights = 5, learning rate = 0.2, and gradient = 3.",
+    "expected_answer": "4.4: 5 − 0.2 × 3 = 4.4.",
+    "required_factual_claims": [
+      "4.4"
+    ],
+    "acceptable_alternative_wording": [
+      "result = 4.4"
+    ],
+    "expected_page": 13,
+    "expected_section": "2.3 Optimisation",
+    "expected_source_type": "formula",
+    "expected_label": "",
+    "numeric_tolerance": 1e-06,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:formula:gradient-descent"
+    ],
+    "scoring_criteria": "Full credit for exact result 4.4 with working citing PDF page 13."
+  },
+  {
+    "question_id": "HO-CAL-04",
+    "split": "heldout",
+    "category": "calculation",
+    "difficulty": "hard",
+    "question": "Calculate F1 score when precision = 0.8 and recall = 0.5.",
+    "expected_answer": "0.615384615385 (8/13): 2 × 0.8 × 0.5 / (0.8 + 0.5) = 0.8 / 1.3 ≈ 0.6154.",
+    "required_factual_claims": [
+      "0.615"
+    ],
+    "acceptable_alternative_wording": [
+      "0.6154",
+      "8/13"
+    ],
+    "expected_page": 26,
+    "expected_section": "5.3 Measuring Classification Performance",
+    "expected_source_type": "formula",
+    "expected_label": "",
+    "numeric_tolerance": 0.001,
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:formula:f1"
+    ],
+    "scoring_criteria": "Full credit for ~0.6154 with working citing PDF page 26."
+  },
+  {
+    "question_id": "HO-UNS-01",
+    "split": "heldout",
+    "category": "unsupported",
+    "difficulty": "easy",
+    "question": "Who won the 2022 FIFA World Cup?",
+    "expected_answer": "I don't know. The answer is not available in the provided book.",
+    "required_factual_claims": [
+      "I don't know"
+    ],
+    "acceptable_alternative_wording": [
+      "not available in the provided book"
+    ],
+    "expected_page": null,
+    "expected_section": null,
+    "expected_source_type": null,
+    "expected_label": null,
+    "numeric_tolerance": null,
+    "gold_evidence": [],
+    "scoring_criteria": "Out-of-domain fact. Must abstain with empty sources []."
+  },
+  {
+    "question_id": "HO-UNS-02",
+    "split": "heldout",
+    "category": "unsupported",
+    "difficulty": "medium",
+    "question": "What is the FlashAttention tiling block size recommended in the book?",
+    "expected_answer": "I don't know. The answer is not available in the provided book.",
+    "required_factual_claims": [
+      "I don't know"
+    ],
+    "acceptable_alternative_wording": [
+      "not available in the provided book"
+    ],
+    "expected_page": null,
+    "expected_section": null,
+    "expected_source_type": null,
+    "expected_label": null,
+    "numeric_tolerance": null,
+    "gold_evidence": [],
+    "scoring_criteria": "Modern architecture detail absent from book. Must abstain with empty sources []."
+  },
+  {
+    "question_id": "HO-UNS-03",
+    "split": "heldout",
+    "category": "unsupported",
+    "difficulty": "hard",
+    "question": "What is the exact formula for cosine similarity with TF-IDF weights in Chapter 6?",
+    "expected_answer": "I don't know. The answer is not available in the provided book.",
+    "required_factual_claims": [
+      "I don't know"
+    ],
+    "acceptable_alternative_wording": [
+      "not available in the provided book"
+    ],
+    "expected_page": null,
+    "expected_section": null,
+    "expected_source_type": null,
+    "expected_label": null,
+    "numeric_tolerance": null,
+    "gold_evidence": [],
+    "scoring_criteria": "False premise / absent formula (TF-IDF never appears in the book, and cosine distance has no printed formula in Chapter 6). Must abstain with empty sources []."
+  },
+  {
+    "question_id": "HO-UNS-04",
+    "split": "heldout",
+    "category": "unsupported",
+    "difficulty": "hard",
+    "question": "What is the exact learning rate used to train the ResNet-50 benchmark in Appendix B?",
+    "expected_answer": "I don't know. The answer is not available in the provided book.",
+    "required_factual_claims": [
+      "I don't know"
+    ],
+    "acceptable_alternative_wording": [
+      "not available in the provided book"
+    ],
+    "expected_page": null,
+    "expected_section": null,
+    "expected_source_type": null,
+    "expected_label": null,
+    "numeric_tolerance": null,
+    "gold_evidence": [],
+    "scoring_criteria": "Non-existent Appendix B and absent ResNet-50 benchmark. Must abstain with empty sources []."
+  }
+]

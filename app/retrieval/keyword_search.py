@@ -11,6 +11,9 @@ ALIASES = {
     "regularisation": "regularization", "standardisation": "standardization",
     "generalisation": "generalization", "labelled": "labeled", "sets": "set",
     "weights": "weight", "scales": "scale", "scaling": "scale",
+    "reduces": "reduce", "reduced": "reduce", "reducing": "reduce",
+    "needs": "need", "needed": "need", "requires": "require", "required": "require",
+    "handles": "handle", "handled": "handle",
 }
 STOP = set("a an the of to is it for in on at as with and or be are from by how what which when where "
            "could can would should does do did this that about according book pdf figure table section "

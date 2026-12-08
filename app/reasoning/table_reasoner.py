@@ -5,7 +5,24 @@ from app.retrieval.keyword_search import terms, tokenize
 
 
 def _label_terms(text: str) -> set[str]:
-    return terms(text) - {"regression", "model"} if len(terms(text)) > 1 else terms(text)
+    # Ignore parenthetical unit suffixes (e.g., "Price ($1000)" -> "Price") when matching headers.
+    stripped = re.sub(r"\([^)]*\)", " ", text)
+    base = terms(stripped) or terms(text)
+    return base - {"regression", "model"} if len(base) > 1 else base
+
+
+def _row_matches(row_key: str, key_header: str, query: set[str], normalized_query: str) -> bool:
+    stripped = row_key.strip()
+    if re.fullmatch(r"\d+", stripped):
+        header_tokens = tokenize(re.sub(r"\([^)]*\)", " ", key_header))
+        if not header_tokens:
+            return False
+        # Require the key column name adjacent to a bare numeric row ID
+        # (e.g., "house 3"), so unrelated numbers like "5 years old" never collide.
+        prefix = re.escape(" ".join(header_tokens))
+        return bool(re.search(rf"(?<!\w){prefix}\s+{re.escape(stripped)}(?!\w)", normalized_query))
+    label = _label_terms(row_key)
+    return bool(label and label <= query)
 
 
 def table_answer(question: str, chunk) -> str | None:
@@ -17,8 +34,7 @@ def table_answer(question: str, chunk) -> str | None:
     query = terms(question)
     normalized_query = " ".join(tokenize(question))
 
-    row_hits = [i for i, row in enumerate(rows) if _label_terms(row[0])
-                and _label_terms(row[0]) <= query]
+    row_hits = [i for i, row in enumerate(rows) if _row_matches(row[0], headers[0], query, normalized_query)]
     column_hits = [i for i, header in enumerate(headers) if i and _label_terms(header)
                    and _label_terms(header) <= query]
 

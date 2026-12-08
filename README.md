@@ -80,10 +80,29 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/ask -ContentType 'appl
 
 For synthesis, configure both an authorized `GEMINI_API_KEY` and a supported `GEMINI_MODEL`. Run `.\.venv\Scripts\python.exe -X utf8 -m evaluation.phase03_diagnostics --probe-gemini` to check access. Provider-free routes use the same local corpus and API. The documented Windows run used NumPy exact search because Application Control blocked native FAISS. On a compatible host use `VECTOR_BACKEND=faiss` and `app.retrieval.vector_store rebuild`.
 
-Live Gemini behavior and native FAISS persistence remain unverified on this host. The Phase 04 held-out evaluation and later interface work remain pending.
+Live Gemini behavior and native FAISS persistence remain unverified on this host (`GEMINI_API_KEY` / `GEMINI_MODEL` unavailable; native FAISS DLL blocked by Windows Application Control).
+
+## Phase 04 independent evaluation & reliability audit
+
+Phase 04 built a 50-question source-verified benchmark frozen into a 30-question development split (`evaluation/dev_questions.json`) and a 20-question frozen held-out split (`evaluation/heldout_questions.json`), plus a reproducible evaluation runner (`evaluation/evaluate.py`):
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.evaluate --mode probe-gemini
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.evaluate --mode ablation --split dev
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.evaluate --mode api --split dev --base-url http://127.0.0.1:8000
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.evaluate --mode api --split heldout --base-url http://127.0.0.1:8000
+.\.venv\Scripts\python.exe -X utf8 -m pytest -v -ra
+```
+
+- **Development split (`n=30`):** Improved live HTTP accuracy from `17/30` (56.67%) overall / `17/21` (80.95%) completed to `28/30` (93.33%) overall / `28/28` (100.00%) completed (`2` legitimate prose-synthesis questions remain `503 provider_unconfigured`).
+- **Frozen held-out split (`n=20`, evaluated once after code freeze):** `18/20` (90.00%) overall, `18/18` (100.00%) on completed HTTP 200, `18/18` (100.00%) citation accuracy, `0/16` (0.00%) false abstentions, retrieval `R@1 = 0.875 / R@3 = 1.000 / R@6 = 1.000 / MRR = 0.9375`.
+- **Automated tests:** `139 passed, 1 skipped` (native FAISS test skipped on Windows).
 
 ### Documentation
 
+- [Test & Evaluation Report](TEST_REPORT.md) & [Failure Analysis](docs/FAILURE_ANALYSIS.md)
+- [Retrieval Evaluation](docs/RETRIEVAL_EVALUATION.md), [Hallucination Audit](docs/HALLUCINATION_AUDIT.md), [Mathematical Validation](docs/MATHEMATICAL_VALIDATION.md), [Security Audit](docs/SECURITY_AUDIT.md), & [Performance Report](docs/PERFORMANCE_REPORT.md)
+- [Phase 04 Report](docs/PHASE_04_REPORT.md) & [Phase 04 Handoff](docs/PHASE_04_HANDOFF.md)
 - [Extraction guide](docs/PDF_EXTRACTION.md) & [Document inventory](docs/DOCUMENT_INVENTORY.md)
 - [Phase 01 report](docs/PHASE_01_REPORT.md) & [Phase 01 handoff](docs/PHASE_01_HANDOFF.md)
 - [Independent extraction audit](docs/EXTRACTION_AUDIT.md), [Figure analysis](docs/FIGURE_ANALYSIS.md), [Formula audit](docs/FORMULA_AUDIT.md), & [Chunking report](docs/CHUNKING_REPORT.md)

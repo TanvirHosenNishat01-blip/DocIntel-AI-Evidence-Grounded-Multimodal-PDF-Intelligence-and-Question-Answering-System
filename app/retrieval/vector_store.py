@@ -66,12 +66,24 @@ class VectorStore:
         self.entries = entries
         self.manifest = manifest
 
-    def search(self, query: np.ndarray, limit: int) -> list[str]:
+    def search_scored(self, query: np.ndarray, limit: int) -> list[tuple[str, float]]:
         scores, positions = self.index.search(query, self.index.ntotal)
         ranked = sorted(zip(scores[0], positions[0]), key=lambda pair: (
             -float(pair[0]), self.entries[pair[1]].vector_id,
         ))
-        return list(dict.fromkeys(self.entries[i].chunk_id for _, i in ranked))[:limit]
+        seen: set[str] = set()
+        results: list[tuple[str, float]] = []
+        for score, idx in ranked:
+            cid = self.entries[idx].chunk_id
+            if cid not in seen:
+                seen.add(cid)
+                results.append((cid, float(score)))
+                if len(results) == limit:
+                    break
+        return results
+
+    def search(self, query: np.ndarray, limit: int) -> list[str]:
+        return [cid for cid, _ in self.search_scored(query, limit)]
 
 
 def load_index(path: Path, corpus, fingerprint: str, embedder: Embedder, backend) -> VectorStore:

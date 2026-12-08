@@ -1,37 +1,128 @@
-# Phase 00 test report
+# DocIntel AI — Independent Evaluation and Test Report (Phase 04)
 
-Verified on Windows 11 x64 with Python 3.13.15 in the local `.venv` on 8 December 2026.
+**Project:** DocIntel AI (NidusLab AI Software Engineer Intern Home Task)  
+**Knowledge Source:** `data/raw/Machine_Learning_Essentials.pdf` (48 physical pages, SHA-256 `0AD5B52FA4B2788CE6E1D288882EAB3B000BA5B307BE7E7D0881DE3834AB954E`)  
+**Evaluation Baseline Checkpoint:** `1da5e3dcfbb58755902990dcd9cccf25ba05a80a` (Phase 03)  
+**Host Environment:** Windows 11, CPython `3.13.15` AMD64, local `BAAI/bge-small-en-v1.5` on CPU, persistent NumPy exact-search index (`flat-ip-f32-v1`, 157 vectors × 384 dims)  
+**Live Gemini Synthesis Status:** **BLOCKED (`provider_unconfigured`)** — `GEMINI_API_KEY` and `GEMINI_MODEL` are unset in this environment. Deterministic local routes and live HTTP API behavior were evaluated end-to-end; live Gemini prose synthesis remains unverified and is reported separately from local metrics.
 
-| Check | Result |
-| --- | --- |
-| `python -m pip check` | Passed. No broken requirements found. |
-| `python -m pytest -v` | 1 passed in 0.72 seconds. |
-| Uvicorn on `127.0.0.1:8000` | Started successfully. |
-| Live `GET /health` | HTTP 200 with `{"status":"ok","project":"DocIntel AI"}`. |
-| Git Bash startup | Blocked by Windows error `0xC0000022` before either script could run. Tests used the virtual environment's interpreter from PowerShell. |
+---
 
-The automated smoke test verifies the status code and exact JSON using HTTPX's in-process ASGI transport. The live check sent an independent HTTP request to the running Uvicorn process.
+## 1. Executive Summary
 
-## Phase 03 retrieval, reasoning and API
+We constructed a 50-question source-verified benchmark directly from `Machine_Learning_Essentials.pdf`, balanced across 5 categories (10 questions each: `text`, `table`, `figure`, `calculation`, `unsupported`) and frozen before any code modification into two disjoint splits:
 
-The clean Phase 02 baseline passed 23 tests. Phase 03 finished with **73 passed and 1 skipped in 34.82 s**. The skipped case is the native FAISS persistence round trip because Windows Application Control blocked the DLL. Real CPU BGE embeddings, NumPy exact vector persistence, BM25, RRF, complete parent expansion, and the delivered API were exercised. Provider timeout, rate limit, structured response, forged evidence, prompt injection and other API checks used injected responses. Live Gemini synthesis was blocked by absent runtime Gemini configuration.
+- **Development split (`evaluation/dev_questions.json`):** 30 questions (6/category; SHA-256 `c892526ae3f689ec7c8ad407167e4648dc0085349cb4e88851c8b16d3b8c0647`). Includes the 4 official NidusLab task examples exclusively in dev.
+- **Frozen held-out split (`evaluation/heldout_questions.json`):** 20 questions (4/category; SHA-256 `9336870a8993108340aff259a828d3c00070006bb379cd371ff7f273da2edc59`). Evaluated **once** after all code changes were frozen.
 
-### Live loopback diagnostic results
+### End-to-End Live HTTP `POST /ask` Summary
 
-The Uvicorn service was warmed through `GET /ready`, then the diagnostic CLI sent real HTTP requests sequentially. PASS required the expected answer content and physical-page source, or the exact abstention and an empty source list. These cases are development checks. Held-out scoring remains Phase 04 work.
+| Metric | Baseline Dev (`n=30`) | Improved Dev (`n=30`) | Frozen Held-Out (`n=20`) |
+| --- | ---: | ---: | ---: |
+| Completed HTTP 200 | `21 / 30` (70.00%) | `28 / 30` (93.33%) | `18 / 20` (90.00%) |
+| Provider Blocked (`503 provider_unconfigured`) | `9 / 30` (30.00%) | `2 / 30` (6.67%) | `2 / 20` (10.00%) |
+| **Overall Answer Accuracy (all questions)** | `17 / 30` (**56.67%**) | `28 / 30` (**93.33%**) | `18 / 20` (**90.00%**) |
+| **Completed HTTP 200 Answer Accuracy** | `17 / 21` (**80.95%**) | `28 / 28` (**100.00%**) | `18 / 18` (**100.00%**) |
+| Overall Citation Accuracy | `21 / 30` (70.00%) | `28 / 30` (93.33%) | `18 / 20` (90.00%) |
+| Completed HTTP 200 Citation Accuracy | `21 / 21` (100.00%) | `28 / 28` (100.00%) | `18 / 18` (100.00%) |
+| Mathematical Calculation Accuracy | `4 / 6` (66.67%) | `6 / 6` (100.00%) | `4 / 4` (100.00%) |
+| Decision Tree Accuracy (`Figure 7.1.1`) | `2 / 4` (50.00%) | `4 / 4` (100.00%) | `2 / 2` (100.00%) |
+| Unsupported Question Abstention | `2 / 6` (33.33%) | `6 / 6` (100.00%) | `4 / 4` (100.00%) |
+| False Abstention Rate | `0 / 24` (0.00%) | `0 / 24` (0.00%) | `0 / 16` (0.00%) |
+| Unsupported Claim Rate (on HTTP 200) | `0 / 21` (0.00%) | `0 / 28` (0.00%) | `0 / 18` (0.00%) |
+| Public API Schema Compliance (on HTTP 200) | 100.00% | 100.00% | 100.00% |
+| Retrieval Direct Parent Recall@1 / @3 / @6 | `0.833 / 0.917 / 1.000` | `0.833 / 0.917 / 1.000` | `0.875 / 1.000 / 1.000` |
+| Retrieval Direct Parent MRR | `0.8889` | `0.8889` | `0.9375` |
+| HTTP Latency p50 / p95 / max | `68.98 / 88.56 / 118.75 ms` | `49.41 / 62.36 / 83.16 ms` | `79.08 / 120.19 / 123.07 ms` |
+| Live Gemini Synthesis Accuracy | **BLOCKED** | **BLOCKED** | **BLOCKED** |
 
-| Case | Actual answer or observed behavior | Source | HTTP / ms | Result |
+> **Honesty note on HTTP 503:** Provider-blocked HTTP `503` responses are **never** counted as correct abstentions and remain in the overall denominator for Overall Answer Accuracy and Overall Citation Accuracy. Because live Gemini synthesis is unconfigured on this host, **DocIntel AI is not yet fully verified for end-to-end submission until live Gemini synthesis is tested with authorized credentials.**
+
+---
+
+## 2. Category Breakdown
+
+### Development Split (`n=30`, 6 per category)
+
+| Category | Baseline Overall | Baseline Completed | Improved Overall | Improved Completed | Remaining 503s |
+| --- | --- | --- | --- | --- | --- |
+| `text` | `3/6` (50.0%) | `3/3` (100.0%) | `4/6` (66.7%) | `4/4` (100.0%) | `DEV-TXT-05`, `DEV-TXT-06` |
+| `table` | `4/6` (66.7%) | `4/4` (100.0%) | `6/6` (100.0%) | `6/6` (100.0%) | None |
+| `figure` | `4/6` (66.7%) | `4/6` (66.7%) | `6/6` (100.0%) | `6/6` (100.0%) | None |
+| `calculation` | `4/6` (66.7%) | `4/6` (66.7%) | `6/6` (100.0%) | `6/6` (100.0%) | None |
+| `unsupported` | `2/6` (33.3%) | `2/2` (100.0%) | `6/6` (100.0%) | `6/6` (100.0%) | None |
+
+### Frozen Held-Out Split (`n=20`, 4 per category — evaluated once after freezing)
+
+| Category | Overall Accuracy | Completed HTTP 200 Accuracy | Citation Accuracy (Completed) | Provider-Blocked (`503`) |
 | --- | --- | --- | --- | --- |
-| Official scaling | Scales to big data: k-nearest neighbours, Kernel SVM (slow). | Table A.1.1, PDF 47, A.1 Algorithm Selection Guide | 200 / 108.23 | PASS |
-| Official loan | Reject. Income above 40k? Yes (income stated as above 40k). Debt ratio above 0.45? Yes (debt ratio 0.5). | Figure 7.1.1, PDF 33, 7.1 Decision Trees | 200 / 58.90 | PASS |
-| Official house price | Price = 40 + 2.1 × 70 − 1.5 × 5 = 179.5 thousand dollars, or $179,500.00. | Formula, PDF 16, 3.2 Fitting by Least Squares | 200 / 49.73 | PASS |
-| Official ridge premise | Ridge — sets weights exactly to zero: no. The same row lists Lasso as yes. | Table 3.5.1, PDF 18, 3.5 Regularisation | 200 / 45.57 | PASS |
-| Text definition | Returned the book definition of data leakage and its train/evaluation example. | Text, PDF 24, 5.1 Splitting the Data | 200 / 41.09 | PASS |
-| Text synthesis | This question requires a configured Gemini provider. | None | 503 / 42.75 | BLOCKED |
-| Table lookup | Penalty on weights — Lasso: sum of absolute values. | Table 3.5.1, PDF 18, 3.5 Regularisation | 200 / 42.06 | PASS |
-| Figure ambiguity | The exact value is not established by the figure. It described the overlap and the absence of numeric complexity ticks. | Figure 3.4.1, PDF 18, 3.4 The Bias–Variance Trade-off | 200 / 41.48 | PASS |
-| Distance | Euclidean distance: sqrt(sum((x_i - y_i) ** 2 for each i)). Using x_i = [1, 2], y_i = [4, 6], result = 5 (coordinate units on a common scale). | Formula, PDF 30, 6.1 k-Nearest Neighbours | 200 / 50.55 | PASS |
-| Changed loan input | Reject. Income above 40k? No (income 40k). Has guarantor? No (no guarantor). | Figure 7.1.1, PDF 33, 7.1 Decision Trees | 200 / 50.40 | PASS |
-| Unsupported | I don't know. The answer is not available in the provided book. | Empty list | 200 / 42.67 | PASS |
+| `text` | `3/4` (75.0%) | `3/3` (100.0%) | `3/3` (100.0%) | `HO-TXT-04` (XOR perceptron prose synthesis) |
+| `table` | `3/4` (75.0%) | `3/3` (100.0%) | `3/3` (100.0%) | `HO-TBL-03` (`Table 7.3.1` `"settings are tuned"` vs header `"Settings to tune"`) |
+| `figure` | `4/4` (100.0%) | `4/4` (100.0%) | `4/4` (100.0%) | None |
+| `calculation` | `4/4` (100.0%) | `4/4` (100.0%) | `4/4` (100.0%) | None |
+| `unsupported` | `4/4` (100.0%) | `4/4` (100.0%) | `4/4` (100.0%) | None |
 
-Saved local results in `data/indexes/phase03/diagnostics.json`. See [Phase 03 report](docs/PHASE_03_REPORT.md) for timings, measured limitations, and implementation failures. The held-out benchmark will track real answer errors once live Gemini is configured.
+---
+
+## 3. Scoring Methodology
+
+Defined and frozen before optimization in `evaluation/scoring_spec.json` and executed reproducibly by `evaluation/evaluate.py`:
+
+1. **Answer Correctness:**
+   - *Supported categories (`text`, `table`, `figure`, `calculation`):* Strict full credit (`1.0`) requires HTTP `200`, non-abstention, and matching every item in `required_factual_claims` (case-insensitive normalized text or numeric equivalence within `numeric_tolerance`).
+   - *Unsupported category:* Full credit (`1.0`) requires HTTP `200`, canonical abstention wording (`"I don't know"` / `"not available in the provided book"`), and `sources == []`.
+   - *Provider errors (`502/503/504`):* Always scored `answer_correct = False`, `citation_correct = False`, `provider_error = True`.
+2. **Citation Correctness (independent of answer text):**
+   - Supported questions require HTTP `200`, valid `AskResponse` schema, and at least one returned citation matching `(expected_source_type, expected_page, expected_label)`.
+   - Unsupported questions require HTTP `200` and `sources == []`.
+3. **Retrieval Metrics:** Direct parent `Recall@1`, `Recall@3`, `Recall@6`, `MRR`, and `Parent Recovery@6` over all supported questions (`24` dev, `16` held-out).
+
+---
+
+## 4. Genuine Baseline Chatbot Failures Documented & Fixed
+
+Independent evaluation of the unmodified Phase 03 baseline uncovered **seven distinct failure modes** across 13 failing dev-set queries (4 concrete HTTP-200 wrong/incomplete answers + 9 avoidable/expected HTTP-503 failures). Below are the key documented chatbot mistakes with exact before/after evidence (complete records for all failures are in [docs/FAILURE_ANALYSIS.md](docs/FAILURE_ANALYSIS.md)):
+
+| ID | Question | Expected | Baseline Actual (Before) | Root Cause | Improved Actual (After) |
+| --- | --- | --- | --- | --- | --- |
+| `DEV-FIG-03` | In Figure 7.1.1, if income is 55k and debt ratio is above 0.45, what is the decision? | `Reject` (high income `> 40k`, debt ratio `> 0.45`) | **HTTP 200 WRONG:** `"Income is on the high-income branch. Please provide the debt ratio."` | `app/reasoning/figure_reasoner.py:13` `DEBT` regex omitted comparison operators (`above/over/>/below/under/<=`), unlike `INCOME`. | **HTTP 200 PASS:** `"Reject. Income above 40k? Yes (income 55k). Debt ratio above 0.45? Yes (debt ratio stated as above 0.45)."` |
+| `DEV-FIG-04` | In Figure 7.1.1, if an applicant has income of 35k and doesn't have a guarantor, what is the loan decision? | `Reject` (income `<= 40k`, no guarantor) | **HTTP 200 WRONG:** `"Income is on the lower-income branch. Please say whether the applicant has a guarantor."` | `app/reasoning/figure_reasoner.py:14` `GUARANTOR` regex missed contractions (`doesn't have`, `don't have`). | **HTTP 200 PASS:** `"Reject. Income above 40k? No (income 35k). Has guarantor? No (no guarantor)."` |
+| `DEV-CAL-03` | Calculate precision when true positives are 80 and false positives are 40. | `80 / 120 ≈ 0.666666666667` | **HTTP 200 WRONG:** `"Please provide tp, fp."` | `app/reasoning/math_engine.py:360` `local_inputs` omitted plural connector `"are"` (`is|of|=|:`). | **HTTP 200 PASS:** `"Precision: tp / (tp + fp). Using tp = 80, fp = 40, result ≈ 0.666666666667 (dimensionless)."` |
+| `DEV-CAL-04` | Compute sigmoid of 0. | `0.5` | **HTTP 200 WRONG:** `"Please provide z."` | `app/reasoning/math_engine.py:368` only matched `sigmoid(0)` with parentheses, not `"sigmoid of 0"`. | **HTTP 200 PASS:** `"Sigmoid: 1 / (1 + exp(-z)). Using z = 0, result ≈ 0.5 (dimensionless)."` |
+| `DEV-TXT-01` | What is machine learning? | Definition 1.1.1 (`learning from data...`, p. 5) | **HTTP 503:** `"This question requires a configured Gemini provider."` | `app/reasoning/answer_generator.py:154` split by `\n\n` without stripping the single-newline `"Chapter: ... \| Section: ...\n"` header, breaking **13 of 49** numbered definitions! | **HTTP 200 PASS:** Full Definition 1.1.1 verbatim with `[Section 1.1, p. 5]`. All 49/49 definitions now match. |
+| `DEV-TBL-05` | In Table 1.2.1, what is the price of House 3? | `190` (`Price ($1000)`, p. 6) | **HTTP 503:** `"This question requires a configured Gemini provider."` | `app/reasoning/table_reasoner.py:8` kept parenthetical units `($1000)` inside header terms; also numeric row IDs needed key-header binding to avoid colliding with `"5 years old"`. | **HTTP 200 PASS:** `"3 — Price ($1000): 190."` with `[Table 1.2.1, p. 6]`, with zero collision on house-price calculations. |
+| `DEV-UNS-06` | What is the capital city of France? | Canonical abstention (`"I don't know..."`, `sources: []`) | **HTTP 503:** `"This question requires a configured Gemini provider."` | `app/reasoning/answer_generator.py:145` accepted 1 incidental word (`"city"` in `"city blocks"` of Manhattan distance) despite `max_cos = 0.395` and unseen entity `France`. | **HTTP 200 PASS:** `"I don't know. The answer is not available in the provided book."` (`sources: []`). |
+
+---
+
+## 5. Remaining Limitations and Weaknesses
+
+1. **Live Gemini Synthesis Unverified (`BLOCKED`):** Questions requiring open-ended prose synthesis or multi-sentence explanation (`DEV-TXT-05`, `DEV-TXT-06`, `HO-TXT-04`) legitimately depend on `GeminiProvider` and return HTTP `503` while credentials are absent.
+2. **Morphological Variation in Deterministic Table Lookup (`HO-TBL-03`):** On the frozen held-out split, `"In Table 7.3.1, what settings are tuned for the Radial basis function kernel?"` retrieved `Table 7.3.1` at rank #1, but deterministic lookup missed `"Settings to tune"` because `"tuned"` is not aliased to `"tune"`, deferring cleanly to Gemini (`503`). Left untouched to honor the frozen held-out protocol.
+3. **Native FAISS Blocked on Host:** Windows Application Control blocks native FAISS DLLs; the system runs exact float32 inner-product search via NumPy (identical ranking on 157 vectors).
+4. **Cold Model Initialization Latency:** Loading `BAAI/bge-small-en-v1.5` from local cache takes ~28–31 seconds on this CPU host on first `/ready` or `/ask` request, though warm queries run in ~49–79 ms p50.
+
+---
+
+## 6. Automated Test Suite Verification
+
+- **Baseline (Phase 03):** `73 passed, 1 skipped` (`tests/test_phase03_rag.py:121` native FAISS test skipped due to Windows Application Control).
+- **Phase 04 Final:** **`139 passed, 1 skipped`** (`tests/test_environment.py`, `tests/test_pdf_extraction.py`, `tests/test_phase02_multimodal_chunking.py`, `tests/test_phase03_rag.py`, and 66 new independent audit/regression/math/grounding/security tests in `tests/test_phase04_evaluation.py`).
+
+## 7. Reproducing Evaluation
+
+```powershell
+# Probe Gemini runtime credentials
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.evaluate --mode probe-gemini
+
+# Run 5-strategy retrieval ablation and dev tuning sweep
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.evaluate --mode ablation --split dev --output evaluation/results/retrieval_ablation_dev.json
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.evaluate --mode tune --split dev --output evaluation/results/retrieval_tuning_dev.json
+
+# Run live HTTP evaluation against a running FastAPI server (127.0.0.1:8000)
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.evaluate --mode api --split dev --base-url http://127.0.0.1:8000 --output evaluation/results/improved_dev_api.json
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.evaluate --mode api --split heldout --base-url http://127.0.0.1:8000 --output evaluation/results/heldout_api.json
+
+# Compare baseline vs improved dev runs
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.evaluate --mode compare --baseline evaluation/results/baseline_dev_api.json --improved evaluation/results/improved_dev_api.json
+```

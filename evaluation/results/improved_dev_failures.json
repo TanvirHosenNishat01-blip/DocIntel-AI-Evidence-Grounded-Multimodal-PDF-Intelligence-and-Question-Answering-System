@@ -1,0 +1,89 @@
+[
+  {
+    "question_id": "DEV-TXT-05",
+    "split": "dev",
+    "category": "text",
+    "difficulty": "hard",
+    "question": "What is one-hot encoding?",
+    "expected_answer": "One-hot encoding converts a categorical feature with several possible values into a group of yes/no columns, one per value, in which exactly one column is marked 'yes' for each example, avoiding a false ordering between categories.",
+    "http_status": 503,
+    "actual_answer": null,
+    "actual_sources": [],
+    "error_detail": "This question requires a configured Gemini provider.",
+    "retrieved_chunk_ids": [
+      "0ad5b52fa4b2:chunk:text:what-is-machine-learning-exercises:01",
+      "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01",
+      "0ad5b52fa4b2:chunk:text:4-3-more-than-two-classes:01",
+      "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+      "0ad5b52fa4b2:chunk:text:8-3-how-networks-learn:01",
+      "0ad5b52fa4b2:chunk:table:9.3.1"
+    ],
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01"
+    ],
+    "gold_retrieval_rank": 2,
+    "reasoning_route": "provider_blocked_unconfigured",
+    "live_gemini_invoked": false,
+    "latency_ms": 45.09,
+    "completed_http_200": false,
+    "provider_error": true,
+    "answer_correct": false,
+    "answer_partial": false,
+    "citation_correct": false,
+    "calculation_correct": null,
+    "abstention_correct": null,
+    "false_abstention": false,
+    "unsupported_claim_detected": false,
+    "schema_valid": false,
+    "matched_claims": [],
+    "missing_claims": [
+      "categorical",
+      "yes/no",
+      "ordering"
+    ],
+    "failure_reason": "http_503:This question requires a configured Gemini provider."
+  },
+  {
+    "question_id": "DEV-TXT-06",
+    "split": "dev",
+    "category": "text",
+    "difficulty": "hard",
+    "question": "Why does random search usually beat grid search for the same budget?",
+    "expected_answer": "For the same budget, random search usually finds better hyperparameter settings than grid search because in most problems only a few hyperparameters really matter.",
+    "http_status": 503,
+    "actual_answer": null,
+    "actual_sources": [],
+    "error_detail": "This question requires a configured Gemini provider.",
+    "retrieved_chunk_ids": [
+      "0ad5b52fa4b2:chunk:text:5-4-choosing-hyperparameters:01",
+      "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+      "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+      "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02",
+      "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+      "0ad5b52fa4b2:chunk:table:2.3.1"
+    ],
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:text:5-4-choosing-hyperparameters:01"
+    ],
+    "gold_retrieval_rank": 1,
+    "reasoning_route": "provider_blocked_unconfigured",
+    "live_gemini_invoked": false,
+    "latency_ms": 43.16,
+    "completed_http_200": false,
+    "provider_error": true,
+    "answer_correct": false,
+    "answer_partial": false,
+    "citation_correct": false,
+    "calculation_correct": null,
+    "abstention_correct": null,
+    "false_abstention": false,
+    "unsupported_claim_detected": false,
+    "schema_valid": false,
+    "matched_claims": [],
+    "missing_claims": [
+      "few hyperparameters",
+      "really matter"
+    ],
+    "failure_reason": "http_503:This question requires a configured Gemini provider."
+  }
+]

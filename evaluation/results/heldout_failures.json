@@ -1,0 +1,88 @@
+[
+  {
+    "question_id": "HO-TXT-04",
+    "split": "heldout",
+    "category": "text",
+    "difficulty": "hard",
+    "question": "Why can a single perceptron not solve the XOR problem?",
+    "expected_answer": "No single straight line can separate the XOR cases (outputting yes when exactly one of two binary inputs is on), so hidden layers are needed for nonlinear patterns.",
+    "http_status": 503,
+    "actual_answer": null,
+    "actual_sources": [],
+    "error_detail": "This question requires a configured Gemini provider.",
+    "retrieved_chunk_ids": [
+      "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+      "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+      "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+      "0ad5b52fa4b2:chunk:figure:8.1.1",
+      "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01",
+      "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01"
+    ],
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01"
+    ],
+    "gold_retrieval_rank": 1,
+    "reasoning_route": "provider_blocked_unconfigured",
+    "live_gemini_invoked": false,
+    "latency_ms": 76.45,
+    "completed_http_200": false,
+    "provider_error": true,
+    "answer_correct": false,
+    "answer_partial": false,
+    "citation_correct": false,
+    "calculation_correct": null,
+    "abstention_correct": null,
+    "false_abstention": false,
+    "unsupported_claim_detected": false,
+    "schema_valid": false,
+    "matched_claims": [],
+    "missing_claims": [
+      "straight line",
+      "hidden layers"
+    ],
+    "failure_reason": "http_503:This question requires a configured Gemini provider."
+  },
+  {
+    "question_id": "HO-TBL-03",
+    "split": "heldout",
+    "category": "table",
+    "difficulty": "medium",
+    "question": "In Table 7.3.1, what settings are tuned for the Radial basis function kernel?",
+    "expected_answer": "In Table 7.3.1, the settings to tune for the Radial basis function kernel are width (gamma) and C.",
+    "http_status": 503,
+    "actual_answer": null,
+    "actual_sources": [],
+    "error_detail": "This question requires a configured Gemini provider.",
+    "retrieved_chunk_ids": [
+      "0ad5b52fa4b2:chunk:table:7.3.1",
+      "0ad5b52fa4b2:chunk:figure:7.3.1",
+      "0ad5b52fa4b2:chunk:table:A.1.1",
+      "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:02",
+      "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+      "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01"
+    ],
+    "gold_evidence": [
+      "0ad5b52fa4b2:chunk:table:7.3.1"
+    ],
+    "gold_retrieval_rank": 1,
+    "reasoning_route": "provider_blocked_unconfigured",
+    "live_gemini_invoked": false,
+    "latency_ms": 76.93,
+    "completed_http_200": false,
+    "provider_error": true,
+    "answer_correct": false,
+    "answer_partial": false,
+    "citation_correct": false,
+    "calculation_correct": null,
+    "abstention_correct": null,
+    "false_abstention": false,
+    "unsupported_claim_detected": false,
+    "schema_valid": false,
+    "matched_claims": [],
+    "missing_claims": [
+      "gamma",
+      "c"
+    ],
+    "failure_reason": "http_503:This question requires a configured Gemini provider."
+  }
+]

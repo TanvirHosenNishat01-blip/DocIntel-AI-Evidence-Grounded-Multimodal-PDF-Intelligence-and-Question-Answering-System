@@ -1,0 +1,281 @@
+{
+  "readiness": {
+    "status": "ready",
+    "vector_backend": "numpy",
+    "provider": "unconfigured"
+  },
+  "cases": [
+    {
+      "case": "official-scaling",
+      "question": "Which algorithms are slow to scale to big data?",
+      "http": 200,
+      "latency_ms": 134.99,
+      "status": "pass",
+      "expected_terms": [
+        "k-nearest neighbours",
+        "kernel svm"
+      ],
+      "expected_source": [
+        "table",
+        47,
+        "Table A.1.1"
+      ],
+      "response": {
+        "answer": "Scales to big data: k-nearest neighbours, Kernel SVM (slow).",
+        "sources": [
+          {
+            "section": "A.1 Algorithm Selection Guide",
+            "page": 47,
+            "type": "table",
+            "label": "Table A.1.1"
+          }
+        ]
+      }
+    },
+    {
+      "case": "official-loan",
+      "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+      "http": 200,
+      "latency_ms": 104.15,
+      "status": "pass",
+      "expected_terms": [
+        "reject",
+        "0.45"
+      ],
+      "expected_source": [
+        "figure",
+        33,
+        "Figure 7.1.1"
+      ],
+      "response": {
+        "answer": "Reject. Income above 40k? Yes (income stated as above 40k). Debt ratio above 0.45? Yes (debt ratio 0.5).",
+        "sources": [
+          {
+            "section": "7.1 Decision Trees",
+            "page": 33,
+            "type": "figure",
+            "label": "Figure 7.1.1"
+          }
+        ]
+      }
+    },
+    {
+      "case": "official-house",
+      "question": "House-price model: 70 m², 5 years old. Price?",
+      "http": 200,
+      "latency_ms": 77.09,
+      "status": "pass",
+      "expected_terms": [
+        "179,500"
+      ],
+      "expected_source": [
+        "formula",
+        16,
+        ""
+      ],
+      "response": {
+        "answer": "Price = 40 + 2.1 × 70 − 1.5 × 5 = 179.5 thousand dollars, or $179,500.00.",
+        "sources": [
+          {
+            "section": "3.2 Fitting by Least Squares",
+            "page": 16,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      }
+    },
+    {
+      "case": "official-ridge",
+      "question": "Does ridge regression set weights to exactly zero?",
+      "http": 200,
+      "latency_ms": 59.18,
+      "status": "pass",
+      "expected_terms": [
+        "no",
+        "lasso"
+      ],
+      "expected_source": [
+        "table",
+        18,
+        "Table 3.5.1"
+      ],
+      "response": {
+        "answer": "Ridge — sets weights exactly to zero: no. The same row lists Lasso as yes.",
+        "sources": [
+          {
+            "section": "3.5 Regularisation",
+            "page": 18,
+            "type": "table",
+            "label": "Table 3.5.1"
+          }
+        ]
+      }
+    },
+    {
+      "case": "text-definition",
+      "question": "What is data leakage?",
+      "http": 200,
+      "latency_ms": 60.81,
+      "status": "pass",
+      "expected_terms": [
+        "training"
+      ],
+      "expected_source": [
+        "text",
+        24,
+        ""
+      ],
+      "response": {
+        "answer": "Data leakage occurs when information that would not be available at prediction time, or information from the evaluation data, finds its way into training. Leakage makes a model appear far better than it really is. A classic example is calculating feature averages for scaling on the full dataset before splitting it.",
+        "sources": [
+          {
+            "section": "5.1 Splitting the Data",
+            "page": 24,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      }
+    },
+    {
+      "case": "text-synthesis",
+      "question": "What is data leakage in model evaluation?",
+      "http": 503,
+      "latency_ms": 54.43,
+      "status": "blocked",
+      "expected_terms": [
+        "train"
+      ],
+      "expected_source": [
+        "text",
+        24,
+        ""
+      ],
+      "response": {
+        "detail": "This question requires a configured Gemini provider."
+      }
+    },
+    {
+      "case": "table",
+      "question": "In Table 3.5.1, what is the penalty on weights for Lasso?",
+      "http": 200,
+      "latency_ms": 102.88,
+      "status": "pass",
+      "expected_terms": [
+        "sum of absolute values"
+      ],
+      "expected_source": [
+        "table",
+        18,
+        "Table 3.5.1"
+      ],
+      "response": {
+        "answer": "Penalty on weights — Lasso: sum of absolute values.",
+        "sources": [
+          {
+            "section": "3.5 Regularisation",
+            "page": 18,
+            "type": "table",
+            "label": "Table 3.5.1"
+          }
+        ]
+      }
+    },
+    {
+      "case": "figure",
+      "question": "What is the exact sweet spot coordinate in Figure 3.4.1?",
+      "http": 200,
+      "latency_ms": 68.44,
+      "status": "pass",
+      "expected_terms": [
+        "not established",
+        "overlap"
+      ],
+      "expected_source": [
+        "figure",
+        18,
+        "Figure 3.4.1"
+      ],
+      "response": {
+        "answer": "The exact value is not established by the figure. SOURCE OVERLAP AMBIGUITY: In the original PDF, the annotation 'sweet spot' beside the vertical dashed line physically overlaps the legend text 'Expected test error'. No numeric scale or tick marks appear on the horizontal 'Model complexity →' axis; exact curve equations and coordinates are not printed and should not be inferred.",
+        "sources": [
+          {
+            "section": "3.4 The Bias–Variance Trade-off",
+            "page": 18,
+            "type": "figure",
+            "label": "Figure 3.4.1"
+          }
+        ]
+      }
+    },
+    {
+      "case": "calculation",
+      "question": "Calculate Euclidean distance between (1, 2) and (4, 6).",
+      "http": 200,
+      "latency_ms": 69.86,
+      "status": "pass",
+      "expected_terms": [
+        "result = 5"
+      ],
+      "expected_source": [
+        "formula",
+        30,
+        ""
+      ],
+      "response": {
+        "answer": "Euclidean distance: sqrt(sum((x_i - y_i) ** 2 for each i)). Using x_i = [1, 2], y_i = [4, 6], result = 5 (coordinate units on a common scale).",
+        "sources": [
+          {
+            "section": "6.1 k-Nearest Neighbours",
+            "page": 30,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      }
+    },
+    {
+      "case": "changed-loan",
+      "question": "Using Figure 7.1.1, income is 40k and they have no guarantor. Approve?",
+      "http": 200,
+      "latency_ms": 68.71,
+      "status": "pass",
+      "expected_terms": [
+        "reject",
+        "no guarantor"
+      ],
+      "expected_source": [
+        "figure",
+        33,
+        "Figure 7.1.1"
+      ],
+      "response": {
+        "answer": "Reject. Income above 40k? No (income 40k). Has guarantor? No (no guarantor).",
+        "sources": [
+          {
+            "section": "7.1 Decision Trees",
+            "page": 33,
+            "type": "figure",
+            "label": "Figure 7.1.1"
+          }
+        ]
+      }
+    },
+    {
+      "case": "unsupported",
+      "question": "Who discovered penicillin?",
+      "http": 200,
+      "latency_ms": 57.18,
+      "status": "pass",
+      "expected_terms": [
+        "I don't know. The answer is not available in the provided book."
+      ],
+      "expected_source": null,
+      "response": {
+        "answer": "I don't know. The answer is not available in the provided book.",
+        "sources": []
+      }
+    }
+  ]
+}

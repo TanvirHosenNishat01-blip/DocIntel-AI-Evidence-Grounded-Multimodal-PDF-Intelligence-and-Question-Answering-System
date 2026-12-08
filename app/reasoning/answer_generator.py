@@ -143,7 +143,39 @@ class AnswerService:
         # Lexical support is only a routing signal. Require more than a lone
         # incidental term on longer questions.
         required = 2 if len(query) >= 4 else 1
-        return any(len(query & vocabulary[chunk.chunk_id]) >= required for chunk in found.evidence)
+        best_overlap = max((len(query & vocabulary[chunk.chunk_id]) for chunk in found.evidence), default=0)
+        if best_overlap < required:
+            return False
+        if found.max_semantic_score > 0 and found.max_semantic_score < 0.50 and best_overlap < 2:
+            return False
+        corpus_vocab = getattr(self.retriever, "corpus_vocab", None)
+        if corpus_vocab:
+            unseen = self._unseen_named_entities(question, corpus_vocab)
+            if unseen and (best_overlap / len(query)) <= 0.60:
+                return False
+        return True
+
+    @staticmethod
+    def _unseen_named_entities(question: str, corpus_vocab: set[str]) -> set[str]:
+        ignored = {"PDF", "AI", "ML", "JSON", "API", "HTTP", "HTML", "URL", "CSV", "SQL"}
+        raw_tokens = re.findall(r"[A-Za-z][A-Za-z0-9'-]*", question)
+        unseen: set[str] = set()
+        for idx, tok in enumerate(raw_tokens):
+            clean = tok.strip("'-")
+            if len(clean) < 2 or clean.upper() in ignored:
+                continue
+            is_acronym = clean.isupper() and len(clean) >= 2
+            is_mixed_case = any(c.islower() for c in clean) and any(c.isupper() for c in clean[1:])
+            is_mid_proper = idx > 0 and clean[0].isupper() and clean[1:].islower() and len(clean) >= 3
+            if not (is_acronym or is_mixed_case or is_mid_proper):
+                continue
+            norm = {t for t in terms(clean) if any(ch.isalpha() for ch in t)}
+            if not norm:
+                continue
+            for item in norm:
+                if item not in corpus_vocab and not (item.endswith("s") and item[:-1] in corpus_vocab):
+                    unseen.add(item)
+        return unseen
 
     @staticmethod
     def _definition(question, chunk):
@@ -151,7 +183,10 @@ class AnswerService:
         if not intent:
             return None
         subject = terms(intent[1])
-        for paragraph in chunk.searchable_text.split("\n\n"):
+        body = chunk.searchable_text
+        if body.startswith("Chapter:") and "\n" in body:
+            body = body.split("\n", 1)[1]
+        for paragraph in body.split("\n\n"):
             match = DEFINITION.match(paragraph.strip())
             if match and subject in (terms(match[2]), {"definition", match[1].lower()}):
                 return match[3]

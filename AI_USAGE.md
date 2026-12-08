@@ -31,3 +31,15 @@ See [the Phase 02 report](docs/PHASE_02_REPORT.md) for complete verification det
 OpenAI Codex implemented and verified the hybrid retriever, local model and index workflow, deterministic handlers, Gemini integration, FastAPI contract, tests, and handoff. It reused the Phase 02 source audit, descriptions, and decision-tree data. No new external factual sources entered the corpus.
 
 Codex initially chose the newer Transformers 5.27.0 and Sentence Transformers 6.3.0 pins. Actual import exposed a Windows Application Control failure in the additional Rust kernel dependency. The runtime now uses Transformers 4.57.6 and Sentence Transformers 5.2.2, which ran the pinned BGE model on the existing CPU environment. The two attempted native FAISS wheels were also blocked. The runtime reports the exact NumPy fallback and retains the native implementation for a compatible host. Codex used injected Gemini test responses to test the validation boundary and recorded live Gemini as blocked because runtime configuration was absent.
+
+## Phase 04
+
+Google Antigravity executed the independent baseline verification, live Gemini credential probe (`BLOCKED: provider_unconfigured`), 50-question source-verified benchmark construction (`30` dev + `20` frozen held-out), 5-strategy retrieval ablation, controlled dev parameter sweep, independent 29-formula/grounding/security/performance audits, principled dev-driven fixes, one-shot frozen held-out evaluation, 66 new automated tests (`tests/test_phase04_evaluation.py`), and Phase 04 audit documentation.
+
+### Genuine AI mistakes caught and fixed during Phase 04
+
+1. **Table numeric-row collision during dev optimization:** After stripping parenthetical units (`"Price ($1000)"` -> `"price"`) in `app/reasoning/table_reasoner.py`, running the full Phase 03 test suite immediately caught a regression where bare numeric row ID `"5"` in `Table 1.2.1` collided with `"5 years old"` in `"House-price model: 70 m², 5 years old. Price?"`. Fixed via `_row_matches()` requiring the key column header adjacent to purely numeric row IDs (e.g., `"house 3"`).
+2. **Dead key reference in initial `evaluation/evaluate.py`:** Early run of `evaluate.py` raised `KeyError: 'expected_label'` on an unused list comprehension line; removed immediately and re-verified on live HTTP runs.
+3. **Phase 03 baseline defects independently uncovered and fixed:** `_definition()` failed on 13 of 49 numbered definitions due to single-newline metadata headers; `figure_reasoner.py` missed operator-qualified debt ratios and contracted guarantor negations; `math_engine.py` missed plural `"are"` and `"sigmoid of X"` and unchecked `variance` `mean_value`; `grounding.py` lacked sentence-level claim verification; `_plausibly_relevant()` allowed out-of-book proper-noun queries through on single incidental words.
+
+See [TEST_REPORT.md](TEST_REPORT.md), [docs/FAILURE_ANALYSIS.md](docs/FAILURE_ANALYSIS.md), and [docs/PHASE_04_REPORT.md](docs/PHASE_04_REPORT.md).

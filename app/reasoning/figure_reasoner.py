@@ -10,10 +10,17 @@ INCOME = re.compile(
     rf"\bincome\s*(?:is\s+|of\s+|[:=]\s*)?(?P<op>above|over|greater than|below|under|less than|at most|at least|>=|<=|[<>])?"
     rf"\s*(?P<value>{NUMBER})\s*(?P<scale>k\b|thousand\b)?", re.I,
 )
-DEBT = re.compile(rf"\bdebt[ -]ratio\s*(?:is\s+|of\s+|[:=]\s*)?({NUMBER}\s*%?)", re.I)
+DEBT = re.compile(
+    rf"\bdebt[ -]ratio\s*(?:is\s+|of\s+|[:=]\s*)?"
+    rf"(?P<op>above|over|greater than|below|under|less than|at most|at least|>=|<=|[<>])?"
+    rf"\s*(?P<value>{NUMBER}\s*%?)",
+    re.I,
+)
 GUARANTOR = re.compile(
-    r"\b(?:has|with|without|no|lacks|having|has no|does not have)\s+(?:a\s+)?guarantor\b|"
-    r"\bguarantor\s*(?:=|:|is)?\s*\b(?:yes|no|true|false)\b", re.I,
+    r"\b(?:has|with|without|no|lacks|having|has no|does not have|doesn['’]t have|do not have|don['’]t have)"
+    r"\s+(?:a\s+|any\s+)?guarantor\b|"
+    r"\bguarantor\s*(?:=|:|is)?\s*\b(?:yes|no|true|false)\b",
+    re.I,
 )
 
 
@@ -28,7 +35,7 @@ def describe_figure(question, description) -> str | None:
 
 def loan_answer(question, tree) -> str | None:
     income = list(INCOME.finditer(question))
-    debt = DEBT.findall(question)
+    debt = list(DEBT.finditer(question))
     guarantor = GUARANTOR.findall(question)
     intent = re.search(r"\b(?:approve|approved|reject|rejected|outcome|decision|qualify|traverse)\b", question, re.I)
     if not intent and not (income and (debt or guarantor)):
@@ -72,18 +79,31 @@ def loan_answer(question, tree) -> str | None:
         # Find the actual branch before requiring or validating a secondary input.
         need_debt = inputs.get("income_k", 0) > fields["income_k"]
         if income and need_debt and debt:
-            parsed = {parse_scalar(value) for value in debt}
+            debt_threshold = Decimal(str(fields["debt_ratio"]))
+            parsed = set()
+            for match in debt:
+                ratio = parse_scalar(match["value"])
+                if not 0 <= ratio <= 1:
+                    raise InvalidInputs("Debt ratio must be between 0 and 1. Use a fraction or an explicit percentage.")
+                op = (match["op"] or "").lower()
+                if op in {"above", "over", "greater than", ">"} and ratio >= debt_threshold:
+                    snapshot, note = nextafter(float(debt_threshold), inf), f"debt ratio stated as above {ratio:g}"
+                elif op in {"below", "under", "less than", "at most", "<", "<="} and ratio <= debt_threshold:
+                    snapshot, note = float(debt_threshold), f"debt ratio stated as at most {ratio:g}"
+                elif op in {"at least", ">="} and ratio > debt_threshold:
+                    snapshot, note = nextafter(float(debt_threshold), inf), f"debt ratio stated as at least {ratio:g}"
+                elif op:
+                    raise InvalidInputs("The stated debt ratio range straddles the decision threshold. Please give a more precise debt ratio.")
+                else:
+                    snapshot, note = _tree_number(ratio, debt_threshold), f"debt ratio {ratio:g}"
+                parsed.add((snapshot, note))
             if len(parsed) != 1:
                 raise InvalidInputs("Please give a single debt ratio.")
-            ratio = parsed.pop()
-            if not 0 <= ratio <= 1:
-                raise InvalidInputs("Debt ratio must be between 0 and 1. Use a fraction or an explicit percentage.")
-            inputs["debt_ratio"] = _tree_number(ratio, Decimal(str(fields["debt_ratio"])))
-            notes["debt_ratio"] = f"debt ratio {ratio:g}"
+            inputs["debt_ratio"], notes["debt_ratio"] = parsed.pop()
         if income and not need_debt and guarantor:
             parsed = set()
             for phrase in guarantor:
-                parsed.add(not re.search(r"\b(?:no|false|without|lacks|not)\b", phrase, re.I))
+                parsed.add(not re.search(r"\b(?:no|false|without|lacks|not)\b|n['’]t\b", phrase, re.I))
             if len(parsed) != 1:
                 raise InvalidInputs("Please clarify whether the applicant has a guarantor.")
             inputs["has_guarantor"] = parsed.pop()

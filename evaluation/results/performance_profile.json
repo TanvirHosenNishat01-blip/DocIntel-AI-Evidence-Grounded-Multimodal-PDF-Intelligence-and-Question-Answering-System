@@ -1,0 +1,58 @@
+{
+  "host": {
+    "os": "Windows 11",
+    "python": "CPython 3.13.15 AMD64",
+    "vector_backend": "numpy",
+    "embedding_model": "BAAI/bge-small-en-v1.5 (local CPU cache)",
+    "live_gemini_status": "BLOCKED (provider_unconfigured)"
+  },
+  "cold_startup": {
+    "command": ".\\.venv\\Scripts\\python.exe -X utf8 -m app.retrieval.vector_store verify",
+    "model_init_ms": 31134.69,
+    "index_load_ms": 113.93,
+    "vector_count": 157,
+    "dimension": 384,
+    "max_embedded_tokens": 473
+  },
+  "warm_local_profile": {
+    "command": ".\\.venv\\Scripts\\python.exe -X utf8 -m evaluation.phase03_diagnostics --profile-local",
+    "initialization_ms": 27794.98,
+    "query_embedding_median_ms": 37.102,
+    "query_embedding_max_ms": 46.754,
+    "semantic_search_median_ms": 0.279,
+    "semantic_search_max_ms": 0.451,
+    "bm25_median_ms": 1.046,
+    "bm25_max_ms": 2.028,
+    "hybrid_total_median_ms": 38.911,
+    "hybrid_total_max_ms": 48.596,
+    "calculation_median_ms": 0.312,
+    "calculation_max_ms": 2.445
+  },
+  "end_to_end_http_latency_ms": {
+    "baseline_dev_n30": {
+      "p50": 68.975,
+      "p95": 88.558,
+      "max": 118.75
+    },
+    "improved_dev_n30": {
+      "p50": 49.41,
+      "p95": 62.36,
+      "max": 83.16
+    },
+    "frozen_heldout_n20": {
+      "p50": 79.075,
+      "p95": 120.192,
+      "max": 123.07
+    }
+  },
+  "phase03_reference_baseline": {
+    "model_init_ms": 3802.0,
+    "index_load_ms": 75.7,
+    "query_embedding_median_ms": 23.1,
+    "semantic_search_median_ms": 0.21,
+    "bm25_median_ms": 0.65,
+    "hybrid_total_median_ms": 24.4,
+    "calculation_median_ms": 0.14
+  },
+  "live_llm_latency_ms": null
+}

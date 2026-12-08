@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "frozen_before_optimization": true,
+  "source_pdf": "data/raw/Machine_Learning_Essentials.pdf",
+  "source_pdf_sha256": "0ad5b52fa4b2788ce6e1d288882eab3b000ba5b307be7e7d0881de3834ab954e",
+  "dataset_counts": {
+    "total": 50,
+    "dev": 30,
+    "heldout": 20,
+    "per_category_total": 10,
+    "per_category_dev": 6,
+    "per_category_heldout": 4
+  },
+  "fingerprints_sha256": {
+    "evaluation/dev_questions.json": "c892526ae3f689ec7c8ad407167e4648dc0085349cb4e88851c8b16d3b8c0647",
+    "evaluation/heldout_questions.json": "9336870a8993108340aff259a828d3c00070006bb379cd371ff7f273da2edc59",
+    "evaluation/questions.json": "a158dc7c8e40ae918b7acce268a620e7e3f01623e431ec3868a5ba48726a5990"
+  },
+  "scoring_rules": {
+    "answer_correctness": {
+      "supported_categories": "Full credit (1.0) requires HTTP 200, non-abstention, and all required_factual_claims matched (case-insensitive normalized text or numeric match within numeric_tolerance). Partial credit (0.5) is recorded separately when >= 50% of required claims match on multi-claim questions; strict accuracy counts only full credit (1.0).",
+      "unsupported_category": "Full credit (1.0) requires HTTP 200, canonical abstention wording ('I don't know' / 'not available in the provided book'), and empty sources list []. HTTP 503/504 provider errors are NEVER counted as correct abstentions."
+    },
+    "citation_correctness": {
+      "supported_categories": "Evaluated independently from answer correctness. Requires HTTP 200 and at least one returned citation matching (expected_source_type, expected_page, expected_label) plus valid public API schema.",
+      "unsupported_category": "Requires HTTP 200 and empty sources list []."
+    },
+    "provider_failures": "HTTP 502/503/504 responses are counted transparently in provider_error_rate and excluded from completed_http_200_count while remaining in the overall denominator for overall_accuracy.",
+    "retrieval_metrics": "Recall@K (K=1, 3, 6) and MRR are computed over all questions with nonempty gold_evidence (24 dev questions, 16 held-out questions) after collapsing retrieved chunks to parent chunk IDs where enabled."
+  }
+}

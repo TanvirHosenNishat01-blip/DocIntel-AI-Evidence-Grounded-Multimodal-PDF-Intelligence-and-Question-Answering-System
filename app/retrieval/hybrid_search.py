@@ -27,6 +27,7 @@ class RetrievalResult:
     profile_ms: dict[str, float]
     omitted_for_budget: bool
     ranked_ids: list[str]
+    max_semantic_score: float = 0.0
 
 
 class HybridRetriever:
@@ -38,6 +39,7 @@ class HybridRetriever:
         self.by_id = {chunk.chunk_id: chunk for chunk in corpus.chunks}
         self.keywords = KeywordIndex(corpus.chunks)
         self.term_sets = {chunk.chunk_id: terms(chunk.searchable_text) for chunk in corpus.chunks}
+        self.corpus_vocab = set().union(*self.term_sets.values()) if self.term_sets else set()
         self.related = {}
         for edge in corpus.relationships:
             if edge.source_id in self.by_id and edge.target_id in self.by_id and edge.relationship_type != "parent_child":
@@ -66,7 +68,9 @@ class HybridRetriever:
         started = perf_counter()
         vector = self.embedder.query(question)
         embedded = perf_counter()
-        semantic = self.store.search(vector, self.settings.semantic_candidates)
+        scored_semantic = self.store.search_scored(vector, self.settings.semantic_candidates)
+        semantic = [cid for cid, _ in scored_semantic]
+        max_semantic = scored_semantic[0][1] if scored_semantic else 0.0
         semantic_done = perf_counter()
         lexical = self.keywords.search(question, self.settings.lexical_candidates)
         lexical_done = perf_counter()
@@ -80,7 +84,7 @@ class HybridRetriever:
         ranked = list(dict.fromkeys(exact + fused))
         if len(exact) > self.settings.retrieval_top_k:
             return RetrievalResult([], set(exact), self._profile(started, embedded, semantic_done, lexical_done),
-                                   True, ranked)
+                                   True, ranked, max_semantic)
         if ranked:
             query_terms = terms(question)
             related = {
@@ -103,14 +107,16 @@ class HybridRetriever:
                 if len(evidence) < self.settings.retrieval_top_k:
                     omitted = True
                 if cid in exact or not evidence:
-                    return RetrievalResult([], set(exact), self._profile(started, embedded, semantic_done, lexical_done), True, ranked)
+                    return RetrievalResult([], set(exact), self._profile(started, embedded, semantic_done, lexical_done),
+                                           True, ranked, max_semantic)
                 continue
             evidence.append(chunk)
             budget -= size
             if len(evidence) == self.settings.retrieval_top_k:
                 break
         return RetrievalResult(
-            evidence, set(exact), self._profile(started, embedded, semantic_done, lexical_done), omitted, ranked,
+            evidence, set(exact), self._profile(started, embedded, semantic_done, lexical_done),
+            omitted, ranked, max_semantic,
         )
 
     @staticmethod

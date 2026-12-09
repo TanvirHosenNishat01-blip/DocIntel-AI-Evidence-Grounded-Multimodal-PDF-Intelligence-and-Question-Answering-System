@@ -1,5 +1,7 @@
 # Viva preparation · English and বাংলা
 
+Explain why the protected English release is the dependable demonstration path and present the measured multilingual tradeoffs separately. For an ambiguous pronoun, point out that the endpoint is stateless and the experimental clarification adds no facts or sources. For Gemini, distinguish an infrastructure error from a book-supported abstention. [Final release report](FINAL_MULTILINGUAL_RELEASE_REPORT.md)
+
 Open the code and demonstrate a question when possible. Use the actual report for results. The chat's answer language follows the current runtime behavior; these Bengali notes help explain the implementation.
 
 | Topic | Simple English | সহজ বাংলা |

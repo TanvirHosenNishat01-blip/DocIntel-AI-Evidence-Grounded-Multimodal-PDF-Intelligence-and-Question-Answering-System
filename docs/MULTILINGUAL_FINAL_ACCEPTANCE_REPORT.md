@@ -1,5 +1,7 @@
 # Multilingual final acceptance report
 
+This report records the preceding experimental checkpoint. Use the [final submission decision](FINAL_MULTILINGUAL_RELEASE_REPORT.md) for the last tested revision and release selection.
+
 **Release decision: keep the experimental branch separate and submit the protected main release.** Both multilingual sets missed the 95% requested response-language target. The protected English checkpoint on main is `a03969b8febc066966cfb1922f4a5a5e652dbcb3`, including the launcher update. [Correction audit](MULTILINGUAL_IMPROVEMENT_REPORT.md) · [Terminology audit](TRANSLATION_FIDELITY_AUDIT.md)
 
 ## Results and release gates

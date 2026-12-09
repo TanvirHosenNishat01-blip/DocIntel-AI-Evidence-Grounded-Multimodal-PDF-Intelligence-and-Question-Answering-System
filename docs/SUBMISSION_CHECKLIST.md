@@ -1,5 +1,7 @@
 # Applicant submission checklist
 
+Check the [final release decision](FINAL_MULTILINGUAL_RELEASE_REPORT.md) and confirm the intended commit before any manual push. The protected checkout and private origin main were already aligned at a03969b when verified.
+
 The NidusLab internship home task deadline is **11 December 2026**. Review the task document for the exact submission channel and timing.
 
 - [ ] Review [AI_USAGE.md](../AI_USAGE.md) and confirm what you personally wrote, changed, reviewed, and rejected. Replace the confirmation items with your own account.
@@ -11,4 +13,4 @@ The NidusLab internship home task deadline is **11 December 2026**. Review the t
 - [ ] Check that the intended reviewers can open the video link.
 - [ ] Submit the private GitHub link and accessible video link before the stated deadline.
 
-Phase 05.5 ends at a local Git checkpoint. Applicant disclosure, final push, reviewer access, demo video and submission remain pending.
+Protected main is already on the private GitHub repository at the verified launcher commit. The applicant still needs to complete their AI disclosure, reviewer access, video, and submission. A manual push is only needed after an authorized change.

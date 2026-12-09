@@ -1,5 +1,7 @@
 # Experimental multilingual evaluation
 
+The final release audit reran both existing multilingual datasets and froze a separate independent set. The measurements below remain the first captured results. [Final release report](FINAL_MULTILINGUAL_RELEASE_REPORT.md)
+
 This file records the first experimental capture. The final rerun and fresh independent confirmation are reported separately. [Final multilingual acceptance](MULTILINGUAL_FINAL_ACCEPTANCE_REPORT.md)
 
 Captured against the application revision recorded in the frozen benchmark. The worktree used port 8775 and the existing BGE/NumPy index, the original book, and `gemini-3.5-flash-lite`. The protected release on `main` remained available on port 8774. The worktree includes the launcher commit that followed `b07c8a3`.

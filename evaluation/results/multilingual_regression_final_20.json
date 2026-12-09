@@ -1,0 +1,1265 @@
+{
+  "questions_sha256": "9da9d0ddd6eef70d8ca3e5e58f9127ebcc1c0217e29b5267b9a30e63f52b912b",
+  "dataset": "evaluation/multilingual_confirmation_v2.json",
+  "application_revision": "89d22c019b3dc227e070a018aa68668897f2e34d",
+  "base_url": "http://127.0.0.1:8777",
+  "provider_interval_seconds": 4.5,
+  "quota_cooldown_seconds": 48,
+  "records": [
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Price = 40 + 2.1 × 86 − 1.5 × 4 = 214.6 thousand dollars, or $214,600.00.",
+        "sources": [
+          {
+            "section": "3.2 Fitting by Least Squares",
+            "page": 16,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "calculation",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "en",
+        "x-docintel-response-language": "en",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.07"
+      },
+      "id": "C01",
+      "latency_ms": 74.58,
+      "category": "english_errors",
+      "equivalence_group": "house-86",
+      "review": {
+        "id": "C01",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "p. 16 audited formula gives $214,600.00 with the new area and age."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "According to Table 5.5.1, having a low training error and a low validation error that are close together means the model has achieved a good fit. The recommended remedy or next step is to confirm once on the test set.",
+        "sources": [
+          {
+            "section": "5.5 Diagnosing Problems",
+            "page": 28,
+            "type": "table",
+            "label": "Table 5.5.1"
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "x-docintel-input-language": "en",
+        "x-docintel-response-language": "en",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "provider;dur=2261.14, provider_sdk;dur=2256.20, provider_validation;dur=0.18, normalization;dur=0.11",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-provider-schema-repairs": "0",
+        "x-docintel-provider-finish-reasons": "STOP",
+        "x-docintel-input-tokens": "3476",
+        "x-docintel-output-tokens": "214"
+      },
+      "id": "C02",
+      "latency_ms": 2350.45,
+      "category": "english_errors",
+      "equivalence_group": "good-fit-row",
+      "review": {
+        "id": "C02",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "The p. 28 table gives good fit and a once-only test-set confirmation."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Hinge loss is zero for examples that are classified correctly with room to spare. A correct point inside the margin still incurs loss because the hinge loss grows steadily for examples that are inside the margin or misclassified.",
+        "sources": [
+          {
+            "section": "7.3 Support Vector Machines",
+            "page": 35,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "7.3 Support Vector Machines",
+            "page": 36,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "x-docintel-input-language": "en",
+        "x-docintel-response-language": "en",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "provider;dur=1436.54, provider_sdk;dur=1432.69, provider_validation;dur=0.18, normalization;dur=0.05",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-provider-schema-repairs": "0",
+        "x-docintel-provider-finish-reasons": "STOP",
+        "x-docintel-input-tokens": "3311",
+        "x-docintel-output-tokens": "163"
+      },
+      "id": "C03",
+      "latency_ms": 1494.51,
+      "category": "english_errors",
+      "equivalence_group": "hinge-margin",
+      "review": {
+        "id": "C03",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "P. 36 defines zero loss outside the margin and positive loss for a correctly classified point inside it."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Information gain subtracts the size-weighted average impurity of the child groups from the impurity of the parent group.",
+        "sources": [
+          {
+            "section": "7.1 Decision Trees",
+            "page": 34,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "x-docintel-input-language": "en",
+        "x-docintel-response-language": "en",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "provider;dur=1584.80, provider_sdk;dur=1580.04, provider_validation;dur=0.16, normalization;dur=0.05",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-provider-schema-repairs": "0",
+        "x-docintel-provider-finish-reasons": "STOP",
+        "x-docintel-input-tokens": "3012",
+        "x-docintel-output-tokens": "132"
+      },
+      "id": "C04",
+      "latency_ms": 1638.9,
+      "category": "english_errors",
+      "equivalence_group": "weighted-gain",
+      "review": {
+        "id": "C04",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "P. 34 supports size-weighted child impurity subtracted from the parent impurity."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "বইয়ের সূত্রে আয়তন ও বয়স বসিয়ে আনুমানিক দাম পাওয়া যায়।\n\nদাম = 40 + 2.1 × 86 − 1.5 × 4 = 214.6 হাজার ডলার, অর্থাৎ $214,600.00.",
+        "sources": [
+          {
+            "section": "3.2 Fitting by Least Squares",
+            "page": 16,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "calculation",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "bn",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "local",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.27, localization;dur=0.05"
+      },
+      "id": "C05",
+      "latency_ms": 71.44,
+      "category": "bengali",
+      "equivalence_group": "house-86",
+      "review": {
+        "id": "C05",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Bengali input yields the identical p. 16 operands and result."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "table 5.5.1 অনুযায়ী, যখন ট্রেনিং ত্রুটি \"Low\" এবং ভ্যালিডেশন ত্রুটি \"Low and close\", তখন মডেলের অবস্থার জন্য রোগনির্ণয় হল একটি \"Good fit\", এবং প্রস্তাবিত প্রতিকার বা পরবর্তী পদক্ষেপ হল \"confirm once on the test set\"।",
+        "sources": [
+          {
+            "section": "5.5 Diagnosing Problems",
+            "page": 28,
+            "type": "table",
+            "label": "Table 5.5.1"
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "x-docintel-input-language": "bn",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "verified",
+        "x-docintel-language-calls": "3",
+        "x-docintel-language-attempts": "3",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "provider;dur=4612.61, provider_sdk;dur=4603.05, provider_validation;dur=0.26, normalization;dur=1041.98, localization;dur=5576.13",
+        "x-docintel-provider-generations": "2",
+        "x-docintel-provider-attempts": "2",
+        "x-docintel-provider-responses": "2",
+        "x-docintel-provider-schema-repairs": "0",
+        "x-docintel-provider-finish-reasons": "STOP,STOP",
+        "x-docintel-input-tokens": "4740",
+        "x-docintel-output-tokens": "306"
+      },
+      "id": "C06",
+      "latency_ms": 11324.17,
+      "category": "bengali",
+      "equivalence_group": "good-fit-row",
+      "review": {
+        "id": "C06",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "The Bengali frame and literal table quotes convey a good fit and one test-set confirmation, with the right table."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "বাংলা অনুবাদ যাচাই করা যায়নি। যাচাইকৃত ইংরেজি উত্তর:\n\nWhen divided equally into two classes, the entropy is one bit. When all examples are in a single class (making it a pure group), the entropy is zero.",
+        "sources": [
+          {
+            "section": "7.1 Decision Trees",
+            "page": 33,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "7.1 Decision Trees",
+            "page": 34,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "x-docintel-input-language": "bn",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "fallback",
+        "x-docintel-language-calls": "3",
+        "x-docintel-language-attempts": "3",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "provider;dur=1521.48, provider_sdk;dur=1516.10, provider_validation;dur=0.14, normalization;dur=3784.78, localization;dur=2064.18",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-provider-schema-repairs": "0",
+        "x-docintel-provider-finish-reasons": "STOP",
+        "x-docintel-input-tokens": "2557",
+        "x-docintel-output-tokens": "137"
+      },
+      "id": "C07",
+      "latency_ms": 7799.98,
+      "category": "bengali",
+      "equivalence_group": "entropy-extremes",
+      "review": {
+        "id": "C07",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "English verified fallback correctly retains one bit for equal classes and zero for a pure group. Bengali response-language credit is withheld."
+      },
+      "detected_correct": true,
+      "response_language_correct": false,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "যখন একটি লেয়ারের ইনপুট একটি অবশিষ্ট ত্রুটি সংযোগের মাধ্যমে সরাসরি তার আউটপুটের সাথে যোগ করা হয়, তখন লেয়ারটিকে শুধুমাত্র একটি সংশোধন শিখতে হয়।",
+        "sources": [
+          {
+            "section": "8.4 Training Networks Well",
+            "page": 40,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "8.4 Training Networks Well",
+            "page": 41,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "x-docintel-input-language": "bn",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "verified",
+        "x-docintel-language-calls": "3",
+        "x-docintel-language-attempts": "3",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "provider;dur=1683.88, provider_sdk;dur=1679.49, provider_validation;dur=0.17, normalization;dur=2950.54, localization;dur=3946.29",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-provider-schema-repairs": "0",
+        "x-docintel-provider-finish-reasons": "STOP",
+        "x-docintel-input-tokens": "2457",
+        "x-docintel-output-tokens": "147"
+      },
+      "id": "C08",
+      "latency_ms": 8661.96,
+      "category": "bengali",
+      "equivalence_group": "skip-correction",
+      "review": {
+        "id": "C08",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "The answer correctly gives the learning of a correction when the input is added to the output. The translated name for the connection is awkward."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "আমি জানি না। দেওয়া বইটিতে এই তথ্য নেই।",
+        "sources": []
+      },
+      "headers": {
+        "x-docintel-route": "abstention",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "bn",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "local",
+        "x-docintel-language-calls": "1",
+        "x-docintel-language-attempts": "1",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=1083.22, localization;dur=0.04"
+      },
+      "id": "C09",
+      "latency_ms": 1149.22,
+      "category": "bengali",
+      "equivalence_group": "turing-prize",
+      "review": {
+        "id": "C09",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Correct Bengali unsupported abstention, with no sources."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": true
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "বইয়ের সূত্রে আয়তন ও বয়স বসিয়ে আনুমানিক দাম পাওয়া যায়।\n\nদাম = 40 + 2.1 × 86 − 1.5 × 4 = 214.6 হাজার ডলার, অর্থাৎ $214,600.00.",
+        "sources": [
+          {
+            "section": "3.2 Fitting by Least Squares",
+            "page": 16,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "calculation",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "banglish",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "local",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.17, localization;dur=0.05"
+      },
+      "id": "C10",
+      "latency_ms": 60.52,
+      "category": "banglish",
+      "equivalence_group": "house-86",
+      "review": {
+        "id": "C10",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "The Banglish house example preserves the p. 16 formula and amount."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "সঠিকভাবে এবং পর্যাপ্ত ব্যবধানে শ্রেণীবদ্ধ করা উদাহরণের জন্য SVM হিঞ্জ লস শূন্য। যখন কোনো উদাহরণ মার্জিনের ভেতরে থাকে, তখন হিঞ্জ লস অবিচ্ছিন্নভাবে বৃদ্ধি পায়।",
+        "sources": [
+          {
+            "section": "7.3 Support Vector Machines",
+            "page": 35,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "7.3 Support Vector Machines",
+            "page": 36,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "x-docintel-input-language": "banglish",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "verified",
+        "x-docintel-language-calls": "3",
+        "x-docintel-language-attempts": "3",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "provider;dur=1906.24, provider_sdk;dur=1901.75, provider_validation;dur=0.16, normalization;dur=4305.90, localization;dur=1705.07",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-provider-schema-repairs": "0",
+        "x-docintel-provider-finish-reasons": "STOP",
+        "x-docintel-input-tokens": "2289",
+        "x-docintel-output-tokens": "144"
+      },
+      "id": "C11",
+      "latency_ms": 7995.36,
+      "category": "banglish",
+      "equivalence_group": "hinge-margin",
+      "review": {
+        "id": "C11",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Hinge-loss behavior is correct in Bengali and anchored to the same margin discussion."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Softmax আউটপুটগুলির সমষ্টি হলো 1 এবং এটি বহুশ্রেণির ক্লাসিফিকেশনের জন্য আউটপুট স্তরে অবস্থিত।",
+        "sources": [
+          {
+            "section": "8.2 Activation Functions",
+            "page": 40,
+            "type": "table",
+            "label": "Table 8.2.1"
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "x-docintel-input-language": "banglish",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "verified",
+        "x-docintel-language-calls": "3",
+        "x-docintel-language-attempts": "3",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "provider;dur=1754.71, provider_sdk;dur=1749.91, provider_validation;dur=0.17, normalization;dur=1019.65, localization;dur=1936.47",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-provider-schema-repairs": "0",
+        "x-docintel-provider-finish-reasons": "STOP",
+        "x-docintel-input-tokens": "2424",
+        "x-docintel-output-tokens": "119"
+      },
+      "id": "C12",
+      "latency_ms": 4791.83,
+      "category": "banglish",
+      "equivalence_group": "softmax-sum",
+      "review": {
+        "id": "C12",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "The table supports sum 1 and use in the multiclass output layer."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "সারল্যমূলক স্বাধীনতার অনুমানটি প্রায় কখনোই পুরোপুরি সত্য হয় না, তবে এটি মডেলটিকে সাধারণ প্রতি-বৈশিষ্ট্য গণনা এবং গড় থেকে শেখার অনুমতি দেয়।",
+        "sources": [
+          {
+            "section": "6.2 Naïve Bayes",
+            "page": 30,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "6.2 Naïve Bayes",
+            "page": 31,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "x-docintel-input-language": "banglish",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "verified",
+        "x-docintel-language-calls": "3",
+        "x-docintel-language-attempts": "3",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "provider;dur=1030.48, provider_sdk;dur=1025.80, provider_validation;dur=0.10, normalization;dur=1405.79, localization;dur=1959.21",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-provider-schema-repairs": "0",
+        "x-docintel-provider-finish-reasons": "STOP",
+        "x-docintel-input-tokens": "1781",
+        "x-docintel-output-tokens": "140"
+      },
+      "id": "C13",
+      "latency_ms": 4555.59,
+      "category": "banglish",
+      "equivalence_group": "naive-independence",
+      "review": {
+        "id": "C13",
+        "correct": false,
+        "citation_correct": true,
+        "notes": "The answer conveys why simple counts and averages remain useful, but does not specify that the independence assumption is conditional on class. The citations are relevant."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "আপনি কোন অ্যালগরিদম বা বিষয় সম্পর্কে জানতে চাচ্ছেন, সেটি একটু নির্দিষ্ট করে বলবেন?",
+        "sources": []
+      },
+      "headers": {
+        "x-docintel-route": "clarification",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "banglish",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0"
+      },
+      "id": "C14",
+      "latency_ms": 6.15,
+      "category": "banglish",
+      "equivalence_group": "missing-referent",
+      "review": {
+        "id": "C14",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Bengali clarification names the missing referent, with no invented evidence."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "সিদ্ধান্ত: ঋণ অনুমোদন। আয় কি 40k-এর চেয়ে বেশি? না (প্রদত্ত আয় 38k). জামিনদার আছে কি? হ্যাঁ (জামিনদার আছে).",
+        "sources": [
+          {
+            "section": "7.1 Decision Trees",
+            "page": 33,
+            "type": "figure",
+            "label": "Figure 7.1.1"
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "figure",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "mixed",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "local",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.30, localization;dur=0.16"
+      },
+      "id": "C15",
+      "latency_ms": 97.48,
+      "category": "mixed",
+      "equivalence_group": "lower-income-guarantor",
+      "review": {
+        "id": "C15",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "The lower income branch and positive guarantor comparison yield approval with Figure 7.1.1."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "বইয়ের সূত্রে প্রশ্নে দেওয়া মান বসিয়ে হিসাবটি করা হয়েছে।\n\nSigmoid: 1 / (1 + exp(-z)). Using z = -0.75, result ≈ 0.320821300825 (dimensionless).",
+        "sources": [
+          {
+            "section": "4.1 Logistic Regression",
+            "page": 20,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "calculation",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "mixed",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "local",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.26, localization;dur=0.04"
+      },
+      "id": "C16",
+      "latency_ms": 79.1,
+      "category": "mixed",
+      "equivalence_group": "sigmoid-075",
+      "review": {
+        "id": "C16",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "The signed -0.75 sigmoid returns approximately 0.320821300825 from p. 20."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "বাংলা অনুবাদ যাচাই করা যায়নি। যাচাইকৃত ইংরেজি উত্তর:\n\nAccording to Table 6.1.1, the cosine distance compares the \"difference in direction only\" and is typically used for \"documents, word and image embeddings\".",
+        "sources": [
+          {
+            "section": "6.1 k-Nearest Neighbours",
+            "page": 30,
+            "type": "table",
+            "label": "Table 6.1.1"
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "x-docintel-input-language": "mixed",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "fallback",
+        "x-docintel-language-calls": "2",
+        "x-docintel-language-attempts": "3",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "1",
+        "x-docintel-language-errors": "provider_rate_limited,provider_rate_limited",
+        "server-timing": "provider;dur=1678.67, provider_sdk;dur=1670.43, provider_validation;dur=0.20, normalization;dur=937.92, localization;dur=1004.48",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-provider-schema-repairs": "0",
+        "x-docintel-provider-finish-reasons": "STOP",
+        "x-docintel-input-tokens": "2437",
+        "x-docintel-output-tokens": "182"
+      },
+      "id": "C17",
+      "latency_ms": 3710.57,
+      "category": "mixed",
+      "equivalence_group": "cosine-role",
+      "review": {
+        "id": "C17",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "The English fallback correctly describes directional comparison and the document/embedding uses. The language stage hit rate limits."
+      },
+      "detected_correct": true,
+      "response_language_correct": false,
+      "abstained": false
+    },
+    {
+      "http_status": 503,
+      "body": {
+        "detail": "প্রদাতার অনুরোধসীমা পৌঁছে গেছে। পরে আবার চেষ্টা করুন।"
+      },
+      "headers": {
+        "x-docintel-route": "unresolved",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "mixed",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "1",
+        "x-docintel-language-attempts": "2",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "1",
+        "x-docintel-language-errors": "provider_rate_limited,provider_rate_limited",
+        "server-timing": "normalization;dur=1251.23"
+      },
+      "id": "C18",
+      "latency_ms": 1272.58,
+      "category": "mixed",
+      "equivalence_group": "forest-diagnosis",
+      "review": {
+        "id": "C18",
+        "correct": false,
+        "citation_correct": false,
+        "notes": "HTTP 503 during query normalization; no claims or citations were published."
+      },
+      "detected_correct": true,
+      "response_language_correct": false,
+      "abstained": false
+    },
+    {
+      "http_status": 503,
+      "body": {
+        "detail": "প্রদাতার অনুরোধসীমা পৌঁছে গেছে। পরে আবার চেষ্টা করুন।"
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "x-docintel-input-language": "en",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "provider;dur=1508.42, provider_sdk;dur=753.82, provider_validation;dur=0.00, normalization;dur=0.07",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "2",
+        "x-docintel-provider-responses": "0",
+        "x-docintel-provider-schema-repairs": "0",
+        "x-docintel-provider-errors": "provider_rate_limited,provider_rate_limited"
+      },
+      "id": "C19",
+      "latency_ms": 1591.19,
+      "category": "explicit",
+      "equivalence_group": "weighted-gain",
+      "review": {
+        "id": "C19",
+        "correct": false,
+        "citation_correct": false,
+        "notes": "HTTP 503 from the configured provider; no grounded answer or citations were published."
+      },
+      "detected_correct": true,
+      "response_language_correct": false,
+      "abstained": false
+    },
+    {
+      "http_status": 503,
+      "body": {
+        "detail": "The provider is rate-limiting requests. Try again later."
+      },
+      "headers": {
+        "x-docintel-route": "unresolved",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "bn",
+        "x-docintel-response-language": "en",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "1",
+        "x-docintel-language-attempts": "2",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "1",
+        "x-docintel-language-errors": "provider_rate_limited,provider_rate_limited",
+        "server-timing": "normalization;dur=1153.62"
+      },
+      "id": "C20",
+      "latency_ms": 1161.56,
+      "category": "explicit",
+      "equivalence_group": "stockholm-population",
+      "review": {
+        "id": "C20",
+        "correct": false,
+        "citation_correct": false,
+        "notes": "HTTP 503 prior to an answer; this cannot count as an unsupported abstention."
+      },
+      "detected_correct": true,
+      "response_language_correct": false,
+      "abstained": false
+    }
+  ],
+  "readiness": {
+    "status": "ready",
+    "vector_backend": "numpy",
+    "provider": "configured",
+    "capabilities": {
+      "local_reasoning": true,
+      "llm_synthesis": true,
+      "llm_model": "gemini-3.5-flash-lite",
+      "summary": "Local reasoning + Gemini (gemini-3.5-flash-lite) ready"
+    }
+  },
+  "reviewed_by": "OpenAI Codex, original reference PDF semantic audit",
+  "capture_sha256": "75e4c8246c3dd60e30214ab42503b68dfec361b390d55fc3e2b90a321debb8a9",
+  "metrics": {
+    "detected_language": {
+      "correct": 20,
+      "denominator": 20,
+      "rate": 1.0
+    },
+    "response_language": {
+      "correct": 15,
+      "denominator": 20,
+      "rate": 0.75
+    },
+    "factual": {
+      "correct": 16,
+      "denominator": 20,
+      "rate": 0.8
+    },
+    "citation": {
+      "correct": 17,
+      "denominator": 20,
+      "rate": 0.85
+    },
+    "http_completion": {
+      "correct": 17,
+      "denominator": 20,
+      "rate": 0.85
+    },
+    "http_statuses": {
+      "200": 17,
+      "503": 3
+    },
+    "synthesis_requests": 11,
+    "synthesis_generations": 12,
+    "synthesis_sdk_attempts": 13,
+    "language_generations": 23,
+    "language_sdk_attempts": 26,
+    "language_cache_hits": 0,
+    "language_transport_retries": 3,
+    "synthesis_schema_repairs": 0,
+    "language_errors": {
+      "provider_rate_limited": 6
+    },
+    "synthesis_errors": {
+      "provider_rate_limited": 2
+    },
+    "localization_outcomes": {
+      "none": 8,
+      "local": 5,
+      "verified": 5,
+      "fallback": 2
+    },
+    "latency_ms": {
+      "p50": 1542.85,
+      "p95": 8795.07
+    },
+    "language_stage_ms_sum": 37128.15,
+    "unsupported_abstention": {
+      "correct": 1,
+      "denominator": 2,
+      "rate": 0.5
+    },
+    "ambiguous_clarification": {
+      "correct": 1,
+      "denominator": 1,
+      "rate": 1.0
+    },
+    "false_abstention": {
+      "correct": 0,
+      "denominator": 17,
+      "rate": 0.0
+    },
+    "mathematical_consistency": {
+      "correct": 4,
+      "denominator": 4,
+      "rate": 1.0
+    },
+    "cross_language_factual_consistency": {
+      "correct": 4,
+      "denominator": 5,
+      "rate": 0.8
+    },
+    "source_based_paired_consistency": {
+      "correct": 4,
+      "denominator": 5,
+      "rate": 0.8
+    },
+    "source_based_bengali_consistency": {
+      "correct": 10,
+      "denominator": 13,
+      "rate": 0.7692
+    },
+    "identical_cross_language_citations": {
+      "correct": 4,
+      "denominator": 5,
+      "rate": 0.8
+    },
+    "by_category": {
+      "english_errors": {
+        "detected_language": {
+          "correct": 4,
+          "denominator": 4,
+          "rate": 1.0
+        },
+        "response_language": {
+          "correct": 4,
+          "denominator": 4,
+          "rate": 1.0
+        },
+        "factual": {
+          "correct": 4,
+          "denominator": 4,
+          "rate": 1.0
+        },
+        "citation": {
+          "correct": 4,
+          "denominator": 4,
+          "rate": 1.0
+        },
+        "http_completion": {
+          "correct": 4,
+          "denominator": 4,
+          "rate": 1.0
+        },
+        "http_statuses": {
+          "200": 4
+        },
+        "synthesis_requests": 3,
+        "synthesis_generations": 3,
+        "synthesis_sdk_attempts": 3,
+        "language_generations": 0,
+        "language_sdk_attempts": 0,
+        "language_cache_hits": 0,
+        "language_transport_retries": 0,
+        "synthesis_schema_repairs": 0,
+        "language_errors": {},
+        "synthesis_errors": {},
+        "localization_outcomes": {
+          "none": 4
+        },
+        "latency_ms": {
+          "p50": 1566.7,
+          "p95": 2243.72
+        },
+        "language_stage_ms_sum": 0.28
+      },
+      "bengali": {
+        "detected_language": {
+          "correct": 5,
+          "denominator": 5,
+          "rate": 1.0
+        },
+        "response_language": {
+          "correct": 4,
+          "denominator": 5,
+          "rate": 0.8
+        },
+        "factual": {
+          "correct": 5,
+          "denominator": 5,
+          "rate": 1.0
+        },
+        "citation": {
+          "correct": 5,
+          "denominator": 5,
+          "rate": 1.0
+        },
+        "http_completion": {
+          "correct": 5,
+          "denominator": 5,
+          "rate": 1.0
+        },
+        "http_statuses": {
+          "200": 5
+        },
+        "synthesis_requests": 3,
+        "synthesis_generations": 4,
+        "synthesis_sdk_attempts": 4,
+        "language_generations": 10,
+        "language_sdk_attempts": 10,
+        "language_cache_hits": 0,
+        "language_transport_retries": 0,
+        "synthesis_schema_repairs": 0,
+        "language_errors": {},
+        "synthesis_errors": {},
+        "localization_outcomes": {
+          "local": 2,
+          "verified": 2,
+          "fallback": 1
+        },
+        "latency_ms": {
+          "p50": 7799.98,
+          "p95": 10791.73
+        },
+        "language_stage_ms_sum": 20447.48
+      },
+      "banglish": {
+        "detected_language": {
+          "correct": 5,
+          "denominator": 5,
+          "rate": 1.0
+        },
+        "response_language": {
+          "correct": 5,
+          "denominator": 5,
+          "rate": 1.0
+        },
+        "factual": {
+          "correct": 4,
+          "denominator": 5,
+          "rate": 0.8
+        },
+        "citation": {
+          "correct": 5,
+          "denominator": 5,
+          "rate": 1.0
+        },
+        "http_completion": {
+          "correct": 5,
+          "denominator": 5,
+          "rate": 1.0
+        },
+        "http_statuses": {
+          "200": 5
+        },
+        "synthesis_requests": 3,
+        "synthesis_generations": 3,
+        "synthesis_sdk_attempts": 3,
+        "language_generations": 9,
+        "language_sdk_attempts": 9,
+        "language_cache_hits": 0,
+        "language_transport_retries": 0,
+        "synthesis_schema_repairs": 0,
+        "language_errors": {},
+        "synthesis_errors": {},
+        "localization_outcomes": {
+          "local": 1,
+          "verified": 3,
+          "none": 1
+        },
+        "latency_ms": {
+          "p50": 4555.59,
+          "p95": 7354.65
+        },
+        "language_stage_ms_sum": 12332.31
+      },
+      "mixed": {
+        "detected_language": {
+          "correct": 4,
+          "denominator": 4,
+          "rate": 1.0
+        },
+        "response_language": {
+          "correct": 2,
+          "denominator": 4,
+          "rate": 0.5
+        },
+        "factual": {
+          "correct": 3,
+          "denominator": 4,
+          "rate": 0.75
+        },
+        "citation": {
+          "correct": 3,
+          "denominator": 4,
+          "rate": 0.75
+        },
+        "http_completion": {
+          "correct": 3,
+          "denominator": 4,
+          "rate": 0.75
+        },
+        "http_statuses": {
+          "200": 3,
+          "503": 1
+        },
+        "synthesis_requests": 1,
+        "synthesis_generations": 1,
+        "synthesis_sdk_attempts": 1,
+        "language_generations": 3,
+        "language_sdk_attempts": 5,
+        "language_cache_hits": 0,
+        "language_transport_retries": 2,
+        "synthesis_schema_repairs": 0,
+        "language_errors": {
+          "provider_rate_limited": 4
+        },
+        "synthesis_errors": {},
+        "localization_outcomes": {
+          "local": 2,
+          "fallback": 1,
+          "none": 1
+        },
+        "latency_ms": {
+          "p50": 685.03,
+          "p95": 3344.87
+        },
+        "language_stage_ms_sum": 3194.39
+      },
+      "explicit": {
+        "detected_language": {
+          "correct": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "response_language": {
+          "correct": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "factual": {
+          "correct": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "citation": {
+          "correct": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "http_completion": {
+          "correct": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "http_statuses": {
+          "503": 2
+        },
+        "synthesis_requests": 1,
+        "synthesis_generations": 1,
+        "synthesis_sdk_attempts": 2,
+        "language_generations": 1,
+        "language_sdk_attempts": 2,
+        "language_cache_hits": 0,
+        "language_transport_retries": 1,
+        "synthesis_schema_repairs": 0,
+        "language_errors": {
+          "provider_rate_limited": 2
+        },
+        "synthesis_errors": {
+          "provider_rate_limited": 2
+        },
+        "localization_outcomes": {
+          "none": 2
+        },
+        "latency_ms": {
+          "p50": 1376.38,
+          "p95": 1569.71
+        },
+        "language_stage_ms_sum": 1153.69
+      }
+    }
+  },
+  "pairs": [
+    {
+      "english_id": "C01",
+      "localized_id": "C05",
+      "same_verified_facts": true,
+      "identical_citations": true,
+      "english_anchor_correct": true,
+      "localized_against_gold": true
+    },
+    {
+      "english_id": "C01",
+      "localized_id": "C10",
+      "same_verified_facts": true,
+      "identical_citations": true,
+      "english_anchor_correct": true,
+      "localized_against_gold": true
+    },
+    {
+      "english_id": "C02",
+      "localized_id": "C06",
+      "same_verified_facts": true,
+      "identical_citations": true,
+      "english_anchor_correct": true,
+      "localized_against_gold": true
+    },
+    {
+      "english_id": "C03",
+      "localized_id": "C11",
+      "same_verified_facts": true,
+      "identical_citations": true,
+      "english_anchor_correct": true,
+      "localized_against_gold": true
+    },
+    {
+      "english_id": "C04",
+      "localized_id": "C19",
+      "same_verified_facts": false,
+      "identical_citations": false,
+      "english_anchor_correct": true,
+      "localized_against_gold": false
+    }
+  ]
+}

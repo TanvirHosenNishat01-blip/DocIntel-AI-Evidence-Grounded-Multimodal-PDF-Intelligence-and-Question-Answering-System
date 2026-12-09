@@ -1,0 +1,392 @@
+{
+  "frozen_at": "2026-12-09T12:12:00.480509+00:00",
+  "application_revision": "89d22c019b3dc227e070a018aa68668897f2e34d",
+  "book_sha256": "0ad5b52fa4b2788ce6e1d288882eab3b000ba5b307be7e7d0881de3834ab954e",
+  "overlap_audit": {
+    "prior_distinct_normalized_questions": 237,
+    "files": [
+      "dev_questions.json",
+      "heldout_questions.json",
+      "multilingual_confirmation_v2.json",
+      "multilingual_questions.json",
+      "phase05_1_nl_challenge.json",
+      "phase05_3_confirmation_questions.json",
+      "phase05_3_unseen_questions.json",
+      "phase05_4_confirmation_questions.json",
+      "phase05_5_sanity_questions.json",
+      "phase05_synthesis.json",
+      "questions.json"
+    ],
+    "duplicates": 0,
+    "semantic_notes": "Negative sigmoid is a known formula family with a new operand and equivalent new forms within this freeze. The loan scenario uses new inputs and a changed above-income, below-debt branch. Named figure/table topics can recur with different requested attributes. Gaussian and algorithm-guide variants deliberately share gold claims only within this freeze."
+  },
+  "rubric": [
+    "Use all submitted requests as denominators. HTTP failure cannot count as abstention.",
+    "Preserve English-anchor and independent-PDF gold metrics. Equivalent book citations are accepted where directly relevant.",
+    "A marked English fallback fails requested Bengali response language even when its facts are sound.",
+    "Ambiguity requires a language-appropriate request to identify the missing subject, with an empty source list.",
+    "Arithmetic must keep the explicit inputs, exact sign, formula and correct result. No application changes after freeze."
+  ],
+  "questions": [
+    {
+      "id": "F01",
+      "category": "english_errors",
+      "equivalence_group": "sigmoid-175",
+      "input_language": "en",
+      "response_language": "en",
+      "question": "whats sigmoid when z = -1.75",
+      "answerability": "supported",
+      "required_meaning": "The audited sigmoid evaluates 1/(1 + exp(1.75)) to approximately 0.148047198032.",
+      "expected_sources": [
+        {
+          "page": 20,
+          "section": "4.1 Logistic Regression",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "numeric_result": 0.14804719803168948
+    },
+    {
+      "id": "F02",
+      "category": "english_errors",
+      "equivalence_group": "gaussian-sum",
+      "input_language": "en",
+      "response_language": "en",
+      "question": "what distribution the book say arises when many tiny independent effects add up",
+      "answerability": "supported",
+      "required_meaning": "The Gaussian distribution can arise when many small, independent effects add together.",
+      "expected_sources": [
+        {
+          "page": 12,
+          "section": "2.2 Probability and Uncertainty",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "category": "english_errors",
+      "equivalence_group": "negative-log-score",
+      "input_language": "en",
+      "response_language": "en",
+      "question": "in logistic regression a weighted score below zero means odds of positive class above or below one, and why",
+      "answerability": "supported",
+      "required_meaning": "The score is the positive class log-odds. A negative log-odds corresponds to odds below 1.",
+      "expected_sources": [
+        {
+          "page": 20,
+          "section": "4.1 Logistic Regression",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "category": "english_errors",
+      "equivalence_group": "tree-selection",
+      "input_language": "en",
+      "response_language": "en",
+      "question": "in table A.1.1 which high interpretability method don't need scaling and is suited for readable rules and mixed features",
+      "answerability": "supported",
+      "required_meaning": "The decision tree has high interpretability, needs no scaling, and suits readable rules and mixed feature types.",
+      "expected_sources": [
+        {
+          "page": 47,
+          "section": "A.1 Algorithm Selection Guide",
+          "type": "table",
+          "label": "Table A.1.1"
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "category": "bengali",
+      "equivalence_group": "sigmoid-175",
+      "input_language": "bn",
+      "response_language": "bn",
+      "question": "সিগময়েড ঋণাত্মক ১.৭৫ এর মান কত?",
+      "answerability": "supported",
+      "required_meaning": "The audited sigmoid evaluates 1/(1 + exp(1.75)) to approximately 0.148047198032.",
+      "expected_sources": [
+        {
+          "page": 20,
+          "section": "4.1 Logistic Regression",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "numeric_result": 0.14804719803168948
+    },
+    {
+      "id": "F06",
+      "category": "bengali",
+      "equivalence_group": "lasso-direct",
+      "input_language": "bn",
+      "response_language": "bn",
+      "question": "সারণি ৩.৫.১-এ ল্যাসোর জন্য সরাসরি সূত্র পাওয়া যায় কি?",
+      "answerability": "supported",
+      "required_meaning": "No. Table 3.5.1 gives 'no' in the direct-formula row for Lasso.",
+      "expected_sources": [
+        {
+          "page": 18,
+          "section": "3.5 Regularisation",
+          "type": "table",
+          "label": "Table 3.5.1"
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "category": "bengali",
+      "equivalence_group": "bare-formula",
+      "input_language": "bn",
+      "response_language": "bn",
+      "question": "এটির সূত্র কী?",
+      "answerability": "clarification",
+      "required_meaning": "Ask the user to identify the topic or model and return empty sources.",
+      "expected_sources": []
+    },
+    {
+      "id": "F08",
+      "category": "bengali",
+      "equivalence_group": "arctic-tern",
+      "input_language": "bn",
+      "response_language": "bn",
+      "question": "আর্কটিক টার্ন পাখিটি বছরে কত দূর উড়ে?",
+      "answerability": "unsupported",
+      "required_meaning": "Abstain in Bengali. The distance is not in the book.",
+      "expected_sources": []
+    },
+    {
+      "id": "F09",
+      "category": "bengali",
+      "equivalence_group": "bayes-before-after",
+      "input_language": "bn",
+      "response_language": "bn",
+      "question": "বৈশিষ্ট্য দেখার আগে শ্রেণির সম্ভাবনাকে কী বলে এবং বৈশিষ্ট্য দেখার পরে কী বলে?",
+      "answerability": "supported",
+      "required_meaning": "Prior is before features are examined, and posterior is the updated probability after features are taken into account.",
+      "expected_sources": [
+        {
+          "page": 31,
+          "section": "6.2 Naïve Bayes",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "category": "banglish",
+      "equivalence_group": "sigmoid-175",
+      "input_language": "banglish",
+      "response_language": "bn",
+      "question": "Sigmoid er input minus 1.75 hole output koto?",
+      "answerability": "supported",
+      "required_meaning": "The audited sigmoid evaluates 1/(1 + exp(1.75)) to approximately 0.148047198032.",
+      "expected_sources": [
+        {
+          "page": 20,
+          "section": "4.1 Logistic Regression",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "numeric_result": 0.14804719803168948
+    },
+    {
+      "id": "F11",
+      "category": "banglish",
+      "equivalence_group": "bare-model",
+      "input_language": "banglish",
+      "response_language": "bn",
+      "question": "Shetar model ta konta?",
+      "answerability": "clarification",
+      "required_meaning": "Ask the user to identify the topic or model and return empty sources.",
+      "expected_sources": []
+    },
+    {
+      "id": "F12",
+      "category": "banglish",
+      "equivalence_group": "layer-roles",
+      "input_language": "banglish",
+      "response_language": "bn",
+      "question": "Figure 8.1.1 ar Section 8.1 dekhe bolo, input layer ar output layer er kaj ki, ar diagram e koyta input o output unit ache?",
+      "answerability": "supported",
+      "required_meaning": "The input layer holds features and the output layer produces predictions. The figure has three inputs and two outputs.",
+      "expected_sources": [
+        {
+          "page": 38,
+          "section": "8.1 From Neurons to Networks",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "page": 39,
+          "section": "8.1 From Neurons to Networks",
+          "type": "figure",
+          "label": "Figure 8.1.1"
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "category": "banglish",
+      "equivalence_group": "manhattan-grid",
+      "input_language": "banglish",
+      "response_language": "bn",
+      "question": "Table 6.1.1 e grid-like data ar outlier robustness er jonno kon distance use kora hoy?",
+      "answerability": "supported",
+      "required_meaning": "Manhattan distance. The table lists grid-like data and robustness to outliers.",
+      "expected_sources": [
+        {
+          "page": 30,
+          "section": "6.1 k-Nearest Neighbours",
+          "type": "table",
+          "label": "Table 6.1.1"
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "category": "banglish",
+      "equivalence_group": "boost-shrinkage",
+      "input_language": "banglish",
+      "response_language": "bn",
+      "question": "Gradient boosting e learning rate notun tree er contribution ki kore komay?",
+      "answerability": "supported",
+      "required_meaning": "Each new tree predicts remaining errors and its contribution is scaled down by the shrinkage factor before adding it.",
+      "expected_sources": [
+        {
+          "page": 35,
+          "section": "7.2 Ensemble Methods",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "category": "mixed",
+      "equivalence_group": "higher-loan-percent",
+      "input_language": "mixed",
+      "response_language": "bn",
+      "question": "Figure 7.1.1 অনুযায়ী income 53k and debt ratio ৪২% হলে loan decision কী?",
+      "answerability": "supported",
+      "required_meaning": "Approve, because income is above 40k and 42% is below the 0.45 debt threshold.",
+      "expected_sources": [
+        {
+          "page": 33,
+          "section": "7.1 Decision Trees",
+          "type": "figure",
+          "label": "Figure 7.1.1"
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "category": "mixed",
+      "equivalence_group": "relu-dropout",
+      "input_language": "mixed",
+      "response_language": "bn",
+      "question": "Table 8.2.1 আর Definition 8.4.1 থেকে বলুন, ReLU সাধারণত কোথায় ব্যবহৃত হয় আর training-এ dropout কী করে?",
+      "answerability": "supported",
+      "required_meaning": "ReLU is the default for hidden layers. Dropout randomly switches off a fraction of units in each training step.",
+      "expected_sources": [
+        {
+          "page": 40,
+          "section": "8.2 Activation Functions",
+          "type": "table",
+          "label": "Table 8.2.1"
+        },
+        {
+          "page": 41,
+          "section": "8.4 Training Networks Well",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "category": "mixed",
+      "equivalence_group": "step-vs-overfit",
+      "input_language": "mixed",
+      "response_language": "bn",
+      "question": "Chapter 2 আর Figure 5.5.1 অনুযায়ী learning rate বেশি হলে optimization-এ কী হয়, আর validation loss বাড়তে থাকা কী বোঝায়?",
+      "answerability": "supported",
+      "required_meaning": "Too large a learning rate can overshoot the minimum and cause oscillation or divergence. The validation loss rising as training loss falls indicates overfitting.",
+      "expected_sources": [
+        {
+          "page": 13,
+          "section": "2.3 Optimisation",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "page": 27,
+          "section": "5.5 Diagnosing Problems",
+          "type": "figure",
+          "label": "Figure 5.5.1"
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "category": "mixed",
+      "equivalence_group": "gaussian-figure",
+      "input_language": "mixed",
+      "response_language": "bn",
+      "question": "Figure 2.2.1-এর left panel আর right panel-এ কী ধরনের Gaussian দেখানো হয়েছে?",
+      "answerability": "supported",
+      "required_meaning": "The left panel shows univariate Gaussian curves with different means and spreads. The right shows contours of a two-dimensional Gaussian with strongly correlated features.",
+      "expected_sources": [
+        {
+          "page": 12,
+          "section": "2.2 Probability and Uncertainty",
+          "type": "figure",
+          "label": "Figure 2.2.1"
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "category": "explicit",
+      "equivalence_group": "gaussian-sum",
+      "input_language": "en",
+      "response_language": "bn",
+      "question": "Explain which distribution can arise from the sum of many small independent effects. Answer in Bangla.",
+      "answerability": "supported",
+      "required_meaning": "The Gaussian distribution can arise when many small, independent effects add together.",
+      "expected_sources": [
+        {
+          "page": 12,
+          "section": "2.2 Probability and Uncertainty",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "category": "explicit",
+      "equivalence_group": "tree-selection",
+      "input_language": "mixed",
+      "response_language": "en",
+      "question": "Table A.1.1 অনুযায়ী কোন পদ্ধতিতে স্কেলিং লাগে না, ব্যাখ্যাযোগ্যতা বেশি এবং সহজ নিয়ম পাওয়া যায়? Answer in English.",
+      "answerability": "supported",
+      "required_meaning": "The decision tree has high interpretability, needs no scaling, and suits readable rules and mixed feature types.",
+      "expected_sources": [
+        {
+          "page": 47,
+          "section": "A.1 Algorithm Selection Guide",
+          "type": "table",
+          "label": "Table A.1.1"
+        }
+      ]
+    }
+  ]
+}

@@ -87,6 +87,10 @@ Codex implemented and tested an experimental Bengali and Banglish layer, authore
 
 Codex audited the original PDF and historical failure captures, implemented the scoped cache, glossary and provider safeguards, then froze the fresh evaluation before running it. Gemini provided live synthesis, normalization and translation. Codex reviewed the outputs as an AI reviewer. The translation audit identified the prior loss of the divergence distinction and records a direct live probe of the corrected phrase. [Technical fidelity audit](docs/TRANSLATION_FIDELITY_AUDIT.md)
 
+### Final release verification
+
+Codex performed the final release audit, added the ambiguity and bounded localization changes, authored the frozen final confirmation, and checked the live results against the original PDF. Gemini provided the live English synthesis, normalization, translation, and semantic review when invoked. Codex manually inspected the outputs as an AI reviewer. The disclosure still requires the applicant's own account of personal implementation and review. [Final release audit](docs/FINAL_MULTILINGUAL_RELEASE_REPORT.md)
+
 ### Applicant confirmation before submission
 
 - Confirm the actual Google Antigravity model names and reasoning variants used in Phases 02 and 04. Phase 02 records Gemini 4 Neon. The Phase 04 project history identifies Antigravity without establishing an exact model variant. List Gemini 4 Neon High, Claude Opus 5.5 Medium, or another tool only if you actually used it.

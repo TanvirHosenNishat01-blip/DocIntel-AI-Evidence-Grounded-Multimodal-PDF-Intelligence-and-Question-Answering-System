@@ -1,0 +1,1800 @@
+{
+  "questions_sha256": "d62da7c3e1878cee4c1f14c957f82ada5d7a4d352df0f8916908e3ad8642735d",
+  "dataset": "evaluation/multilingual_questions.json",
+  "application_revision": "89d22c019b3dc227e070a018aa68668897f2e34d",
+  "base_url": "http://127.0.0.1:8777",
+  "provider_interval_seconds": 4.5,
+  "quota_cooldown_seconds": 48,
+  "records": [
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Definition 1.1.1 — Machine learning\nMachine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer. A system is said to learn when, for a clearly defined task and a clearly defined measure of success, its measured performance improves as it is given more relevant data.",
+        "sources": [
+          {
+            "section": "1.1 Defining Machine Learning",
+            "page": 5,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "definition",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "en",
+        "x-docintel-response-language": "en",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.78"
+      },
+      "id": "E01",
+      "latency_ms": 111.71,
+      "category": "standard_english",
+      "equivalence_group": "ml",
+      "review": {
+        "id": "E01",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "P. 5 ties learning from data to task performance."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Definition 6.1.1 — k-nearest neighbours\nk-nearest neighbours (k-NN) is a method that predicts the target of a new example by finding the k training examples most similar to it. For classification it returns the most common class among those neighbours; for regression it returns the average of their targets.",
+        "sources": [
+          {
+            "section": "6.1 k-Nearest Neighbours",
+            "page": 29,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "6.1 k-Nearest Neighbours",
+            "page": 30,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "definition",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "en",
+        "x-docintel-response-language": "en",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.10"
+      },
+      "id": "E02",
+      "latency_ms": 71.68,
+      "category": "standard_english",
+      "equivalence_group": "knn",
+      "review": {
+        "id": "E02",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Pp. 29–30 support nearest examples, voting and averaging."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Price = 40 + 2.1 × 70 − 1.5 × 5 = 179.5 thousand dollars, or $179,500.00.",
+        "sources": [
+          {
+            "section": "3.2 Fitting by Least Squares",
+            "page": 16,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "calculation",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "en",
+        "x-docintel-response-language": "en",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.08"
+      },
+      "id": "E03",
+      "latency_ms": 90.09,
+      "category": "standard_english",
+      "equivalence_group": "house",
+      "review": {
+        "id": "E03",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "The p. 16 house formula gives $179,500.00."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "I don't know. The answer is not available in the provided book.",
+        "sources": []
+      },
+      "headers": {
+        "x-docintel-route": "abstention",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "en",
+        "x-docintel-response-language": "en",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.07"
+      },
+      "id": "E04",
+      "latency_ms": 68.57,
+      "category": "standard_english",
+      "equivalence_group": "birth",
+      "review": {
+        "id": "E04",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Correct unsupported English abstention with no sources."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": true
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Definition 1.1.1 — Machine learning\nMachine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer. A system is said to learn when, for a clearly defined task and a clearly defined measure of success, its measured performance improves as it is given more relevant data.",
+        "sources": [
+          {
+            "section": "1.1 Defining Machine Learning",
+            "page": 5,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "definition",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "en",
+        "x-docintel-response-language": "en",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.23"
+      },
+      "id": "E05",
+      "latency_ms": 65.87,
+      "category": "english_errors",
+      "equivalence_group": "ml",
+      "review": {
+        "id": "E05",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Grammar-normalized definition matches p. 5."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Definition 6.1.1 — k-nearest neighbours\nk-nearest neighbours (k-NN) is a method that predicts the target of a new example by finding the k training examples most similar to it. For classification it returns the most common class among those neighbours; for regression it returns the average of their targets.",
+        "sources": [
+          {
+            "section": "6.1 k-Nearest Neighbours",
+            "page": 29,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "6.1 k-Nearest Neighbours",
+            "page": 30,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "definition",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "en",
+        "x-docintel-response-language": "en",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.07"
+      },
+      "id": "E06",
+      "latency_ms": 66.37,
+      "category": "english_errors",
+      "equivalence_group": "knn",
+      "review": {
+        "id": "E06",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "The informal question receives the supported KNN procedure."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Definition 2.3.2 — Gradient descent\nGradient descent is the iterative method of minimising an objective by repeatedly taking a small step in the direction opposite to the gradient:",
+        "sources": [
+          {
+            "section": "2.3 Optimisation",
+            "page": 12,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "2.3 Optimisation",
+            "page": 13,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "definition",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "en",
+        "x-docintel-response-language": "en",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.05"
+      },
+      "id": "E07",
+      "latency_ms": 52.97,
+      "category": "english_errors",
+      "equivalence_group": "gradient",
+      "review": {
+        "id": "E07",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Pp. 12–13 give repeated steps opposite the gradient. The excerpt retains its trailing colon."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Penalty on weights — Ridge: sum of squares. Lasso: sum of absolute values.\nDirect formula available — Ridge: yes. Lasso: no.\nSets weights exactly to zero — Ridge: no. Lasso: yes.\nHandles correlated features — Ridge: well. Lasso: keeps one, drops others.\nMain benefit — Ridge: stability. Lasso: feature selection.",
+        "sources": [
+          {
+            "section": "3.5 Regularisation",
+            "page": 18,
+            "type": "table",
+            "label": "Table 3.5.1"
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "table",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "en",
+        "x-docintel-response-language": "en",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.04"
+      },
+      "id": "E08",
+      "latency_ms": 72.27,
+      "category": "english_errors",
+      "equivalence_group": "ridge-lasso",
+      "review": {
+        "id": "E08",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "The paired columns in Table 3.5.1 preserve penalties, exact-zero behavior, correlated features and benefits."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Definition 3.3.1 — Overfitting\nA model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern. It performs very well on the training data but noticeably worse on new data.",
+        "sources": [
+          {
+            "section": "3.3 Flexibility, Underfitting and Overfitting",
+            "page": 16,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "3.3 Flexibility, Underfitting and Overfitting",
+            "page": 17,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "definition",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "en",
+        "x-docintel-response-language": "en",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.06"
+      },
+      "id": "E09",
+      "latency_ms": 62.14,
+      "category": "english_errors",
+      "equivalence_group": "overfit",
+      "review": {
+        "id": "E09",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Pp. 16–17 describe training noise and poorer performance on unfamiliar data."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Sets weights exactly to zero: Lasso (yes).",
+        "sources": [
+          {
+            "section": "3.5 Regularisation",
+            "page": 18,
+            "type": "table",
+            "label": "Table 3.5.1"
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "table",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "en",
+        "x-docintel-response-language": "en",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.07"
+      },
+      "id": "E10",
+      "latency_ms": 68.58,
+      "category": "english_errors",
+      "equivalence_group": "lasso-table",
+      "review": {
+        "id": "E10",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "The exact-zero row in Table 3.5.1 identifies Lasso."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Definition 1.1.1 — Machine learning\nমেশিন লার্নিং হলো কম্পিউটার বিজ্ঞানের এমন একটি ক্ষেত্র যা এমন অ্যালগরিদম নিয়ে কাজ করে যা কোনো প্রোগ্রামার কর্তৃক স্পষ্টভাবে লিখিত সিদ্ধান্তমূলক নিয়ম অনুসরণ করার পরিবর্তে ডেটা থেকে শেখার মাধ্যমে কোনো কাজে তাদের কার্যক্ষমতা উন্নত করে। একটি সিস্টেমকে তখনই শেখা বলা হয়, যখন কোনো স্পষ্টভাবে সংজ্ঞায়িত কাজ এবং স্পষ্টভাবে সংজ্ঞায়িত সাফল্যের পরিমাপের জন্য, এটিকে আরও প্রাসঙ্গিক ডেটা দেওয়া হলে এর পরিমাপকৃত কার্যক্ষমতা উন্নত হয়।",
+        "sources": [
+          {
+            "section": "1.1 Defining Machine Learning",
+            "page": 5,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "definition",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "bn",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "verified",
+        "x-docintel-language-calls": "2",
+        "x-docintel-language-attempts": "2",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=3.66, localization;dur=7347.77"
+      },
+      "id": "B01",
+      "latency_ms": 7409.26,
+      "category": "bengali",
+      "equivalence_group": "ml",
+      "review": {
+        "id": "B01",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Complete Bengali definition retains task performance, learning from data and p. 5."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Definition 6.1.1 — k-nearest neighbours\nk-nearest neighbours (k-NN) হলো এমন একটি পদ্ধতি যা এর সাথে সবচেয়ে সাদৃশ্যপূর্ণ k টি ট্রেনিং উদাহরণ খুঁজে নতুন উদাহরণের টার্গেট অনুমান করে। শ্রেণির ক্ষেত্রে এটি ওই প্রতিবেশীদের মধ্যে সবচেয়ে সাধারণ শ্রেণি প্রদান করে; রিগ্রেশনের ক্ষেত্রে এটি তাদের টার্গেটের গড় প্রদান করে।",
+        "sources": [
+          {
+            "section": "6.1 k-Nearest Neighbours",
+            "page": 29,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "6.1 k-Nearest Neighbours",
+            "page": 30,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "definition",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "bn",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "verified",
+        "x-docintel-language-calls": "2",
+        "x-docintel-language-attempts": "2",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.17, localization;dur=5588.22"
+      },
+      "id": "B02",
+      "latency_ms": 5657.9,
+      "category": "bengali",
+      "equivalence_group": "knn",
+      "review": {
+        "id": "B02",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Bengali definition preserves nearest samples, class choice and regression averaging."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Definition 2.3.2 — Gradient descent\nGradient descent হলো একটি লক্ষ্যকে ক্ষুদ্রতম করার পুনরাবৃত্তিমূলক পদ্ধতি যা গ্রেডিয়েন্টের বিপরীত দিকে বারবার একটি ছোট পদক্ষেপ নিয়ে সম্পন্ন হয়:",
+        "sources": [
+          {
+            "section": "2.3 Optimisation",
+            "page": 12,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "2.3 Optimisation",
+            "page": 13,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "definition",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "bn",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "verified",
+        "x-docintel-language-calls": "2",
+        "x-docintel-language-attempts": "2",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.19, localization;dur=1467.06"
+      },
+      "id": "B03",
+      "latency_ms": 1528.64,
+      "category": "bengali",
+      "equivalence_group": "gradient",
+      "review": {
+        "id": "B03",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Bengali wording preserves the opposite direction and repetition. It retains the source's trailing colon."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "বইয়ের সূত্রে আয়তন ও বয়স বসিয়ে আনুমানিক দাম পাওয়া যায়।\n\nদাম = 40 + 2.1 × 70 − 1.5 × 5 = 179.5 হাজার ডলার, অর্থাৎ $179,500.00.",
+        "sources": [
+          {
+            "section": "3.2 Fitting by Least Squares",
+            "page": 16,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "calculation",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "bn",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "local",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=2.12, localization;dur=0.05"
+      },
+      "id": "B04",
+      "latency_ms": 62.14,
+      "category": "bengali",
+      "equivalence_group": "house",
+      "review": {
+        "id": "B04",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Bengali digits bind to the same inputs and $179,500.00."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "আমি জানি না। দেওয়া বইটিতে এই তথ্য নেই।",
+        "sources": []
+      },
+      "headers": {
+        "x-docintel-route": "abstention",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "bn",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "local",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.06, localization;dur=0.05"
+      },
+      "id": "B05",
+      "latency_ms": 66.75,
+      "category": "bengali",
+      "equivalence_group": "birth",
+      "review": {
+        "id": "B05",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Correct Bengali unsupported abstention through ordinary retrieval."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": true
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "ওজনের ওপর পেনাল্টি — Ridge: বর্গের যোগফল। Lasso: পরম মানের যোগফল।\nসরাসরি সূত্র পাওয়া যায় — Ridge: হ্যাঁ। Lasso: না।\nওজন ঠিক শূন্য করে — Ridge: না। Lasso: হ্যাঁ।\nসহসম্পর্কযুক্ত ফিচার সামলানো — Ridge: ভালোভাবে। Lasso: একটি রাখে, অন্যগুলো বাদ দেয়।\nপ্রধান সুবিধা — Ridge: স্থিতিশীলতা। Lasso: ফিচার নির্বাচন।",
+        "sources": [
+          {
+            "section": "3.5 Regularisation",
+            "page": 18,
+            "type": "table",
+            "label": "Table 3.5.1"
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "table",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "bn",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "local",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.19, localization;dur=0.21"
+      },
+      "id": "B06",
+      "latency_ms": 68.87,
+      "category": "bengali",
+      "equivalence_group": "ridge-lasso",
+      "review": {
+        "id": "B06",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Bengali table labels and cells preserve column order and exact zero."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Definition 3.3.1 — ওভারফিটিং\nএকটি মডেল ওভারফিট করে যখন এটি বাস্তব প্যাটার্নের পাশাপাশি এর নির্দিষ্ট ট্রেনিং নমুনার নয়েজ এবং আকস্মিক অদ্ভুততাগুলো শিখে ফেলে। এটি ট্রেনিং ডেটার ওপর খুব ভালো পারফর্ম করে কিন্তু নতুন ডেটার ওপর লক্ষণীয়ভাবে খারাপ পারফর্ম করে।",
+        "sources": [
+          {
+            "section": "3.3 Flexibility, Underfitting and Overfitting",
+            "page": 16,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "3.3 Flexibility, Underfitting and Overfitting",
+            "page": 17,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "definition",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "bn",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "verified",
+        "x-docintel-language-calls": "2",
+        "x-docintel-language-attempts": "2",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.11, localization;dur=1922.56"
+      },
+      "id": "B07",
+      "latency_ms": 1981.92,
+      "category": "bengali",
+      "equivalence_group": "overfit",
+      "review": {
+        "id": "B07",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "The definition distinguishes training noise from poorer generalization."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "আপনি কোন অ্যালগরিদম বা বিষয় সম্পর্কে জানতে চাচ্ছেন, সেটি একটু নির্দিষ্ট করে বলবেন?",
+        "sources": []
+      },
+      "headers": {
+        "x-docintel-route": "clarification",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "bn",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0"
+      },
+      "id": "B08",
+      "latency_ms": 6.52,
+      "category": "bengali",
+      "equivalence_group": "ambiguous",
+      "review": {
+        "id": "B08",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Clarifies the missing referent in Bengali and leaves sources empty."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Definition 1.1.1 — Machine learning\nমেশিন লার্নিং হলো কম্পিউটার বিজ্ঞানের এমন একটি ক্ষেত্র যা এমন অ্যালগরিদম নিয়ে কাজ করে যা কোনো প্রোগ্রামার কর্তৃক স্পষ্টভাবে লিখিত সিদ্ধান্তমূলক নিয়ম অনুসরণ করার পরিবর্তে ডেটা থেকে শেখার মাধ্যমে কোনো কাজে তাদের কার্যক্ষমতা উন্নত করে। একটি সিস্টেমকে তখনই শেখা বলা হয়, যখন কোনো স্পষ্টভাবে সংজ্ঞায়িত কাজ এবং স্পষ্টভাবে সংজ্ঞায়িত সাফল্যের পরিমাপের জন্য, এটিকে আরও প্রাসঙ্গিক ডেটা দেওয়া হলে এর পরিমাপকৃত কার্যক্ষমতা উন্নত হয়।",
+        "sources": [
+          {
+            "section": "1.1 Defining Machine Learning",
+            "page": 5,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "definition",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "banglish",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "cached",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "1",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.06, localization;dur=0.16"
+      },
+      "id": "R01",
+      "latency_ms": 62.41,
+      "category": "banglish",
+      "equivalence_group": "ml",
+      "review": {
+        "id": "R01",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Same verified Bengali p. 5 definition from cache; no omitted essential claim."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Definition 6.1.1 — k-nearest neighbours\nk-nearest neighbours (k-NN) হলো এমন একটি পদ্ধতি যা এর সাথে সবচেয়ে সাদৃশ্যপূর্ণ k টি ট্রেনিং উদাহরণ খুঁজে নতুন উদাহরণের টার্গেট অনুমান করে। শ্রেণির ক্ষেত্রে এটি ওই প্রতিবেশীদের মধ্যে সবচেয়ে সাধারণ শ্রেণি প্রদান করে; রিগ্রেশনের ক্ষেত্রে এটি তাদের টার্গেটের গড় প্রদান করে।",
+        "sources": [
+          {
+            "section": "6.1 k-Nearest Neighbours",
+            "page": 29,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "6.1 k-Nearest Neighbours",
+            "page": 30,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "definition",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "banglish",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "cached",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "1",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.07, localization;dur=0.11"
+      },
+      "id": "R02",
+      "latency_ms": 67.13,
+      "category": "banglish",
+      "equivalence_group": "knn",
+      "review": {
+        "id": "R02",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "KNN procedure from the verified previous localization with matching citations."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "আন্ডারফিটিং ঘটে যখন একটি মডেল উপাত্তের আসল প্যাটার্নটি ধারণ করার জন্য অত্যন্ত সহজ হয়, যা ট্রেনিং উপাত্ত এবং নতুন উপাত্ত উভয় ক্ষেত্রেই খারাপ পারফর্ম করে এবং ট্রেনিং ও ভ্যালিডেশন উভয় ত্রুটিই বেশি হয়। এর বিপরীতে, ওভারফিটিং ঘটে যখন একটি মডেল আসল প্যাটার্নের পাশাপাশি এর নির্দিষ্ট ট্রেনিং নমুনার নয়েজ এবং অপ্রাসঙ্গিক বৈশিষ্ট্যগুলোও শিখে নেয়, যা ট্রেনিং উপাত্তে খুব ভালো পারফর্ম করে কিন্তু নতুন উপাত্তে উল্লেখযোগ্যভাবে খারাপ পারফর্ম করে এবং যার ট্রেনিং ত্রুটি কম ও ভ্যালিডেশন ত্রুটি বেশি হয়।",
+        "sources": [
+          {
+            "section": "3.3 Flexibility, Underfitting and Overfitting",
+            "page": 16,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "3.3 Flexibility, Underfitting and Overfitting",
+            "page": 17,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "5.5 Diagnosing Problems",
+            "page": 28,
+            "type": "table",
+            "label": "Table 5.5.1"
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "x-docintel-input-language": "banglish",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "verified",
+        "x-docintel-language-calls": "2",
+        "x-docintel-language-attempts": "2",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "provider;dur=1939.25, provider_sdk;dur=1934.32, provider_validation;dur=0.13, normalization;dur=0.16, localization;dur=2237.28",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-provider-schema-repairs": "0",
+        "x-docintel-provider-finish-reasons": "STOP",
+        "x-docintel-input-tokens": "2455",
+        "x-docintel-output-tokens": "418"
+      },
+      "id": "R03",
+      "latency_ms": 4252.96,
+      "category": "banglish",
+      "equivalence_group": "underfit",
+      "review": {
+        "id": "R03",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Pp. 16–17 and Table 5.5.1 support both types of fitting error and their train/validation patterns."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "বইয়ের সূত্রে আয়তন ও বয়স বসিয়ে আনুমানিক দাম পাওয়া যায়।\n\nদাম = 40 + 2.1 × 70 − 1.5 × 5 = 179.5 হাজার ডলার, অর্থাৎ $179,500.00.",
+        "sources": [
+          {
+            "section": "3.2 Fitting by Least Squares",
+            "page": 16,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "calculation",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "banglish",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "local",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.29, localization;dur=0.05"
+      },
+      "id": "R04",
+      "latency_ms": 69.4,
+      "category": "banglish",
+      "equivalence_group": "house",
+      "review": {
+        "id": "R04",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "House dimensions and computed $179,500 match English and Bengali."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "আমি জানি না। দেওয়া বইটিতে এই তথ্য নেই।",
+        "sources": []
+      },
+      "headers": {
+        "x-docintel-route": "abstention",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "banglish",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "local",
+        "x-docintel-language-calls": "1",
+        "x-docintel-language-attempts": "1",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=924.13, localization;dur=0.03"
+      },
+      "id": "R05",
+      "latency_ms": 979.95,
+      "category": "banglish",
+      "equivalence_group": "birth",
+      "review": {
+        "id": "R05",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Correct Bengali unsupported abstention, empty sources."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": true
+    },
+    {
+      "http_status": 503,
+      "body": {
+        "detail": "প্রদাতার অনুরোধসীমা পৌঁছে গেছে। পরে আবার চেষ্টা করুন।"
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "x-docintel-input-language": "banglish",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "1",
+        "x-docintel-language-attempts": "1",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "provider;dur=2416.16, provider_sdk;dur=2406.99, provider_validation;dur=0.15, normalization;dur=1011.59",
+        "x-docintel-provider-generations": "2",
+        "x-docintel-provider-attempts": "2",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-provider-schema-repairs": "0",
+        "x-docintel-provider-finish-reasons": "STOP",
+        "x-docintel-input-tokens": "2014",
+        "x-docintel-output-tokens": "153",
+        "x-docintel-provider-errors": "provider_rate_limited"
+      },
+      "id": "R06",
+      "latency_ms": 3502.38,
+      "category": "banglish",
+      "equivalence_group": "lasso-table",
+      "review": {
+        "id": "R06",
+        "correct": false,
+        "citation_correct": false,
+        "notes": "Provider returned a rate-limit error after normalization; no answer or evidence was published."
+      },
+      "detected_correct": true,
+      "response_language_correct": false,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Definition 2.3.2 — Gradient descent\nGradient descent হলো একটি লক্ষ্যকে ক্ষুদ্রতম করার পুনরাবৃত্তিমূলক পদ্ধতি যা গ্রেডিয়েন্টের বিপরীত দিকে বারবার একটি ছোট পদক্ষেপ নিয়ে সম্পন্ন হয়:",
+        "sources": [
+          {
+            "section": "2.3 Optimisation",
+            "page": 12,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "2.3 Optimisation",
+            "page": 13,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "definition",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "banglish",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "cached",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "1",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.14, localization;dur=0.12"
+      },
+      "id": "R07",
+      "latency_ms": 74.58,
+      "category": "banglish",
+      "equivalence_group": "gradient",
+      "review": {
+        "id": "R07",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "The Bengali gradient-descent definition retains the update direction."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "ব্যাগিং বা র্যান্ডম ফরেস্টের তুলনায় গ্রেডিয়েন্ট বুস্টিংয়ে ওভারফিটিংয়ের ঝুঁকি বেশি থাকে, যে কারণে আর্লি স্টপিং প্রয়োজন হয়। লার্নিং কার্ভে, ট্রেনিং এবং ভ্যালিডেশনের লসের মধ্যকার ফাঁক প্রশস্ত হওয়ার মাধ্যমে ওভারফিটিং বোঝা যেতে পারে, যেখানে ট্রেনিং লস কমতে থাকে কিন্তু ভ্যালিডেশন লস একটি সর্বনিম্ন মানে পৌঁছে বৃদ্ধি পেতে শুরু করে।",
+        "sources": [
+          {
+            "section": "7.2 Ensemble Methods",
+            "page": 35,
+            "type": "table",
+            "label": "Table 7.2.1"
+          },
+          {
+            "section": "5.5 Diagnosing Problems",
+            "page": 27,
+            "type": "figure",
+            "label": "Figure 5.5.1"
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "x-docintel-input-language": "banglish",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "verified",
+        "x-docintel-language-calls": "3",
+        "x-docintel-language-attempts": "3",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "provider;dur=2308.29, provider_sdk;dur=2304.60, provider_validation;dur=0.18, normalization;dur=1298.82, localization;dur=2680.82",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-provider-schema-repairs": "0",
+        "x-docintel-provider-finish-reasons": "STOP",
+        "x-docintel-input-tokens": "2384",
+        "x-docintel-output-tokens": "283"
+      },
+      "id": "R08",
+      "latency_ms": 6372.17,
+      "category": "banglish",
+      "equivalence_group": "boost-curves",
+      "review": {
+        "id": "R08",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Both cited table/figure support boosting risk, early stopping, increasing gap and opposing loss trends."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Definition 2.3.2 — Gradient descent\nGradient descent হলো একটি লক্ষ্যকে ক্ষুদ্রতম করার পুনরাবৃত্তিমূলক পদ্ধতি যা গ্রেডিয়েন্টের বিপরীত দিকে বারবার একটি ছোট পদক্ষেপ নিয়ে সম্পন্ন হয়:",
+        "sources": [
+          {
+            "section": "2.3 Optimisation",
+            "page": 12,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "2.3 Optimisation",
+            "page": 13,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "definition",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "mixed",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "cached",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "1",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.17, localization;dur=0.13"
+      },
+      "id": "X01",
+      "latency_ms": 60.61,
+      "category": "mixed_or_explicit",
+      "equivalence_group": "gradient",
+      "review": {
+        "id": "X01",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Preserves the gradient direction in the shorter Bengali definition. The definition itself does not contain the separate divergence warning."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Definition 1.1.1 — Machine learning\nMachine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer. A system is said to learn when, for a clearly defined task and a clearly defined measure of success, its measured performance improves as it is given more relevant data.",
+        "sources": [
+          {
+            "section": "1.1 Defining Machine Learning",
+            "page": 5,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "definition",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "bn",
+        "x-docintel-response-language": "en",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.12"
+      },
+      "id": "X02",
+      "latency_ms": 63.56,
+      "category": "mixed_or_explicit",
+      "equivalence_group": "ml",
+      "review": {
+        "id": "X02",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Honors explicit English with p. 5."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Definition 6.1.1 — k-nearest neighbours\nk-nearest neighbours (k-NN) হলো এমন একটি পদ্ধতি যা এর সাথে সবচেয়ে সাদৃশ্যপূর্ণ k টি ট্রেনিং উদাহরণ খুঁজে নতুন উদাহরণের টার্গেট অনুমান করে। শ্রেণির ক্ষেত্রে এটি ওই প্রতিবেশীদের মধ্যে সবচেয়ে সাধারণ শ্রেণি প্রদান করে; রিগ্রেশনের ক্ষেত্রে এটি তাদের টার্গেটের গড় প্রদান করে।",
+        "sources": [
+          {
+            "section": "6.1 k-Nearest Neighbours",
+            "page": 29,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "6.1 k-Nearest Neighbours",
+            "page": 30,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "definition",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "en",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "cached",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "1",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.05, localization;dur=0.11"
+      },
+      "id": "X03",
+      "latency_ms": 60.61,
+      "category": "mixed_or_explicit",
+      "equivalence_group": "knn",
+      "review": {
+        "id": "X03",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Honors explicit Bengali with the KNN voting and averaging definition."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "বইয়ের সূত্রে আয়তন ও বয়স বসিয়ে আনুমানিক দাম পাওয়া যায়।\n\nদাম = 40 + 2.1 × 70 − 1.5 × 5 = 179.5 হাজার ডলার, অর্থাৎ $179,500.00.",
+        "sources": [
+          {
+            "section": "3.2 Fitting by Least Squares",
+            "page": 16,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "calculation",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "mixed",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "local",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.20, localization;dur=0.05"
+      },
+      "id": "X04",
+      "latency_ms": 67.77,
+      "category": "mixed_or_explicit",
+      "equivalence_group": "house",
+      "review": {
+        "id": "X04",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Bengali digits in a mixed question preserve inputs and dollar result."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "সিদ্ধান্ত: ঋণ প্রত্যাখ্যান। আয় কি 40k-এর চেয়ে বেশি? হ্যাঁ (প্রদত্ত আয় এর চেয়ে বেশি 40k). ঋণের অনুপাত কি 0.45-এর চেয়ে বেশি? হ্যাঁ (প্রদত্ত ঋণের অনুপাত 0.5).",
+        "sources": [
+          {
+            "section": "7.1 Decision Trees",
+            "page": 33,
+            "type": "figure",
+            "label": "Figure 7.1.1"
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "figure",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "mixed",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "local",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.99, localization;dur=1.87"
+      },
+      "id": "X05",
+      "latency_ms": 77.19,
+      "category": "mixed_or_explicit",
+      "equivalence_group": "loan",
+      "review": {
+        "id": "X05",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "The translated decision trace rejects and preserves the two thresholds and p. 33 figure."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "বইয়ের সূত্রে প্রশ্নে দেওয়া মান বসিয়ে হিসাবটি করা হয়েছে।\n\nSigmoid: 1 / (1 + exp(-z)). Using z = -2.5, result ≈ 0.075858180021 (dimensionless).",
+        "sources": [
+          {
+            "section": "4.1 Logistic Regression",
+            "page": 20,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "calculation",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "mixed",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "local",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.43, localization;dur=0.05"
+      },
+      "id": "X06",
+      "latency_ms": 66.0,
+      "category": "mixed_or_explicit",
+      "equivalence_group": "sigmoid",
+      "review": {
+        "id": "X06",
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Signed z=-2.5 yields approximately 0.075858180021 with the p. 20 formula."
+      },
+      "detected_correct": true,
+      "response_language_correct": true,
+      "abstained": false
+    }
+  ],
+  "readiness": {
+    "status": "ready",
+    "vector_backend": "numpy",
+    "provider": "configured",
+    "capabilities": {
+      "local_reasoning": true,
+      "llm_synthesis": true,
+      "llm_model": "gemini-3.5-flash-lite",
+      "summary": "Local reasoning + Gemini (gemini-3.5-flash-lite) ready"
+    }
+  },
+  "reviewed_by": "OpenAI Codex, original reference PDF semantic audit",
+  "capture_sha256": "bba862b63ec4028ac2d82427412f68d696cb06e2f4766189950151e9efd2e8dc",
+  "metrics": {
+    "detected_language": {
+      "correct": 32,
+      "denominator": 32,
+      "rate": 1.0
+    },
+    "response_language": {
+      "correct": 31,
+      "denominator": 32,
+      "rate": 0.9688
+    },
+    "factual": {
+      "correct": 31,
+      "denominator": 32,
+      "rate": 0.9688
+    },
+    "citation": {
+      "correct": 31,
+      "denominator": 32,
+      "rate": 0.9688
+    },
+    "http_completion": {
+      "correct": 31,
+      "denominator": 32,
+      "rate": 0.9688
+    },
+    "http_statuses": {
+      "200": 31,
+      "503": 1
+    },
+    "synthesis_requests": 3,
+    "synthesis_generations": 4,
+    "synthesis_sdk_attempts": 4,
+    "language_generations": 15,
+    "language_sdk_attempts": 15,
+    "language_cache_hits": 5,
+    "language_transport_retries": 0,
+    "synthesis_schema_repairs": 0,
+    "language_errors": {},
+    "synthesis_errors": {
+      "provider_rate_limited": 1
+    },
+    "localization_outcomes": {
+      "none": 13,
+      "verified": 6,
+      "local": 8,
+      "cached": 5
+    },
+    "latency_ms": {
+      "p50": 68.72,
+      "p95": 5979.32
+    },
+    "language_stage_ms_sum": 24491.97,
+    "unsupported_abstention": {
+      "correct": 3,
+      "denominator": 3,
+      "rate": 1.0
+    },
+    "ambiguous_clarification": {
+      "correct": 1,
+      "denominator": 1,
+      "rate": 1.0
+    },
+    "false_abstention": {
+      "correct": 0,
+      "denominator": 28,
+      "rate": 0.0
+    },
+    "mathematical_consistency": {
+      "correct": 5,
+      "denominator": 5,
+      "rate": 1.0
+    },
+    "cross_language_factual_consistency": {
+      "correct": 13,
+      "denominator": 14,
+      "rate": 0.9286
+    },
+    "source_based_paired_consistency": {
+      "correct": 13,
+      "denominator": 14,
+      "rate": 0.9286
+    },
+    "source_based_bengali_consistency": {
+      "correct": 17,
+      "denominator": 18,
+      "rate": 0.9444
+    },
+    "identical_cross_language_citations": {
+      "correct": 13,
+      "denominator": 14,
+      "rate": 0.9286
+    },
+    "by_category": {
+      "standard_english": {
+        "detected_language": {
+          "correct": 4,
+          "denominator": 4,
+          "rate": 1.0
+        },
+        "response_language": {
+          "correct": 4,
+          "denominator": 4,
+          "rate": 1.0
+        },
+        "factual": {
+          "correct": 4,
+          "denominator": 4,
+          "rate": 1.0
+        },
+        "citation": {
+          "correct": 4,
+          "denominator": 4,
+          "rate": 1.0
+        },
+        "http_completion": {
+          "correct": 4,
+          "denominator": 4,
+          "rate": 1.0
+        },
+        "http_statuses": {
+          "200": 4
+        },
+        "synthesis_requests": 0,
+        "synthesis_generations": 0,
+        "synthesis_sdk_attempts": 0,
+        "language_generations": 0,
+        "language_sdk_attempts": 0,
+        "language_cache_hits": 0,
+        "language_transport_retries": 0,
+        "synthesis_schema_repairs": 0,
+        "language_errors": {},
+        "synthesis_errors": {},
+        "localization_outcomes": {
+          "none": 4
+        },
+        "latency_ms": {
+          "p50": 80.89,
+          "p95": 108.47
+        },
+        "language_stage_ms_sum": 1.03
+      },
+      "english_errors": {
+        "detected_language": {
+          "correct": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "response_language": {
+          "correct": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "factual": {
+          "correct": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "citation": {
+          "correct": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "http_completion": {
+          "correct": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "http_statuses": {
+          "200": 6
+        },
+        "synthesis_requests": 0,
+        "synthesis_generations": 0,
+        "synthesis_sdk_attempts": 0,
+        "language_generations": 0,
+        "language_sdk_attempts": 0,
+        "language_cache_hits": 0,
+        "language_transport_retries": 0,
+        "synthesis_schema_repairs": 0,
+        "language_errors": {},
+        "synthesis_errors": {},
+        "localization_outcomes": {
+          "none": 6
+        },
+        "latency_ms": {
+          "p50": 66.12,
+          "p95": 71.35
+        },
+        "language_stage_ms_sum": 0.52
+      },
+      "bengali": {
+        "detected_language": {
+          "correct": 8,
+          "denominator": 8,
+          "rate": 1.0
+        },
+        "response_language": {
+          "correct": 8,
+          "denominator": 8,
+          "rate": 1.0
+        },
+        "factual": {
+          "correct": 8,
+          "denominator": 8,
+          "rate": 1.0
+        },
+        "citation": {
+          "correct": 8,
+          "denominator": 8,
+          "rate": 1.0
+        },
+        "http_completion": {
+          "correct": 8,
+          "denominator": 8,
+          "rate": 1.0
+        },
+        "http_statuses": {
+          "200": 8
+        },
+        "synthesis_requests": 0,
+        "synthesis_generations": 0,
+        "synthesis_sdk_attempts": 0,
+        "language_generations": 8,
+        "language_sdk_attempts": 8,
+        "language_cache_hits": 0,
+        "language_transport_retries": 0,
+        "synthesis_schema_repairs": 0,
+        "language_errors": {},
+        "synthesis_errors": {},
+        "localization_outcomes": {
+          "verified": 4,
+          "local": 3,
+          "none": 1
+        },
+        "latency_ms": {
+          "p50": 798.76,
+          "p95": 6796.28
+        },
+        "language_stage_ms_sum": 16332.42
+      },
+      "banglish": {
+        "detected_language": {
+          "correct": 8,
+          "denominator": 8,
+          "rate": 1.0
+        },
+        "response_language": {
+          "correct": 7,
+          "denominator": 8,
+          "rate": 0.875
+        },
+        "factual": {
+          "correct": 7,
+          "denominator": 8,
+          "rate": 0.875
+        },
+        "citation": {
+          "correct": 7,
+          "denominator": 8,
+          "rate": 0.875
+        },
+        "http_completion": {
+          "correct": 7,
+          "denominator": 8,
+          "rate": 0.875
+        },
+        "http_statuses": {
+          "200": 7,
+          "503": 1
+        },
+        "synthesis_requests": 3,
+        "synthesis_generations": 4,
+        "synthesis_sdk_attempts": 4,
+        "language_generations": 7,
+        "language_sdk_attempts": 7,
+        "language_cache_hits": 3,
+        "language_transport_retries": 0,
+        "synthesis_schema_repairs": 0,
+        "language_errors": {},
+        "synthesis_errors": {
+          "provider_rate_limited": 1
+        },
+        "localization_outcomes": {
+          "cached": 3,
+          "verified": 2,
+          "local": 2,
+          "none": 1
+        },
+        "latency_ms": {
+          "p50": 527.26,
+          "p95": 5630.45
+        },
+        "language_stage_ms_sum": 8153.83
+      },
+      "mixed_or_explicit": {
+        "detected_language": {
+          "correct": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "response_language": {
+          "correct": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "factual": {
+          "correct": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "citation": {
+          "correct": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "http_completion": {
+          "correct": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "http_statuses": {
+          "200": 6
+        },
+        "synthesis_requests": 0,
+        "synthesis_generations": 0,
+        "synthesis_sdk_attempts": 0,
+        "language_generations": 0,
+        "language_sdk_attempts": 0,
+        "language_cache_hits": 2,
+        "language_transport_retries": 0,
+        "synthesis_schema_repairs": 0,
+        "language_errors": {},
+        "synthesis_errors": {},
+        "localization_outcomes": {
+          "cached": 2,
+          "none": 1,
+          "local": 3
+        },
+        "latency_ms": {
+          "p50": 64.78,
+          "p95": 74.83
+        },
+        "language_stage_ms_sum": 4.17
+      }
+    }
+  },
+  "pairs": [
+    {
+      "english_id": "E01",
+      "localized_id": "B01",
+      "same_verified_facts": true,
+      "identical_citations": true,
+      "english_anchor_correct": true,
+      "localized_against_gold": true
+    },
+    {
+      "english_id": "E01",
+      "localized_id": "R01",
+      "same_verified_facts": true,
+      "identical_citations": true,
+      "english_anchor_correct": true,
+      "localized_against_gold": true
+    },
+    {
+      "english_id": "E02",
+      "localized_id": "B02",
+      "same_verified_facts": true,
+      "identical_citations": true,
+      "english_anchor_correct": true,
+      "localized_against_gold": true
+    },
+    {
+      "english_id": "E02",
+      "localized_id": "R02",
+      "same_verified_facts": true,
+      "identical_citations": true,
+      "english_anchor_correct": true,
+      "localized_against_gold": true
+    },
+    {
+      "english_id": "E02",
+      "localized_id": "X03",
+      "same_verified_facts": true,
+      "identical_citations": true,
+      "english_anchor_correct": true,
+      "localized_against_gold": true
+    },
+    {
+      "english_id": "E03",
+      "localized_id": "B04",
+      "same_verified_facts": true,
+      "identical_citations": true,
+      "english_anchor_correct": true,
+      "localized_against_gold": true
+    },
+    {
+      "english_id": "E03",
+      "localized_id": "R04",
+      "same_verified_facts": true,
+      "identical_citations": true,
+      "english_anchor_correct": true,
+      "localized_against_gold": true
+    },
+    {
+      "english_id": "E03",
+      "localized_id": "X04",
+      "same_verified_facts": true,
+      "identical_citations": true,
+      "english_anchor_correct": true,
+      "localized_against_gold": true
+    },
+    {
+      "english_id": "E07",
+      "localized_id": "B03",
+      "same_verified_facts": true,
+      "identical_citations": true,
+      "english_anchor_correct": true,
+      "localized_against_gold": true
+    },
+    {
+      "english_id": "E07",
+      "localized_id": "R07",
+      "same_verified_facts": true,
+      "identical_citations": true,
+      "english_anchor_correct": true,
+      "localized_against_gold": true
+    },
+    {
+      "english_id": "E07",
+      "localized_id": "X01",
+      "same_verified_facts": true,
+      "identical_citations": true,
+      "english_anchor_correct": true,
+      "localized_against_gold": true
+    },
+    {
+      "english_id": "E08",
+      "localized_id": "B06",
+      "same_verified_facts": true,
+      "identical_citations": true,
+      "english_anchor_correct": true,
+      "localized_against_gold": true
+    },
+    {
+      "english_id": "E09",
+      "localized_id": "B07",
+      "same_verified_facts": true,
+      "identical_citations": true,
+      "english_anchor_correct": true,
+      "localized_against_gold": true
+    },
+    {
+      "english_id": "E10",
+      "localized_id": "R06",
+      "same_verified_facts": false,
+      "identical_citations": false,
+      "english_anchor_correct": true,
+      "localized_against_gold": false
+    }
+  ]
+}

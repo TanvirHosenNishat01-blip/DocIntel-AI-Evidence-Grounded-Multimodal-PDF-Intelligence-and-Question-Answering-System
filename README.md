@@ -69,9 +69,11 @@ The successful response contains `answer` and `sources`. Each source carries `se
 
 ## Verification and limitations
 
-The final multilingual experiment restored the historical English result of 74/76 answers and citations, with 76/76 HTTP completion. The 32-question multilingual rerun and fresh 20-question check scored 29/32 and 18/20 for requested response language. Use port 8776 to try the experimental build. The preferred submission remains the protected release. [Final multilingual acceptance](docs/MULTILINGUAL_FINAL_ACCEPTANCE_REPORT.md)
+The final release audit compares the protected a03969b launcher release with the experimental application tested at 89d22c0. Use 8774 for the protected instance and 8777 for the experiment. The multilingual layer is optional. [Final submission decision](docs/FINAL_MULTILINGUAL_RELEASE_REPORT.md)
 
-The experimental multilingual branch accepts Bengali, common Banglish phrasing and a small set of English spelling variants. It uses the same English corpus and verified citations. Use port 8775 for experimental runs. Optional Gemini language calls are tracked separately from synthesis. [Multilingual support](docs/MULTILINGUAL_SUPPORT.md) · [Experimental results](docs/MULTILINGUAL_EVALUATION_REPORT.md)
+The preceding multilingual experiment on 8776 restored the historical English result of 74/76 answers and citations, with 76/76 HTTP completion. The 32-question multilingual rerun and fresh 20-question check scored 29/32 and 18/20 for requested response language. These figures are the preceding experiment's results. [Final multilingual acceptance](docs/MULTILINGUAL_FINAL_ACCEPTANCE_REPORT.md)
+
+The experimental multilingual branch accepts Bengali, common Banglish phrasing and a small set of English spelling variants. It uses the same English corpus and verified citations. The first experiment was verified on port 8775. Optional Gemini language calls are tracked separately from synthesis. [Multilingual support](docs/MULTILINGUAL_SUPPORT.md) · [Experimental results](docs/MULTILINGUAL_EVALUATION_REPORT.md)
 
 Phase 05.5 restored **74/76 answers**, **74/76 citations** and **76/76 HTTP 200** on the historical regression with live Gemini. The frozen 12-question sanity check earned **7/12 strict answers**, **9/12 citations** and **10/12 HTTP 200**. Two requests failed at the provider, one incorrectly abstained on batch arithmetic, and two were incomplete. Automated verification passed 172 tests with one optional native FAISS skip. On the verification machine the selected release is on [port 8774](http://127.0.0.1:8774/), started with `.\scripts\run.ps1 -Port 8774`. [Phase 05.5 release report](docs/PHASE_05_5_FINAL_RELEASE_REPORT.md)
 

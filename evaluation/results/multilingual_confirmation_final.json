@@ -1,0 +1,473 @@
+{
+  "questions_sha256": "ef56de93ae4c0177f994c4636da61bb9303f1b44e78cbcff0e1e9084411aef3e",
+  "dataset": "evaluation/multilingual_confirmation_final.json",
+  "application_revision": "89d22c019b3dc227e070a018aa68668897f2e34d",
+  "base_url": "http://127.0.0.1:8777",
+  "provider_interval_seconds": 4.5,
+  "quota_cooldown_seconds": 48,
+  "records": [
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "Sigmoid: 1 / (1 + exp(-z)). Using z = -1.75, result ≈ 0.148047198032 (dimensionless).",
+        "sources": [
+          {
+            "section": "4.1 Logistic Regression",
+            "page": 20,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "calculation",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "en",
+        "x-docintel-response-language": "en",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.04"
+      },
+      "id": "F01",
+      "latency_ms": 43.19,
+      "category": "english_errors",
+      "equivalence_group": "sigmoid-175",
+      "review": {
+        "correct": true,
+        "citation_correct": true,
+        "notes": "The p. 20 sigmoid formula retains z=-1.75 and gives 0.148047198032."
+      },
+      "detected_correct": true,
+      "response_language_correct": true
+    },
+    {
+      "http_status": 503,
+      "body": {
+        "detail": "The provider is rate-limiting requests. Try again later."
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "x-docintel-input-language": "en",
+        "x-docintel-response-language": "en",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "provider;dur=1670.71, provider_sdk;dur=917.79, provider_validation;dur=0.00, normalization;dur=0.06",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "2",
+        "x-docintel-provider-responses": "0",
+        "x-docintel-provider-schema-repairs": "0",
+        "x-docintel-provider-errors": "provider_rate_limited,provider_rate_limited"
+      },
+      "id": "F02",
+      "latency_ms": 1707.39,
+      "category": "english_errors",
+      "equivalence_group": "gaussian-sum",
+      "review": {
+        "correct": false,
+        "citation_correct": false,
+        "notes": "HTTP 503 during synthesis after rate limiting. No claim was published."
+      },
+      "detected_correct": true,
+      "response_language_correct": false
+    },
+    {
+      "http_status": 503,
+      "body": {
+        "detail": "The provider is rate-limiting requests. Try again later."
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "x-docintel-input-language": "en",
+        "x-docintel-response-language": "en",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "provider;dur=1294.13, provider_sdk;dur=541.52, provider_validation;dur=0.00, normalization;dur=0.05",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "2",
+        "x-docintel-provider-responses": "0",
+        "x-docintel-provider-schema-repairs": "0",
+        "x-docintel-provider-errors": "provider_rate_limited,provider_rate_limited"
+      },
+      "id": "F03",
+      "latency_ms": 1337.4,
+      "category": "english_errors",
+      "equivalence_group": "negative-log-score",
+      "review": {
+        "correct": false,
+        "citation_correct": false,
+        "notes": "HTTP 503 during synthesis after rate limiting. No claim was published."
+      },
+      "detected_correct": true,
+      "response_language_correct": false
+    },
+    {
+      "http_status": 503,
+      "body": {
+        "detail": "The provider is rate-limiting requests. Try again later."
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "x-docintel-input-language": "en",
+        "x-docintel-response-language": "en",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "provider;dur=1285.24, provider_sdk;dur=532.13, provider_validation;dur=0.00, normalization;dur=0.14",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "2",
+        "x-docintel-provider-responses": "0",
+        "x-docintel-provider-schema-repairs": "0",
+        "x-docintel-provider-errors": "provider_rate_limited,provider_rate_limited"
+      },
+      "id": "F04",
+      "latency_ms": 1391.82,
+      "category": "english_errors",
+      "equivalence_group": "tree-selection",
+      "review": {
+        "correct": false,
+        "citation_correct": false,
+        "notes": "HTTP 503 during synthesis after rate limiting. No claim was published."
+      },
+      "detected_correct": true,
+      "response_language_correct": false
+    },
+    {
+      "http_status": 200,
+      "body": {
+        "answer": "বইয়ের সূত্রে প্রশ্নে দেওয়া মান বসিয়ে হিসাবটি করা হয়েছে।\n\nSigmoid: 1 / (1 + exp(-z)). Using z = -1.75, result ≈ 0.148047198032 (dimensionless).",
+        "sources": [
+          {
+            "section": "4.1 Logistic Regression",
+            "page": 20,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "calculation",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "bn",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "local",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.19, localization;dur=0.03"
+      },
+      "id": "F05",
+      "latency_ms": 54.63,
+      "category": "bengali",
+      "equivalence_group": "sigmoid-175",
+      "review": {
+        "correct": true,
+        "citation_correct": true,
+        "notes": "The Bengali signed operand and formula match F01, with the same source."
+      },
+      "detected_correct": true,
+      "response_language_correct": true
+    },
+    {
+      "http_status": 503,
+      "body": {
+        "detail": "প্রদাতার অনুরোধসীমা পৌঁছে গেছে। পরে আবার চেষ্টা করুন।"
+      },
+      "headers": {
+        "x-docintel-route": "unresolved",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "bn",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "1",
+        "x-docintel-language-attempts": "2",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "1",
+        "x-docintel-language-errors": "provider_rate_limited,provider_rate_limited",
+        "server-timing": "normalization;dur=1285.00"
+      },
+      "id": "F06",
+      "latency_ms": 1288.94,
+      "category": "bengali",
+      "equivalence_group": "lasso-direct",
+      "review": {
+        "correct": false,
+        "citation_correct": false,
+        "notes": "HTTP 503 during normalization. The source table was not reached."
+      },
+      "detected_correct": true,
+      "response_language_correct": false
+    },
+    {
+      "id": "F07",
+      "http_status": 200,
+      "body": {
+        "answer": "আপনি কোন অ্যালগরিদম বা বিষয় সম্পর্কে জানতে চাচ্ছেন, সেটি একটু নির্দিষ্ট করে বলবেন?",
+        "sources": []
+      },
+      "headers": {
+        "x-docintel-route": "clarification",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "bn",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0"
+      },
+      "latency_ms": 7.3,
+      "execution_phase": "local-only continuation after persistent hosted throttling",
+      "category": "bengali",
+      "equivalence_group": "bare-formula",
+      "review": {
+        "correct": true,
+        "citation_correct": true,
+        "notes": "The Bengali clarification requests the unnamed entity and has no sources."
+      },
+      "detected_correct": true,
+      "response_language_correct": true
+    },
+    {
+      "id": "F10",
+      "http_status": 200,
+      "body": {
+        "answer": "বইয়ের সূত্রে প্রশ্নে দেওয়া মান বসিয়ে হিসাবটি করা হয়েছে।\n\nSigmoid: 1 / (1 + exp(-z)). Using z = -1.75, result ≈ 0.148047198032 (dimensionless).",
+        "sources": [
+          {
+            "section": "4.1 Logistic Regression",
+            "page": 20,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "calculation",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "banglish",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "local",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.10, localization;dur=0.03"
+      },
+      "latency_ms": 49.21,
+      "execution_phase": "local-only continuation after persistent hosted throttling",
+      "category": "banglish",
+      "equivalence_group": "sigmoid-175",
+      "review": {
+        "correct": true,
+        "citation_correct": true,
+        "notes": "The Banglish signed operand produces the same sigmoid result and p. 20 formula."
+      },
+      "detected_correct": true,
+      "response_language_correct": true
+    },
+    {
+      "id": "F11",
+      "http_status": 200,
+      "body": {
+        "answer": "আপনি কোন অ্যালগরিদম বা বিষয় সম্পর্কে জানতে চাচ্ছেন, সেটি একটু নির্দিষ্ট করে বলবেন?",
+        "sources": []
+      },
+      "headers": {
+        "x-docintel-route": "clarification",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "banglish",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0"
+      },
+      "latency_ms": 3.95,
+      "execution_phase": "local-only continuation after persistent hosted throttling",
+      "category": "banglish",
+      "equivalence_group": "bare-model",
+      "review": {
+        "correct": true,
+        "citation_correct": true,
+        "notes": "The Banglish reply rendered a Bengali clarification and included no source claims."
+      },
+      "detected_correct": true,
+      "response_language_correct": true
+    },
+    {
+      "id": "F15",
+      "http_status": 200,
+      "body": {
+        "answer": "সিদ্ধান্ত: ঋণ অনুমোদন। আয় কি 40k-এর চেয়ে বেশি? হ্যাঁ (প্রদত্ত আয় 53k). ঋণের অনুপাত কি 0.45-এর চেয়ে বেশি? না (প্রদত্ত ঋণের অনুপাত 0.42).",
+        "sources": [
+          {
+            "section": "7.1 Decision Trees",
+            "page": 33,
+            "type": "figure",
+            "label": "Figure 7.1.1"
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "figure",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "mixed",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "local",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "server-timing": "normalization;dur=0.17, localization;dur=0.06"
+      },
+      "latency_ms": 98.33,
+      "execution_phase": "local-only continuation after persistent hosted throttling",
+      "category": "mixed",
+      "equivalence_group": "higher-loan-percent",
+      "review": {
+        "correct": true,
+        "citation_correct": true,
+        "notes": "Figure 7.1.1 approves 53k income and 42% debt ratio. The Bengali decision preserves 0.42 and the 0.45 threshold."
+      },
+      "detected_correct": true,
+      "response_language_correct": true
+    }
+  ],
+  "readiness": {
+    "status": "ready",
+    "vector_backend": "numpy",
+    "provider": "configured",
+    "capabilities": {
+      "local_reasoning": true,
+      "llm_synthesis": true,
+      "llm_model": "gemini-3.5-flash-lite",
+      "summary": "Local reasoning + Gemini (gemini-3.5-flash-lite) ready"
+    }
+  },
+  "unexecuted_ids": [
+    "F08",
+    "F09",
+    "F12",
+    "F13",
+    "F14",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20"
+  ],
+  "completion_status": "partial_provider_rate_limited",
+  "interruption": "Hosted portion stopped after persistent rate limiting across the paced English and confirmation captures. Remaining statically known local routes were evaluated through the same API. No unexecuted HTTP result was synthesized.",
+  "reviewed_by": "OpenAI Codex, original-PDF semantic review of executed responses",
+  "metrics_among_executed": {
+    "detected_language": {
+      "correct": 10,
+      "denominator": 10,
+      "rate": 1.0
+    },
+    "response_language": {
+      "correct": 6,
+      "denominator": 10,
+      "rate": 0.6
+    },
+    "factual": {
+      "correct": 6,
+      "denominator": 10,
+      "rate": 0.6
+    },
+    "citation": {
+      "correct": 6,
+      "denominator": 10,
+      "rate": 0.6
+    },
+    "http_completion": {
+      "correct": 6,
+      "denominator": 10,
+      "rate": 0.6
+    },
+    "http_statuses": {
+      "200": 6,
+      "503": 4
+    },
+    "synthesis_requests": 3,
+    "synthesis_generations": 3,
+    "synthesis_sdk_attempts": 6,
+    "language_generations": 1,
+    "language_sdk_attempts": 2,
+    "language_cache_hits": 0,
+    "language_transport_retries": 1,
+    "synthesis_schema_repairs": 0,
+    "language_errors": {
+      "provider_rate_limited": 2
+    },
+    "synthesis_errors": {
+      "provider_rate_limited": 6
+    },
+    "localization_outcomes": {
+      "none": 7,
+      "local": 3
+    },
+    "latency_ms": {
+      "p50": 76.48,
+      "p95": 1565.38
+    },
+    "language_stage_ms_sum": 1285.87,
+    "execution": {
+      "correct": 10,
+      "denominator": 20,
+      "rate": 0.5
+    },
+    "mathematical_consistency": {
+      "correct": 3,
+      "denominator": 3,
+      "rate": 1.0
+    },
+    "unsupported_abstention": {
+      "correct": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "ambiguous_clarification": {
+      "correct": 2,
+      "denominator": 2,
+      "rate": 1.0
+    },
+    "cross_language_factual_consistency": {
+      "correct": 2,
+      "denominator": 2,
+      "rate": 1.0
+    },
+    "source_based_paired_consistency": {
+      "correct": 2,
+      "denominator": 2,
+      "rate": 1.0
+    },
+    "identical_cross_language_citations": {
+      "correct": 2,
+      "denominator": 2,
+      "rate": 1.0
+    },
+    "maximum_possible_full_set_response_language": {
+      "correct": 16,
+      "denominator": 20,
+      "rate": 0.8
+    }
+  },
+  "paired_review_scope": "Only the two sigmoid pairs could be fully executed. F19 and F20 were not executed."
+}

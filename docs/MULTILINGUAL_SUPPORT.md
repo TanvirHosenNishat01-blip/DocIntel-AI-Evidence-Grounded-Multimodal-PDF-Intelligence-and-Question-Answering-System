@@ -1,6 +1,8 @@
 # Experimental multilingual support
 
-The final experiment runs on port 8776. It adds protected scientific phrases, an in-memory cache for accepted language results, and bounded structured-response correction. It preserves the independently verified English answer as the localization source. Broad numeric phrasing or an unclear referent can need clarification, and Gemini can still cause a marked English fallback. [Final startup and acceptance](MULTILINGUAL_FINAL_ACCEPTANCE_REPORT.md)
+The final experiment on 8777 adds local clarification for an unnamed referent and a coverage check for Bengali prose. It uses the existing verified cache and at most one transport retry across its language stages for a request. The candidate's narrower deterministic table renderer translates known labels and values from the verified table while retaining the original citation. [Final multilingual release](FINAL_MULTILINGUAL_RELEASE_REPORT.md)
+
+The preceding experiment ran on port 8776. It adds protected scientific phrases, an in-memory cache for accepted language results, and bounded structured-response correction. It preserves the independently verified English answer as the localization source. Broad numeric phrasing or an unclear referent can need clarification, and Gemini can still cause a marked English fallback. [Final startup and acceptance](MULTILINGUAL_FINAL_ACCEPTANCE_REPORT.md)
 
 The experimental branch accepts English, Bengali, and common Banglish question forms. The reference book, NumPy index, Gemini model, public API, and citation schema are unchanged. The saved HTML files were planning references. The pasted brief defined the implementation scope.
 
@@ -25,7 +27,7 @@ The optional normalization call sends the user's question to the existing config
 From the experimental worktree, after making the local book corpus, BGE cache, and index available:
 
 ```powershell
-& "C:\Users\TANVIR HOSEN NISHAT\Projects\DocIntel-AI\.venv\Scripts\python.exe" -X utf8 -m uvicorn app.main:app --host 127.0.0.1 --port 8775
+& "C:\Users\TANVIR HOSEN NISHAT\Projects\DocIntel-AI\.venv\Scripts\python.exe" -X utf8 -m uvicorn app.main:app --host 127.0.0.1 --port 8777
 ```
 
-Use port 8775 for the experiment. This checkout reuses the verified local corpus and cached model. The release on port 8774 and the older server on 8000 are separate. [Evaluation report](MULTILINGUAL_EVALUATION_REPORT.md)
+Use port 8777 for the final experiment. This checkout reuses the verified local corpus and cached model. The release on port 8774 and the older server on 8000 are separate. [Evaluation report](MULTILINGUAL_EVALUATION_REPORT.md)

@@ -1,0 +1,343 @@
+{
+  "revision": "89d22c019b3dc227e070a018aa68668897f2e34d",
+  "records": [
+    {
+      "id": "B01",
+      "question": "মেশিন লার্নিং কী?",
+      "http_status": 200,
+      "body": {
+        "answer": "Definition 1.1.1 — Machine learning\nমেশিন লার্নিং হলো কম্পিউটার বিজ্ঞানের এমন একটি ক্ষেত্র যা এমন অ্যালগরিদম নিয়ে কাজ করে যা কোনো প্রোগ্রামার কর্তৃক স্পষ্টভাবে লিখিত সিদ্ধান্তমূলক নিয়ম অনুসরণ করার পরিবর্তে উপাত্ত থেকে শিখন প্রক্রিয়ার মাধ্যমে কোনো কাজে তাদের পারফরম্যান্স উন্নত করে। একটি সিস্টেমকে শিখন সম্পন্ন করেছে বলা হয় যখন কোনো স্পষ্টভাবে সংজ্ঞায়িত কাজ এবং স্পষ্টভাবে সংজ্ঞায়িত সফলতার পরিমাপের জন্য, এটিকে আরও প্রাসঙ্গিক উপাত্ত দেওয়া হলে এর পরিমাপকৃত পারফরম্যান্স উন্নত হয়।",
+        "sources": [
+          {
+            "section": "1.1 Defining Machine Learning",
+            "page": 5,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "definition",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "bn",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "verified",
+        "x-docintel-language-calls": "2",
+        "x-docintel-language-attempts": "2",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0"
+      },
+      "latency_ms": 2374.64
+    },
+    {
+      "id": "B06",
+      "question": "রিজ ও ল্যাসোর মধ্যে পার্থক্য কী?",
+      "http_status": 200,
+      "body": {
+        "answer": "ওজনের ওপর পেনাল্টি — Ridge: বর্গের যোগফল। Lasso: পরম মানের যোগফল।\nসরাসরি সূত্র পাওয়া যায় — Ridge: হ্যাঁ। Lasso: না।\nওজন ঠিক শূন্য করে — Ridge: না। Lasso: হ্যাঁ।\nসহসম্পর্কযুক্ত ফিচার সামলানো — Ridge: ভালোভাবে। Lasso: একটি রাখে, অন্যগুলো বাদ দেয়।\nপ্রধান সুবিধা — Ridge: স্থিতিশীলতা। Lasso: ফিচার নির্বাচন।",
+        "sources": [
+          {
+            "section": "3.5 Regularisation",
+            "page": 18,
+            "type": "table",
+            "label": "Table 3.5.1"
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "table",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "bn",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "local",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0"
+      },
+      "latency_ms": 60.08
+    },
+    {
+      "id": "R03",
+      "question": "Overfitting ar underfitting er moddhe difference ki?",
+      "http_status": 200,
+      "body": {
+        "answer": "আন্ডারফিটিং ঘটে যখন ডেটার প্রকৃত প্যাটার্ন ধারণ করার জন্য একটি মডেল অত্যন্ত সহজ হয়, যা ট্রেনিং ডেটা এবং নতুন ডেটা উভয় ক্ষেত্রেই খারাপ পারফর্ম করে, পাশাপাশি উচ্চ বায়াস প্রদর্শন করে। বিপরীতভাবে, ওভারফিটিং ঘটে যখন একটি মডেল প্রকৃত প্যাটার্নের পাশাপাশি এর নির্দিষ্ট ট্রেনিং নমুনার নয়েজ এবং অপ্রত্যাশিত বৈচিত্র্যগুলো শিখে ফেলে, যা ট্রেনিং ডেটায় খুব ভালো পারফর্ম করে কিন্তু নতুন ডেটায় উল্লেখযোগ্যভাবে খারাপ পারফর্ম করে এবং উচ্চ ভ্যারিয়েন্স প্রদর্শন করে।",
+        "sources": [
+          {
+            "section": "3.3 Flexibility, Underfitting and Overfitting",
+            "page": 16,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "3.3 Flexibility, Underfitting and Overfitting",
+            "page": 17,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "5.5 Diagnosing Problems",
+            "page": 28,
+            "type": "table",
+            "label": "Table 5.5.1"
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "x-docintel-input-language": "banglish",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "verified",
+        "x-docintel-language-calls": "2",
+        "x-docintel-language-attempts": "2",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-provider-schema-repairs": "0",
+        "x-docintel-provider-finish-reasons": "STOP",
+        "x-docintel-input-tokens": "2455",
+        "x-docintel-output-tokens": "427"
+      },
+      "latency_ms": 4695.59
+    },
+    {
+      "id": "C14",
+      "question": "Eta kon model bolo?",
+      "http_status": 200,
+      "body": {
+        "answer": "আপনি কোন অ্যালগরিদম বা বিষয় সম্পর্কে জানতে চাচ্ছেন, সেটি একটু নির্দিষ্ট করে বলবেন?",
+        "sources": []
+      },
+      "headers": {
+        "x-docintel-route": "clarification",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "banglish",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0"
+      },
+      "latency_ms": 7.2
+    },
+    {
+      "id": "C17",
+      "question": "Table 6.1.1 অনুযায়ী কোন distance vector-এর দৈর্ঘ্য উপেক্ষা করে, এবং কোথায় সেটি কাজে লাগে?",
+      "http_status": 200,
+      "body": {
+        "answer": "Table 6.1.1 অনুযায়ী, কোসাইন দূরত্ব শুধুমাত্র দিকের পার্থক্য তুলনা করে (দৈর্ঘ্য উপেক্ষা করে), এবং এটি ডকুমেন্ট, শব্দ এবং চিত্র এমবেডিংয়ের জন্য ব্যবহৃত হয়।",
+        "sources": [
+          {
+            "section": "6.1 k-Nearest Neighbours",
+            "page": 30,
+            "type": "table",
+            "label": "Table 6.1.1"
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "x-docintel-input-language": "mixed",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "verified",
+        "x-docintel-language-calls": "3",
+        "x-docintel-language-attempts": "3",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-provider-schema-repairs": "0",
+        "x-docintel-provider-finish-reasons": "STOP",
+        "x-docintel-input-tokens": "2437",
+        "x-docintel-output-tokens": "182"
+      },
+      "latency_ms": 5926.95
+    },
+    {
+      "id": "C19",
+      "question": "Explain how information gain weights the child impurities for a split with unequal children. Answer in Bangla.",
+      "http_status": 200,
+      "body": {
+        "answer": "তথ্য লাভ (Information gain) হলো একটি বিভাজন দ্বারা অর্জিত ভেজালের (impurity) হ্রাস, যা \"মাতৃ দলের ভেজাল বিয়োগ শিশু দলগুলির আকৃতি-ভারযুক্ত গড় ভেজাল\" হিসেবে গণনা করা হয়।",
+        "sources": [
+          {
+            "section": "7.1 Decision Trees",
+            "page": 34,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "x-docintel-input-language": "en",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "verified",
+        "x-docintel-language-calls": "2",
+        "x-docintel-language-attempts": "2",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-provider-schema-repairs": "0",
+        "x-docintel-provider-finish-reasons": "STOP",
+        "x-docintel-input-tokens": "1995",
+        "x-docintel-output-tokens": "150"
+      },
+      "latency_ms": 3863.69
+    },
+    {
+      "id": "A01",
+      "question": "eta kivabe kaj kore?",
+      "http_status": 200,
+      "body": {
+        "answer": "আপনি কোন অ্যালগরিদম বা বিষয় সম্পর্কে জানতে চাচ্ছেন, সেটি একটু নির্দিষ্ট করে বলবেন?",
+        "sources": []
+      },
+      "headers": {
+        "x-docintel-route": "clarification",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "banglish",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0"
+      },
+      "latency_ms": 7.46
+    },
+    {
+      "id": "A02",
+      "question": "etar formula ki?",
+      "http_status": 200,
+      "body": {
+        "answer": "আপনি কোন অ্যালগরিদম বা বিষয় সম্পর্কে জানতে চাচ্ছেন, সেটি একটু নির্দিষ্ট করে বলবেন?",
+        "sources": []
+      },
+      "headers": {
+        "x-docintel-route": "clarification",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "banglish",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0"
+      },
+      "latency_ms": 7.8
+    },
+    {
+      "id": "A03",
+      "question": "oita keno use kore?",
+      "http_status": 200,
+      "body": {
+        "answer": "আপনি কোন অ্যালগরিদম বা বিষয় সম্পর্কে জানতে চাচ্ছেন, সেটি একটু নির্দিষ্ট করে বলবেন?",
+        "sources": []
+      },
+      "headers": {
+        "x-docintel-route": "clarification",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "banglish",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0"
+      },
+      "latency_ms": 7.22
+    },
+    {
+      "id": "A04",
+      "question": "which one is better?",
+      "http_status": 200,
+      "body": {
+        "answer": "Which algorithm, method, or topic are you referring to?",
+        "sources": []
+      },
+      "headers": {
+        "x-docintel-route": "clarification",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "en",
+        "x-docintel-response-language": "en",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0"
+      },
+      "latency_ms": 7.25
+    },
+    {
+      "id": "A05",
+      "question": "how does it work?",
+      "http_status": 200,
+      "body": {
+        "answer": "Which algorithm, method, or topic are you referring to?",
+        "sources": []
+      },
+      "headers": {
+        "x-docintel-route": "clarification",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "en",
+        "x-docintel-response-language": "en",
+        "x-docintel-localization": "none",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "0",
+        "x-docintel-language-transport-retries": "0"
+      },
+      "latency_ms": 7.17
+    },
+    {
+      "id": "B01",
+      "question": "মেশিন লার্নিং কী?",
+      "http_status": 200,
+      "body": {
+        "answer": "Definition 1.1.1 — Machine learning\nমেশিন লার্নিং হলো কম্পিউটার বিজ্ঞানের এমন একটি ক্ষেত্র যা এমন অ্যালগরিদম নিয়ে কাজ করে যা কোনো প্রোগ্রামার কর্তৃক স্পষ্টভাবে লিখিত সিদ্ধান্তমূলক নিয়ম অনুসরণ করার পরিবর্তে উপাত্ত থেকে শিখন প্রক্রিয়ার মাধ্যমে কোনো কাজে তাদের পারফরম্যান্স উন্নত করে। একটি সিস্টেমকে শিখন সম্পন্ন করেছে বলা হয় যখন কোনো স্পষ্টভাবে সংজ্ঞায়িত কাজ এবং স্পষ্টভাবে সংজ্ঞায়িত সফলতার পরিমাপের জন্য, এটিকে আরও প্রাসঙ্গিক উপাত্ত দেওয়া হলে এর পরিমাপকৃত পারফরম্যান্স উন্নত হয়।",
+        "sources": [
+          {
+            "section": "1.1 Defining Machine Learning",
+            "page": 5,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "definition",
+        "x-docintel-provider-calls": "0",
+        "x-docintel-input-language": "bn",
+        "x-docintel-response-language": "bn",
+        "x-docintel-localization": "cached",
+        "x-docintel-language-calls": "0",
+        "x-docintel-language-attempts": "0",
+        "x-docintel-language-cache-hits": "1",
+        "x-docintel-language-transport-retries": "0"
+      },
+      "latency_ms": 137.56
+    }
+  ],
+  "readiness": {
+    "status": "ready",
+    "vector_backend": "numpy",
+    "provider": "configured",
+    "capabilities": {
+      "local_reasoning": true,
+      "llm_synthesis": true,
+      "llm_model": "gemini-3.5-flash-lite",
+      "summary": "Local reasoning + Gemini (gemini-3.5-flash-lite) ready"
+    }
+  }
+}

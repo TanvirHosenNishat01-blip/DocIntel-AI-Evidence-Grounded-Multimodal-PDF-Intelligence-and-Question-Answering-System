@@ -1,5 +1,9 @@
 # DocIntel AI evaluation and test report
 
+## Final submission verification
+
+The exact experimental application at 89d22c0 passed 222 tests and the protected a03969b checkout passed 172. Each run kept the optional native FAISS skip. The final 32-question run reached 31/32 requested language, factual answers, citations and HTTP completion. The reused 20 reached 15/20 requested language, 16/20 facts and 17/20 citations and HTTP completion. The English rerun reported 67/76 answers, 68/76 citations and 68/76 HTTP completion, with eight rate-limit failures. The independent confirmation is partial: 10/20 requests were executed, with six successful responses and four rate-limit failures. Historical files retain their original scores and case-level evidence. [Final scores and release selection](docs/FINAL_MULTILINGUAL_RELEASE_REPORT.md)
+
 ## Final multilingual validation
 
 The historical English rerun matched the protected result at 74/76 answers, 74/76 citations, and 76/76 successful requests. The rerun of 32 multilingual questions scored 30/32 factual answers, 31/32 citations and HTTP responses, and 29/32 requested response language. A fresh 20-question confirmation scored 18/20 facts and requested response language, with 20/20 citation and HTTP results. All nine mathematical results across both runs were correct. The full suite passed 204 tests with one optional native FAISS skip. The two reply-language scores remain below acceptance. [Results and release recommendation](docs/MULTILINGUAL_FINAL_ACCEPTANCE_REPORT.md)

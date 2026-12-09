@@ -1,5 +1,7 @@
 # DocIntel AI release verification
 
+The final audit rechecked the protected launcher commit a03969b, original PDF fingerprints, 176 source chunks, 157 vectors, and the exact API alongside the multilingual candidate. It verified private repository metadata and local/remote ancestry. [Final release audit](FINAL_MULTILINGUAL_RELEASE_REPORT.md)
+
 ## Phase 05.5 selected release
 
 The verified application checkpoint is `aeb345bee7cb190d6060d8fa1cc6f69c758ef1f9`. Live Gemini, exact API schema, source retrieval, table and figure answers, local mathematical working, abstention, original PDF fingerprints, the NumPy index and Chrome smoke checks passed. The full automated run passed **172 tests** with one optional native FAISS skip. The selected application was verified at **127.0.0.1:8774** after Windows command policy blocked replacing the older listener on port 8000. [Current release report](PHASE_05_5_FINAL_RELEASE_REPORT.md)

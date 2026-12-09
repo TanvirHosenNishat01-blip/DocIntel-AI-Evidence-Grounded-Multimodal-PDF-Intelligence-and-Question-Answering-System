@@ -33,6 +33,8 @@ NumPy computes exact inner products on normalized vectors, equivalent to cosine 
 
 ## Answers and evidence
 
+The final experimental request path distinguishes stateless clarification from evidence-based abstention before language-model work. In the localization stage it can present vetted table labels and values directly, verify Bengali prose coverage, and retry a transient language call once within the existing shared budget. The verified English answer and canonical citations remain the basis for localized responses. [Final release audit](docs/FINAL_MULTILINGUAL_RELEASE_REPORT.md)
+
 The final experimental adapter uses a shared HTTP request budget, sanitized schema validation evidence, and one scoped corrective generation for recoverable malformed synthesis. The language stages share a bounded cache of accepted outputs and protect scientific qualifications before translating. The deterministic renderer formats the validated formula or decision trace, and citations remain backend-owned. [Multilingual improvement](docs/MULTILINGUAL_IMPROVEMENT_REPORT.md)
 
 On the experimental branch, a language layer sits before retrieval and after verified answering. The first stage prepares an English query through book vocabulary, grammar patterns and optional schema-checked Gemini normalization. The second stage renders Bengali around deterministic arithmetic or uses bounded translation and an equivalence check. The existing English grounding stage and citation assembly run before localization. [Multilingual support](docs/MULTILINGUAL_SUPPORT.md)

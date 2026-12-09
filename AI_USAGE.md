@@ -75,6 +75,10 @@ The first sequential evaluation hit the provider's rate limit. Codex retained th
 
 OpenAI Codex reviewed the original PDFs, classified archived failures, captured ten new Gemini drafts for comparison, implemented and tested scoped reasoning changes, and assessed the final frozen confirmation through FastAPI. The earlier rejected drafts were unavailable. The replay provides evidence about reproducible failure patterns. Codex performed the semantic evaluation. [Grounding review](docs/GROUNDING_REJECTION_ANALYSIS.md)
 
+### Phase 05.5
+
+OpenAI Codex compared archived results with live baseline replays, read the original task PDF and relevant book pages, implemented the scoped math and grounding changes, and prepared tests and release documentation. Codex authored and froze 12 sanity questions and audited their responses against the PDF. Gemini generated the live application drafts. The replay reproduced malformed abstention fields, omitted table context and an invalid numeric binding. Archive gaps limited attribution for one historical rejection. [Phase 05.5 verification](docs/PHASE_05_5_FINAL_RELEASE_REPORT.md)
+
 ### Applicant confirmation before submission
 
 - Confirm the actual Google Antigravity model names and reasoning variants used in Phases 02 and 04. Phase 02 records Gemini 4 Neon. The Phase 04 project history identifies Antigravity without establishing an exact model variant. List Gemini 4 Neon High, Claude Opus 5.5 Medium, or another tool only if you actually used it.

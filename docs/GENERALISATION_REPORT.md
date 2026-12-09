@@ -1,5 +1,11 @@
 # Document-wide generalisation
 
+## Phase 05.5 frozen sanity check
+
+Twelve new questions were frozen before live execution and reviewed against the original PDF. Strict answers were **7/12**, valid citation results **9/12** and HTTP 200 completion **10/12**. All three multi-source questions passed. Mathematical generalisation was **2/4**, including one provider failure and one false abstention on keeping a short final batch. Two supported responses omitted required detail. Both cited relevant evidence. One unsupported question correctly abstained. These are descriptive results for a small separate set. The earlier Phase 05.4 untouched result remains **12/20 (60%)**. [Frozen sanity results](../evaluation/results/phase05_5_sanity_scored.json) · [Phase 05.5 report](PHASE_05_5_FINAL_RELEASE_REPORT.md)
+
+The Phase 05.5 historical suite reused 76 questions and recovered **74/76** strict answers and citations, with **76/76** HTTP completion. The Phase 05.4 reused 60- and 20-question suites remain archived at **43/60** and **16/20**. [Historical regression](../evaluation/results/phase05_5_76_regression.json) · [Phase 05.4 report](PHASE_05_4_REPORT.md)
+
 The next frozen confirmation, Phase 05.4, had **12/20 strict answers**, **12/20 citations**, and **14/20 HTTP 200**. It covered new calculation inputs and new evidence combinations. Its rubric was frozen before live execution. [Phase 05.4 confirmation and regressions](PHASE_05_4_REPORT.md)
 
 The first 60-question run measures the released application at `df42eb3`. The same 60 cases were reused for post-fix regression. The 20 confirmation questions were frozen independently against `63066d4`. The runs have different evidence value and different provider conditions. [Method and reproduction](UNSEEN_QUESTION_STRESS_TEST.md)

@@ -34,6 +34,9 @@ Open the code and demonstrate a question when possible. Use the actual report fo
 
 ## Practice questions
 
+- What happens if the local parser misses a mathematical input? Gemini can identify a verified rule and exact phrases that supply each input. Python checks those bindings, computes the result and assembles the citation. **বাংলা:** Gemini সূত্র আর প্রশ্নে দেওয়া মানের অংশ চিহ্নিত করে। মান যাচাই, হিসাব ও উৎস যোগ করে Python।
+- What happens when a draft fails grounding? Gemini gets one corrective generation with the same evidence and a safe validation message. A second rejection returns a visible error. **বাংলা:** একই প্রমাণ আর যাচাইয়ের বার্তা দিয়ে একবার উত্তর ঠিক করার সুযোগ দেওয়া হয়। আবার ব্যর্থ হলে API ত্রুটি দেখায়। [Phase 05.5 verification](PHASE_05_5_FINAL_RELEASE_REPORT.md)
+
 - How can a correct calculation fail grounding? The prose validator checks model-stated numbers against quoted evidence. New scenario arithmetic should run in the deterministic engine using the supplied inputs and a verified book rule. [Reasoning report](REASONING_IMPROVEMENT_REPORT.md)
 - Why can chapter numbers appear in supported prose? They are verified source metadata. The numeric-claim check still applies to other numbers. [Grounding analysis](GROUNDING_REJECTION_ANALYSIS.md)
 

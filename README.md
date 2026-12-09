@@ -35,7 +35,7 @@ The server binds to loopback. Open [the chat](http://127.0.0.1:8000/) or [Swagge
 
 After changing code or `.env`, stop the previous server and start a fresh one with `.\scripts\run.ps1`. The PowerShell script displays the checkout and refuses to start over an occupied port. Check `/ready` and `/api/status` on the new process. The optional launcher can reopen a running instance.
 
-Copy `.env.example` to the ignored `.env` if you need to override defaults. For synthesis, set an authorized `GEMINI_API_KEY` and a model available to your account. Phase 05.2 verified `GEMINI_MODEL=gemini-3.5-flash-lite`. Verify access before sending book evidence:
+Copy `.env.example` to the ignored `.env` if you need to override defaults. For synthesis, set an authorized `GEMINI_API_KEY` and a model available to your account. Phase 05.5 verified `GEMINI_MODEL=gemini-3.5-flash-lite`. Verify access before sending book evidence:
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m evaluation.evaluate --mode probe-gemini
@@ -57,9 +57,11 @@ The successful response contains `answer` and `sources`. Each source carries `se
 - **Tables:** pdfplumber reconstructs cells using PDF geometry and verified row and column boundaries. The citation viewer displays the original structured headers and rows.
 - **Figures:** PyMuPDF renders vector artwork to checksum-verified crops. Saved descriptions make figures searchable, and the decision tree uses explicit branches and thresholds. Figure 3.4.1 has overlapping labels in the original, so the app avoids inventing exact coordinates.
 - **Retrieval:** BGE and BM25 rankings are fused with reciprocal rank fusion. Exact labels lead the ranking, and smaller retrieval children resolve to complete atomic evidence. The BGE tokenizer measured all candidates against the 512-token input limit.
-- **Math and synthesis:** Allowlisted Python handlers validate units, variables, counts and domains. Gemini receives retrieved evidence and returns structured drafts. The backend validates evidence IDs, literal quotes, numeric claims and citations. These checks cannot prove that every paraphrase is entailed.
+- **Math and synthesis:** Python computes from audited rules and checks inputs, units and domains. If the local parser misses a supported phrasing, Gemini can bind literal input passages to a structured plan. The backend checks evidence IDs, quotes, numeric claims and citations, and allows one corrective generation on a grounding rejection. These checks cannot prove that every paraphrase is entailed.
 
 ## Verification and limitations
+
+Phase 05.5 restored **74/76 answers**, **74/76 citations** and **76/76 HTTP 200** on the historical regression with live Gemini. The frozen 12-question sanity check earned **7/12 strict answers**, **9/12 citations** and **10/12 HTTP 200**. Two requests failed at the provider, one incorrectly abstained on batch arithmetic, and two were incomplete. Automated verification passed 172 tests with one optional native FAISS skip. On the verification machine the selected release is on [port 8774](http://127.0.0.1:8774/), started with `.\scripts\run.ps1 -Port 8774`. [Phase 05.5 release report](docs/PHASE_05_5_FINAL_RELEASE_REPORT.md)
 
 Phase 05.4 added book-backed deterministic deductions, targeted evidence coverage and safer startup diagnostics. The new untouched confirmation scored **12/20 answers** and **12/20 citations**. The internal targets remain unmet. [Phase 05.4 report](docs/PHASE_05_4_REPORT.md)
 

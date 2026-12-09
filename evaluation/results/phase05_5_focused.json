@@ -1,0 +1,438 @@
+{
+  "app_checkpoint": "Phase 05.5 worktree based on 8e0b4b4, before two deterministic extraction refinements",
+  "readiness": {
+    "status": "ready",
+    "vector_backend": "numpy",
+    "provider": "configured",
+    "capabilities": {
+      "local_reasoning": true,
+      "llm_synthesis": true,
+      "llm_model": "gemini-3.5-flash-lite",
+      "summary": "Local reasoning + Gemini (gemini-3.5-flash-lite) ready"
+    }
+  },
+  "records": [
+    {
+      "id": "NL-15",
+      "question": "In Table 3.5.1, which method sets weights to zero?",
+      "status": 200,
+      "body": {
+        "answer": "Sets weights exactly to zero: Lasso (yes).",
+        "sources": [
+          {
+            "section": "3.5 Regularisation",
+            "page": 18,
+            "type": "table",
+            "label": "Table 3.5.1"
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "table",
+        "x-docintel-provider-calls": "0"
+      },
+      "latency_ms": 105.59
+    },
+    {
+      "id": "NL-22",
+      "question": "What is Transformer multi-head self-attention?",
+      "status": 200,
+      "body": {
+        "answer": "I don't know. The answer is not available in the provided book.",
+        "sources": []
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1806.69, provider_sdk;dur=1754.74, provider_validation;dur=0.11",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2596",
+        "x-docintel-output-tokens": "6"
+      },
+      "latency_ms": 1875.07
+    },
+    {
+      "id": "P05-SYN-02",
+      "question": "Compare Table 7.2.1 and Figure 5.5.1. Why might early stopping matter for boosting, and what pattern in those curves signals overfitting?",
+      "status": 200,
+      "body": {
+        "answer": "Table 7.2.1 compares bagging and random forest against gradient boosting, showing that bagging or random forests train learners independently in parallel using deep trees to mainly reduce variance with a low risk of overfitting, whereas gradient boosting trains learners one after another using shallow trees to mainly reduce bias with a higher risk of overfitting that needs early stopping. Early stopping matters for boosting because gradient boosting has a higher risk of overfitting due to its sequential training and focus on reducing bias. As shown in Figure 5.5.1, the pattern in the training and validation curves that signals overfitting is \"The widening gap after the dashed line signals overfitting\", where training loss continues decreasing monotonically while validation loss reaches its minimum and begins rising slightly.",
+        "sources": [
+          {
+            "section": "7.2 Ensemble Methods",
+            "page": 35,
+            "type": "table",
+            "label": "Table 7.2.1"
+          },
+          {
+            "section": "5.5 Diagnosing Problems",
+            "page": 27,
+            "type": "figure",
+            "label": "Figure 5.5.1"
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=3513.91, provider_sdk;dur=3258.48, provider_validation;dur=0.22",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "2",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2379",
+        "x-docintel-output-tokens": "420",
+        "x-docintel-provider-errors": "provider_unavailable"
+      },
+      "latency_ms": 3643.8
+    },
+    {
+      "id": "N02",
+      "question": "What's the specificity if a fraud model tested 240 payments with 36 actual frauds, flagged 48 payments, and had 30 true positives?",
+      "status": 502,
+      "body": {
+        "detail": "The provider response failed evidence validation."
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=4947.60, provider_sdk;dur=4691.10, provider_validation;dur=0.29",
+        "x-docintel-provider-generations": "2",
+        "x-docintel-provider-attempts": "3",
+        "x-docintel-provider-responses": "2",
+        "x-docintel-input-tokens": "3501",
+        "x-docintel-output-tokens": "283",
+        "x-docintel-provider-errors": "provider_unavailable"
+      },
+      "latency_ms": 5020.98
+    },
+    {
+      "id": "N06",
+      "question": "Try one iteration of 1D k-means. Centres start at -6 and 6, and the observations are -7, -3, 3, and 9. Give the two updated centres.",
+      "status": 503,
+      "body": {
+        "detail": "The provider is temporarily unavailable."
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=2357.67, provider_sdk;dur=2102.69, provider_validation;dur=0.00",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "2",
+        "x-docintel-provider-responses": "0",
+        "x-docintel-provider-errors": "provider_unavailable,provider_unavailable"
+      },
+      "latency_ms": 2463.88
+    },
+    {
+      "id": "N10",
+      "question": "If I lower a classifier's decision threshold on the same fixed dataset, why can recall go up and what can happen to false alarms?",
+      "status": 503,
+      "body": {
+        "detail": "The provider is temporarily unavailable."
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=2897.67, provider_sdk;dur=2642.99, provider_validation;dur=0.00",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "2",
+        "x-docintel-provider-responses": "0",
+        "x-docintel-provider-errors": "provider_unavailable,provider_unavailable"
+      },
+      "latency_ms": 3016.9
+    },
+    {
+      "id": "N14",
+      "question": "What approximate fraction of variation is retained by the first 20 components in the handwritten digit scree plot?",
+      "status": 200,
+      "body": {
+        "answer": "The first 20 components in the handwritten digit scree plot retain about 90% of the variation across the images.",
+        "sources": [
+          {
+            "section": "9.3 Dimensionality Reduction",
+            "page": 45,
+            "type": "figure",
+            "label": "Figure 9.3.1"
+          },
+          {
+            "section": "9.3 Dimensionality Reduction",
+            "page": 45,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1652.27, provider_sdk;dur=1648.33, provider_validation;dur=0.11",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "3796",
+        "x-docintel-output-tokens": "179"
+      },
+      "latency_ms": 1716.37
+    },
+    {
+      "id": "N15",
+      "question": "In the appendix guide, which does the table assign lower interpretability to, Naïve Bayes or gradient boosting, and does the lower-rated option need scaling?",
+      "status": 200,
+      "body": {
+        "answer": "The appendix guide assigns lower interpretability to gradient boosting (low) compared to Naïve Bayes (medium). The lower-rated option, gradient boosting, does not need scaling.",
+        "sources": [
+          {
+            "section": "A.1 Algorithm Selection Guide",
+            "page": 47,
+            "type": "table",
+            "label": "Table A.1.1"
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1931.05, provider_sdk;dur=1927.85, provider_validation;dur=0.13",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2427",
+        "x-docintel-output-tokens": "174"
+      },
+      "latency_ms": 2043.57
+    },
+    {
+      "id": "N18",
+      "question": "What are responsibilities in a Gaussian mixture, and what numerical cutoff does the book require before assigning a point to just one component?",
+      "status": 200,
+      "body": {
+        "answer": "Responsibilities in a Gaussian mixture are membership probabilities that give each example a degree of membership in every cluster, for instance 70% in one and 30% in another. The supplied evidence does not establish: numerical cutoff for assigning a point to just one component.",
+        "sources": [
+          {
+            "section": "9.2 Gaussian Mixture Models",
+            "page": 44,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=3297.06, provider_sdk;dur=3042.29, provider_validation;dur=0.13",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "2",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2975",
+        "x-docintel-output-tokens": "180",
+        "x-docintel-provider-errors": "provider_unavailable"
+      },
+      "latency_ms": 3373.46
+    },
+    {
+      "id": "U51",
+      "question": "What connects the covariance eigenvectors in Chapter 2 to the principal directions in Chapter 9, and what determines which one comes first?",
+      "status": 200,
+      "body": {
+        "answer": "The covariance eigenvectors in Chapter 2 serve as the basis for principal component analysis in Chapter 9, where for the covariance matrix of a dataset, the eigenvectors define the directions along which the data spread out, corresponding to the principal components which are directions in feature space. The ordering of these directions is determined by how much of the data's variation lies along each, with the first being the direction along which the data vary most, and each subsequent one representing the direction of greatest remaining variation that is perpendicular to all earlier ones, with eigenvalues measuring how much spread lies in each direction.",
+        "sources": [
+          {
+            "section": "2.1 Representing Data",
+            "page": 10,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "9.3 Dimensionality Reduction",
+            "page": 44,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "9.3 Dimensionality Reduction",
+            "page": 45,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1894.61, provider_sdk;dur=1890.49, provider_validation;dur=0.13",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "3031",
+        "x-docintel-output-tokens": "418"
+      },
+      "latency_ms": 1977.92
+    },
+    {
+      "id": "U52",
+      "question": "Ridge and dropout both try to prevent overfitting. How do they constrain the model in different ways?",
+      "status": 200,
+      "body": {
+        "answer": "Ridge and dropout constrain models in different ways to prevent overfitting. Ridge regression adds a penalty proportional to the sum of the squared weights, shrinking all weights smoothly towards zero and stabilising the model when features are strongly correlated. In contrast, dropout is a regularisation technique for neural networks that randomly switches off a fraction of the units during each training step, forcing the network not to rely on any single unit, though all units are used when making predictions.",
+        "sources": [
+          {
+            "section": "3.5 Regularisation",
+            "page": 17,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "3.5 Regularisation",
+            "page": 18,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "8.4 Training Networks Well",
+            "page": 40,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "8.4 Training Networks Well",
+            "page": 41,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=2156.97, provider_sdk;dur=2153.01, provider_validation;dur=0.10",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2012",
+        "x-docintel-output-tokens": "316"
+      },
+      "latency_ms": 2231.19
+    },
+    {
+      "id": "U54",
+      "question": "Someone says both ridge and random forests get stability by averaging trees. What's wrong with that claim?",
+      "status": 200,
+      "body": {
+        "answer": "The claim is incorrect because ridge regression is not an ensemble of trees and does not get its stability by averaging trees. Ridge is a linear model for regression that uses a penalty on weights (the sum of squares), whereas a random forest is an ensemble that averages many decorrelated decision trees.",
+        "sources": [
+          {
+            "section": "3.5 Regularisation",
+            "page": 18,
+            "type": "table",
+            "label": "Table 3.5.1"
+          },
+          {
+            "section": "Trees, Ensembles and Support Vector Machines",
+            "page": 37,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1864.31, provider_sdk;dur=1861.50, provider_validation;dur=0.09",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "1903",
+        "x-docintel-output-tokens": "273"
+      },
+      "latency_ms": 1941.02
+    },
+    {
+      "id": "U60",
+      "question": "What does stratified CV preserve in each fold, and what's the minimum number of positive cases per fold specified by the book?",
+      "status": 200,
+      "body": {
+        "answer": "Stratified cross-validation preserves the proportion of every class in each fold: \"Stratified cross-validation builds the folds so that each one contains the same proportion of every class as the full dataset.\" The supplied evidence does not establish: minimum number of positive cases per fold.",
+        "sources": [
+          {
+            "section": "5.2 Cross-Validation",
+            "page": 24,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "5.2 Cross-Validation",
+            "page": 25,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1481.94, provider_sdk;dur=1477.43, provider_validation;dur=0.07",
+        "x-docintel-provider-generations": "1",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2932",
+        "x-docintel-output-tokens": "160"
+      },
+      "latency_ms": 1566.12
+    }
+  ],
+  "final_targeted_checkpoint": "aeb345bee7cb190d6060d8fa1cc6f69c758ef1f9",
+  "final_targeted_rechecks": [
+    {
+      "id": "N02",
+      "question": "What's the specificity if a fraud model tested 240 payments with 36 actual frauds, flagged 48 payments, and had 30 true positives?",
+      "status": 200,
+      "body": {
+        "answer": "False positives = 48 − 30 = 18. True negatives = 240 − 36 − 18 = 186. Specificity = TN / (TN + FP) = 186 / 204 ≈ 91.1765%.",
+        "sources": [
+          {
+            "section": "5.3 Measuring Classification Performance",
+            "page": 26,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "calculation",
+        "x-docintel-provider-calls": "0"
+      },
+      "expected_number": "91.1765%",
+      "numeric_match": true
+    },
+    {
+      "id": "N06",
+      "question": "Try one iteration of 1D k-means. Centres start at -6 and 6, and the observations are -7, -3, 3, and 9. Give the two updated centres.",
+      "status": 200,
+      "body": {
+        "answer": "Assign to the nearest centre, then take each group mean. Centre -6 receives [-7, -3] and moves to -5. Centre 6 receives [3, 9] and moves to 6.",
+        "sources": [
+          {
+            "section": "9.1 Clustering",
+            "page": 43,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "9.1 Clustering",
+            "page": 44,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "headers": {
+        "x-docintel-route": "calculation",
+        "x-docintel-provider-calls": "0"
+      },
+      "expected_number": "moves to -5",
+      "numeric_match": true
+    }
+  ]
+}

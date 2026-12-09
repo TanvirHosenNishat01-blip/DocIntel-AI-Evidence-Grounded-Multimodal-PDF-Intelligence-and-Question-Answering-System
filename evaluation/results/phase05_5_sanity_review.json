@@ -1,0 +1,102 @@
+{
+  "reviewer": "OpenAI Codex, original-PDF semantic audit",
+  "raw_sha256": "45077f32454719dc4ed472ed4010626bc4f847000893675e5a185bf8f9f7eff0",
+  "records": [
+    {
+      "question_id": "Z01",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The weighted sum is 2. The cited formula on p. 11 supports the method."
+    },
+    {
+      "question_id": "Z02",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 3,
+      "unsupported_claim": false,
+      "notes": "Both signed gradient components and resulting weights are correct. The cited update rule is on p. 13."
+    },
+    {
+      "question_id": "Z03",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider returned HTTP 503. The expected calculation is ln(0.75 / 0.25), about 1.099. No draft was published."
+    },
+    {
+      "question_id": "Z04",
+      "class": "incorrect_abstention",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The source describes one update per batch. With the short batch explicitly kept, 135 examples give four batches of 32 and one of seven."
+    },
+    {
+      "question_id": "Z05",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The PCA example on p. 45 reduces 64 pixel values to about 20 components. The p. 41 CNN discussion supports sliding shared filters."
+    },
+    {
+      "question_id": "Z06",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The classification section explains high accuracy with zero fraud recall. The appendix supplies the baseline as a comparison for later improvements."
+    },
+    {
+      "question_id": "Z07",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The answer distinguishes actual-versus-predicted error counts from train-versus-validation fit diagnosis. Both sections were cited."
+    },
+    {
+      "question_id": "Z08",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Table 7.2.1 supports independent parallel bagging and sequential boosting."
+    },
+    {
+      "question_id": "Z09",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "The margin and S-shape are accurate. The frozen rubric also asks for the relation to the two crescents, which the response omits. The cited figure is correct."
+    },
+    {
+      "question_id": "Z10",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "The response explains how randomness lets units learn different things, and the section is relevant. It omits the role of scaling in limiting disappearing or exploding signals."
+    },
+    {
+      "question_id": "Z11",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider returned HTTP 503. Page 41 names LSTMs and GRUs and describes recurrent internal memory."
+    },
+    {
+      "question_id": "Z12",
+      "class": "correct_abstention",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "The book mentions Adam but gives no numerical epsilon recommendation. The response abstains with no sources."
+    }
+  ]
+}

@@ -1,0 +1,627 @@
+[
+  {
+    "question_id": "Z01",
+    "scope": "sanity",
+    "primary_chapter": "2",
+    "additional_chapters": [],
+    "category": "calculation",
+    "difficulty": "medium",
+    "question": "A payoff has possible values [-12, 0, 20] with probabilities [0.25, 0.5, 0.25]. What is its expected value?",
+    "expected_answer": "Multiply each payoff by its probability and add. The expected value is -3 + 0 + 5 = 2 payoff units.",
+    "required_factual_claims": [
+      "uses probability-weighted outcomes",
+      "expected value 2"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported wording and arithmetic"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 11,
+          "section": "2.2 Probability and Uncertainty",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        11
+      ],
+      "pdf_observation_or_derivation": "Multiply each payoff by its probability and add. The expected value is -3 + 0 + 5 = 2 payoff units."
+    },
+    "numerical_generalisation": true,
+    "numerical_tolerance": [
+      {
+        "value": 2,
+        "tolerance": 0.01,
+        "unit": "payoff units"
+      }
+    ],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "2"
+        ]
+      ],
+      "citation_evidence": "Every essential PDF-supported source; accept valid alternatives; unsupported requires no sources."
+    }
+  },
+  {
+    "question_id": "Z02",
+    "scope": "sanity",
+    "primary_chapter": "2",
+    "additional_chapters": [],
+    "category": "calculation",
+    "difficulty": "medium",
+    "question": "For one gradient descent step use weights [4, -3], gradient [1.5, -0.5], and learning rate 0.2. What are the new weights?",
+    "expected_answer": "Subtract 0.2 times the gradient from the old weights, component by component. New weights are [3.7, -2.9].",
+    "required_factual_claims": [
+      "uses subtraction of the scaled gradient",
+      "first component 3.7",
+      "second component -2.9"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported wording and arithmetic"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 13,
+          "section": "2.3 Optimisation",
+          "type": "formula",
+          "label": "",
+          "allow_book_text": true
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        13
+      ],
+      "pdf_observation_or_derivation": "Subtract 0.2 times the gradient from the old weights, component by component. New weights are [3.7, -2.9]."
+    },
+    "numerical_generalisation": true,
+    "numerical_tolerance": [
+      {
+        "value": 3.7,
+        "tolerance": 0.01,
+        "unit": "weight"
+      },
+      {
+        "value": -2.9,
+        "tolerance": 0.01,
+        "unit": "weight"
+      }
+    ],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "3.7",
+          "-2.9"
+        ]
+      ],
+      "citation_evidence": "Every essential PDF-supported source; accept valid alternatives; unsupported requires no sources."
+    }
+  },
+  {
+    "question_id": "Z03",
+    "scope": "sanity",
+    "primary_chapter": "4",
+    "additional_chapters": [],
+    "category": "calculation",
+    "difficulty": "medium",
+    "question": "What are the natural log-odds when the event probability is 0.75?",
+    "expected_answer": "The odds are 0.75 / 0.25 = 3, so the natural log-odds are ln(3), approximately 1.098612.",
+    "required_factual_claims": [
+      "forms odds from p divided by complement",
+      "log-odds approximately 1.099"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported wording and arithmetic"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 20,
+          "section": "4.1 Logistic Regression",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        20
+      ],
+      "pdf_observation_or_derivation": "The odds are 0.75 / 0.25 = 3, so the natural log-odds are ln(3), approximately 1.098612."
+    },
+    "numerical_generalisation": true,
+    "numerical_tolerance": [
+      {
+        "value": 1.098612,
+        "tolerance": 0.005,
+        "unit": "log odds"
+      }
+    ],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "1.09"
+        ]
+      ],
+      "citation_evidence": "Every essential PDF-supported source; accept valid alternatives; unsupported requires no sources."
+    }
+  },
+  {
+    "question_id": "Z04",
+    "scope": "sanity",
+    "primary_chapter": "8",
+    "additional_chapters": [],
+    "category": "calculation",
+    "difficulty": "hard",
+    "question": "A dataset consists of 135 examples with a batch size of 32. How many updates are made in an epoch if the short final batch is kept?",
+    "expected_answer": "There are four complete batches, seven leftover examples and one update for that partial batch, giving five updates.",
+    "required_factual_claims": [
+      "four full batches and seven leftovers",
+      "five updates when keeping the short batch"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported wording and arithmetic"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 40,
+          "section": "8.3 How Networks Learn",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        40
+      ],
+      "pdf_observation_or_derivation": "There are four complete batches, seven leftover examples and one update for that partial batch, giving five updates."
+    },
+    "numerical_generalisation": true,
+    "numerical_tolerance": [
+      {
+        "value": 5,
+        "tolerance": 0.01,
+        "unit": "updates"
+      }
+    ],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "5"
+        ]
+      ],
+      "citation_evidence": "Every essential PDF-supported source; accept valid alternatives; unsupported requires no sources."
+    }
+  },
+  {
+    "question_id": "Z05",
+    "scope": "sanity",
+    "primary_chapter": "9",
+    "additional_chapters": [
+      "8"
+    ],
+    "category": "cross_chapter",
+    "difficulty": "hard",
+    "question": "What does the PCA image example do to the pixel representation, and what different operation lets the convolutional network detect the same small pattern at different positions?",
+    "expected_answer": "PCA replaces the raw pixels with a smaller set of principal-component coordinates. A CNN slides shared local filters across the image to detect a pattern wherever it appears.",
+    "required_factual_claims": [
+      "PCA condenses pixels into fewer principal-component coordinates",
+      "CNN shares and slides local filters at different locations"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported wording and arithmetic"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 45,
+          "section": "9.3 Dimensionality Reduction",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      [
+        {
+          "page": 41,
+          "section": "8.5 Specialised Architectures",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        45,
+        41
+      ],
+      "pdf_observation_or_derivation": "PCA replaces the raw pixels with a smaller set of principal-component coordinates. A CNN slides shared local filters across the image to detect a pattern wherever it appears."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "pca",
+          "filter",
+          "position|wherever"
+        ]
+      ],
+      "citation_evidence": "Every essential PDF-supported source; accept valid alternatives; unsupported requires no sources."
+    }
+  },
+  {
+    "question_id": "Z06",
+    "scope": "sanity",
+    "primary_chapter": "5",
+    "additional_chapters": [
+      "A"
+    ],
+    "category": "cross_chapter",
+    "difficulty": "hard",
+    "question": "A fraud dataset is mostly legitimate transactions. Why can an always-legitimate model look strong on accuracy, and why would the appendix still ask me to build that baseline?",
+    "expected_answer": "The majority prediction can be accurate overall yet miss every fraud. A trivial baseline gives a reference point for measuring meaningful improvement.",
+    "required_factual_claims": [
+      "majority baseline high accuracy with zero fraud recall",
+      "appendix comparison point"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported wording and arithmetic"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 26,
+          "section": "5.3 Measuring Classification Performance",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      [
+        {
+          "page": 47,
+          "section": "A.2 Project Checklist",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        26,
+        47
+      ],
+      "pdf_observation_or_derivation": "The majority prediction can be accurate overall yet miss every fraud. A trivial baseline gives a reference point for measuring meaningful improvement."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "accuracy",
+          "baseline"
+        ]
+      ],
+      "citation_evidence": "Every essential PDF-supported source; accept valid alternatives; unsupported requires no sources."
+    }
+  },
+  {
+    "question_id": "Z07",
+    "scope": "sanity",
+    "primary_chapter": "5",
+    "additional_chapters": [],
+    "category": "cross_chapter",
+    "difficulty": "hard",
+    "question": "What error information can I read off the confusion matrix, and what different question does the learning-curve gap answer?",
+    "expected_answer": "A confusion matrix counts combinations of actual and predicted classes, with off-diagonal errors. A learning-curve gap compares training and validation behavior, helping diagnose overfitting or underfitting.",
+    "required_factual_claims": [
+      "actual-versus-predicted errors",
+      "train-validation gap diagnoses fit"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported wording and arithmetic"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 25,
+          "section": "5.3 Measuring Classification Performance",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      [
+        {
+          "page": 27,
+          "section": "5.5 Diagnosing Problems",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        25,
+        27
+      ],
+      "pdf_observation_or_derivation": "A confusion matrix counts combinations of actual and predicted classes, with off-diagonal errors. A learning-curve gap compares training and validation behavior, helping diagnose overfitting or underfitting."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "confusion",
+          "train",
+          "valid"
+        ]
+      ],
+      "citation_evidence": "Every essential PDF-supported source; accept valid alternatives; unsupported requires no sources."
+    }
+  },
+  {
+    "question_id": "Z08",
+    "scope": "sanity",
+    "primary_chapter": "7",
+    "additional_chapters": [],
+    "category": "table",
+    "difficulty": "medium",
+    "question": "In the ensemble comparison table, how is a boosting learner scheduled differently from a learner in bagging?",
+    "expected_answer": "Bagging trains learners independently and in parallel. Boosting trains them one after another.",
+    "required_factual_claims": [
+      "bagging independent parallel",
+      "boosting sequential"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported wording and arithmetic"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 35,
+          "section": "7.2 Ensemble Methods",
+          "type": "table",
+          "label": "Table 7.2.1"
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        35
+      ],
+      "pdf_observation_or_derivation": "Bagging trains learners independently and in parallel. Boosting trains them one after another."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "parallel",
+          "(?:sequential|one after)"
+        ]
+      ],
+      "citation_evidence": "Every essential PDF-supported source; accept valid alternatives; unsupported requires no sources."
+    }
+  },
+  {
+    "question_id": "Z09",
+    "scope": "sanity",
+    "primary_chapter": "7",
+    "additional_chapters": [],
+    "category": "figure",
+    "difficulty": "medium",
+    "question": "In Figure 7.3.1, what do the dashed lines mark in the linear panel, and how does the dividing boundary curve in the RBF panel?",
+    "expected_answer": "The dashed lines delimit the linear SVM's margin. The RBF panel shows a curved separator between interleaved crescents.",
+    "required_factual_claims": [
+      "dashes are margin boundaries",
+      "RBF curve separates crescents"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported wording and arithmetic"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 36,
+          "section": "7.3 Support Vector Machines",
+          "type": "figure",
+          "label": "Figure 7.3.1"
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        36
+      ],
+      "pdf_observation_or_derivation": "The dashed lines delimit the linear SVM's margin. The RBF panel shows a curved separator between interleaved crescents."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "margin",
+          "curv"
+        ]
+      ],
+      "citation_evidence": "Every essential PDF-supported source; accept valid alternatives; unsupported requires no sources."
+    }
+  },
+  {
+    "question_id": "Z10",
+    "scope": "sanity",
+    "primary_chapter": "8",
+    "additional_chapters": [],
+    "category": "concept",
+    "difficulty": "medium",
+    "question": "Why should neural units start with small random weights instead of all starting with identical values?",
+    "expected_answer": "Random differences let units begin learning different things. Small, appropriately scaled weights help prevent signals from vanishing or exploding.",
+    "required_factual_claims": [
+      "random differences break identical learning",
+      "small scaling stabilises signals"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported wording and arithmetic"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 40,
+          "section": "8.4 Training Networks Well",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        40
+      ],
+      "pdf_observation_or_derivation": "Random differences let units begin learning different things. Small, appropriately scaled weights help prevent signals from vanishing or exploding."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "random",
+          "(?:different|divers)",
+          "(?:vanish|explode|fade)"
+        ]
+      ],
+      "citation_evidence": "Every essential PDF-supported source; accept valid alternatives; unsupported requires no sources."
+    }
+  },
+  {
+    "question_id": "Z11",
+    "scope": "sanity",
+    "primary_chapter": "8",
+    "additional_chapters": [],
+    "category": "concept",
+    "difficulty": "medium",
+    "question": "What information does a recurrent network carry from one element of a sequence to the next? Which two variants does the book name?",
+    "expected_answer": "An RNN carries an internal memory of previously seen elements. The book names LSTMs and GRUs as examples.",
+    "required_factual_claims": [
+      "internal memory of earlier elements",
+      "names LSTM and GRU"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported wording and arithmetic"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 41,
+          "section": "8.5 Specialised Architectures",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        41
+      ],
+      "pdf_observation_or_derivation": "An RNN carries an internal memory of previously seen elements. The book names LSTMs and GRUs as examples."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "memory",
+          "lstm",
+          "gru"
+        ]
+      ],
+      "citation_evidence": "Every essential PDF-supported source; accept valid alternatives; unsupported requires no sources."
+    }
+  },
+  {
+    "question_id": "Z12",
+    "scope": "sanity",
+    "primary_chapter": "2",
+    "additional_chapters": [],
+    "category": "unsupported",
+    "difficulty": "medium",
+    "question": "What numeric epsilon does the book recommend for the Adam optimizer?",
+    "expected_answer": "The book mentions Adam but gives no recommended numeric epsilon.",
+    "required_factual_claims": [
+      "clearly abstains on requested value with no sources"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported wording and arithmetic"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 13,
+          "section": "2.3 Optimisation",
+          "type": "table",
+          "label": "Table 2.3.1"
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        13
+      ],
+      "pdf_observation_or_derivation": "The book mentions Adam but gives no recommended numeric epsilon."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "unsupported",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "don.t know|not available"
+        ]
+      ],
+      "citation_evidence": "Every essential PDF-supported source; accept valid alternatives; unsupported requires no sources."
+    }
+  }
+]

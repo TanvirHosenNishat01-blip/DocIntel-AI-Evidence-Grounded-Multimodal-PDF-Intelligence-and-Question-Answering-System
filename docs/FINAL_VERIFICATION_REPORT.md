@@ -1,5 +1,11 @@
 # DocIntel AI release verification
 
+## Phase 05.5 selected release
+
+The verified application checkpoint is `aeb345bee7cb190d6060d8fa1cc6f69c758ef1f9`. Live Gemini, exact API schema, source retrieval, table and figure answers, local mathematical working, abstention, original PDF fingerprints, the NumPy index and Chrome smoke checks passed. The full automated run passed **172 tests** with one optional native FAISS skip. The selected application was verified at **127.0.0.1:8774** after Windows command policy blocked replacing the older listener on port 8000. [Current release report](PHASE_05_5_FINAL_RELEASE_REPORT.md)
+
+The historical verification returned **74/76 answers**, **74/76 citations** and **76/76 HTTP 200**. The separate sanity check recorded **7/12 answers**, **9/12 citations** and **10/12 HTTP 200** with two provider failures. The previous untouched **60%** result remains below internal reliability targets. The technical deliverables are ready for applicant review. The final push, AI disclosure confirmation, private reviewer access, demo and submission remain pending. [Applicant checklist](SUBMISSION_CHECKLIST.md)
+
 ## Phase 05.4 technical verification
 
 The exact API, original source fingerprints, persistent index and browser workflows passed verification. The untouched confirmation reached **60%** for both strict answer and citation correctness, below the internal reliability targets. Applicant disclosure, reviewer access and the recorded demo remain external submission steps. [Phase 05.4 verification](PHASE_05_4_REPORT.md)

@@ -14,6 +14,8 @@ flowchart TB
     Fuse --> Local["Tables, definitions, figures,<br/>Python formulas and decision tree"]
     Fuse --> Gemini["Gemini evidence synthesis"]
     Gemini --> Guard["Structured draft, quotation,<br/>calculation and citation validation"]
+    Guard -->|Validated literal inputs| Local
+    Guard -->|One bounded grounding repair| Gemini
     Guard --> API["FastAPI answer + sources"]
     Local --> API
     API --> Browser
@@ -30,6 +32,8 @@ Phase 02 organizes 416 source records into 176 chunks while keeping tables, form
 NumPy computes exact inner products on normalized vectors, equivalent to cosine similarity. With this corpus size, exact search is simple and preserves rankings without a native dependency on the verified Windows host. The manifest binds vector bytes to the corpus, model revision, tokenizer settings and chunk mapping. FAISS is optional. BM25 covers all chunks, including full parents. Reciprocal rank fusion combines ranks rather than incompatible raw scores, and exact labels handle stable figure, table, section and equation identifiers. The retrieval budget keeps essential atomic evidence complete.
 
 ## Answers and evidence
+
+The local math parser runs first. A Gemini calculation plan can select an offered audited formula or one of seven registered book-derived operations. Every required role must bind to an unambiguous literal passage in the question. Python checks evidence identity, input roles, overlap, units and domains before computing. Gemini can make one corrective generation after a grounding rejection using the same evidence and a safe validation message. HTTP headers distinguish corrective generations from transport retries. [Phase 05.5 verification](docs/PHASE_05_5_FINAL_RELEASE_REPORT.md)
 
 Phase 05.4 audits a retrieved book rule before running new deterministic deductions. Confusion counts, neighbour targets, fully connected layer sizes, and one-dimensional clustering inputs are validated in Python. Related chapter or topic evidence can occupy a slot in the existing fused ranking. The evidence budget and complete-parent policy still apply. Chapter numbers count as source metadata only when the already validated quotes come from those chapters. [Reasoning changes](docs/REASONING_IMPROVEMENT_REPORT.md) · [Grounding analysis](docs/GROUNDING_REJECTION_ANALYSIS.md)
 

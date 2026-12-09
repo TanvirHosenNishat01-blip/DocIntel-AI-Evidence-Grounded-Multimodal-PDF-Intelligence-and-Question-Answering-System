@@ -1,5 +1,24 @@
 # DocIntel AI evaluation and test report
 
+## Phase 05.5 release check
+
+The selected application revision `aeb345b` earned **74/76 answers, 74/76 citations and 76/76 HTTP 200** on the reused release suite. The preceding result was **71/76 answers, 71/76 citations and 73/76 HTTP 200**. `NL-15`, `NL-22`, `P05-SYN-02`, `N02` and `N06` all recovered in focused or historical checks. Ten historical questions used Gemini, with 12 generations, 14 SDK attempts and two transport retries. [Historical responses](evaluation/results/phase05_5_76_regression.json) · [Focused responses](evaluation/results/phase05_5_focused.json)
+
+The separate frozen 12-case sanity run earned **7/12 answers, 9/12 citations and 10/12 HTTP 200**. Nine questions went to Gemini, with 10 generations, 14 SDK attempts and four transport retries. There were two provider failures, two partial responses and one false abstention. The earlier untouched **12/20** strict result remains recorded. [Sanity results](evaluation/results/phase05_5_sanity_scored.json) · [Phase 05.4 report](docs/PHASE_05_4_REPORT.md)
+
+The full automated suite passed **172 tests** with one optional native FAISS skip. Chrome smoke checks passed. The live commands below use fresh local output paths. The raw and reviewed sanity artifacts in Git can be rescored offline with the frozen rubric and original reference PDF.
+
+```powershell
+.\scripts\run.ps1 -Port 8774
+# Run the following commands from a second PowerShell window.
+.\.venv\Scripts\python.exe -X utf8 -m pytest -q -ra
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.evaluate --mode api --split release --base-url http://127.0.0.1:8774 --prioritize-ids NL-15 NL-22 P05-SYN-02 --provider-interval 4.5 --quota-cooldown 48 --output logs/release_repeat.json
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.phase05_3 capture --freeze evaluation/phase05_5_freeze.json --output logs/sanity_repeat.json --base-url http://127.0.0.1:8774 --revision aeb345bee7cb190d6060d8fa1cc6f69c758ef1f9 --provider-interval 4.5 --quota-cooldown 48
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.phase05_3 score --raw evaluation/results/phase05_5_sanity_raw.json --review evaluation/results/phase05_5_sanity_review.json --output logs/sanity_rescored.json
+```
+
+A repeat capture needs its own semantic review. For browser checks, point `PLAYWRIGHT_MODULE` at a local Playwright installation, set `DOCINTEL_URL` to the selected server and set `DOCINTEL_SCREENSHOTS` to an ignored directory such as `logs/phase05_5_browser`. Run `node tests/browser_smoke.cjs`. [Release verification](docs/PHASE_05_5_FINAL_RELEASE_REPORT.md)
+
 ## Phase 05.4 final confirmation
 
 The untouched 20-case run earned **12/20** strict answers and **12/20** citations. The reused 60 scored **43/60** strict answers and the reused 20 scored **16/20**. The historical 76 scored **71/76** answers and citations, down from 74/76. Original-PDF semantic scores, captured HTTP bodies, and automated diagnostics are stored separately. The unit suite passed **167 tests** with one optional native FAISS skip. [Phase 05.4 report](docs/PHASE_05_4_REPORT.md)

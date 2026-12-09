@@ -1,5 +1,11 @@
 # DocIntel AI failure analysis
 
+## Phase 05.5 focused recovery
+
+Two live baseline replays exposed specific failure mechanisms. `NL-15` quoted a yes/no row without the table headers that support the Lasso answer. `NL-22` returned related background and an invalid full-sentence missing-information field for a mechanism the book does not cover. `P05-SYN-02` recovered in the focused run with the original table and figure. Its archived draft is unavailable and the baseline replay encountered a provider error, so the original rejection cause is unresolved.
+
+For `N02`, the replay proposed derived confusion counts as literal question inputs. The corrected route binds the supplied counts and computes the derived values with the audited specificity formula. For `N06`, the parser missed a phrase that introduced the starting centres. Shared list parsing now reads that construction. Both corrected cases returned HTTP 200 with deterministic working and book citations. [Phase 05.5 analysis](PHASE_05_5_FINAL_RELEASE_REPORT.md)
+
 ## Phase 05.4 targeted follow-up
 
 The 05.3 failures remain preserved. The follow-up records provider infrastructure failures, formula and input problems, incomplete reasoning, citation coverage and grounding errors separately. [Reasoning report](REASONING_IMPROVEMENT_REPORT.md) · [Ten grounding replays](GROUNDING_REJECTION_ANALYSIS.md) · [Per-case baseline classification](../evaluation/results/phase05_4_baseline_failure_audit.json)

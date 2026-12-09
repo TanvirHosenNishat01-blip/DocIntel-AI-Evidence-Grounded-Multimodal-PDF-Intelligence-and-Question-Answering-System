@@ -28,14 +28,22 @@ def verification_headers(profile: dict) -> dict[str, str]:
     language = profile.get("language_metrics")
     headers["X-DocIntel-Language-Calls"] = str(language.generations if language else 0)
     headers["X-DocIntel-Language-Attempts"] = str(language.attempts if language else 0)
+    headers["X-DocIntel-Language-Cache-Hits"] = str(language.cache_hits if language else 0)
     if language and language.errors:
         headers["X-DocIntel-Language-Errors"] = ",".join(language.errors)
+    if language and language.validation_failures:
+        headers["X-DocIntel-Language-Validation"] = ",".join(language.validation_failures)
     if "llm" in profile:
         headers["Server-Timing"] = f"provider;dur={profile['llm']:.2f}"
     if (metrics := profile.get("provider_metrics")) is not None:
         headers["X-DocIntel-Provider-Generations"] = str(metrics.generations)
         headers["X-DocIntel-Provider-Attempts"] = str(metrics.attempts)
         headers["X-DocIntel-Provider-Responses"] = str(metrics.sdk_responses)
+        headers["X-DocIntel-Provider-Schema-Repairs"] = str(metrics.schema_repairs)
+        if metrics.finish_reasons:
+            headers["X-DocIntel-Provider-Finish-Reasons"] = ",".join(metrics.finish_reasons)
+        if metrics.validation_failures:
+            headers["X-DocIntel-Provider-Validation"] = ",".join(metrics.validation_failures)
         headers["Server-Timing"] += (
             f", provider_sdk;dur={metrics.sdk_ms:.2f}, provider_validation;dur={metrics.validation_ms:.2f}"
         )

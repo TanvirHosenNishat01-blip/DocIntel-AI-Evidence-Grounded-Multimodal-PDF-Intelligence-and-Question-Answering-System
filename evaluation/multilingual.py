@@ -21,16 +21,17 @@ RESULT = Path("evaluation/results/multilingual_evaluation.json")
 ERROR_HEADERS = ("x-docintel-provider-errors", "x-docintel-language-errors")
 
 
-def capture(base_url, output, provider_interval, quota_cooldown):
+def capture(base_url, output, provider_interval, quota_cooldown, questions=QUESTIONS, revision=None):
     if output.exists():
         raise FileExistsError(f"Choose a new output path: {output}")
-    frozen = read(QUESTIONS)
+    frozen = read(questions)
     if digest(Path("data/raw/Machine_Learning_Essentials.pdf")) != frozen["book_sha256"]:
         raise ValueError("The reference PDF does not match the frozen dataset.")
-    revision = frozen["application_revision"]
+    revision = revision or frozen["application_revision"]
     if subprocess.run(["git", "diff", "--quiet", revision, "--", "app"], check=False).returncode:
         raise ValueError("The application files differ from the frozen revision.")
-    data = {"questions_sha256": digest(QUESTIONS), "application_revision": revision, "base_url": base_url,
+    data = {"questions_sha256": digest(questions), "dataset": questions.as_posix(),
+            "application_revision": revision, "base_url": base_url,
             "provider_interval_seconds": provider_interval, "quota_cooldown_seconds": quota_cooldown, "records": []}
     with httpx.Client(base_url=base_url, timeout=100) as client:
         readiness = client.get("/ready")
@@ -85,6 +86,8 @@ def _summary(rows):
         "synthesis_sdk_attempts": sum(int(h.get("x-docintel-provider-attempts", 0)) for h in headers),
         "language_generations": sum(int(h.get("x-docintel-language-calls", 0)) for h in headers),
         "language_sdk_attempts": sum(int(h.get("x-docintel-language-attempts", 0)) for h in headers),
+        "language_cache_hits": sum(int(h.get("x-docintel-language-cache-hits", 0)) for h in headers),
+        "synthesis_schema_repairs": sum(int(h.get("x-docintel-provider-schema-repairs", 0)) for h in headers),
         "language_errors": dict(Counter(error for h in headers for error in h.get(ERROR_HEADERS[1], "").split(",") if error)),
         "synthesis_errors": dict(Counter(error for h in headers for error in h.get(ERROR_HEADERS[0], "").split(",") if error)),
         "localization_outcomes": dict(Counter(h.get("x-docintel-localization", "unavailable") for h in headers)),
@@ -93,9 +96,9 @@ def _summary(rows):
     }
 
 
-def score(capture_path, review_path):
-    frozen, data, review = read(QUESTIONS), read(capture_path), read(review_path)
-    if data["questions_sha256"] != digest(QUESTIONS) or review["capture_sha256"] != digest(capture_path):
+def score(capture_path, review_path, questions=QUESTIONS):
+    frozen, data, review = read(questions), read(capture_path), read(review_path)
+    if data["questions_sha256"] != digest(questions) or review["capture_sha256"] != digest(capture_path):
         raise ValueError("The dataset, capture and review checksums must match.")
     gold = {q["id"]: q for q in frozen["questions"]}
     labels = {r["id"]: r for r in review["records"]}
@@ -122,6 +125,7 @@ def score(capture_path, review_path):
     supported = [r for r in rows if gold[r["id"]]["answerability"] == "supported"]
     unsupported = [r for r in rows if gold[r["id"]]["answerability"] == "unsupported"]
     math = [r for r in rows if "numeric_result" in gold[r["id"]]]
+    localized_supported = [r for r in supported if gold[r["id"]]["response_language"] == "bn"]
     pairs = []
     for group in grouped.values():
         anchor = next((r for r in group if gold[r["id"]]["response_language"] == "en"), None)
@@ -134,13 +138,18 @@ def score(capture_path, review_path):
                         and {tuple(sorted(s.items())) for s in anchor["body"]["sources"]} ==
                             {tuple(sorted(s.items())) for s in item["body"]["sources"]})
                 pairs.append({"english_id": anchor["id"], "localized_id": item["id"],
-                              "same_verified_facts": correct, "identical_citations": same})
+                              "same_verified_facts": correct, "identical_citations": same,
+                              "english_anchor_correct": anchor["review"]["correct"],
+                              "localized_against_gold": item["review"]["correct"]})
     summary = _summary(rows)
     summary.update(
         unsupported_abstention=_count(sum(r["abstained"] for r in unsupported), len(unsupported)),
         false_abstention=_count(sum(r["abstained"] for r in supported), len(supported)),
         mathematical_consistency=_count(sum(r["review"]["correct"] for r in math), len(math)),
         cross_language_factual_consistency=_count(sum(r["same_verified_facts"] for r in pairs), len(pairs)),
+        source_based_paired_consistency=_count(sum(r["localized_against_gold"] for r in pairs), len(pairs)),
+        source_based_bengali_consistency=_count(sum(r["review"]["correct"] for r in localized_supported),
+                                                len(localized_supported)),
         identical_cross_language_citations=_count(sum(r["identical_citations"] for r in pairs), len(pairs)),
         by_category={name: _summary([r for r in rows if r["category"] == name])
                      for name in dict.fromkeys(r["category"] for r in rows)},
@@ -156,13 +165,15 @@ def main():
     parser.add_argument("--base-url", default="http://127.0.0.1:8775")
     parser.add_argument("--output", type=Path, default=RESULT)
     parser.add_argument("--review", type=Path)
+    parser.add_argument("--questions", type=Path, default=QUESTIONS)
+    parser.add_argument("--revision", help="Application revision to run against the historical frozen questions.")
     parser.add_argument("--provider-interval", type=float, default=4.5)
     parser.add_argument("--quota-cooldown", type=float, default=48)
     args = parser.parse_args()
     if args.action == "capture":
-        capture(args.base_url, args.output, args.provider_interval, args.quota_cooldown)
+        capture(args.base_url, args.output, args.provider_interval, args.quota_cooldown, args.questions, args.revision)
     elif args.review:
-        score(args.output, args.review)
+        score(args.output, args.review, args.questions)
     else:
         parser.error("Score requires a source-backed review.")
 

@@ -38,6 +38,22 @@ def table_answer(question: str, chunk) -> str | None:
     column_hits = [i for i, header in enumerate(headers) if i and _label_terms(header)
                    and _label_terms(header) <= query]
 
+    comparison = re.fullmatch(
+        r"(?:what is the difference between|compare)\s+(.+?)\s+(?:and|with|versus)\s+(.+?)\s*[?.!]?",
+        question.strip(), re.I,
+    )
+    if comparison:
+        left, right = (_label_terms(subject) for subject in comparison.groups())
+        matched = [[i for i, label in enumerate(headers) if i and _label_terms(label) == subject]
+                   for subject in (left, right)]
+        if all(len(columns) == 1 for columns in matched):
+            first, second = (columns[0] for columns in matched)
+            if first != second and rows and all(len(row) == len(headers) for row in rows):
+                return "\n".join(
+                    f"{row[0]} — {headers[first]}: {row[first]}. {headers[second]}: {row[second]}."
+                    for row in rows if row[first] != row[second]
+                ) or None
+
     if not column_hits and re.search(r"\bwhich\s+(?:methods?|models?|algorithms?)\b", question, re.I):
         if not {"not", "never", "approximately", "almost", "nearly"} & query and not re.search(r"n['’]t\b", question, re.I):
             candidates = [row for row in rows if len(row) == len(headers) and len(row) > 1

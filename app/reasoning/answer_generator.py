@@ -1,4 +1,5 @@
 """Combine retrieved evidence, deterministic tools, and grounded generation."""
+from contextlib import nullcontext
 from time import perf_counter
 import re
 
@@ -9,7 +10,7 @@ from app.reasoning.figure_reasoner import describe_figure, loan_answer
 from app.reasoning.grounding import (
     GroundingError, INJECTION, UNKNOWN, answer_from, prompt_for, validated_support,
 )
-from app.reasoning.language import BN_UNKNOWN, detect_language, localize_answer, prepare_query
+from app.reasoning.language import BN_UNKNOWN, LanguageCache, detect_language, localize_answer, prepare_query
 from app.reasoning.llm_provider import GeminiProvider, ProviderFailure, ProviderMetrics
 from app.reasoning.math_engine import (
     InvalidInputs, calculate, house_sale_price, local_inputs, match_calculation, parse_bound_scalar, parse_numeric,
@@ -32,12 +33,18 @@ class AnswerService:
     def __init__(self, retriever, provider=None):
         self.retriever = retriever
         self.provider = provider
+        self.language_cache = LanguageCache(retriever.corpus)
         self.trees = {tree.figure_id: tree for tree in retriever.corpus.decision_trees}
         self.figures = {figure.figure_id: figure for figure in retriever.corpus.figure_descriptions}
         self.residual_formula = next((chunk for chunk in retriever.corpus.chunks
                                       if chunk.content_type == "formula" and chunk.chunk_id.endswith(":residual")), None)
 
     def ask(self, question: str, profile: dict | None = None):
+        budget = self.provider.request_budget() if isinstance(self.provider, GeminiProvider) else nullcontext()
+        with budget:
+            return self._ask(question, profile)
+
+    def _ask(self, question, profile):
         if profile is None:
             profile = {}
         intent = detect_language(question)
@@ -50,7 +57,7 @@ class AnswerService:
             profile["language_metrics"] = metrics
         started = perf_counter()
         try:
-            normalized = prepare_query(intent, self.provider, metrics)
+            normalized = prepare_query(intent, self.provider, metrics, cache=self.language_cache)
         finally:
             profile["normalization"] = (perf_counter() - started) * 1000
         if normalized is None:
@@ -67,7 +74,9 @@ class AnswerService:
         if intent.response != "bn":
             return result
         started = perf_counter()
-        localized, outcome = localize_answer(result, profile["route"], self.provider, metrics)
+        localized, outcome = localize_answer(
+            result, profile["route"], self.provider, metrics, cache=self.language_cache,
+        )
         profile["localization"] = (perf_counter() - started) * 1000
         profile["localization_outcome"] = outcome
         return localized
@@ -360,7 +369,9 @@ class AnswerService:
             cleaned,
             re.I,
         )
-        candidate = intent[1] if intent else (cleaned.rstrip("?.!") if len(cleaned.split()) <= 3 else None)
+        procedure = re.fullmatch(r"how does (.+?) work[?.!]?", cleaned, re.I)
+        candidate = (intent[1] if intent else procedure[1] if procedure else
+                     cleaned.rstrip("?.!") if len(cleaned.split()) <= 3 else None)
         if not candidate:
             return None
         expanded_candidate, _ = expand_abbreviations(candidate)
@@ -373,6 +384,8 @@ class AnswerService:
         for paragraph in body.split("\n\n"):
             match = DEFINITION.match(paragraph.strip())
             if not match:
+                continue
+            if procedure and not re.search(r"\b(?:by|returns?|predicts?|assigns?|groups?)\s+\w", match[3], re.I):
                 continue
             def_expanded, _ = expand_abbreviations(match[2])
             targets = (terms(match[2]), terms(def_expanded), {"definition", match[1].lower()})

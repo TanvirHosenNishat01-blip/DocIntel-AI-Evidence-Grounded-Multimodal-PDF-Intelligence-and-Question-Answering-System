@@ -1,5 +1,9 @@
 # DocIntel AI release verification
 
+## Phase 05.4 technical verification
+
+The exact API, original source fingerprints, persistent index and browser workflows passed verification. The untouched confirmation reached **60%** for both strict answer and citation correctness, below the internal reliability targets. Applicant disclosure, reviewer access and the recorded demo remain external submission steps. [Phase 05.4 verification](PHASE_05_4_REPORT.md)
+
 ## Phase 05.3 reliability addendum
 
 The core application and historical release regression were verified again. The independent confirmation scored 14/20 strict answers and 16/20 citations. That falls below the project's internal unseen-answer and citation targets. External submission still requires applicant disclosure, private reviewer access and a demo. [Phase 05.3 audit](PHASE_05_3_REPORT.md)

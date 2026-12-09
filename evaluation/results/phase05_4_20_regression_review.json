@@ -1,0 +1,166 @@
+{
+  "reviewer": "OpenAI Codex, semantic review of original PDF evidence",
+  "raw_sha256": "8a615b382adfedb371cf3c60b9303ad501671a5c258ef93cec724ca72c7b79a2",
+  "records": [
+    {
+      "question_id": "C01",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "Correctly identifies continuous travel time as regression and lateness as classification. The frozen rubric also asks for the binary distinction."
+    },
+    {
+      "question_id": "C02",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The oldest row is House 3 aged 32 years, 2.1 km from the centre."
+    },
+    {
+      "question_id": "C03",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The right and left movement patterns match the original figure, but neither printed learning rate is stated."
+    },
+    {
+      "question_id": "C04",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The answer now shows 6, -5 and -8, and their sum -7 with section citation."
+    },
+    {
+      "question_id": "C05",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Averages absolute residuals to 5."
+    },
+    {
+      "question_id": "C06",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Original p. 16 explains the nonlinear transformations and linearity in weights."
+    },
+    {
+      "question_id": "C07",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Correctly applies a spoken negative score and obtains 0.331812227832."
+    },
+    {
+      "question_id": "C08",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Both worked odds effects are correctly associated with the two distinct inputs."
+    },
+    {
+      "question_id": "C09",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The two leave-one-out quantities are 17 and 16."
+    },
+    {
+      "question_id": "C10",
+      "class": "incorrect_abstention",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Page 26 defines the exact two rates, so the uncited refusal was unwarranted."
+    },
+    {
+      "question_id": "C11",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Gemini did not return a usable response. Page 30 describes the speed–accuracy trade-off."
+    },
+    {
+      "question_id": "C12",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The absence of meeting favours spam because the word is rare in spam and common in genuine mail. The posterior is about 80 percent."
+    },
+    {
+      "question_id": "C13",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The two original kernel rows both tune C. Only the polynomial row tunes degree."
+    },
+    {
+      "question_id": "C14",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The counts and impurities produce weighted impurity 0.25 and information gain 0.25."
+    },
+    {
+      "question_id": "C15",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The whole epoch divided into batches of twelve gives eight updates."
+    },
+    {
+      "question_id": "C16",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 3,
+      "unsupported_claim": false,
+      "notes": "The CNN applies shared local filters across positions and explains the efficiency benefit."
+    },
+    {
+      "question_id": "C17",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The closest groups merge and changing cut height changes the number of groups."
+    },
+    {
+      "question_id": "C18",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Page 44 alone directly supports both the elbow and silhouette distinctions. It is a valid alternative to citing two pages."
+    },
+    {
+      "question_id": "C19",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The table supports a decision tree for readable mixed-type rules with no scaling."
+    },
+    {
+      "question_id": "C20",
+      "class": "correct_abstention",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "The original checklist asks for uncertainty but provides no specific confidence-interval equation."
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Document-wide generalisation
 
+The next frozen confirmation, Phase 05.4, had **12/20 strict answers**, **12/20 citations**, and **14/20 HTTP 200**. It covered new calculation inputs and new evidence combinations. Its rubric was frozen before live execution. [Phase 05.4 confirmation and regressions](PHASE_05_4_REPORT.md)
+
 The first 60-question run measures the released application at `df42eb3`. The same 60 cases were reused for post-fix regression. The 20 confirmation questions were frozen independently against `63066d4`. The runs have different evidence value and different provider conditions. [Method and reproduction](UNSEEN_QUESTION_STRESS_TEST.md)
 
 ## Original 60-question run

@@ -71,6 +71,10 @@ OpenAI Codex audited the existing question sets and Git history, read the origin
 
 The first sequential evaluation hit the provider's rate limit. Codex retained the failed requests and paced later runs. The audit also exposed consequential mistakes, including a response that calculated a prediction when the question asked for a signed residual and a single table cell returned for a two-part diagnosis. [Failure analysis](docs/FAILURE_ANALYSIS.md)
 
+### Phase 05.4
+
+OpenAI Codex reviewed the original PDFs, classified archived failures, captured ten new Gemini drafts for comparison, implemented and tested scoped reasoning changes, and assessed the final frozen confirmation through FastAPI. The earlier rejected drafts were unavailable. The replay provides evidence about reproducible failure patterns. Codex performed the semantic evaluation. [Grounding review](docs/GROUNDING_REJECTION_ANALYSIS.md)
+
 ### Applicant confirmation before submission
 
 - Confirm the actual Google Antigravity model names and reasoning variants used in Phases 02 and 04. Phase 02 records Gemini 4 Neon. The Phase 04 project history identifies Antigravity without establishing an exact model variant. List Gemini 4 Neon High, Claude Opus 5.5 Medium, or another tool only if you actually used it.

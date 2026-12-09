@@ -1,0 +1,2001 @@
+{
+  "unseen": {
+    "source": "evaluation/results/phase05_3_unseen_scored.json",
+    "cases": [
+      {
+        "question_id": "U02",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "Claim wording overlap did not meet the validator threshold.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:text:1-5-the-machine-learning-workflow:01",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words"
+        ]
+      },
+      {
+        "question_id": "U03",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "Numeric validation rejected numbers absent from the quoted spans.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+          "0ad5b52fa4b2:chunk:formula:house-price",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:text:9-2-gaussian-mixture-models:01"
+        ]
+      },
+      {
+        "question_id": "U04",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "Numeric validation rejected numbers absent from the quoted spans.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:table:1.3.1",
+          "0ad5b52fa4b2:chunk:text:1-3-types-of-learning:01",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:text:what-is-machine-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:text:what-is-machine-learning-chapter-summary:01"
+        ]
+      },
+      {
+        "question_id": "U07",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "Numeric validation rejected numbers absent from the quoted spans.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:figure:2.2.1",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:02",
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:figure:4.1.1"
+        ]
+      },
+      {
+        "question_id": "U08",
+        "issue_types": [
+          "incorrect abstention",
+          "formula selection and relevance gate before calculation",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 200,
+        "case_audit": "Page 11 contains the medical-test method. With the new inputs the answer is 42.86%. The relevant worked example was retrieved first but no Gemini or formula route was attempted.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:worked_example:11:a-medical-test",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ex:01",
+          "0ad5b52fa4b2:chunk:figure:5.3.1",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:02"
+        ]
+      },
+      {
+        "question_id": "U09",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "Numeric validation rejected numbers absent from the quoted spans.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:table:2.3.1",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:02",
+          "0ad5b52fa4b2:chunk:formula:gradient-descent",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:01",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01"
+        ]
+      },
+      {
+        "question_id": "U10",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "Numeric validation rejected numbers absent from the quoted spans.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+          "0ad5b52fa4b2:chunk:table:7.3.1"
+        ]
+      },
+      {
+        "question_id": "U12",
+        "issue_types": [
+          "incomplete requested facets"
+        ],
+        "http_status": 200,
+        "case_audit": "Figure 3.3.1 and adjacent prose support the oscillating degree-12 fit. The response omitted how the degree-3 fit tracks the dashed pattern.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [
+          {
+            "section": "3.3 Flexibility, Underfitting and Overfitting",
+            "page": 16,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "3.3 Flexibility, Underfitting and Overfitting",
+            "page": 17,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "3.3 Flexibility, Underfitting and Overfitting",
+            "page": 17,
+            "type": "figure",
+            "label": "Figure 3.3.1"
+          }
+        ],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+          "0ad5b52fa4b2:chunk:figure:2.2.1",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:01",
+          "0ad5b52fa4b2:chunk:figure:3.4.1",
+          "0ad5b52fa4b2:chunk:figure:7.1.2"
+        ]
+      },
+      {
+        "question_id": "U13",
+        "issue_types": [
+          "incomplete requested facets",
+          "earlier run omitted requested residual after computing prediction"
+        ],
+        "http_status": 200,
+        "case_audit": "The predicted $198,400 is correct. The requested signed residual +$11,600 is absent. Page 16 illustrates both predictions and actual-minus-predicted residuals.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [
+          {
+            "section": "3.2 Fitting by Least Squares",
+            "page": 16,
+            "type": "formula",
+            "label": ""
+          }
+        ],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:formula:house-price",
+          "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:residual"
+        ]
+      },
+      {
+        "question_id": "U14",
+        "issue_types": [
+          "incomplete requested facets"
+        ],
+        "http_status": 200,
+        "case_audit": "Table 3.5.1 supports both requested rows. The output gives correlated-feature performance but omits that both methods have a direct formula.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [
+          {
+            "section": "3.5 Regularisation",
+            "page": 18,
+            "type": "table",
+            "label": "Table 3.5.1"
+          }
+        ],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:table:3.5.1",
+          "0ad5b52fa4b2:chunk:text:3-5-regularisation:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:formula:standardisation",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:3.2.1"
+        ]
+      },
+      {
+        "question_id": "U15",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "required source outside first six ranked parents",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "Quoted wording failed validation. The second predeclared source group was outside the ranked shortlist.",
+        "gold_group_ranks": [
+          2,
+          null
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:r-squared",
+          "0ad5b52fa4b2:chunk:table:5.5.1",
+          "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+          "0ad5b52fa4b2:chunk:worked_example:22:from-scores-to-probabilities",
+          "0ad5b52fa4b2:chunk:figure:5.2.1"
+        ]
+      },
+      {
+        "question_id": "U17",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "The known sigmoid was retrieved. The local parser did not recognize a spoken sign, leaving the provider path.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:4-1-logistic-regression:01",
+          "0ad5b52fa4b2:chunk:figure:4.1.1",
+          "0ad5b52fa4b2:chunk:formula:sigmoid",
+          "0ad5b52fa4b2:chunk:formula:log-odds",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:formula:odds"
+        ]
+      },
+      {
+        "question_id": "U18",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "A real draft failed grounding even though the exact figure was ranked first.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:figure:4.1.1",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:7.3.1",
+          "0ad5b52fa4b2:chunk:text:4-1-logistic-regression:01",
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:figure:3.4.1"
+        ]
+      },
+      {
+        "question_id": "U19",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "A real draft failed grounding even though the exact table was ranked first.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:table:4.4.1",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:text:4-4-generative-and-discriminative-approaches:01",
+          "0ad5b52fa4b2:chunk:formula:manhattan-distance",
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01"
+        ]
+      },
+      {
+        "question_id": "U21",
+        "issue_types": [
+          "incorrect abstention",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 200,
+        "case_audit": "The relevant cross-validation passage was ranked second. Page 25 states the inner and outer roles and optimistic selection bias.",
+        "gold_group_ranks": [
+          2
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:1-5-the-machine-learning-workflow:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01"
+        ]
+      },
+      {
+        "question_id": "U22",
+        "issue_types": [
+          "provider rate limit",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:formula:cross-validation-mean",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:figure:5.5.1"
+        ]
+      },
+      {
+        "question_id": "U23",
+        "issue_types": [
+          "incorrect local interpretation or calculation routing"
+        ],
+        "http_status": 200,
+        "case_audit": "The response repeats a cell label. It gives neither diagnosis nor a remedy. Table 5.5.1 supports both diagnoses and distinct remedies.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [
+          {
+            "section": "5.5 Diagnosing Problems",
+            "page": 28,
+            "type": "table",
+            "label": "Table 5.5.1"
+          }
+        ],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:table:5.5.1",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:figure:3.4.1",
+          "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:figure:5.5.1"
+        ]
+      },
+      {
+        "question_id": "U24",
+        "issue_types": [
+          "provider rate limit",
+          "missing derived confusion-matrix inputs",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          4
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:worked_example:26:why-accuracy-can-mislead",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:table:5.3.2",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:formula:specificity"
+        ]
+      },
+      {
+        "question_id": "U25",
+        "issue_types": [
+          "provider rate limit",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:02",
+          "0ad5b52fa4b2:chunk:figure:5.3.1",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:formula:specificity",
+          "0ad5b52fa4b2:chunk:formula:recall"
+        ]
+      },
+      {
+        "question_id": "U26",
+        "issue_types": [
+          "provider rate limit",
+          "missing deterministic neighbour averaging",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01"
+        ]
+      },
+      {
+        "question_id": "U27",
+        "issue_types": [
+          "provider rate limit",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:7.3.1",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:figure:3.3.1"
+        ]
+      },
+      {
+        "question_id": "U28",
+        "issue_types": [
+          "provider rate limit",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+          "0ad5b52fa4b2:chunk:formula:manhattan-distance",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02"
+        ]
+      },
+      {
+        "question_id": "U29",
+        "issue_types": [
+          "provider rate limit",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:worked_example:31:filtering-a-message",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes:01"
+        ]
+      },
+      {
+        "question_id": "U30",
+        "issue_types": [
+          "provider rate limit",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          1,
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01"
+        ]
+      },
+      {
+        "question_id": "U31",
+        "issue_types": [
+          "provider rate limit",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:formula:information-gain",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+          "0ad5b52fa4b2:chunk:text:4-3-more-than-two-classes:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01"
+        ]
+      },
+      {
+        "question_id": "U32",
+        "issue_types": [
+          "incorrect local interpretation or calculation routing"
+        ],
+        "http_status": 200,
+        "case_audit": "All supplied quantities were explicit. The local calculator asked for already stated values and gave no numerical result. Page 34 supports the weighted formula.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [
+          {
+            "section": "7.1 Decision Trees",
+            "page": 34,
+            "type": "formula",
+            "label": ""
+          }
+        ],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:formula:information-gain",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-chap:01"
+        ]
+      },
+      {
+        "question_id": "U33",
+        "issue_types": [
+          "provider rate limit",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:02",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines:01"
+        ]
+      },
+      {
+        "question_id": "U34",
+        "issue_types": [
+          "provider rate limit",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-chap:01",
+          "0ad5b52fa4b2:chunk:figure:7.3.1",
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:02",
+          "0ad5b52fa4b2:chunk:table:7.3.1"
+        ]
+      },
+      {
+        "question_id": "U35",
+        "issue_types": [
+          "provider rate limit",
+          "feature importance ranked below selected context",
+          "required source outside first six ranked parents",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          7
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+          "0ad5b52fa4b2:chunk:table:4.4.1"
+        ]
+      },
+      {
+        "question_id": "U36",
+        "issue_types": [
+          "provider rate limit",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:8-2-activation-functions:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks:01",
+          "0ad5b52fa4b2:chunk:table:8.2.1",
+          "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01"
+        ]
+      },
+      {
+        "question_id": "U37",
+        "issue_types": [
+          "provider rate limit",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:figure:8.2.1",
+          "0ad5b52fa4b2:chunk:text:8-2-activation-functions:01",
+          "0ad5b52fa4b2:chunk:table:8.2.1",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+          "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01"
+        ]
+      },
+      {
+        "question_id": "U38",
+        "issue_types": [
+          "provider rate limit",
+          "missing deterministic network parameter counting",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:figure:8.1.1",
+          "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:text:8-3-how-networks-learn:01",
+          "0ad5b52fa4b2:chunk:table:8.2.1"
+        ]
+      },
+      {
+        "question_id": "U39",
+        "issue_types": [
+          "provider rate limit",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:table:8.2.1",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:text:8-2-activation-functions:01",
+          "0ad5b52fa4b2:chunk:figure:8.2.1",
+          "0ad5b52fa4b2:chunk:figure:8.1.1",
+          "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01"
+        ]
+      },
+      {
+        "question_id": "U40",
+        "issue_types": [
+          "provider rate limit",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:table:2.3.1",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:02",
+          "0ad5b52fa4b2:chunk:text:8-2-activation-functions:01",
+          "0ad5b52fa4b2:chunk:text:8-3-how-networks-learn:01"
+        ]
+      },
+      {
+        "question_id": "U41",
+        "issue_types": [
+          "provider rate limit",
+          "missing deterministic centroid assignment and update",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          3
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:01",
+          "0ad5b52fa4b2:chunk:formula:within-cluster-ss",
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:figure:6.1.1"
+        ]
+      },
+      {
+        "question_id": "U42",
+        "issue_types": [
+          "provider rate limit",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:01",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:formula:within-cluster-ss",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:table:9.3.1"
+        ]
+      },
+      {
+        "question_id": "U43",
+        "issue_types": [
+          "provider rate limit",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01",
+          "0ad5b52fa4b2:chunk:formula:r-squared",
+          "0ad5b52fa4b2:chunk:figure:5.5.1"
+        ]
+      },
+      {
+        "question_id": "U44",
+        "issue_types": [
+          "provider rate limit",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01",
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:02",
+          "0ad5b52fa4b2:chunk:worked_example:45:compressing-images",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01"
+        ]
+      },
+      {
+        "question_id": "U45",
+        "issue_types": [
+          "provider rate limit",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          3
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:02",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:01",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:formula:within-cluster-ss",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:figure:9.1.1"
+        ]
+      },
+      {
+        "question_id": "U46",
+        "issue_types": [
+          "provider rate limit",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:table:3.5.1",
+          "0ad5b52fa4b2:chunk:text:3-5-regularisation:01",
+          "0ad5b52fa4b2:chunk:text:a-3-responsible-machine-learning:01",
+          "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01"
+        ]
+      },
+      {
+        "question_id": "U47",
+        "issue_types": [
+          "provider rate limit",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ex:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01"
+        ]
+      },
+      {
+        "question_id": "U48",
+        "issue_types": [
+          "provider rate limit",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:figure:5.3.1"
+        ]
+      },
+      {
+        "question_id": "U49",
+        "issue_types": [
+          "provider rate limit",
+          "reproducibility evidence absent from retrieval",
+          "required source outside first six ranked parents",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          null
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:worked_example:21:interpreting-a-credit-model",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:02",
+          "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:02"
+        ]
+      },
+      {
+        "question_id": "U50",
+        "issue_types": [
+          "provider rate limit",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          2
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words",
+          "0ad5b52fa4b2:chunk:text:a-4-further-reading:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+          "0ad5b52fa4b2:chunk:text:8-5-specialised-architectures:01"
+        ]
+      },
+      {
+        "question_id": "U51",
+        "issue_types": [
+          "provider availability error",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 503,
+        "case_audit": "The provider is temporarily unavailable. The API returned no answer or citation to review.",
+        "gold_group_ranks": [
+          2,
+          3
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01",
+          "0ad5b52fa4b2:chunk:formula:dot-product",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:02",
+          "0ad5b52fa4b2:chunk:text:cover:01"
+        ]
+      },
+      {
+        "question_id": "U52",
+        "issue_types": [
+          "incomplete requested facets",
+          "missing inference behavior despite available context"
+        ],
+        "http_status": 200,
+        "case_audit": "Ridge shrinkage and dropout during training are correct. Page 41 says all units are used for prediction, which the answer omitted.",
+        "gold_group_ranks": [
+          1,
+          2
+        ],
+        "returned_citations": [
+          {
+            "section": "3.5 Regularisation",
+            "page": 17,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "3.5 Regularisation",
+            "page": 18,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "8.4 Training Networks Well",
+            "page": 40,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "8.4 Training Networks Well",
+            "page": 41,
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:3-5-regularisation:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:table:3.5.1",
+          "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01"
+        ]
+      },
+      {
+        "question_id": "U53",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "Numeric validation rejected numbers absent from the quoted spans.",
+        "gold_group_ranks": [
+          2,
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:text:4-2-training-a-classifier:01",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:text:preface:01"
+        ]
+      },
+      {
+        "question_id": "U54",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "one required source outside top six and incomplete causal answer",
+          "required source outside first six ranked parents",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "The Gemini quote or evidence ID failed exact source matching. The first source group was ranked tenth.",
+        "gold_group_ranks": [
+          10,
+          2
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-chap:01",
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines:01",
+          "0ad5b52fa4b2:chunk:table:3.5.1"
+        ]
+      },
+      {
+        "question_id": "U55",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "Numeric validation rejected numbers absent from the quoted spans.",
+        "gold_group_ranks": [
+          5
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01",
+          "0ad5b52fa4b2:chunk:worked_example:45:compressing-images",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:figure:5.5.1"
+        ]
+      },
+      {
+        "question_id": "U56",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "ambiguity required clarification",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "The supplied quotes lacked a direct link to the ambiguous question; the response should have sought clarification.",
+        "gold_group_ranks": [],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:02",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01",
+          "0ad5b52fa4b2:chunk:table:5.3.2",
+          "0ad5b52fa4b2:chunk:table:5.5.1",
+          "0ad5b52fa4b2:chunk:figure:3.3.1"
+        ]
+      },
+      {
+        "question_id": "U60",
+        "issue_types": [
+          "incorrect abstention",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 200,
+        "case_audit": "Page 25 supports preserving class proportions. The minimum per fold is unspecified, so a supported partial answer was possible.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:formula:cross-validation-mean",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ex:01",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:table:9.3.1"
+        ]
+      }
+    ],
+    "classification_counts": {
+      "grounding rejection, original draft unavailable": 14,
+      "no eligible returned citation or missing required support": 45,
+      "incorrect abstention": 3,
+      "formula selection and relevance gate before calculation": 1,
+      "incomplete requested facets": 4,
+      "earlier run omitted requested residual after computing prediction": 1,
+      "required source outside first six ranked parents": 4,
+      "provider rate limit": 27,
+      "incorrect local interpretation or calculation routing": 2,
+      "missing derived confusion-matrix inputs": 1,
+      "missing deterministic neighbour averaging": 1,
+      "feature importance ranked below selected context": 1,
+      "missing deterministic network parameter counting": 1,
+      "missing deterministic centroid assignment and update": 1,
+      "reproducibility evidence absent from retrieval": 1,
+      "provider availability error": 1,
+      "missing inference behavior despite available context": 1,
+      "one required source outside top six and incomplete causal answer": 1,
+      "ambiguity required clarification": 1
+    }
+  },
+  "unseen_regression": {
+    "source": "evaluation/results/phase05_3_unseen_regression_scored.json",
+    "cases": [
+      {
+        "question_id": "U03",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "A structured response was rejected. Page 6 supports the House 5 and House 2 filter, ordered by distance and paired with their prices.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+          "0ad5b52fa4b2:chunk:formula:house-price",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:text:9-2-gaussian-mixture-models:01"
+        ]
+      },
+      {
+        "question_id": "U05",
+        "issue_types": [
+          "incomplete requested facets"
+        ],
+        "http_status": 200,
+        "case_audit": "The definition and depth-restricted candidate set are right. The consequence for patterns the model can represent was omitted.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [
+          {
+            "section": "1.4 Learning and Generalisation",
+            "page": 7,
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:formula:bayes-theorem"
+        ]
+      },
+      {
+        "question_id": "U08",
+        "issue_types": [
+          "incorrect abstention",
+          "formula selection and relevance gate before calculation",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 200,
+        "case_audit": "The medical-test example on p. 11 remains applicable. The local relevance route refused despite top-ranked evidence and calculable inputs.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:worked_example:11:a-medical-test",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ex:01",
+          "0ad5b52fa4b2:chunk:figure:5.3.1",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:02"
+        ]
+      },
+      {
+        "question_id": "U10",
+        "issue_types": [
+          "incomplete requested facets"
+        ],
+        "http_status": 200,
+        "case_audit": "Page 14 confirms representation and Bayes. The answer mentions minimisation but leaves out the gradient-descent method in the frozen recap.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [
+          {
+            "section": "Foundations: Data, Probability and Optimisation",
+            "page": 14,
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+          "0ad5b52fa4b2:chunk:table:7.3.1"
+        ]
+      },
+      {
+        "question_id": "U12",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "The endpoint rejected the draft despite top-ranked visual evidence. The original plot contrasts the oscillating degree-12 fit with the degree-3 fit.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+          "0ad5b52fa4b2:chunk:figure:2.2.1",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:01",
+          "0ad5b52fa4b2:chunk:figure:3.4.1",
+          "0ad5b52fa4b2:chunk:figure:7.1.2"
+        ]
+      },
+      {
+        "question_id": "U15",
+        "issue_types": [
+          "required source outside first six ranked parents",
+          "valid alternative citation missed by exact-location diagnostic"
+        ],
+        "http_status": 200,
+        "case_audit": "The answer correctly diagnoses the gap as overfitting and gives regularisation and a simpler model. Table 5.5.1 is an acceptable alternative citation for both.",
+        "gold_group_ranks": [
+          2,
+          null
+        ],
+        "returned_citations": [
+          {
+            "section": "5.5 Diagnosing Problems",
+            "page": 28,
+            "type": "table",
+            "label": "Table 5.5.1"
+          }
+        ],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:r-squared",
+          "0ad5b52fa4b2:chunk:table:5.5.1",
+          "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+          "0ad5b52fa4b2:chunk:worked_example:22:from-scores-to-probabilities",
+          "0ad5b52fa4b2:chunk:figure:5.2.1"
+        ]
+      },
+      {
+        "question_id": "U20",
+        "issue_types": [
+          "incomplete requested facets"
+        ],
+        "http_status": 200,
+        "case_audit": "The binary classifiers and choice rule are right. Softmax converting scores to probabilities is mentioned, but the answer does not explain how the scores are jointly normalised, as required by the rubric.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [
+          {
+            "section": "4.3 More Than Two Classes",
+            "page": 21,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "4.3 More Than Two Classes",
+            "page": 22,
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:4-3-more-than-two-classes:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:worked_example:22:from-scores-to-probabilities",
+          "0ad5b52fa4b2:chunk:text:4-1-logistic-regression:01",
+          "0ad5b52fa4b2:chunk:text:4-4-generative-and-discriminative-approaches:01",
+          "0ad5b52fa4b2:chunk:formula:cross-validation-mean"
+        ]
+      },
+      {
+        "question_id": "U21",
+        "issue_types": [
+          "incomplete requested facets"
+        ],
+        "http_status": 200,
+        "case_audit": "Page 25 supports the two roles and the bias explanation. The response describes the roles but never identifies which is inner and which is outer.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [
+          {
+            "section": "5.2 Cross-Validation",
+            "page": 24,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "5.2 Cross-Validation",
+            "page": 25,
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:formula:cross-validation-mean",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01"
+        ]
+      },
+      {
+        "question_id": "U24",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "missing derived confusion-matrix inputs",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "A provider draft was rejected. Table 5.3.2 defines specificity, and p. 25 supplies the confusion counts needed for the independently verified 95.79 percent.",
+        "gold_group_ranks": [
+          4
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:worked_example:26:why-accuracy-can-mislead",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:table:5.3.2",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:formula:specificity"
+        ]
+      },
+      {
+        "question_id": "U26",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "missing deterministic neighbour averaging",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "The structured draft was rejected. Section 6.1 supplies the neighbour average rule, giving 28 with the user values.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01"
+        ]
+      },
+      {
+        "question_id": "U30",
+        "issue_types": [
+          "incorrect abstention",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 200,
+        "case_audit": "The supplied p. 30 and 31 passages establish the within-class assumption and its overconfidence risk, so a derived income band is answerable.",
+        "gold_group_ranks": [
+          1,
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01"
+        ]
+      },
+      {
+        "question_id": "U33",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "The API rejected Gemini's answer. The original table gives deep bagged trees, shallow boosting trees, and learning rate for boosting.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:02",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines:01"
+        ]
+      },
+      {
+        "question_id": "U34",
+        "issue_types": [
+          "incomplete requested facets"
+        ],
+        "http_status": 200,
+        "case_audit": "Section 7.3 supports the wider, tolerant margin. The answer does not explain that the smaller C lowers the penalty on violations.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [
+          {
+            "section": "7.3 Support Vector Machines",
+            "page": 35,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "7.3 Support Vector Machines",
+            "page": 36,
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-chap:01",
+          "0ad5b52fa4b2:chunk:figure:7.3.1",
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:02",
+          "0ad5b52fa4b2:chunk:table:7.3.1"
+        ]
+      },
+      {
+        "question_id": "U35",
+        "issue_types": [
+          "incorrect abstention",
+          "feature importance ranked below selected context",
+          "required source outside first six ranked parents",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 200,
+        "case_audit": "The book describes both impurity reduction across splits and the accuracy drop after shuffling. The source ranks seventh and the provider abstained.",
+        "gold_group_ranks": [
+          7
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+          "0ad5b52fa4b2:chunk:table:4.4.1"
+        ]
+      },
+      {
+        "question_id": "U38",
+        "issue_types": [
+          "incorrect abstention",
+          "missing deterministic network parameter counting",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 200,
+        "case_audit": "Figure 8.1.1 establishes one weight per connection and biases. The modified architecture gives 18 weights plus 5 biases, so an abstention was incorrect.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:figure:8.1.1",
+          "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:text:8-3-how-networks-learn:01",
+          "0ad5b52fa4b2:chunk:table:8.2.1"
+        ]
+      },
+      {
+        "question_id": "U41",
+        "issue_types": [
+          "incorrect abstention",
+          "missing deterministic centroid assignment and update",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 200,
+        "case_audit": "Page 43 gives k-means assignment and update. The new inputs yield two centres at 2 and 9, so the refusal was incorrect.",
+        "gold_group_ranks": [
+          3
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:01",
+          "0ad5b52fa4b2:chunk:formula:within-cluster-ss",
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:figure:6.1.1"
+        ]
+      },
+      {
+        "question_id": "U42",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "The response failed grounding. Page 44 supports density-based clustering for irregular shapes and the Chapter 9 exercise describes the concentric-ring case.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:01",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:formula:within-cluster-ss",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:table:9.3.1"
+        ]
+      },
+      {
+        "question_id": "U45",
+        "issue_types": [
+          "incomplete requested facets"
+        ],
+        "http_status": 200,
+        "case_audit": "The answer covers soft Gaussian memberships, PCA variation directions and feature scaling. It omits that k-means assigns each case to exactly one cluster.",
+        "gold_group_ranks": [
+          3
+        ],
+        "returned_citations": [
+          {
+            "section": "Unsupervised Learning",
+            "page": 46,
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:02",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:01",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:formula:within-cluster-ss",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:figure:9.1.1"
+        ]
+      },
+      {
+        "question_id": "U49",
+        "issue_types": [
+          "incorrect abstention",
+          "reproducibility evidence absent from retrieval",
+          "required source outside first six ranked parents",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 200,
+        "case_audit": "The book lists data versions, random seeds, software versions and hyperparameters on p. 48. That evidence was absent from the shortlist.",
+        "gold_group_ranks": [
+          null
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:worked_example:21:interpreting-a-credit-model",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:02",
+          "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:02"
+        ]
+      },
+      {
+        "question_id": "U51",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "The provider draft was rejected despite both frozen groups appearing by rank three. The original text connects eigenvectors/eigenvalues to PCA's directions and variation.",
+        "gold_group_ranks": [
+          2,
+          3
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01",
+          "0ad5b52fa4b2:chunk:formula:dot-product",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:02",
+          "0ad5b52fa4b2:chunk:text:cover:01"
+        ]
+      },
+      {
+        "question_id": "U52",
+        "issue_types": [
+          "incomplete requested facets",
+          "missing inference behavior despite available context"
+        ],
+        "http_status": 200,
+        "case_audit": "Both training mechanisms are correctly described by the cited sections. The response omits that all dropout units are used at inference.",
+        "gold_group_ranks": [
+          1,
+          2
+        ],
+        "returned_citations": [
+          {
+            "section": "3.5 Regularisation",
+            "page": 17,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "3.5 Regularisation",
+            "page": 18,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "8.4 Training Networks Well",
+            "page": 40,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "8.4 Training Networks Well",
+            "page": 41,
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:3-5-regularisation:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:table:3.5.1",
+          "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01"
+        ]
+      },
+      {
+        "question_id": "U54",
+        "issue_types": [
+          "incomplete requested facets",
+          "one required source outside top six and incomplete causal answer",
+          "required source outside first six ranked parents",
+          "valid alternative citation missed by exact-location diagnostic"
+        ],
+        "http_status": 200,
+        "case_audit": "The correction is grounded in the Ridge row and the chapter summary's description of decorrelated tree averaging. The answer does not explicitly explain variance reduction.",
+        "gold_group_ranks": [
+          10,
+          2
+        ],
+        "returned_citations": [
+          {
+            "section": "3.5 Regularisation",
+            "page": 18,
+            "type": "table",
+            "label": "Table 3.5.1"
+          },
+          {
+            "section": "Trees, Ensembles and Support Vector Machines",
+            "page": 37,
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-chap:01",
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines:01",
+          "0ad5b52fa4b2:chunk:table:3.5.1"
+        ]
+      },
+      {
+        "question_id": "U55",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "The source defines label-preserving augmentation but prescribes no angle. The API returned a validation failure instead of a useful mixed-scope answer.",
+        "gold_group_ranks": [
+          5
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01",
+          "0ad5b52fa4b2:chunk:worked_example:45:compressing-images",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:figure:5.5.1"
+        ]
+      },
+      {
+        "question_id": "U56",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "ambiguity required clarification",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "The API returned no answer. A useful response would ask what metric 0.82 represents and which benchmark, class mix or objective is relevant.",
+        "gold_group_ranks": [],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:02",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01",
+          "0ad5b52fa4b2:chunk:table:5.3.2",
+          "0ad5b52fa4b2:chunk:table:5.5.1",
+          "0ad5b52fa4b2:chunk:figure:3.3.1"
+        ]
+      },
+      {
+        "question_id": "U60",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "The qualified query reached Gemini. Its draft failed validation. The answer should preserve class proportions and acknowledge the absent minimum count.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:formula:cross-validation-mean",
+          "0ad5b52fa4b2:chunk:text:4-2-training-a-classifier:01",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:table:9.3.1"
+        ]
+      }
+    ],
+    "classification_counts": {
+      "grounding rejection, original draft unavailable": 10,
+      "no eligible returned citation or missing required support": 16,
+      "incomplete requested facets": 8,
+      "incorrect abstention": 6,
+      "formula selection and relevance gate before calculation": 1,
+      "required source outside first six ranked parents": 4,
+      "valid alternative citation missed by exact-location diagnostic": 2,
+      "missing derived confusion-matrix inputs": 1,
+      "missing deterministic neighbour averaging": 1,
+      "feature importance ranked below selected context": 1,
+      "missing deterministic network parameter counting": 1,
+      "missing deterministic centroid assignment and update": 1,
+      "reproducibility evidence absent from retrieval": 1,
+      "missing inference behavior despite available context": 1,
+      "one required source outside top six and incomplete causal answer": 1,
+      "ambiguity required clarification": 1
+    }
+  },
+  "confirmation": {
+    "source": "evaluation/results/phase05_3_confirmation_scored.json",
+    "cases": [
+      {
+        "question_id": "C03",
+        "issue_types": [
+          "incomplete requested facets"
+        ],
+        "http_status": 200,
+        "case_audit": "Correct sides and qualitative path shapes, but omits both printed learning rates. Figure 2.3.1 supports the comparison.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [
+          {
+            "section": "2.3 Optimisation",
+            "page": 13,
+            "type": "figure",
+            "label": "Figure 2.3.1"
+          }
+        ],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:01",
+          "0ad5b52fa4b2:chunk:text:preface:01",
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:01"
+        ]
+      },
+      {
+        "question_id": "C04",
+        "issue_types": [
+          "incomplete requested facets",
+          "requested dot-product intermediates omitted"
+        ],
+        "http_status": 200,
+        "case_audit": "The result -7 is correct; the requested intermediate component products (6, -5, -8) are absent. The formula is on p. 10.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [
+          {
+            "section": "2.1 Representing Data",
+            "page": 10,
+            "type": "formula",
+            "label": ""
+          }
+        ],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:formula:dot-product",
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+          "0ad5b52fa4b2:chunk:figure:8.1.1",
+          "0ad5b52fa4b2:chunk:figure:8.2.1"
+        ]
+      },
+      {
+        "question_id": "C09",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "missing deterministic fold counts",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "The endpoint rejected the calculation draft. Section 5.2 supports 17 fits and 16 training observations per fit.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:formula:cross-validation-mean",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:figure:3.2.1",
+          "0ad5b52fa4b2:chunk:formula:expected-value"
+        ]
+      },
+      {
+        "question_id": "C10",
+        "issue_types": [
+          "incorrect abstention",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 200,
+        "case_audit": "Page 26 directly supports both interpretations; the app returned an uncited refusal.",
+        "gold_group_ranks": [
+          3
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:worked_example:26:why-accuracy-can-mislead",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:table:5.3.2",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:f1"
+        ]
+      },
+      {
+        "question_id": "C13",
+        "issue_types": [
+          "grounding rejection, original draft unavailable",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 502,
+        "case_audit": "The endpoint rejected the cross-row draft. Linear and polynomial both tune C, and only the latter lists degree.",
+        "gold_group_ranks": [
+          1
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:table:7.3.1",
+          "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:02",
+          "0ad5b52fa4b2:chunk:figure:7.3.1",
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:figure:6.1.1"
+        ]
+      },
+      {
+        "question_id": "C15",
+        "issue_types": [
+          "incorrect abstention",
+          "missing deterministic epoch and batch arithmetic",
+          "no eligible returned citation or missing required support"
+        ],
+        "http_status": 200,
+        "case_audit": "Page 40 defines batches and epochs; the derived answer is 96/12 = 8 updates.",
+        "gold_group_ranks": [
+          3
+        ],
+        "returned_citations": [],
+        "retrieved_ids": [
+          "0ad5b52fa4b2:chunk:table:2.3.1",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:02",
+          "0ad5b52fa4b2:chunk:text:8-3-how-networks-learn:01",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01"
+        ]
+      }
+    ],
+    "classification_counts": {
+      "incomplete requested facets": 2,
+      "requested dot-product intermediates omitted": 1,
+      "grounding rejection, original draft unavailable": 2,
+      "missing deterministic fold counts": 1,
+      "no eligible returned citation or missing required support": 4,
+      "incorrect abstention": 2,
+      "missing deterministic epoch and batch arithmetic": 1
+    }
+  }
+}

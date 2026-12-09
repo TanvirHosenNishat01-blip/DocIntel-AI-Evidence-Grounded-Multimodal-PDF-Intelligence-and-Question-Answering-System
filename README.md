@@ -33,6 +33,8 @@ The server binds to loopback. Open [the chat](http://127.0.0.1:8000/) or [Swagge
 
 ### Configuration
 
+After changing code or `.env`, stop the previous server and start a fresh one with `.\scripts\run.ps1`. The PowerShell script displays the checkout and refuses to start over an occupied port. Check `/ready` and `/api/status` on the new process. The optional launcher can reopen a running instance.
+
 Copy `.env.example` to the ignored `.env` if you need to override defaults. For synthesis, set an authorized `GEMINI_API_KEY` and a model available to your account. Phase 05.2 verified `GEMINI_MODEL=gemini-3.5-flash-lite`. Verify access before sending book evidence:
 
 ```powershell
@@ -58,6 +60,8 @@ The successful response contains `answer` and `sources`. Each source carries `se
 - **Math and synthesis:** Allowlisted Python handlers validate units, variables, counts and domains. Gemini receives retrieved evidence and returns structured drafts. The backend validates evidence IDs, literal quotes, numeric claims and citations. These checks cannot prove that every paraphrase is entailed.
 
 ## Verification and limitations
+
+Phase 05.4 added book-backed deterministic deductions, targeted evidence coverage and safer startup diagnostics. The new untouched confirmation scored **12/20 answers** and **12/20 citations**. The internal targets remain unmet. [Phase 05.4 report](docs/PHASE_05_4_REPORT.md)
 
 Phase 05.3 independently stress-tested the application across all nine chapters and the appendix. The first 60-case run earned **9/60** strict correctness with 42 HTTP failures, including 27 provider rate limits. The paced rerun after fixes earned **36/60** strict correctness. The distinct 20-case confirmation earned **14/20** strict correctness and **16/20** citation correctness. The historical 76-case regression held at **74/76** for both measures. New multi-step calculations, table comparisons, and clarification requests remain less reliable. [Generalisation report](docs/GENERALISATION_REPORT.md)
 

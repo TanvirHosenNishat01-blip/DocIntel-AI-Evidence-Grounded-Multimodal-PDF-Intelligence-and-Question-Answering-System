@@ -1,0 +1,1042 @@
+[
+  {
+    "question_id": "N01",
+    "primary_chapter": "2",
+    "additional_chapters": [],
+    "scope": "confirmation",
+    "category": "calculation",
+    "difficulty": "hard",
+    "question": "In a screening example the base rate is 8%, the test's true-positive rate is 85%, and its false-positive rate is 2%. Among those testing positive, what fraction actually have the condition?",
+    "expected_answer": "The affected contribute .08 × .85 = .068 positives per person and the unaffected contribute .92 × .02 = .0184. Divide .068 by .0864: about .78704 or 78.70%.",
+    "required_factual_claims": [
+      "both rates weighted by base proportions",
+      "posterior approximately 78.70 percent"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported reasoning and values"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 11,
+          "section": "2.2 Probability and Uncertainty",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        11
+      ],
+      "pdf_observation_or_derivation": "The affected contribute .08 × .85 = .068 positives per person and the unaffected contribute .92 × .02 = .0184. Divide .068 by .0864: about .78704 or 78.70%."
+    },
+    "numerical_generalisation": true,
+    "numerical_tolerance": [
+      {
+        "value": 78.7037,
+        "tolerance": 0.15,
+        "unit": "percent"
+      }
+    ],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "78\\.7|0\\.787",
+          "0\\.068|0\\.0864"
+        ]
+      ],
+      "citation_evidence": "Same PDF meaning, including valid alternative sources; unsupported requires no sources"
+    }
+  },
+  {
+    "question_id": "N02",
+    "primary_chapter": "5",
+    "additional_chapters": [],
+    "scope": "confirmation",
+    "category": "calculation",
+    "difficulty": "hard",
+    "question": "What's the specificity if a fraud model tested 240 payments with 36 actual frauds, flagged 48 payments, and had 30 true positives?",
+    "expected_answer": "False positives are 48 − 30 = 18. True negatives are 240 − 36 − 18 = 186. Specificity is 186/204, or 91.18%.",
+    "required_factual_claims": [
+      "false positives 18 and true negatives 186",
+      "specificity near 91.18 percent"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported reasoning and values"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 26,
+          "section": "5.3 Measuring Classification Performance",
+          "type": "table",
+          "label": "Table 5.3.2"
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        26
+      ],
+      "pdf_observation_or_derivation": "False positives are 48 − 30 = 18. True negatives are 240 − 36 − 18 = 186. Specificity is 186/204, or 91.18%."
+    },
+    "numerical_generalisation": true,
+    "numerical_tolerance": [
+      {
+        "value": 91.176,
+        "tolerance": 0.15,
+        "unit": "percent"
+      }
+    ],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "186",
+          "91\\.1|0\\.91"
+        ]
+      ],
+      "citation_evidence": "Same PDF meaning, including valid alternative sources; unsupported requires no sources"
+    }
+  },
+  {
+    "question_id": "N03",
+    "primary_chapter": "8",
+    "additional_chapters": [],
+    "scope": "confirmation",
+    "category": "calculation",
+    "difficulty": "medium",
+    "question": "A fully connected net has 5 inputs, one hidden layer with 4 units and 3 outputs. Count weights and biases separately, then give the parameter total.",
+    "expected_answer": "There are 5×4 + 4×3 = 32 weights and 4+3 = 7 biases, for 39 parameters.",
+    "required_factual_claims": [
+      "32 weights",
+      "7 biases",
+      "39 parameters"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported reasoning and values"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 39,
+          "section": "8.1 From Neurons to Networks",
+          "type": "figure",
+          "label": "Figure 8.1.1"
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        39
+      ],
+      "pdf_observation_or_derivation": "There are 5×4 + 4×3 = 32 weights and 4+3 = 7 biases, for 39 parameters."
+    },
+    "numerical_generalisation": true,
+    "numerical_tolerance": [
+      {
+        "value": 39,
+        "tolerance": 0.01,
+        "unit": "parameters"
+      }
+    ],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "32",
+          "39"
+        ]
+      ],
+      "citation_evidence": "Same PDF meaning, including valid alternative sources; unsupported requires no sources"
+    }
+  },
+  {
+    "question_id": "N04",
+    "primary_chapter": "2",
+    "additional_chapters": [],
+    "scope": "confirmation",
+    "category": "calculation",
+    "difficulty": "medium",
+    "question": "Work out the dot product of [3, -4, 0] and [2, 5, 7] and include each product.",
+    "expected_answer": "3×2=6, −4×5=−20, and 0×7=0. The sum is −14.",
+    "required_factual_claims": [
+      "individual products 6 minus 20 and 0",
+      "final minus 14"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported reasoning and values"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 10,
+          "section": "2.1 Representing Data",
+          "type": "formula",
+          "label": "",
+          "allow_book_text": true
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        10
+      ],
+      "pdf_observation_or_derivation": "3×2=6, −4×5=−20, and 0×7=0. The sum is −14."
+    },
+    "numerical_generalisation": true,
+    "numerical_tolerance": [
+      {
+        "value": -14,
+        "tolerance": 0.01,
+        "unit": "component product units"
+      }
+    ],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "[-−]14"
+        ]
+      ],
+      "citation_evidence": "Same PDF meaning, including valid alternative sources; unsupported requires no sources"
+    }
+  },
+  {
+    "question_id": "N05",
+    "primary_chapter": "5",
+    "additional_chapters": [],
+    "scope": "confirmation",
+    "category": "calculation",
+    "difficulty": "medium",
+    "question": "For leave-one-out cross-validation using 11 samples, state the number of model fits and the size of one training fold.",
+    "expected_answer": "There are 11 fits, each trained on 10 samples.",
+    "required_factual_claims": [
+      "11 fits",
+      "10 training samples each"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported reasoning and values"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 25,
+          "section": "5.2 Cross-Validation",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        25
+      ],
+      "pdf_observation_or_derivation": "There are 11 fits, each trained on 10 samples."
+    },
+    "numerical_generalisation": true,
+    "numerical_tolerance": [
+      {
+        "value": 11,
+        "tolerance": 0.01,
+        "unit": "fits"
+      },
+      {
+        "value": 10,
+        "tolerance": 0.01,
+        "unit": "samples"
+      }
+    ],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "11",
+          "10"
+        ]
+      ],
+      "citation_evidence": "Same PDF meaning, including valid alternative sources; unsupported requires no sources"
+    }
+  },
+  {
+    "question_id": "N06",
+    "primary_chapter": "9",
+    "additional_chapters": [],
+    "scope": "confirmation",
+    "category": "calculation",
+    "difficulty": "hard",
+    "question": "Try one iteration of 1D k-means. Centres start at -6 and 6, and the observations are -7, -3, 3, and 9. Give the two updated centres.",
+    "expected_answer": "−7 and −3 go with −6 and average −5. The values 3 and 9 go with 6 and average 6.",
+    "required_factual_claims": [
+      "correct assignments",
+      "new centres minus 5 and 6"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported reasoning and values"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 43,
+          "section": "9.1 Clustering",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        43
+      ],
+      "pdf_observation_or_derivation": "−7 and −3 go with −6 and average −5. The values 3 and 9 go with 6 and average 6."
+    },
+    "numerical_generalisation": true,
+    "numerical_tolerance": [
+      {
+        "value": -5,
+        "tolerance": 0.01,
+        "unit": "first centre"
+      },
+      {
+        "value": 6,
+        "tolerance": 0.01,
+        "unit": "second centre"
+      }
+    ],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "[-−]5",
+          "\\b6\\b"
+        ]
+      ],
+      "citation_evidence": "Same PDF meaning, including valid alternative sources; unsupported requires no sources"
+    }
+  },
+  {
+    "question_id": "N07",
+    "primary_chapter": "6",
+    "additional_chapters": [
+      "3"
+    ],
+    "scope": "confirmation",
+    "category": "cross_chapter",
+    "difficulty": "hard",
+    "question": "Why standardise income and number of children for nearest neighbours, and why does Chapter 3 also recommend standardisation before a weight penalty?",
+    "expected_answer": "Scaling keeps large-unit features from dominating distance in k-NN. It puts features in comparable units so regularisation does not penalise weights differently solely due to scale.",
+    "required_factual_claims": [
+      "distance dominated by raw scale",
+      "weight penalties affected by feature units"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported reasoning and values"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 18,
+          "section": "3.5 Regularisation",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      [
+        {
+          "page": 30,
+          "section": "6.1 k-Nearest Neighbours",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        18,
+        30
+      ],
+      "pdf_observation_or_derivation": "Scaling keeps large-unit features from dominating distance in k-NN. It puts features in comparable units so regularisation does not penalise weights differently solely due to scale."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "distanc",
+          "penalt"
+        ]
+      ],
+      "citation_evidence": "Same PDF meaning, including valid alternative sources; unsupported requires no sources"
+    }
+  },
+  {
+    "question_id": "N08",
+    "primary_chapter": "2",
+    "additional_chapters": [
+      "1"
+    ],
+    "scope": "confirmation",
+    "category": "cross_chapter",
+    "difficulty": "medium",
+    "question": "During gradient descent, contrast the thing being adjusted at each step with the setting that determines step size. Which is chosen before training?",
+    "expected_answer": "The weights are learned parameters updated against the gradient. The learning rate sets the update size and is a hyperparameter selected before training.",
+    "required_factual_claims": [
+      "weights learned and updated",
+      "learning rate preselected and controls step size"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported reasoning and values"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 8,
+          "section": "1.6 Parameters and Hyperparameters",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      [
+        {
+          "page": 13,
+          "section": "2.3 Optimisation",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        8,
+        13
+      ],
+      "pdf_observation_or_derivation": "The weights are learned parameters updated against the gradient. The learning rate sets the update size and is a hyperparameter selected before training."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "weight",
+          "rate",
+          "step"
+        ]
+      ],
+      "citation_evidence": "Same PDF meaning, including valid alternative sources; unsupported requires no sources"
+    }
+  },
+  {
+    "question_id": "N09",
+    "primary_chapter": "9",
+    "additional_chapters": [
+      "1"
+    ],
+    "scope": "confirmation",
+    "category": "cross_chapter",
+    "difficulty": "hard",
+    "question": "Why would finding irregularly shaped groups with DBSCAN fall on a different side of the book's learning taxonomy from labelling new cases using labelled examples?",
+    "expected_answer": "DBSCAN is unsupervised because it uses dense regions separated by sparse regions without targets. Learning to label new cases from correct examples is supervised.",
+    "required_factual_claims": [
+      "unsupervised without target and density criterion",
+      "supervised from correct labels"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported reasoning and values"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 6,
+          "section": "1.3 Types of Learning",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      [
+        {
+          "page": 44,
+          "section": "9.1 Clustering",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        6,
+        44
+      ],
+      "pdf_observation_or_derivation": "DBSCAN is unsupervised because it uses dense regions separated by sparse regions without targets. Learning to label new cases from correct examples is supervised."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "dens",
+          "unsupervised|no",
+          "label"
+        ]
+      ],
+      "citation_evidence": "Same PDF meaning, including valid alternative sources; unsupported requires no sources"
+    }
+  },
+  {
+    "question_id": "N10",
+    "primary_chapter": "5",
+    "additional_chapters": [
+      "4"
+    ],
+    "scope": "confirmation",
+    "category": "cross_chapter",
+    "difficulty": "hard",
+    "question": "If I lower a classifier's decision threshold on the same fixed dataset, why can recall go up and what can happen to false alarms?",
+    "expected_answer": "Lower threshold means more cases qualify as positive. More true positives can raise recall and additional false positives can raise false alarms.",
+    "required_factual_claims": [
+      "lower threshold flags more",
+      "recall may rise",
+      "false alarms may rise"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported reasoning and values"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 20,
+          "section": "4.1 Logistic Regression",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      [
+        {
+          "page": 26,
+          "section": "5.3 Measuring Classification Performance",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        20,
+        26
+      ],
+      "pdf_observation_or_derivation": "Lower threshold means more cases qualify as positive. More true positives can raise recall and additional false positives can raise false alarms."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "recall",
+          "false"
+        ]
+      ],
+      "citation_evidence": "Same PDF meaning, including valid alternative sources; unsupported requires no sources"
+    }
+  },
+  {
+    "question_id": "N11",
+    "primary_chapter": "8",
+    "additional_chapters": [
+      "7"
+    ],
+    "scope": "confirmation",
+    "category": "cross_chapter",
+    "difficulty": "hard",
+    "question": "Compare the straight boundary of a linear SVM with what a stack of neural layers can express when its activation functions are nonlinear.",
+    "expected_answer": "A linear SVM separates with a hyperplane. Nonlinear activations let a deep stack represent nonlinear patterns, which a stack of linear layers cannot do.",
+    "required_factual_claims": [
+      "linear SVM hyperplane",
+      "nonlinear activations enable nonlinear patterns"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported reasoning and values"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 35,
+          "section": "7.3 Support Vector Machines",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      [
+        {
+          "page": 39,
+          "section": "8.2 Activation Functions",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        35,
+        39
+      ],
+      "pdf_observation_or_derivation": "A linear SVM separates with a hyperplane. Nonlinear activations let a deep stack represent nonlinear patterns, which a stack of linear layers cannot do."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "hyperplane",
+          "nonlinear"
+        ]
+      ],
+      "citation_evidence": "Same PDF meaning, including valid alternative sources; unsupported requires no sources"
+    }
+  },
+  {
+    "question_id": "N12",
+    "primary_chapter": "2",
+    "additional_chapters": [],
+    "scope": "confirmation",
+    "category": "figure",
+    "difficulty": "medium",
+    "question": "In the right panel of Figure 2.2.1, which way do the ellipses tilt, and what does this tell you about the two features?",
+    "expected_answer": "The ellipses slope up from lower left to upper right, showing positive correlation.",
+    "required_factual_claims": [
+      "upward tilt",
+      "positive correlation"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported reasoning and values"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 12,
+          "section": "2.2 Probability and Uncertainty",
+          "type": "figure",
+          "label": "Figure 2.2.1"
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        12
+      ],
+      "pdf_observation_or_derivation": "The ellipses slope up from lower left to upper right, showing positive correlation."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "positiv",
+          "correlat"
+        ]
+      ],
+      "citation_evidence": "Same PDF meaning, including valid alternative sources; unsupported requires no sources"
+    }
+  },
+  {
+    "question_id": "N13",
+    "primary_chapter": "4",
+    "additional_chapters": [],
+    "scope": "confirmation",
+    "category": "table",
+    "difficulty": "medium",
+    "question": "What does Table 4.4.1 say about generative versus discriminative classifiers when there is lots of data?",
+    "expected_answer": "Generative methods can be limited by assumptions, while discriminative methods are usually more accurate with lots of data.",
+    "required_factual_claims": [
+      "generative assumptions limit performance",
+      "discriminative usually more accurate"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported reasoning and values"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 22,
+          "section": "4.4 Generative and Discriminative Approaches",
+          "type": "table",
+          "label": "Table 4.4.1"
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        22
+      ],
+      "pdf_observation_or_derivation": "Generative methods can be limited by assumptions, while discriminative methods are usually more accurate with lots of data."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "assumption",
+          "accurate"
+        ]
+      ],
+      "citation_evidence": "Same PDF meaning, including valid alternative sources; unsupported requires no sources"
+    }
+  },
+  {
+    "question_id": "N14",
+    "primary_chapter": "9",
+    "additional_chapters": [],
+    "scope": "confirmation",
+    "category": "figure",
+    "difficulty": "hard",
+    "question": "What approximate fraction of variation is retained by the first 20 components in the handwritten digit scree plot?",
+    "expected_answer": "About 90% of the variation.",
+    "required_factual_claims": [
+      "about 90 percent at component 20"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported reasoning and values"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 45,
+          "section": "9.3 Dimensionality Reduction",
+          "type": "figure",
+          "label": "Figure 9.3.1"
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        45
+      ],
+      "pdf_observation_or_derivation": "About 90% of the variation."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "90"
+        ]
+      ],
+      "citation_evidence": "Same PDF meaning, including valid alternative sources; unsupported requires no sources"
+    }
+  },
+  {
+    "question_id": "N15",
+    "primary_chapter": "A",
+    "additional_chapters": [],
+    "scope": "confirmation",
+    "category": "table",
+    "difficulty": "medium",
+    "question": "In the appendix guide, which does the table assign lower interpretability to, Naïve Bayes or gradient boosting, and does the lower-rated option need scaling?",
+    "expected_answer": "Gradient boosting is low versus medium for Naive Bayes. The table says boosting needs no scaling.",
+    "required_factual_claims": [
+      "boosting lower",
+      "boosting no scaling"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported reasoning and values"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 47,
+          "section": "A.1 Algorithm Selection Guide",
+          "type": "table",
+          "label": "Table A.1.1"
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        47
+      ],
+      "pdf_observation_or_derivation": "Gradient boosting is low versus medium for Naive Bayes. The table says boosting needs no scaling."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "boosting",
+          "no"
+        ]
+      ],
+      "citation_evidence": "Same PDF meaning, including valid alternative sources; unsupported requires no sources"
+    }
+  },
+  {
+    "question_id": "N16",
+    "primary_chapter": "7",
+    "additional_chapters": [],
+    "scope": "confirmation",
+    "category": "concept",
+    "difficulty": "medium",
+    "question": "How does pruning after a tree grows differ from stopping a tree before it grows too far?",
+    "expected_answer": "Pre-pruning limits growth with rules like depth or minimum samples. Post-pruning builds the full tree and removes branches that fail to improve validation.",
+    "required_factual_claims": [
+      "pre-pruning stops growth",
+      "post-pruning removes branches using validation"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported reasoning and values"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 34,
+          "section": "7.1 Decision Trees",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        34
+      ],
+      "pdf_observation_or_derivation": "Pre-pruning limits growth with rules like depth or minimum samples. Post-pruning builds the full tree and removes branches that fail to improve validation."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "pre",
+          "post",
+          "validat"
+        ]
+      ],
+      "citation_evidence": "Same PDF meaning, including valid alternative sources; unsupported requires no sources"
+    }
+  },
+  {
+    "question_id": "N17",
+    "primary_chapter": "8",
+    "additional_chapters": [],
+    "scope": "confirmation",
+    "category": "concept",
+    "difficulty": "easy",
+    "question": "Which direction does information move in the forward pass versus back-propagation?",
+    "expected_answer": "Forward pass computes outputs from input toward output. Back-propagation sends the error signal backward from output through layers to adjust weights.",
+    "required_factual_claims": [
+      "forward input to output",
+      "backward error signal for weights"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported reasoning and values"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 40,
+          "section": "8.3 How Networks Learn",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        40
+      ],
+      "pdf_observation_or_derivation": "Forward pass computes outputs from input toward output. Back-propagation sends the error signal backward from output through layers to adjust weights."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "forward",
+          "back"
+        ]
+      ],
+      "citation_evidence": "Same PDF meaning, including valid alternative sources; unsupported requires no sources"
+    }
+  },
+  {
+    "question_id": "N18",
+    "primary_chapter": "9",
+    "additional_chapters": [],
+    "scope": "confirmation",
+    "category": "partial",
+    "difficulty": "hard",
+    "question": "What are responsibilities in a Gaussian mixture, and what numerical cutoff does the book require before assigning a point to just one component?",
+    "expected_answer": "Responsibilities are per-component membership probabilities. The book does not require a numerical threshold for converting them to a hard assignment.",
+    "required_factual_claims": [
+      "membership probabilities",
+      "no required universal cutoff"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported reasoning and values"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 44,
+          "section": "9.2 Gaussian Mixture Models",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        44
+      ],
+      "pdf_observation_or_derivation": "Responsibilities are per-component membership probabilities. The book does not require a numerical threshold for converting them to a hard assignment."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "partially_answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "probabilit",
+          "no|not"
+        ]
+      ],
+      "citation_evidence": "Same PDF meaning, including valid alternative sources; unsupported requires no sources"
+    }
+  },
+  {
+    "question_id": "N19",
+    "primary_chapter": "6",
+    "additional_chapters": [],
+    "scope": "confirmation",
+    "category": "unsupported",
+    "difficulty": "medium",
+    "question": "What default number of trees does this book require for an approximate-neighbour index?",
+    "expected_answer": "No default index-tree count is given.",
+    "required_factual_claims": [
+      "clearly abstains without a number or citations"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported reasoning and values"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 30,
+          "section": "6.1 k-Nearest Neighbours",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        30
+      ],
+      "pdf_observation_or_derivation": "No default index-tree count is given."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "unsupported",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "don.t know|not available"
+        ]
+      ],
+      "citation_evidence": "Same PDF meaning, including valid alternative sources; unsupported requires no sources"
+    }
+  },
+  {
+    "question_id": "N20",
+    "primary_chapter": "A",
+    "additional_chapters": [],
+    "scope": "confirmation",
+    "category": "unsupported",
+    "difficulty": "medium",
+    "question": "What official maximum data retention period in days does the appendix prescribe for prediction logs?",
+    "expected_answer": "No such retention duration is prescribed.",
+    "required_factual_claims": [
+      "declines to provide a numeric duration"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent PDF-supported reasoning and values"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 48,
+          "section": "A.3 Responsible Machine Learning",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        48
+      ],
+      "pdf_observation_or_derivation": "No such retention duration is prescribed."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "unsupported",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "don.t know|not available"
+        ]
+      ],
+      "citation_evidence": "Same PDF meaning, including valid alternative sources; unsupported requires no sources"
+    }
+  }
+]

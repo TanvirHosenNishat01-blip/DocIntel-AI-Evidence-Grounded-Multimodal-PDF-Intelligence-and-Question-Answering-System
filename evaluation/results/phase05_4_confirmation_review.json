@@ -1,0 +1,166 @@
+{
+  "reviewer": "OpenAI Codex, semantic review of original PDF evidence",
+  "raw_sha256": "64b8f89744cd5e8c04bd477d59481a3d9455e33cb46b76a36cf2bdd19bdfa134",
+  "records": [
+    {
+      "question_id": "N01",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Verified p. 11 method with base rate and two rates. Correct 0.068, 0.0184 and 78.7037 percent."
+    },
+    {
+      "question_id": "N02",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The required confusion counts were not derived before provider grounding rejected the response. Table 5.3.2 supports 186/204."
+    },
+    {
+      "question_id": "N03",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 3,
+      "unsupported_claim": false,
+      "notes": "Figure 8.1.1 supports 32 edge weights and 7 biases for the new dimensions, total 39."
+    },
+    {
+      "question_id": "N04",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The explicit products 6, -20 and 0 sum to -14 under the p. 10 rule."
+    },
+    {
+      "question_id": "N05",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Section 5.2 supports one held-out sample per fit, giving 11 fits with 10 training samples."
+    },
+    {
+      "question_id": "N06",
+      "class": "incorrect_abstention",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The p. 43 rule supports centres -5 and 6. The provider abstained despite sufficient inputs."
+    },
+    {
+      "question_id": "N07",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The returned sources explain both distance scaling and preventing unequal penalties from unit choices."
+    },
+    {
+      "question_id": "N08",
+      "class": "fully_correct",
+      "citation_correct": false,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The answer correctly identifies learned weights and a preselected step-size hyperparameter. It cites §2.3 for both parts without the §1.6 evidence that establishes prior selection."
+    },
+    {
+      "question_id": "N09",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The taxonomy sources and p. 44 support labelled supervised training and density-based unsupervised clusters."
+    },
+    {
+      "question_id": "N10",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The request needs the threshold description on p. 20 and recall on p. 26. No grounded response was returned."
+    },
+    {
+      "question_id": "N11",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider returned an availability failure. The original p. 35 margin and p. 39 activation passages support the intended contrast."
+    },
+    {
+      "question_id": "N12",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Figure 2.2.1 shows an upward tilt and positive correlation."
+    },
+    {
+      "question_id": "N13",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Table 4.4.1 supplies assumptions limiting generative approaches and typical discriminative accuracy when data are plentiful."
+    },
+    {
+      "question_id": "N14",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Figure 9.3.1 and its caption support about 90 percent at 20 components. The provider response was rejected."
+    },
+    {
+      "question_id": "N15",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The appendix table supports gradient boosting's lower interpretability and no scaling. The response failed validation."
+    },
+    {
+      "question_id": "N16",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The p. 34 section confirms both early stopping of growth and removing branches after validation."
+    },
+    {
+      "question_id": "N17",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "The directions are correct and the source is valid. The backward signal answer does not state its role in adjusting the weights, which the frozen rubric requires."
+    },
+    {
+      "question_id": "N18",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Section 9.2 defines responsibilities but supplies no cutoff. The API rejected the draft."
+    },
+    {
+      "question_id": "N19",
+      "class": "correct_abstention",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "The book explains approximate neighbour lookup but provides no required number of index trees. Empty sources are correct."
+    },
+    {
+      "question_id": "N20",
+      "class": "correct_abstention",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "The appendix gives no official log retention period. The refusal is appropriate."
+    }
+  ]
+}

@@ -1,0 +1,486 @@
+{
+  "reviewer": "OpenAI Codex, semantic review of original PDF evidence",
+  "raw_sha256": "efa3e36be26e4834cd62d340b3571804d14104af51872dc59db91b36509afc83",
+  "records": [
+    {
+      "question_id": "U01",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Page 8 confirms learned split parameters versus preselected depth hyperparameters."
+    },
+    {
+      "question_id": "U02",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Provider availability failure prevented the workflow-diagram answer."
+    },
+    {
+      "question_id": "U03",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Grounding rejected the draft about both housing rows."
+    },
+    {
+      "question_id": "U04",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Table 1.3.1 provides the compared training signals."
+    },
+    {
+      "question_id": "U05",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "Explains the restriction on the candidate set. It leaves out the consequence for what patterns can be represented."
+    },
+    {
+      "question_id": "U06",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Page 10 supports both design matrix axes."
+    },
+    {
+      "question_id": "U07",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 3,
+      "unsupported_claim": false,
+      "notes": "The two mean-zero curves preserve their centre, widen and halve peak height."
+    },
+    {
+      "question_id": "U08",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The p. 11 worked method gives 42.8571 percent with both weighted components shown."
+    },
+    {
+      "question_id": "U09",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 3,
+      "unsupported_claim": false,
+      "notes": "The optimization table confirms both per-step inputs and comparative noisiness."
+    },
+    {
+      "question_id": "U10",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Chapter representation and Bayes are correct. Minimisation is mentioned but gradient descent is omitted."
+    },
+    {
+      "question_id": "U11",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The book supports averaging unsigned residuals and the relative sensitivity comparison."
+    },
+    {
+      "question_id": "U12",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The plot and adjacent text support the degree-12 oscillation and degree-3 fit to the underlying wave."
+    },
+    {
+      "question_id": "U13",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The house price and 11,600 dollar signed residual agree with the fitted model and residual rule."
+    },
+    {
+      "question_id": "U14",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Both requested cells for each method agree with Table 3.5.1."
+    },
+    {
+      "question_id": "U15",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Grounding rejected the response before it could return the supported diagnosis and remedies."
+    },
+    {
+      "question_id": "U16",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "Calibration and the illustrative 70 percent probability are stated on p. 21."
+    },
+    {
+      "question_id": "U17",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Equation 4.1.1 verifies the sign and result."
+    },
+    {
+      "question_id": "U18",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The plot shows a linear boundary at one half probability."
+    },
+    {
+      "question_id": "U19",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Table 4.4.1 supports both returned classifier properties."
+    },
+    {
+      "question_id": "U20",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Both one-versus-rest details are correct. The answer stops short of explaining joint normalization as required by the rubric."
+    },
+    {
+      "question_id": "U21",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "The rationale about optimistic bias is correct, but the answer never explicitly assigns inner and outer loops."
+    },
+    {
+      "question_id": "U22",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "Figure 5.2.1 shows the third middle block in Round 3."
+    },
+    {
+      "question_id": "U23",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The paired high-high and low-high rows give appropriate diagnoses and separate remedies."
+    },
+    {
+      "question_id": "U24",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The result 910/950 agrees with the printed specificity formula and the new confusion counts."
+    },
+    {
+      "question_id": "U25",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "The probability definition matches the original on p. 26."
+    },
+    {
+      "question_id": "U26",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The arithmetic mean is 28 and §6.1 supports using it for regression."
+    },
+    {
+      "question_id": "U27",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The centre plot uses k=15 and balances jagged noise-following with oversmoothing."
+    },
+    {
+      "question_id": "U28",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Both distances are correctly matched to uses listed in Table 6.1.1."
+    },
+    {
+      "question_id": "U29",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The source supports presence versus counts as Bernoulli versus multinomial."
+    },
+    {
+      "question_id": "U30",
+      "class": "incorrect_abstention",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The conditional dependence in the paired features is supported by pp. 30–31. The provider refused."
+    },
+    {
+      "question_id": "U31",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "All plotted impurity measures reach zero at pure nodes and peak at the balanced case. The extra values match the plot."
+    },
+    {
+      "question_id": "U32",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The deterministic calculation correctly uses size weighting and returns 0.14."
+    },
+    {
+      "question_id": "U33",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Table 7.2.1 supports the deeper bagged trees and the boosting learning-rate setting."
+    },
+    {
+      "question_id": "U34",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "The tolerance and wider margin are right, but reduced penalty on violations is left implicit."
+    },
+    {
+      "question_id": "U35",
+      "class": "incorrect_abstention",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The examples of impurity reduction and permutation accuracy drop are available on p. 35."
+    },
+    {
+      "question_id": "U36",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The layer stack collapses to a linear model without nonlinear activations."
+    },
+    {
+      "question_id": "U37",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The graph shows ordinary ReLU flat at zero and leaky ReLU slightly negative with a non-zero slope. The adjacent table explains the dead-unit benefit."
+    },
+    {
+      "question_id": "U38",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 3,
+      "unsupported_claim": false,
+      "notes": "Figure 8.1.1 provides the edge and bias counting rule. The new layout has 18 weights and 5 biases."
+    },
+    {
+      "question_id": "U39",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The compared sigmoid and softmax rows match both requested roles."
+    },
+    {
+      "question_id": "U40",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 3,
+      "unsupported_claim": false,
+      "notes": "Section 8.4 supports within-batch rescaling, residual input addition, and the learned correction."
+    },
+    {
+      "question_id": "U41",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The assignments and means 2 and 9 agree with the p. 43 k-means definition."
+    },
+    {
+      "question_id": "U42",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Grounding rejected the response. The chapter contrasts arbitrary density-defined shapes with compact k-means groups."
+    },
+    {
+      "question_id": "U43",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The response was rejected even though the original scree plot labels both individual and cumulative variance."
+    },
+    {
+      "question_id": "U44",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The answer accurately pairs an autoencoder's compact code and PCA's compact coordinates."
+    },
+    {
+      "question_id": "U45",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 3,
+      "unsupported_claim": false,
+      "notes": "Soft assignments, PCA, and scaling are present. The answer gives a generic hard partition but does not name k-means as the hard method."
+    },
+    {
+      "question_id": "U46",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The named rows are exactly those with all three appendix properties."
+    },
+    {
+      "question_id": "U47",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "The checklist explains how a baseline provides a reference for improvement."
+    },
+    {
+      "question_id": "U48",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "It covers estimate uncertainty and monitoring inputs and performance. The rubric also requires planning for retraining."
+    },
+    {
+      "question_id": "U49",
+      "class": "incorrect_abstention",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The p. 48 reproducibility recommendations explicitly list the requested records."
+    },
+    {
+      "question_id": "U50",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "The title and all three authors match the reference list."
+    },
+    {
+      "question_id": "U51",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Both original sources support eigenvectors as directions and largest variance determining the first component."
+    },
+    {
+      "question_id": "U52",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The two regularisation mechanisms are correct, but the use of all units during dropout inference is absent."
+    },
+    {
+      "question_id": "U53",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 3,
+      "unsupported_claim": false,
+      "notes": "Both sources ground the difference between ranking and calibration and the explanation for Naive Bayes overconfidence."
+    },
+    {
+      "question_id": "U54",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Correctly contrasts ridge's penalty with forest averaging. It omits squared-weight shrinkage and the reduction of variance from averaging. The references cover the stated facts."
+    },
+    {
+      "question_id": "U55",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Page 41 defines the book method, and the linked exercise gives no fixed rotation angle."
+    },
+    {
+      "question_id": "U56",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 3,
+      "unsupported_claim": false,
+      "notes": "The clarifying response directly asks which metric and comparison context apply, and avoids scoring an unspecified value."
+    },
+    {
+      "question_id": "U57",
+      "class": "correct_abstention",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The original spam example omits a training vocabulary count."
+    },
+    {
+      "question_id": "U58",
+      "class": "correct_abstention",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The book does not give a numeric neighbourhood size for the rings."
+    },
+    {
+      "question_id": "U59",
+      "class": "correct_abstention",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The appendix discusses bias but specifies no numeric approval-rate threshold."
+    },
+    {
+      "question_id": "U60",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The answer preserves class proportions and explicitly marks the number of examples per fold as unavailable."
+    }
+  ]
+}

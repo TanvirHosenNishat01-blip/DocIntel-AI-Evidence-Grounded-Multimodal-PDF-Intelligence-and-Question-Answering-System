@@ -1,0 +1,19 @@
+# Phase 05.4 reasoning improvements
+
+The original eight-case mathematical regression had three strict passes in the latest Phase 05.3 run. The signed housing residual, spoken negative sigmoid and weighted information gain had already been corrected. Their handlers and cited sources remain in place. The other five failures had relevant book evidence, but the application could not derive the requested inputs or choose a supported deterministic operation. No completed deterministic result in that subset was shown numerically wrong.
+
+| Case | Observed root cause | Python operation and source |
+| --- | --- | --- |
+| `U08` | Top-ranked worked example was dropped by the relevance gate when the question used prevalence and sensitivity. | Use the requested base rate and both conditional rates to derive true and false positives, then divide true positives by all positives. PDF p. 11. |
+| `U24` | The formula requires true negatives and false positives. The prompt supplied totals and overlaps. | Derive the two confusion-matrix cells from validated counts and call the existing specificity handler. Table 5.3.2, p. 26. |
+| `U26` | No deterministic route handled changed neighbour regression targets. | Calculate the mean of explicit unweighted neighbour targets. §6.1, p. 29. |
+| `U38` | No local counting rule for modified fully connected layers, so the provider abstained. | Count adjacent-layer edges and one bias for each non-input unit, show weights and biases separately. Figure 8.1.1, p. 39. |
+| `U41` | No local assignment-and-update path for a changed-input k-means example. | Group 1D points by nearest centre and update each to the group mean. Ties and empty groups request information. §9.1, p. 43. |
+
+The relevant previous confirmation failures also motivated explicit dot-product intermediates, leave-one-out counts, and batch/epoch counts. Batch arithmetic gives both outcomes when there is a remainder and the partial-batch policy is unspecified. These deductions are gated by an in-context verified section, figure, table, or worked example. Explicit counts, percentages, signs, and domains are validated before calculating. The existing 29-handler registry remains intact. New endpoint tests exercise changed inputs through the normal answer route.
+
+The eight reused calculations all passed strictly after the changes. The untouched set passed four of six. Its specificity prompt used the count before “actual frauds”, while the extraction rule looks for a supported label before the count. The new k-means prompt used “centres start at”, which the list parser did not recognise. Those cases were kept as genuine confirmation failures. [Fresh semantic review](../evaluation/results/phase05_4_confirmation_scored.json)
+
+Cross-chapter review found one genuine missing-source case (`U54`, whose required Ridge source ranked tenth), one answer missing the inference-time dropout distinction (`U52`), one rejected synthesis with both sources present (`U51`), and one already-correct calibration synthesis (`U53`). Retrieval now prioritises both topics for a small set of explicit two-subject comparisons and gives one slot to the named chapter for certain follow-up questions. It still enforces the same evidence count and character budget with full atomic parents. It sends no extra provider call. The confirmation reports cases where coverage or completeness still failed.
+
+The canonical PowerShell startup command is `./scripts/run.ps1` (Windows form `.\scripts\run.ps1`). It prints the checked-out Git revision, root and interpreter and refuses to silently reuse an occupied port. For a test instance use `.\scripts\run.ps1 -Port 8772`. Restart after changing code or `.env`. Check `/ready`, `/api/status`, and one actual synthesis question. The applicant's launcher is unchanged.

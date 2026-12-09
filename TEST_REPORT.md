@@ -1,5 +1,9 @@
 # DocIntel AI evaluation and test report
 
+## Phase 05.4 final confirmation
+
+The untouched 20-case run earned **12/20** strict answers and **12/20** citations. The reused 60 scored **43/60** strict answers and the reused 20 scored **16/20**. The historical 76 scored **71/76** answers and citations, down from 74/76. Original-PDF semantic scores, captured HTTP bodies, and automated diagnostics are stored separately. The unit suite passed **167 tests** with one optional native FAISS skip. [Phase 05.4 report](docs/PHASE_05_4_REPORT.md)
+
 ## Phase 05.3 independent document-wide stress test
 
 The frozen 60-case baseline scored 9/60 strict answers and 15/60 citations over every attempted request. The paced rerun scored 36/60 strict answers and 44/60 citations. The post-fix untouched confirmation scored 14/20 strict answers and 16/20 citations. The prior 76 questions retained 74/76 answers and 74/76 citations. The automated suite reported 157 passed and one optional FAISS skip. The original-PDF semantic audit and automated diagnostics are separate records. [Method and commands](docs/UNSEEN_QUESTION_STRESS_TEST.md) · [Generalisation scores](docs/GENERALISATION_REPORT.md)

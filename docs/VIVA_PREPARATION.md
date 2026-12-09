@@ -34,6 +34,9 @@ Open the code and demonstrate a question when possible. Use the actual report fo
 
 ## Practice questions
 
+- How can a correct calculation fail grounding? The prose validator checks model-stated numbers against quoted evidence. New scenario arithmetic should run in the deterministic engine using the supplied inputs and a verified book rule. [Reasoning report](REASONING_IMPROVEMENT_REPORT.md)
+- Why can chapter numbers appear in supported prose? They are verified source metadata. The numeric-claim check still applies to other numbers. [Grounding analysis](GROUNDING_REJECTION_ANALYSIS.md)
+
 **Why reuse a pretrained model?** The task supplies one specific book. Retrieval lets us locate its evidence and keep a clear audit trail without a training dataset.
 
 **বাংলা:** একটি নির্দিষ্ট বই থেকে উত্তর দিতে হবে। নতুন মডেল শেখানোর ডেটা লাগে না, আর retrieval দিয়ে প্রমাণের ঠিকানা দেখা যায়।

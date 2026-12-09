@@ -1,5 +1,9 @@
 # DocIntel AI failure analysis
 
+## Phase 05.4 targeted follow-up
+
+The 05.3 failures remain preserved. The follow-up records provider infrastructure failures, formula and input problems, incomplete reasoning, citation coverage and grounding errors separately. [Reasoning report](REASONING_IMPROVEMENT_REPORT.md) · [Ten grounding replays](GROUNDING_REJECTION_ANALYSIS.md) · [Per-case baseline classification](../evaluation/results/phase05_4_baseline_failure_audit.json)
+
 ## Phase 05.3 unseen cases
 
 The case-by-case audit records raw responses, expected and actual sources, retrieved evidence IDs, failure stages, severity, and remaining risks. [Scored baseline](../evaluation/results/phase05_3_unseen_scored.json)

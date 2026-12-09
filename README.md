@@ -33,7 +33,7 @@ The server binds to loopback. Open [the chat](http://127.0.0.1:8000/) or [Swagge
 
 ### Configuration
 
-Copy `.env.example` to the ignored `.env` if you need to override defaults. For synthesis, set an authorized `GEMINI_API_KEY` and supported `GEMINI_MODEL` available to your account. Verify access before sending book evidence:
+Copy `.env.example` to the ignored `.env` if you need to override defaults. For synthesis, set an authorized `GEMINI_API_KEY` and a model available to your account. Phase 05.2 verified `GEMINI_MODEL=gemini-3.5-flash-lite`. Verify access before sending book evidence:
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m evaluation.evaluate --mode probe-gemini
@@ -59,12 +59,13 @@ The successful response contains `answer` and `sources`. Each source carries `se
 
 ## Verification and limitations
 
-The final Phase 05.1 regression reused the 30 development and 20 previously reviewed held-out cases, scoring **46/50** (92.0%) for answers and citations overall (**46/46** on completed HTTP 200; four provider-blocked `503` requests; `40/40` Retrieval Recall@6; `0/40` false abstentions; **42.43 ms p50** and **50.85 ms p95**). An additional 24-question independent natural-language challenge set (`evaluation/phase05_1_nl_challenge.json`) scored **19/24** overall and **19/19 (100%)** on completed HTTP 200 (`21/21` Retrieval Recall@6, `0/21` false abstentions, `5` provider-blocked `503`s), and the frozen synthesis probe false abstention (`P05-SYN-01`) dropped from `1/2` to **`0/2`**. The full test suite passed **151 passed, 1 skipped** (native FAISS skipped on Windows), and Chrome browser verification passed at `360 / 768 / 1024 / 1440 px`. Live Gemini remains **BLOCKED** pending local credentials. See [the test report](TEST_REPORT.md), [Phase 05.1 report](docs/PHASE_05_1_REPORT.md), [natural language audit](docs/NATURAL_LANGUAGE_AUDIT.md), [live LLM verification](docs/LIVE_LLM_VERIFICATION.md), [the compliance matrix](docs/FINAL_VERIFICATION_REPORT.md), and [the demo script](docs/DEMO_SCRIPT.md).
+Phase 05.2 verified live Gemini through FastAPI. All **76/76** requests returned HTTP 200. The frozen scorer accepted **74/76** answers and **74/76** citation results. Both synthesis probes passed. Eleven requests used Gemini and one timeout recovered on retry. Median warm local HTTP latency was **66.73 ms**, and median provider latency was **2.19 s**. The automated suite passed **152 tests** with one optional native FAISS skip. [Release audit](docs/PHASE_05_2_REPORT.md) · [Test report](TEST_REPORT.md) · [Live Gemini verification](docs/LIVE_LLM_VERIFICATION.md)
+
+Book-wide lists can be incomplete, and source-verified wording can differ from the frozen citation target. The hosted provider can take several seconds or time out. Earlier results remain in the Phase 05.1 archive. [Phase 05.1 report](docs/PHASE_05_1_REPORT.md)
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m pytest -q -ra
-.\.venv\Scripts\python.exe -X utf8 -m evaluation.evaluate --mode api --split all --base-url http://127.0.0.1:8000 --output evaluation/results/phase05_1_regression_50.json
-.\.venv\Scripts\python.exe -X utf8 -m evaluation.evaluate --mode api --split nl_challenge --base-url http://127.0.0.1:8000 --output evaluation/results/phase05_1_nl_challenge.json
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.evaluate --mode api --split release --base-url http://127.0.0.1:8000 --output evaluation/results/release_repeat.json
 ```
 
 ## Project layout

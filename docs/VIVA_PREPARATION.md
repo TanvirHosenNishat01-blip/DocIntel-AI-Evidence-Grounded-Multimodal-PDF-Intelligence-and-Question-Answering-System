@@ -20,6 +20,8 @@ Open the code and demonstrate a question when possible. Use the actual report fo
 | Deterministic math | Python validates inputs and computes with an allowlisted formula. | Python ইনপুট যাচাই করে অনুমোদিত সূত্র দিয়ে ফল হিসাব করে। |
 | Decision-tree traversal | Check each printed branch and follow its yes/no path. Equality does not satisfy “above.” | প্রতিটি শর্ত দেখে হ্যাঁ বা না শাখা অনুসরণ করি। সমান হলে “above” সত্য হয় না। |
 | Grounding | Claims need evidence from the supplied book. | উত্তরের দাবিগুলো সরবরাহ করা বইয়ের প্রমাণ দিয়ে সমর্থন করতে হয়। |
+| Gemini execution | One answer can need a bounded retry. Count logical calls, SDK attempts, received drafts, and grounded HTTP responses separately. | একটি উত্তরের জন্য সীমিত retry হতে পারে। Gemini call, SDK attempt, পাওয়া draft এবং যাচাই করা HTTP উত্তর আলাদা করে গুনি। |
+| Timing | Warm local latency measures requests without Gemini. SDK latency includes network and provider work. Local draft validation has its own timer. | স্থানীয় সময় মাপি Gemini ছাড়া। SDK-এর সময়ের মধ্যে নেটওয়ার্ক ও provider-এর কাজ থাকে। Draft যাচাইয়ের সময় আলাদাভাবে মাপি। |
 | Hallucination | A plausible-looking claim may lack evidence. Quote and number checks catch some cases. | বিশ্বাসযোগ্য শোনালেও তথ্যের প্রমাণ নাও থাকতে পারে। উদ্ধৃতি ও সংখ্যা যাচাইয়ে কিছু ভুল ধরা পড়ে। |
 | Abstention | If the book does not support an answer, return an explicit refusal and no sources. | বইয়ে তথ্য না থাকলে তা জানাই এবং কোনো citation দিই না। |
 | Citation validation | The backend attaches actual section, physical page, type and label from verified chunks. | যাচাই করা অংশ থেকে backend প্রকৃত section, PDF page, type ও label দেয়। |

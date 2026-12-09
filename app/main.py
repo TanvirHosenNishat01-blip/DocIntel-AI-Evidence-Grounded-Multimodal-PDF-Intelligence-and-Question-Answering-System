@@ -24,6 +24,18 @@ def verification_headers(profile: dict) -> dict[str, str]:
                "X-DocIntel-Provider-Calls": str(int("llm" in profile))}
     if "llm" in profile:
         headers["Server-Timing"] = f"provider;dur={profile['llm']:.2f}"
+    if (metrics := profile.get("provider_metrics")) is not None:
+        headers["X-DocIntel-Provider-Attempts"] = str(metrics.attempts)
+        headers["X-DocIntel-Provider-Responses"] = str(metrics.sdk_responses)
+        headers["Server-Timing"] += (
+            f", provider_sdk;dur={metrics.sdk_ms:.2f}, provider_validation;dur={metrics.validation_ms:.2f}"
+        )
+        for name, count in (("Input", metrics.input_tokens), ("Output", metrics.output_tokens),
+                            ("Thought", metrics.thought_tokens)):
+            if count is not None:
+                headers[f"X-DocIntel-{name}-Tokens"] = str(count)
+        if metrics.errors:
+            headers["X-DocIntel-Provider-Errors"] = ",".join(metrics.errors)
     return headers
 
 
@@ -177,8 +189,8 @@ def create_app(settings: Settings | None = None, *, service_factory=load_service
             result = engine.ask(body.question, profile)
         except InputTooLong:
             raise HTTPException(413, "Question exceeds the embedding model's input limit.") from None
-        except GroundingError:
-            LOG.warning("Rejected an unverifiable provider response.")
+        except GroundingError as error:
+            LOG.warning("Rejected an unverifiable provider response (%s).", error)
             raise HTTPException(502, "The provider response failed evidence validation.",
                                 headers=verification_headers(profile)) from None
         except ProviderFailure as error:

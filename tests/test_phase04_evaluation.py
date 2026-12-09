@@ -251,6 +251,36 @@ def test_security_robustness_error_matrix(api, settings):
         assert "fake-secret-key-do-not-leak" not in str(raised.value)
 
 
+def test_retry_metrics_preserve_the_public_answer_contract(settings, runtime):
+    responses = iter([
+        ReadTimeout("private transport context"),
+        SimpleNamespace(text='{"status":"insufficient"}',
+                        usage_metadata=SimpleNamespace(prompt_token_count=17, candidates_token_count=4)),
+    ])
+
+    def generate_content(**_):
+        response = next(responses)
+        if isinstance(response, Exception):
+            raise response
+        return response
+
+    client = SimpleNamespace(models=SimpleNamespace(generate_content=generate_content))
+    provider = GeminiProvider(settings.model_copy(update={"llm_max_retries": 1}),
+                              client=client, pause=lambda _: None)
+    with TestClient(create_app(settings, service_factory=lambda _: AnswerService(runtime, provider))) as api:
+        result = api.post("/ask", json={"question": "What is one-hot encoding?"})
+
+    assert result.status_code == 200
+    assert result.json() == {"answer": UNKNOWN, "sources": []}
+    assert result.headers["X-DocIntel-Provider-Calls"] == "1"
+    assert result.headers["X-DocIntel-Provider-Attempts"] == "2"
+    assert result.headers["X-DocIntel-Provider-Responses"] == "1"
+    assert result.headers["X-DocIntel-Provider-Errors"] == "provider_timeout"
+    assert result.headers["X-DocIntel-Input-Tokens"] == "17"
+    assert result.headers["X-DocIntel-Output-Tokens"] == "4"
+    assert "private transport context" not in str(result.headers)
+
+
 def test_503_never_counted_as_correct_abstention():
     item = {
         "question_id": "TEST-UNS-1",

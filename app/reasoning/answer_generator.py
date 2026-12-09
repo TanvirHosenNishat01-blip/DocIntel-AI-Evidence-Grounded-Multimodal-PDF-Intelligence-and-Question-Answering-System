@@ -8,7 +8,7 @@ from app.reasoning.figure_reasoner import describe_figure, loan_answer
 from app.reasoning.grounding import (
     GroundingError, INJECTION, UNKNOWN, answer_from, prompt_for, validated_support,
 )
-from app.reasoning.llm_provider import ProviderFailure
+from app.reasoning.llm_provider import GeminiProvider, ProviderFailure, ProviderMetrics
 from app.reasoning.math_engine import (
     InvalidInputs, calculate, local_inputs, match_calculation, parse_numeric,
 )
@@ -103,7 +103,11 @@ class AnswerService:
         payload = prompt_for(question, evidence)
         started = perf_counter()
         try:
-            draft = self.provider.generate(payload)
+            if isinstance(self.provider, GeminiProvider):
+                metrics = profile["provider_metrics"] = ProviderMetrics()
+                draft = self.provider.generate(payload, metrics=metrics)
+            else:
+                draft = self.provider.generate(payload)
         finally:
             profile["llm"] = (perf_counter() - started) * 1000
             profile["route"] = "provider"

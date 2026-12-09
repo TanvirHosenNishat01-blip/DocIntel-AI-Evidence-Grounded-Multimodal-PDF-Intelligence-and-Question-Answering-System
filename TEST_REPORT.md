@@ -1,10 +1,18 @@
-# DocIntel AI — Independent Evaluation and Test Report (Phase 04)
+# DocIntel AI evaluation and test report
+
+## Phase 05.2 release results
+
+The real FastAPI application answered all 76 requests on 9 December 2026. Eleven used Gemini `gemini-3.5-flash-lite`. The exact frozen scoring produced **49/50** original regression answers, **23/24** natural-language regression answers, and **2/2** synthesis answers. Combined accuracy was **74/76** for answers and **74/76** for citations. The 24-case suite has influenced development. All 13 calculations and all 13 expected abstentions passed. Automated verification recorded **152 passed, 1 optional FAISS skip**. [Combined raw results](evaluation/results/phase05_2_release.json) · [Category and source audit](docs/PHASE_05_2_REPORT.md)
+
+Three cases required manual follow-up. `NL-11` missed entire model families, `HO-TXT-04` left out a required consequence of XOR's nonlinearity, and `NL-12` cited the book's actual early-stopping explanation on p. 27 while the frozen dataset expected p. 40. Phase 05.2 kept that citation failure in the score. [Audit of all eleven previously blocked cases](docs/PHASE_05_2_REPORT.md)
+
+## Archived Phase 04–05.1 results
 
 **Project:** DocIntel AI (NidusLab AI Software Engineer Intern Home Task)  
 **Knowledge Source:** `data/raw/Machine_Learning_Essentials.pdf` (48 physical pages, SHA-256 `0AD5B52FA4B2788CE6E1D288882EAB3B000BA5B307BE7E7D0881DE3834AB954E`)  
 **Evaluation Baseline Checkpoint:** `1da5e3dcfbb58755902990dcd9cccf25ba05a80a` (Phase 03)  
 **Host Environment:** Windows 11, CPython `3.13.15` AMD64, local `BAAI/bge-small-en-v1.5` on CPU, persistent NumPy exact-search index (`flat-ip-f32-v1`, 157 vectors × 384 dims)  
-**Live Gemini Synthesis Status:** **BLOCKED (`provider_unconfigured`)** — `GEMINI_API_KEY` and `GEMINI_MODEL` are unset in this environment. Deterministic local routes and live HTTP API behavior were evaluated end-to-end; live Gemini prose synthesis remains unverified and is reported separately from local metrics.
+**Archived Gemini status:** `provider_unconfigured`. The historical scores below reflect local deterministic routes and live HTTP routes with the provider disabled. The release results appear above.
 
 ---
 

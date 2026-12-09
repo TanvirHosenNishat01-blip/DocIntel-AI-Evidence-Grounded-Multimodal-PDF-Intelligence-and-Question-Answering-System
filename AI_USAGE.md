@@ -59,6 +59,12 @@ Google Antigravity executed the targeted natural-language intelligence and UX po
 2. **Abbreviation expansion breaking `Definition 5.3.4 (ROC curve)`:** Expanding `"ROC curve"` in `_definition()` without also comparing against the unexpanded/expanded definition title caused `test_all_49_numbered_definitions_are_locally_matchable` to fail on `ROC curve`. Fixed by matching both raw and expanded forms against both raw and expanded definition titles.
 3. **360 px mobile header horizontal overflow:** Making the runtime status badge visible at `360 px` caused `browser_smoke.cjs` to fail `scrollWidth <= innerWidth`. Fixed with `flex-wrap: wrap`, compact status pill sizing, and `overflow-wrap: anywhere` on `.answer-math`, then re-verified `PASS` in real Chrome across `360/768/1024/1440 px`.
 
+### Phase 05.2
+
+The applicant reported configuring and independently probing `gemini-3.5-flash-lite`. OpenAI Codex verified the same model against the running FastAPI app, added provider metrics, refined the synthesis prompt, ran the regression suites, checked the eleven previously blocked cases against the reference PDF, and wrote the release documentation. Gemini generated runtime drafts from retrieved reference-book evidence. Python retained exact quote and numeric checks and assembled the public citations.
+
+In the live audit, Gemini included internal evidence IDs in an answer. Their numbers tripped the numerical-claim check. It also quoted a list of algorithms without the row context that connected it to supervised learning. Codex used the rejected responses to clarify the prompt and retained the recorded failures as evidence. The applicant’s editing, review, and personal decision about an AI suggestion remain for the applicant to confirm. [Release audit](docs/PHASE_05_2_REPORT.md)
+
 ### Applicant confirmation before submission
 
 - Confirm the actual Google Antigravity model names and reasoning variants used in Phases 02 and 04. Phase 02 records Gemini 4 Neon. The Phase 04 project history identifies Antigravity without establishing an exact model variant. List Gemini 4 Neon High, Claude Opus 5.5 Medium, or another tool only if you actually used it.

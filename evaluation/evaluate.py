@@ -31,6 +31,7 @@ SYNTHESIS_PATH = Path("evaluation/phase05_synthesis.json")
 NL_CHALLENGE_PATH = Path("evaluation/phase05_1_nl_challenge.json")
 
 _NUM_RX = re.compile(r"(?<![A-Za-z0-9])[-+−]?\d+(?:,\d{3})*(?:\.\d+)?%?")
+RELEASE_SPLITS = ("all", "nl_challenge", "synthesis")
 
 
 def _percentile(values: list[float], pct: float) -> float | None:
@@ -42,6 +43,14 @@ def _percentile(values: list[float], pct: float) -> float | None:
     hi = min(lo + 1, len(ordered) - 1)
     frac = idx - lo
     return round(ordered[lo] + frac * (ordered[hi] - ordered[lo]), 3)
+
+
+def _distribution(values: list[float]) -> dict:
+    return {
+        "sample_count": len(values), "min": min(values, default=None),
+        "p50": _percentile(values, 50), "p95": _percentile(values, 95),
+        "max": max(values, default=None),
+    }
 
 
 def _normalize_text(text: str) -> str:
@@ -378,8 +387,6 @@ def run_api_evaluation(
 ) -> dict:
     """Execute live HTTP POST /ask evaluation and compute full Phase 04 metrics."""
     records = []
-    latencies = []
-
     with httpx.Client(base_url=base_url, timeout=120.0) as client:
         ready = client.get("/ready")
         ready.raise_for_status()
@@ -393,7 +400,6 @@ def run_api_evaluation(
             t0 = perf_counter()
             resp = client.post("/ask", json={"question": question})
             latency_ms = round((perf_counter() - t0) * 1000.0, 2)
-            latencies.append(latency_ms)
             try:
                 body = resp.json()
             except Exception:
@@ -424,7 +430,12 @@ def run_api_evaluation(
             invocation_count = int(calls) if calls in {"0", "1"} else (
                 0 if readiness.get("provider") == "unconfigured" else None
             )
-            provider_timing = re.search(r"(?:^|,)\s*provider;dur=(\d+(?:\.\d+)?)", resp.headers.get("Server-Timing", ""))
+            timings = dict(re.findall(r"([a-z_]+);dur=(\d+(?:\.\d+)?)", resp.headers.get("Server-Timing", "")))
+            provider_metrics = {}
+            for name in ("provider-attempts", "provider-responses", "input-tokens", "output-tokens", "thought-tokens"):
+                value = resp.headers.get(f"X-DocIntel-{name}")
+                if value and value.isdecimal():
+                    provider_metrics[name.replace("-", "_")] = int(value)
             scored = score_response(item, resp.status_code, body)
             records.append({
                 "question_id": qid,
@@ -448,11 +459,21 @@ def run_api_evaluation(
                 "reasoning_route": route_hint,
                 "live_gemini_invoked": bool(invocation_count) if invocation_count is not None else None,
                 "provider_invocations": invocation_count,
-                "provider_ms": float(provider_timing[1]) if provider_timing else None,
+                "provider_ms": float(timings["provider"]) if "provider" in timings else None,
+                "provider_sdk_ms": float(timings["provider_sdk"]) if "provider_sdk" in timings else None,
+                "provider_validation_ms": float(timings["provider_validation"]) if "provider_validation" in timings else None,
+                "provider_attempt_errors": [code for code in resp.headers.get("X-DocIntel-Provider-Errors", "").split(",") if code],
+                **provider_metrics,
                 "latency_ms": latency_ms,
                 **scored,
             })
 
+    return summarize_api(records, questions, split, dataset_sha256, readiness, retriever is not None)
+
+
+def summarize_api(records: list[dict], questions: list[dict], split: str, dataset_sha256: str,
+                  readiness: dict, retrieval_measured: bool) -> dict:
+    latencies = [r["latency_ms"] for r in records]
     total = len(records)
     completed = [r for r in records if r["completed_http_200"]]
     provider_errors = [r for r in records if r["provider_error"]]
@@ -462,7 +483,12 @@ def run_api_evaluation(
     tree_qids = {q["question_id"] for q in questions if q.get("expected_label") == "Figure 7.1.1"}
     tree_records = [r for r in records if r["question_id"] in tree_qids]
     invocations = [r["provider_invocations"] for r in records if r["provider_invocations"] is not None]
-    provider_times = [r["provider_ms"] for r in records if r["provider_ms"] is not None]
+    provider_rows = [r for r in records if r["live_gemini_invoked"]]
+    attempted = [r for r in provider_rows if "provider_attempts" in r]
+    provider_timing = {key: _distribution([r[key] for r in provider_rows if r.get(key) is not None])
+                       for key in ("provider_ms", "provider_sdk_ms", "provider_validation_ms")}
+    token_usage = {key: _distribution([r[key] for r in provider_rows if key in r])
+                   for key in ("input_tokens", "output_tokens", "thought_tokens")}
 
     by_category = {}
     for cat in ("text", "table", "figure", "calculation", "unsupported"):
@@ -482,7 +508,7 @@ def run_api_evaluation(
 
     # Retrieval metrics from retrieved_chunk_ids when retriever was passed
     ret_metrics = None
-    if retriever is not None:
+    if retrieval_measured:
         gold_rows = [r for r in records if r["gold_evidence"]]
         n_g = len(gold_rows)
         ret_metrics = {
@@ -503,10 +529,19 @@ def run_api_evaluation(
         "provider_error_count": len(provider_errors),
         "provider_error_rate": round(len(provider_errors) / total, 4) if total else None,
         "live_gemini_invocation_count": sum(invocations) if len(invocations) == total else None,
-        "provider_latency_ms": {
-            "sample_count": len(provider_times),
-            "p50": _percentile(provider_times, 50),
-            "p95": _percentile(provider_times, 95),
+        "provider_latency_ms": provider_timing["provider_ms"],
+        "provider_execution": {
+            "instrumented_calls": len(attempted),
+            "sdk_attempts": sum(r["provider_attempts"] for r in attempted),
+            "sdk_responses": sum(r["provider_responses"] for r in attempted),
+            "retries": sum(max(0, r["provider_attempts"] - 1) for r in attempted),
+            "accepted_http_200": sum(r["completed_http_200"] for r in provider_rows),
+            "http_error_rate": round(sum(not r["completed_http_200"] for r in provider_rows) / len(provider_rows), 4)
+            if provider_rows else None,
+            "attempt_errors": dict(Counter(code for r in attempted for code in r["provider_attempt_errors"])),
+            "sdk_latency_ms": provider_timing["provider_sdk_ms"],
+            "draft_validation_latency_ms": provider_timing["provider_validation_ms"],
+            **token_usage,
         },
         "overall_answer_correct": sum(1 for r in records if r["answer_correct"]),
         "overall_answer_accuracy": round(sum(1 for r in records if r["answer_correct"]) / total, 4) if total else None,
@@ -540,12 +575,8 @@ def run_api_evaluation(
             "rate": round(sum(1 for r in completed if r["unsupported_claim_detected"]) / len(completed), 4) if completed else None,
         },
         "api_schema_compliance_on_200": round(sum(1 for r in completed if r["schema_valid"]) / len(completed), 4) if completed else None,
-        "latency_ms": {
-            "sample_count": len(latencies),
-            "p50": _percentile(latencies, 50),
-            "p95": _percentile(latencies, 95),
-            "max": round(max(latencies), 2) if latencies else None,
-        },
+        "latency_ms": _distribution(latencies),
+        "local_latency_ms": _distribution([r["latency_ms"] for r in completed if r["live_gemini_invoked"] is False]),
         "retrieval_metrics": ret_metrics,
         "by_category": by_category,
     }
@@ -587,13 +618,14 @@ def compare_runs(baseline_path: Path, improved_path: Path) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=["retrieval", "ablation", "tune", "api", "compare", "probe-gemini"], required=True)
-    parser.add_argument("--split", choices=["dev", "heldout", "all", "synthesis", "nl_challenge"], default="dev")
+    parser.add_argument("--split", choices=["dev", "heldout", *RELEASE_SPLITS, "release"], default="dev")
     parser.add_argument("--base-url", default="http://127.0.0.1:8765")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--failures-output", type=Path)
     parser.add_argument("--baseline", type=Path)
     parser.add_argument("--improved", type=Path)
     parser.add_argument("--question-ids", nargs="+", help="Run specific benchmark IDs with API mode.")
+    parser.add_argument("--prioritize-ids", nargs="+", default=[], help="Run these IDs first in API mode.")
     args = parser.parse_args()
 
     if args.mode == "probe-gemini":
@@ -607,12 +639,25 @@ def main() -> int:
             raise SystemExit("--baseline and --improved are required for compare mode")
         result = compare_runs(args.baseline, args.improved)
     else:
-        questions, dataset_sha = load_questions(args.split)
+        suites = {}
+        if args.split == "release":
+            if args.mode != "api":
+                parser.error("--split release requires API mode.")
+            suites = {name: load_questions(name) for name in RELEASE_SPLITS}
+            questions = [item for rows, _ in suites.values() for item in rows]
+            dataset_sha = sha256("".join(digest for _, digest in suites.values()).encode("ascii")).hexdigest()
+        else:
+            questions, dataset_sha = load_questions(args.split)
         if args.question_ids:
             requested = set(args.question_ids)
             if args.mode != "api" or not requested.issubset({q["question_id"] for q in questions}):
                 parser.error("--question-ids requires API mode and IDs present in the selected split.")
             questions = [item for item in questions if item["question_id"] in requested]
+        if args.prioritize_ids:
+            priority = {qid: index for index, qid in enumerate(args.prioritize_ids)}
+            if args.mode != "api" or not priority.keys() <= {q["question_id"] for q in questions}:
+                parser.error("--prioritize-ids requires API mode and IDs present in the selected run.")
+            questions.sort(key=lambda question: priority.get(question["question_id"], len(priority)))
         if args.mode == "ablation":
             retriever = build_retriever()
             result = {"split": args.split, "dataset_sha256": dataset_sha, **run_ablation(retriever, questions)}
@@ -630,6 +675,15 @@ def main() -> int:
         else:  # api
             retriever = build_retriever()
             result = run_api_evaluation(args.base_url, questions, args.split, dataset_sha, retriever=retriever)
+            if suites:
+                per_suite = {}
+                for name, (suite_questions, digest) in suites.items():
+                    ids = {q["question_id"] for q in suite_questions}
+                    records = [record for record in result["records"] if record["question_id"] in ids]
+                    per_suite[name] = summarize_api(
+                        records, suite_questions, name, digest, result["metrics"]["readiness"], True,
+                    )["metrics"]
+                result["metrics"]["suites"] = per_suite
             if args.failures_output:
                 args.failures_output.parent.mkdir(parents=True, exist_ok=True)
                 args.failures_output.write_text(

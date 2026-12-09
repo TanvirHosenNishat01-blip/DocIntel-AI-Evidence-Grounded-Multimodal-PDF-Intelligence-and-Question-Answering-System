@@ -452,7 +452,10 @@ function displayAnswer(slot, result) {
   }
 }
 
-function friendlyError(code, detail) {
+function friendlyError(code, detail, language) {
+  if (language === "bn" && [502, 503, 504].includes(code) && /[\u0985-\u09b9]/.test(detail)) {
+    return {text: detail, providerNotice: code === 503 || code === 504, language: "bn"};
+  }
   if (code === 503 && /configured Gemini provider/.test(detail)) {
     return {
       text: "This question needs Gemini synthesis. Configure GEMINI_API_KEY and GEMINI_MODEL in .env, restart the server, and retry. Local definitions, book/chapter overviews, tables, figures, and calculations work without an API key.",
@@ -509,7 +512,7 @@ async function submitQuestion(question, existingSlot = null) {
     });
     const payload = await res.json();
     if (pending !== request) return;
-    if (!res.ok) failure = friendlyError(res.status, String(payload.detail ?? ""));
+    if (!res.ok) failure = friendlyError(res.status, String(payload.detail ?? ""), res.headers.get("X-DocIntel-Response-Language"));
     else if (typeof payload.answer !== "string" || !Array.isArray(payload.sources)) failure = friendlyError(500, "");
     else displayAnswer(existingSlot, payload);
   } catch {
@@ -520,9 +523,11 @@ async function submitQuestion(question, existingSlot = null) {
       if (failure) {
         const alert = make("p", failure.providerNotice ? "error-text provider-notice" : "error-text", failure.text);
         alert.setAttribute("role", "alert");
+        if (failure.language) alert.lang = failure.language;
         existingSlot.pane.replaceChildren(
           alert,
-          action("Retry", "retry-button", () => submitQuestion(question, existingSlot))
+          action(failure.language === "bn" ? "আবার চেষ্টা করুন" : "Retry", "retry-button",
+                 () => submitQuestion(question, existingSlot))
         );
       }
       syncComposer();

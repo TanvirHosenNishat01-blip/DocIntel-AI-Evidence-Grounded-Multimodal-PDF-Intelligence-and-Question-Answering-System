@@ -147,7 +147,7 @@ class GeminiProvider:
                 return self.client.models.generate_content(model=self.settings.gemini_model,
                                                            contents=payload, config=config)
             except errors.APIError as exc:
-                if exc.code == 429:
+                if exc.code == 429 and budget is not None:
                     delay = _retry_after(exc)
                     self._defer_quota(delay if delay is not None else .75)
                 raise
@@ -162,7 +162,10 @@ class GeminiProvider:
             return self._generate(SYSTEM, GroundedDraft, payload, stats,
                                   retry_limit=0 if repair else self.settings.llm_max_retries)
         except ProviderFailure as error:
-            if repair or error.validation not in {"empty", "truncated", "schema"} or self._remaining() < 1:
+            # Direct adapter callers retain their original single-generation contract.
+            # Every HTTP AnswerService request sets an explicit shared budget.
+            if (self._budget.get() is None or repair
+                    or error.validation not in {"empty", "truncated", "schema"} or self._remaining() < 1):
                 raise
             stats.schema_repairs += 1
             instruction = SYSTEM + (

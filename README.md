@@ -6,7 +6,7 @@ An evidence-grounded PDF chatbot built for the NidusLab AI Software Engineer Int
 
 ## What it does
 
-Ordinary text search can separate table values from their headers, miss vector drawings, or return text where the answer needs arithmetic. DocIntel AI keeps those evidence types intact. It uses structured tables, saved visual descriptions and real figure crops, and 29 Python formula handlers. The loan diagram runs as a verified decision tree. If the book lacks an answer, the service abstains with an empty source list.
+Ordinary text search can separate table values from their headers, miss vector drawings, or return text where the answer needs arithmetic. DocIntel AI keeps those evidence types intact. It includes a lightweight book-grounded query understanding layer (for ML abbreviations, informal phrasings, and broad book/chapter overviews), structured tables, saved visual descriptions and real figure crops with zoom preview, and 29 Python formula handlers. The loan diagram runs as a verified decision tree. If the book lacks an answer, the service abstains with an empty source list.
 
 **Stack:** Python 3.13, FastAPI and Pydantic, PyMuPDF and pdfplumber, Sentence Transformers with BAAI/bge-small-en-v1.5 on CPU, NumPy exact inner-product search, BM25, the Gemini SDK, and HTML/CSS/JavaScript. See [Architecture](ARCHITECTURE.md).
 
@@ -59,11 +59,12 @@ The successful response contains `answer` and `sources`. Each source carries `se
 
 ## Verification and limitations
 
-The final regression reused the 30 development and 20 previously reviewed held-out cases. It scored **46/50** for answers and citations overall, including four provider-blocked requests. Warm loopback HTTP latency was **47.72 ms p50** and **85.83 ms p95** across 50 requests. The clean-checkout suite finished with **145 passed, one native FAISS skip**. Live Gemini remains blocked by missing configuration. See [the test report](TEST_REPORT.md), [the compliance matrix](docs/FINAL_VERIFICATION_REPORT.md), and [the demo script](docs/DEMO_SCRIPT.md).
+The final Phase 05.1 regression reused the 30 development and 20 previously reviewed held-out cases, scoring **46/50** (92.0%) for answers and citations overall (**46/46** on completed HTTP 200; four provider-blocked `503` requests; `40/40` Retrieval Recall@6; `0/40` false abstentions; **42.43 ms p50** and **50.85 ms p95**). An additional 24-question independent natural-language challenge set (`evaluation/phase05_1_nl_challenge.json`) scored **19/24** overall and **19/19 (100%)** on completed HTTP 200 (`21/21` Retrieval Recall@6, `0/21` false abstentions, `5` provider-blocked `503`s), and the frozen synthesis probe false abstention (`P05-SYN-01`) dropped from `1/2` to **`0/2`**. The full test suite passed **151 passed, 1 skipped** (native FAISS skipped on Windows), and Chrome browser verification passed at `360 / 768 / 1024 / 1440 px`. Live Gemini remains **BLOCKED** pending local credentials. See [the test report](TEST_REPORT.md), [Phase 05.1 report](docs/PHASE_05_1_REPORT.md), [natural language audit](docs/NATURAL_LANGUAGE_AUDIT.md), [live LLM verification](docs/LIVE_LLM_VERIFICATION.md), [the compliance matrix](docs/FINAL_VERIFICATION_REPORT.md), and [the demo script](docs/DEMO_SCRIPT.md).
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m pytest -q -ra
-.\.venv\Scripts\python.exe -X utf8 -m evaluation.evaluate --mode api --split all --base-url http://127.0.0.1:8000 --output data/indexes/phase05-regression.json
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.evaluate --mode api --split all --base-url http://127.0.0.1:8000 --output evaluation/results/phase05_1_regression_50.json
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.evaluate --mode api --split nl_challenge --base-url http://127.0.0.1:8000 --output evaluation/results/phase05_1_nl_challenge.json
 ```
 
 ## Project layout

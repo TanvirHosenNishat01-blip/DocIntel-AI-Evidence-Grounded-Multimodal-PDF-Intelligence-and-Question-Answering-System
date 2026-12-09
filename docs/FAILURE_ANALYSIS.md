@@ -124,3 +124,11 @@ All baseline outputs are archived verbatim in `evaluation/results/baseline_dev_f
 ### Remaining Frozen Held-Out Provider-Blocked Questions (2 / 20 — Untouched per Frozen Split Protocol)
 1. **`HO-TXT-04`** (`"Why can a single perceptron not solve the XOR problem?"`) — Open-ended prose explanation; gold chunk retrieved at rank 1; legitimately awaits Gemini synthesis (`HTTP 503`).
 2. **`HO-TBL-03`** (`"In Table 7.3.1, what settings are tuned for the Radial basis function kernel?"`) — Gold `Table 7.3.1` retrieved at rank 1; deterministic table lookup missed `"Settings to tune"` because `"tuned"` is not aliased to `"tune"`, deferring cleanly to Gemini synthesis (`HTTP 503`). Kept unfixed because held-out is frozen.
+
+---
+
+## 6. Phase 05.1 Video-Observed & Frozen Synthesis Failures (All 3 Fixed)
+
+1. **Video Failure A (`"What is ML?"`):** Previously returned `"I don't know..."` because the book spells out `"machine learning"` (37×) and never uses `"ML"` (0×). Fixed via book-verified abbreviation expansion in `app/retrieval/query_understanding.py` -> now returns `Definition 1.1.1 — Machine learning` `[1.1 Defining Machine Learning, p. 5]`.
+2. **Video Failure B (`"Talk about the book."`):** Previously returned `"I don't know..."` because `keyword_search.STOP` stripped `"about"` and `"book"`, leaving `{"talk"}` (`0` overlap). Fixed via `book_overview` / `chapter_summary` intent routing retrieving actual `Preface` (`p. 2`), `Cover` (`p. 1`), and `Chapter Summary` chunks directly from the verified corpus.
+3. **Frozen Synthesis Failure (`P05-SYN-01`):** Previously falsely abstained (`HTTP 200`, `"I don't know..."`) because `LABEL` matched only singular `"Section"` (missing `"Sections 5.1 and 5.2"`) and `corpus_vocab` excluded stopwords so capitalized `"Sections"` was flagged as an unseen proper noun. Fixed via plural/paired `LABEL` matching and full-token `corpus_vocab` -> `0/2` false abstentions. See [docs/NATURAL_LANGUAGE_AUDIT.md](NATURAL_LANGUAGE_AUDIT.md).

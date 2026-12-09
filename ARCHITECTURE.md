@@ -7,7 +7,8 @@ flowchart TB
     Extract --> Chunk
     Chunk --> Dense["CPU BGE → checked NumPy float32 vectors"]
     Chunk --> Sparse["BM25 and exact labels"]
-    Browser["Chat UI / POST /ask"] --> Fuse["Rank fusion and parent recovery"]
+    Browser["Chat UI / POST /ask"] --> Query["Query understanding<br/>(book abbreviations & overview intents)"]
+    Query --> Fuse["Rank fusion and parent recovery"]
     Dense --> Fuse
     Sparse --> Fuse
     Fuse --> Local["Tables, definitions, figures,<br/>Python formulas and decision tree"]
@@ -30,8 +31,8 @@ NumPy computes exact inner products on normalized vectors, equivalent to cosine 
 
 ## Answers and evidence
 
-Deterministic routes answer structured lookups, trace the audited Figure 7.1.1 tree, and use allowlisted Python calculations with explicit inputs and units. The provider route sends only retrieved reference evidence and the question. It requests structured output with evidence IDs and quotations; backend checks validate the sources, numeric claims and calculation bindings. Invalid provider responses and network failures remain distinct from insufficient book evidence. A source cannot be invented by the model because citations are assembled from verified physical pages and labels.
+Deterministic routes answer structured lookups, book and chapter overviews from the Preface/Cover/Chapter Summary chunks, all 49 numbered definitions (including book-grounded abbreviations such as ML, KNN, SVM, PCA, SGD, MSE, RMSE, MAE, ROC), trace the audited Figure 7.1.1 tree, and use allowlisted Python calculations with explicit inputs and units. The provider route sends only retrieved reference evidence and the question. It requests structured output with evidence IDs and quotations; backend checks validate the sources, numeric claims, sentence-level lexical grounding, and calculation bindings. Invalid provider responses and network failures remain distinct from insufficient book evidence. A source cannot be invented by the model because citations are assembled from verified physical pages and labels.
 
-FastAPI keeps the required `POST /ask` body. The UI resolves each citation through a separate read-only endpoint. Table previews preserve real rows and headers. A figure request selects a registered ID, then verifies the path stays under the data root and verifies the PNG hash. Text previews show the chunks that share the cited page and section, which can be broader than an individual answer phrase. Runtime route and provider-call measurements travel in HTTP headers. Pages render question, answer, caption and preview text through DOM text nodes.
+FastAPI keeps the required `POST /ask` body intact while exposing runtime capability status via `GET /ready` and `GET /api/status`. The UI resolves each citation through a separate read-only endpoint, renders structured typography safely via DOM text nodes (zero `innerHTML`), and supports accessible lightbox zooming on verified figure crops. Table previews preserve real rows and headers. A figure request selects a registered ID, then verifies the path stays under the data root and verifies the PNG hash. Text previews show the chunks that share the cited page and section, which can be broader than an individual answer phrase. Runtime route and provider-call measurements travel in HTTP headers.
 
-The lexical relevance gate can miss heavy paraphrases. Figure 3.4.1 retains source ambiguity, generic mathematical phrasing can require clarification, and evidence checks cannot prove general entailment. Native FAISS and live Gemini must be verified independently of the local result. For reproducible configuration, see [README](README.md), [RAG architecture](docs/RAG_ARCHITECTURE.md), and [Phase 05 verification](docs/FINAL_VERIFICATION_REPORT.md).
+Ambiguous abbreviations (e.g., `CV`) are intentionally left unexpanded. Figure 3.4.1 retains source ambiguity, generic mathematical phrasing can require clarification, and evidence checks cannot prove general entailment. Native FAISS and live Gemini must be verified independently of the local result. For reproducible configuration, see [README](README.md), [RAG architecture](docs/RAG_ARCHITECTURE.md), [Phase 05.1 report](docs/PHASE_05_1_REPORT.md), and [Phase 05 verification](docs/FINAL_VERIFICATION_REPORT.md).

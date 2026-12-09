@@ -50,6 +50,15 @@ OpenAI Codex Desktop integrated the existing chatbot with the plain HTML/CSS/Jav
 
 The first clean checkout exposed a reproducibility mistake. Earlier work depended on byte hashes without preserving the relevant newline styles in Git. Windows checkout converted the audited assets and some benchmark datasets to CRLF, which changed corpus identity and failed the frozen dataset check. Codex added path-specific Git attributes and verified the original byte hashes. An early browser assertion also looked for wording the saved MLP description did not use. It now checks the source-specific result of 46 learned parameters. See [the final verification report](docs/FINAL_VERIFICATION_REPORT.md).
 
+### Phase 05.1
+
+Google Antigravity executed the targeted natural-language intelligence and UX polish phase: diagnosed and fixed Video Failure A (`"What is ML?"`), Video Failure B (`"Talk about the book."`), and the frozen synthesis false abstention (`P05-SYN-01`); added `app/retrieval/query_understanding.py` (book-verified abbreviation expansion and overview/chapter summary routing), plural exact-label matching, raw-token corpus vocabulary, capability status in `/ready` and `/api/status`, a user-friendly dashboard upgrade (honest capability status, structured DOM-only typography, wider evidence panel, Figure Lightbox Zoom, 6 balanced suggestions), a 24-question independent NL challenge set, 6 new automated tests (`tests/test_phase05_1_nl.py`), and responsive Chrome browser verification (`360/768/1024/1440 px`).
+
+#### Genuine mistakes caught and fixed during Phase 05.1
+1. **Abbreviation expansion breaking exact table row `"Kernel SVM"` (`NL-14`):** Expanding `"SVM"` -> `"support vector machine"` before calling `table_answer()` caused `"Kernel SVM"` to miss Table A.1.1's literal `"Kernel SVM"` row. Fixed by trying `table_answer(question, chunk)` first and falling back to `table_answer(normalized_q, chunk)`.
+2. **Abbreviation expansion breaking `Definition 5.3.4 (ROC curve)`:** Expanding `"ROC curve"` in `_definition()` without also comparing against the unexpanded/expanded definition title caused `test_all_49_numbered_definitions_are_locally_matchable` to fail on `ROC curve`. Fixed by matching both raw and expanded forms against both raw and expanded definition titles.
+3. **360 px mobile header horizontal overflow:** Making the runtime status badge visible at `360 px` caused `browser_smoke.cjs` to fail `scrollWidth <= innerWidth`. Fixed with `flex-wrap: wrap`, compact status pill sizing, and `overflow-wrap: anywhere` on `.answer-math`, then re-verified `PASS` in real Chrome across `360/768/1024/1440 px`.
+
 ### Applicant confirmation before submission
 
 - Confirm the actual Google Antigravity model names and reasoning variants used in Phases 02 and 04. Phase 02 records Gemini 4 Neon. The Phase 04 project history identifies Antigravity without establishing an exact model variant. List Gemini 4 Neon High, Claude Opus 5.5 Medium, or another tool only if you actually used it.

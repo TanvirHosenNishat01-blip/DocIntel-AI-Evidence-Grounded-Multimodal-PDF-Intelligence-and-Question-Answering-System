@@ -1,0 +1,1783 @@
+{
+  "metrics": {
+    "split": "nl_challenge",
+    "dataset_sha256": "da41237110acd980d0527d2cb60bb76066fb0d765ef8311631afc3cf8dffacd9",
+    "readiness": {
+      "status": "ready",
+      "vector_backend": "numpy",
+      "provider": "unconfigured",
+      "capabilities": {
+        "local_reasoning": true,
+        "llm_synthesis": false,
+        "llm_model": null,
+        "summary": "Local reasoning ready · LLM synthesis unconfigured"
+      }
+    },
+    "total_questions": 24,
+    "completed_http_200": 19,
+    "request_completion_rate": 0.7917,
+    "provider_error_count": 5,
+    "provider_error_rate": 0.2083,
+    "live_gemini_invocation_count": 0,
+    "provider_latency_ms": {
+      "sample_count": 0,
+      "p50": null,
+      "p95": null
+    },
+    "overall_answer_correct": 19,
+    "overall_answer_accuracy": 0.7917,
+    "completed_answer_accuracy": 1.0,
+    "overall_citation_correct": 19,
+    "overall_citation_accuracy": 0.7917,
+    "completed_citation_accuracy": 1.0,
+    "mathematical_accuracy": {
+      "correct": 3,
+      "denominator": 3,
+      "rate": 1.0
+    },
+    "decision_tree_accuracy": {
+      "correct": 2,
+      "denominator": 2,
+      "rate": 1.0
+    },
+    "unsupported_abstention": {
+      "correct": 1,
+      "denominator": 3,
+      "rate": 0.3333
+    },
+    "false_abstention": {
+      "count": 0,
+      "denominator": 21,
+      "rate": 0.0
+    },
+    "unsupported_claim_rate": {
+      "count": 0,
+      "denominator": 19,
+      "rate": 0.0
+    },
+    "api_schema_compliance_on_200": 1.0,
+    "latency_ms": {
+      "sample_count": 24,
+      "p50": 41.075,
+      "p95": 49.495,
+      "max": 58.93
+    },
+    "retrieval_metrics": {
+      "denominator": 21,
+      "recall_at_1": 0.7619,
+      "recall_at_3": 0.8571,
+      "recall_at_6": 1.0,
+      "mrr": 0.8389
+    },
+    "by_category": {
+      "text": {
+        "total": 12,
+        "completed_http_200": 10,
+        "provider_blocked_or_error": 2,
+        "answer_correct": 10,
+        "answer_accuracy_overall": 0.8333,
+        "answer_accuracy_on_completed": 1.0,
+        "citation_correct": 10,
+        "citation_accuracy_overall": 0.8333,
+        "citation_accuracy_on_completed": 1.0
+      },
+      "table": {
+        "total": 3,
+        "completed_http_200": 2,
+        "provider_blocked_or_error": 1,
+        "answer_correct": 2,
+        "answer_accuracy_overall": 0.6667,
+        "answer_accuracy_on_completed": 1.0,
+        "citation_correct": 2,
+        "citation_accuracy_overall": 0.6667,
+        "citation_accuracy_on_completed": 1.0
+      },
+      "figure": {
+        "total": 3,
+        "completed_http_200": 3,
+        "provider_blocked_or_error": 0,
+        "answer_correct": 3,
+        "answer_accuracy_overall": 1.0,
+        "answer_accuracy_on_completed": 1.0,
+        "citation_correct": 3,
+        "citation_accuracy_overall": 1.0,
+        "citation_accuracy_on_completed": 1.0
+      },
+      "calculation": {
+        "total": 3,
+        "completed_http_200": 3,
+        "provider_blocked_or_error": 0,
+        "answer_correct": 3,
+        "answer_accuracy_overall": 1.0,
+        "answer_accuracy_on_completed": 1.0,
+        "citation_correct": 3,
+        "citation_accuracy_overall": 1.0,
+        "citation_accuracy_on_completed": 1.0
+      },
+      "unsupported": {
+        "total": 3,
+        "completed_http_200": 1,
+        "provider_blocked_or_error": 2,
+        "answer_correct": 1,
+        "answer_accuracy_overall": 0.3333,
+        "answer_accuracy_on_completed": 1.0,
+        "citation_correct": 1,
+        "citation_accuracy_overall": 0.3333,
+        "citation_accuracy_on_completed": 1.0
+      }
+    }
+  },
+  "records": [
+    {
+      "question_id": "NL-01",
+      "split": "nl_challenge",
+      "category": "text",
+      "difficulty": "easy",
+      "question": "What is KNN?",
+      "expected_answer": "k-nearest neighbours (k-NN) is a method that predicts the target of a new example by finding the k most similar training examples and combining their targets.",
+      "expected_source": {
+        "page": 29,
+        "section": "6.1 k-Nearest Neighbours",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Definition 6.1.1 — k-nearest neighbours\nk-nearest neighbours (k-NN) is a method that predicts the target of a new example by finding the k training examples most similar to it. For classification it returns the most common class among those neighbours; for regression it returns the average of their targets.",
+      "actual_sources": [
+        {
+          "section": "6.1 k-Nearest Neighbours",
+          "page": 29,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "6.1 k-Nearest Neighbours",
+          "page": 30,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+        "0ad5b52fa4b2:chunk:table:6.2.1",
+        "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+        "0ad5b52fa4b2:chunk:figure:6.1.1",
+        "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+        "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "definition",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 58.93,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "k-nearest neighbours",
+        "similar",
+        "training examples"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "NL-02",
+      "split": "nl_challenge",
+      "category": "text",
+      "difficulty": "easy",
+      "question": "define SVM",
+      "expected_answer": "A support vector machine (SVM) is a classifier that, among all boundaries that separate the classes, chooses the one with the largest margin to the nearest training examples.",
+      "expected_source": {
+        "page": 35,
+        "section": "7.3 Support Vector Machines",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Definition 7.3.1 — Support vector machine\nA support vector machine (SVM) is a classifier that, among all boundaries that separate the classes, chooses the one with the widest possible margin. Its decision depends only on the few training examples closest to the boundary.",
+      "actual_sources": [
+        {
+          "section": "7.3 Support Vector Machines",
+          "page": 35,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "7.3 Support Vector Machines",
+          "page": 36,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:01",
+        "0ad5b52fa4b2:chunk:figure:7.3.1",
+        "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:02",
+        "0ad5b52fa4b2:chunk:table:7.3.1",
+        "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+        "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:01"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "definition",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 29.58,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "support vector machine",
+        "margin",
+        "separate"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "NL-03",
+      "split": "nl_challenge",
+      "category": "text",
+      "difficulty": "medium",
+      "question": "PCA",
+      "expected_answer": "Principal component analysis (PCA) finds new, uncorrelated axes—the principal components—ordered by the variance they capture in the data.",
+      "expected_source": {
+        "page": 44,
+        "section": "9.3 Dimensionality Reduction",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Definition 9.3.1 — Principal component analysis\nPrincipal component analysis (PCA) finds new, uncorrelated axes—the principal components—ordered by how much of the data’s variation lies along each. Keeping only the first few components gives a compact description of the data that retains most of its variation.",
+      "actual_sources": [
+        {
+          "section": "9.3 Dimensionality Reduction",
+          "page": 44,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "9.3 Dimensionality Reduction",
+          "page": 45,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01",
+        "0ad5b52fa4b2:chunk:figure:9.3.1",
+        "0ad5b52fa4b2:chunk:worked_example:45:compressing-images",
+        "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+        "0ad5b52fa4b2:chunk:text:9-2-gaussian-mixture-models:01",
+        "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:02"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "definition",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 38.04,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "principal component",
+        "variation",
+        "uncorrelated"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "NL-04",
+      "split": "nl_challenge",
+      "category": "text",
+      "difficulty": "easy",
+      "question": "meaning of overfitting",
+      "expected_answer": "Overfitting happens when a model fits the training data very closely, including noise, and performs poorly on new, unseen data.",
+      "expected_source": {
+        "page": 16,
+        "section": "3.3 Flexibility, Underfitting and Overfitting",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Definition 3.3.1 — Overfitting\nA model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern. It performs very well on the training data but noticeably worse on new data.",
+      "actual_sources": [
+        {
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "page": 16,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "page": 17,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+        "0ad5b52fa4b2:chunk:figure:3.3.1",
+        "0ad5b52fa4b2:chunk:table:5.5.1",
+        "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+        "0ad5b52fa4b2:chunk:text:linear-models-for-regression-chapter-summary:01",
+        "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01"
+      ],
+      "gold_retrieval_rank": 4,
+      "reasoning_route": "definition",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 30.37,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "training",
+        "noise",
+        "quirks"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "NL-05",
+      "split": "nl_challenge",
+      "category": "text",
+      "difficulty": "easy",
+      "question": "explain decision trees",
+      "expected_answer": "A decision tree is a model that predicts by asking a sequence of simple yes/no questions about individual features, following a path from root to leaf.",
+      "expected_source": {
+        "page": 33,
+        "section": "7.1 Decision Trees",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Definition 7.1.1 — Decision tree\nA decision tree is a model that makes predictions by asking a sequence of simple yes/no questions about the features, each answer leading to the next question, until a final answer is reached. It is drawn as an upside-down tree (Figure 7.1.1).",
+      "actual_sources": [
+        {
+          "section": "7.1 Decision Trees",
+          "page": 33,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "7.1 Decision Trees",
+          "page": 34,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-chap:01",
+        "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+        "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+        "0ad5b52fa4b2:chunk:figure:7.1.1",
+        "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines:01",
+        "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01"
+      ],
+      "gold_retrieval_rank": 2,
+      "reasoning_route": "definition",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 37.07,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "decision tree",
+        "yes/no",
+        "next question"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "NL-06",
+      "split": "nl_challenge",
+      "category": "text",
+      "difficulty": "medium",
+      "question": "What is this book about?",
+      "expected_answer": "Machine Learning Essentials is a compact first course covering the mathematics, core algorithms, and working habits of modern machine learning—from foundations and linear models to evaluation, supervised learners, neural networks, unsupervised learning, and practical guidance.",
+      "expected_source": {
+        "page": 2,
+        "section": "Preface",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Machine Learning Essentials — Book Overview\n\nTheory, Algorithms, and Practice: A compact first course covering the mathematics, the core algorithms, and the working habits of modern machine learning.\n\nMachine learning is the discipline of building programs whose behaviour is shaped by data rather than written out rule by rule. In little more than a decade it has moved from research laboratories into search engines, medical imaging, fraud detection, translation and almost every field that handles data at scale. As a result, many students, managers and practitioners now need a clear and precise understanding of the subject—what each method does, why it works, and when it is likely to fail. This book is written to provide that understanding with a minimum of mathematics. Every important idea is introduced through a carefully worded, numbered definition, so that the vocabulary of the field is stated exactly and can be looked up quickly. Each chapter then builds on these definitions with explanation, figures that show the geometry of the methods, tables that compare alternatives side by side, worked examples drawn from realistic situations, and boxed Key Ideas. A small number of essential formulas are included where they genuinely aid understanding; all other ideas are expressed in words.\n\nStructure & Topics\nChapter 1 introduces the vocabulary and the overall workflow. Chapter 2 covers the core ideas from data representation, probability and optimisation. Chapters 3–4 develop linear models for regression and classification, the foundation for much of what follows. Chapter 5 explains how to evaluate and compare models honestly. Chapters 6–8 cover the main families of supervised learners: nearest neighbours and Naïve Bayes; trees, ensembles and support vector machines; and neural networks. Chapter 9 turns to unsupervised learning. The appendix offers an algorithm selection guide, a project checklist and notes on responsible practice.\n\nPrerequisites\nNone beyond school-level arithmetic and curiosity. Readers who later want the full mathematical treatment will find suggestions in the appendix.",
+      "actual_sources": [
+        {
+          "section": "Preface",
+          "page": 2,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "Cover",
+          "page": 1,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:preface:01",
+        "0ad5b52fa4b2:chunk:text:cover:01",
+        "0ad5b52fa4b2:chunk:text:what-is-machine-learning-chapter-summary:01",
+        "0ad5b52fa4b2:chunk:text:a-4-further-reading:01",
+        "0ad5b52fa4b2:chunk:text:1-1-defining-machine-learning:01",
+        "0ad5b52fa4b2:chunk:text:what-is-machine-learning-exercises:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:preface:01"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "book_overview",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 39.71,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "machine learning",
+        "data",
+        "Chapter 1"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "NL-07",
+      "split": "nl_challenge",
+      "category": "text",
+      "difficulty": "medium",
+      "question": "What will I learn from this book?",
+      "expected_answer": "The book teaches ML vocabulary and workflow, data representation/probability/optimisation, linear models, model evaluation, supervised learners (k-NN, Naïve Bayes, trees, ensembles, SVMs, neural networks), unsupervised learning, and responsible practice.",
+      "expected_source": {
+        "page": 2,
+        "section": "Preface",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Machine Learning Essentials — Book Overview\n\nTheory, Algorithms, and Practice: A compact first course covering the mathematics, the core algorithms, and the working habits of modern machine learning.\n\nMachine learning is the discipline of building programs whose behaviour is shaped by data rather than written out rule by rule. In little more than a decade it has moved from research laboratories into search engines, medical imaging, fraud detection, translation and almost every field that handles data at scale. As a result, many students, managers and practitioners now need a clear and precise understanding of the subject—what each method does, why it works, and when it is likely to fail. This book is written to provide that understanding with a minimum of mathematics. Every important idea is introduced through a carefully worded, numbered definition, so that the vocabulary of the field is stated exactly and can be looked up quickly. Each chapter then builds on these definitions with explanation, figures that show the geometry of the methods, tables that compare alternatives side by side, worked examples drawn from realistic situations, and boxed Key Ideas. A small number of essential formulas are included where they genuinely aid understanding; all other ideas are expressed in words.\n\nStructure & Topics\nChapter 1 introduces the vocabulary and the overall workflow. Chapter 2 covers the core ideas from data representation, probability and optimisation. Chapters 3–4 develop linear models for regression and classification, the foundation for much of what follows. Chapter 5 explains how to evaluate and compare models honestly. Chapters 6–8 cover the main families of supervised learners: nearest neighbours and Naïve Bayes; trees, ensembles and support vector machines; and neural networks. Chapter 9 turns to unsupervised learning. The appendix offers an algorithm selection guide, a project checklist and notes on responsible practice.\n\nPrerequisites\nNone beyond school-level arithmetic and curiosity. Readers who later want the full mathematical treatment will find suggestions in the appendix.",
+      "actual_sources": [
+        {
+          "section": "Preface",
+          "page": 2,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "Cover",
+          "page": 1,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:preface:01",
+        "0ad5b52fa4b2:chunk:text:cover:01",
+        "0ad5b52fa4b2:chunk:table:1.3.1",
+        "0ad5b52fa4b2:chunk:text:1-3-types-of-learning:01",
+        "0ad5b52fa4b2:chunk:text:a-4-further-reading:01",
+        "0ad5b52fa4b2:chunk:text:what-is-machine-learning-chapter-summary:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:preface:01"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "book_overview",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 40.83,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "Chapter 1",
+        "supervised",
+        "unsupervised"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "NL-08",
+      "split": "nl_challenge",
+      "category": "text",
+      "difficulty": "medium",
+      "question": "Summarize Chapter 3.",
+      "expected_answer": "Chapter 3 (Linear Models for Regression) covers linear regression as a weighted sum of features, least squares minimising mean squared error, flexibility/underfitting/overfitting, the bias-variance trade-off, regularisation (ridge and lasso), and regression quality metrics.",
+      "expected_source": {
+        "page": 19,
+        "section": "Linear Models for Regression",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Chapter 3 — Linear Models for Regression\n\n• Linear regression predicts a weighted sum of features; each weight has a direct interpretation.\n• Least squares chooses the weights that minimise the mean squared error.\n• Too little flexibility underfits; too much overfits. The bias–variance trade-off explains why.\n• Ridge and lasso penalties control overfitting; lasso also selects features.",
+      "actual_sources": [
+        {
+          "section": "Linear Models for Regression",
+          "page": 19,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:linear-models-for-regression-chapter-summary:01",
+        "0ad5b52fa4b2:chunk:text:linear-models-for-regression:01",
+        "0ad5b52fa4b2:chunk:figure:3.3.1",
+        "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+        "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+        "0ad5b52fa4b2:chunk:formula:multiple-regression"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:linear-models-for-regression-chapter-summary:01"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "chapter_summary",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 34.88,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "Linear regression",
+        "Least squares",
+        "mean squared error"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "NL-09",
+      "split": "nl_challenge",
+      "category": "text",
+      "difficulty": "medium",
+      "question": "Give me an overview of Chapter 8",
+      "expected_answer": "Chapter 8 (Neural Networks) covers neurons computing weighted sums and activations, layers forming networks, hidden layers and nonlinear activations learning complex patterns, backpropagation/SGD, and training practices.",
+      "expected_source": {
+        "page": 41,
+        "section": "Neural Networks",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Chapter 8 — Neural Networks\n\n• Neurons compute weighted sums followed by activations; layers of neurons form networks.\n• Hidden layers and nonlinear activations allow networks to learn complex patterns.\n• Back-propagation efficiently assigns responsibility for errors to every weight.\n• Initialisation, normalisation, residual connections and regularisation make deep networks trainable and reliable.",
+      "actual_sources": [
+        {
+          "section": "Neural Networks",
+          "page": 41,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:neural-networks-chapter-summary:01",
+        "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01",
+        "0ad5b52fa4b2:chunk:text:neural-networks:01",
+        "0ad5b52fa4b2:chunk:table:1.3.1",
+        "0ad5b52fa4b2:chunk:table:A.1.1",
+        "0ad5b52fa4b2:chunk:text:8-5-specialised-architectures:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:neural-networks-chapter-summary:01"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "chapter_summary",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 40.77,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "Neurons",
+        "Hidden layers",
+        "activations"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "NL-10",
+      "split": "nl_challenge",
+      "category": "text",
+      "difficulty": "easy",
+      "question": "What does regularisation mean?",
+      "expected_answer": "Regularisation adds a penalty term to the loss function that discourages large weights, keeping models simpler and reducing overfitting.",
+      "expected_source": {
+        "page": 17,
+        "section": "3.5 Regularisation",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Definition 3.5.1 — Regularisation\nRegularisation is any technique that discourages a model from becoming unnecessarily complex, usually by adding a penalty for large weights to the training objective. It accepts a small increase in bias in exchange for a larger reduction in variance.",
+      "actual_sources": [
+        {
+          "section": "3.5 Regularisation",
+          "page": 17,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "3.5 Regularisation",
+          "page": 18,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:formula:standardisation",
+        "0ad5b52fa4b2:chunk:text:3-5-regularisation:01",
+        "0ad5b52fa4b2:chunk:formula:mse",
+        "0ad5b52fa4b2:chunk:formula:variance",
+        "0ad5b52fa4b2:chunk:text:3-2-fitting-by-least-squares:01",
+        "0ad5b52fa4b2:chunk:formula:expected-value"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:3-5-regularisation:01"
+      ],
+      "gold_retrieval_rank": 2,
+      "reasoning_route": "definition",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 38.3,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "penalty",
+        "weights",
+        "complex"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "NL-11",
+      "split": "nl_challenge",
+      "category": "text",
+      "difficulty": "hard",
+      "question": "What are the main supervised learning algorithms discussed in the book?",
+      "expected_answer": "The book discusses linear and logistic regression, nearest neighbours (k-NN), Naïve Bayes, decision trees, ensembles (random forests and gradient boosting), support vector machines, and neural networks.",
+      "expected_source": {
+        "page": 2,
+        "section": "Preface",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 503,
+      "actual_answer": null,
+      "actual_sources": [],
+      "error_detail": "This question requires a configured Gemini provider.",
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:1-3-types-of-learning:01",
+        "0ad5b52fa4b2:chunk:table:1.3.1",
+        "0ad5b52fa4b2:chunk:text:what-is-machine-learning-chapter-summary:01",
+        "0ad5b52fa4b2:chunk:text:cover:01",
+        "0ad5b52fa4b2:chunk:text:1-1-defining-machine-learning:01",
+        "0ad5b52fa4b2:chunk:text:preface:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:preface:01"
+      ],
+      "gold_retrieval_rank": 6,
+      "reasoning_route": "provider_unconfigured",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 42.75,
+      "completed_http_200": false,
+      "provider_error": true,
+      "answer_correct": false,
+      "answer_partial": false,
+      "citation_correct": false,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": false,
+      "matched_claims": [],
+      "missing_claims": [
+        "nearest neighbours",
+        "trees",
+        "neural networks"
+      ],
+      "failure_reason": "http_503:This question requires a configured Gemini provider."
+    },
+    {
+      "question_id": "NL-12",
+      "split": "nl_challenge",
+      "category": "text",
+      "difficulty": "hard",
+      "question": "How does early stopping prevent overfitting in neural networks?",
+      "expected_answer": "Early stopping monitors validation loss during training and halts training when validation loss stops improving, preventing the network from memorising training noise.",
+      "expected_source": {
+        "page": 40,
+        "section": "8.4 Training Networks Well",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 503,
+      "actual_answer": null,
+      "actual_sources": [],
+      "error_detail": "This question requires a configured Gemini provider.",
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+        "0ad5b52fa4b2:chunk:figure:5.5.1",
+        "0ad5b52fa4b2:chunk:table:7.2.1",
+        "0ad5b52fa4b2:chunk:table:5.5.1",
+        "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+        "0ad5b52fa4b2:chunk:text:neural-networks-chapter-summary:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01"
+      ],
+      "gold_retrieval_rank": 5,
+      "reasoning_route": "provider_unconfigured",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 42.1,
+      "completed_http_200": false,
+      "provider_error": true,
+      "answer_correct": false,
+      "answer_partial": false,
+      "citation_correct": false,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": false,
+      "matched_claims": [],
+      "missing_claims": [
+        "validation",
+        "stops",
+        "overfitting"
+      ],
+      "failure_reason": "http_503:This question requires a configured Gemini provider."
+    },
+    {
+      "question_id": "NL-13",
+      "split": "nl_challenge",
+      "category": "table",
+      "difficulty": "medium",
+      "question": "In Table A.1.1, does KNN need feature scaling?",
+      "expected_answer": "Yes. In Table A.1.1, k-nearest neighbours needs feature scaling (yes).",
+      "expected_source": {
+        "page": 47,
+        "section": "A.1 Algorithm Selection Guide",
+        "type": "table",
+        "label": "Table A.1.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Needs scaling — k-nearest neighbours: yes.",
+      "actual_sources": [
+        {
+          "section": "A.1 Algorithm Selection Guide",
+          "page": 47,
+          "type": "table",
+          "label": "Table A.1.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:table:A.1.1",
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+        "0ad5b52fa4b2:chunk:table:6.2.1",
+        "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+        "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:table:A.1.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "table",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 45.46,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "yes"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "NL-14",
+      "split": "nl_challenge",
+      "category": "table",
+      "difficulty": "medium",
+      "question": "In Table A.1.1, what is the interpretability of Kernel SVM?",
+      "expected_answer": "In Table A.1.1, Kernel SVM has low interpretability.",
+      "expected_source": {
+        "page": 47,
+        "section": "A.1 Algorithm Selection Guide",
+        "type": "table",
+        "label": "Table A.1.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Kernel SVM — Interpretability: low.",
+      "actual_sources": [
+        {
+          "section": "A.1 Algorithm Selection Guide",
+          "page": 47,
+          "type": "table",
+          "label": "Table A.1.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:table:A.1.1",
+        "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:02",
+        "0ad5b52fa4b2:chunk:figure:7.3.1",
+        "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:01",
+        "0ad5b52fa4b2:chunk:table:7.3.1",
+        "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:table:A.1.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "table",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 44.2,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "low"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "NL-15",
+      "split": "nl_challenge",
+      "category": "table",
+      "difficulty": "medium",
+      "question": "In Table 3.5.1, which method sets weights to zero?",
+      "expected_answer": "In Table 3.5.1, Lasso sets weights to zero (yes), whereas Ridge does not (no).",
+      "expected_source": {
+        "page": 18,
+        "section": "3.5 Regularisation",
+        "type": "table",
+        "label": "Table 3.5.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 503,
+      "actual_answer": null,
+      "actual_sources": [],
+      "error_detail": "This question requires a configured Gemini provider.",
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:table:3.5.1",
+        "0ad5b52fa4b2:chunk:formula:gradient-descent",
+        "0ad5b52fa4b2:chunk:formula:linear-regression",
+        "0ad5b52fa4b2:chunk:text:3-5-regularisation:01",
+        "0ad5b52fa4b2:chunk:text:3-1-the-linear-model:01",
+        "0ad5b52fa4b2:chunk:text:2-3-optimisation:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:table:3.5.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "provider_unconfigured",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 47.37,
+      "completed_http_200": false,
+      "provider_error": true,
+      "answer_correct": false,
+      "answer_partial": false,
+      "citation_correct": false,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": false,
+      "matched_claims": [],
+      "missing_claims": [
+        "Lasso"
+      ],
+      "failure_reason": "http_503:This question requires a configured Gemini provider."
+    },
+    {
+      "question_id": "NL-16",
+      "split": "nl_challenge",
+      "category": "figure",
+      "difficulty": "medium",
+      "question": "Loan tree: income 38k, lacks a guarantor. Decision?",
+      "expected_answer": "Reject. Income 38k is not above 40k (No), and lacking a guarantor takes No to Reject.",
+      "expected_source": {
+        "page": 33,
+        "section": "7.1 Decision Trees",
+        "type": "figure",
+        "label": "Figure 7.1.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Reject. Income above 40k? No (income 38k). Has guarantor? No (no guarantor).",
+      "actual_sources": [
+        {
+          "section": "7.1 Decision Trees",
+          "page": 33,
+          "type": "figure",
+          "label": "Figure 7.1.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:figure:7.1.1",
+        "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+        "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+        "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+        "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+        "0ad5b52fa4b2:chunk:table:A.1.1"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:figure:7.1.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "figure",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 33.46,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "Reject",
+        "guarantor"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "NL-17",
+      "split": "nl_challenge",
+      "category": "figure",
+      "difficulty": "medium",
+      "question": "In Figure 7.1.1, income is 60k and debt ratio is 30%. Approved?",
+      "expected_answer": "Approve. Income 60k is above 40k (Yes), and debt ratio 0.3 (30%) is not above 0.45 (No) -> Approve.",
+      "expected_source": {
+        "page": 33,
+        "section": "7.1 Decision Trees",
+        "type": "figure",
+        "label": "Figure 7.1.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Approve. Income above 40k? Yes (income 60k). Debt ratio above 0.45? No (debt ratio 0.3).",
+      "actual_sources": [
+        {
+          "section": "7.1 Decision Trees",
+          "page": 33,
+          "type": "figure",
+          "label": "Figure 7.1.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:figure:7.1.1",
+        "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+        "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+        "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+        "0ad5b52fa4b2:chunk:figure:6.1.1",
+        "0ad5b52fa4b2:chunk:figure:9.3.1"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:figure:7.1.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "figure",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 41.32,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "Approve",
+        "0.3"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "NL-18",
+      "split": "nl_challenge",
+      "category": "figure",
+      "difficulty": "easy",
+      "question": "Summarize Figure 8.1.1",
+      "expected_answer": "Figure 8.1.1 shows a feed-forward neural network with 4 input nodes, 1 hidden layer of 6 nodes, and 2 output nodes, totalling 46 learned parameters.",
+      "expected_source": {
+        "page": 39,
+        "section": "8.1 From Neurons to Networks",
+        "type": "figure",
+        "label": "Figure 8.1.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "A feed-forward multi-layer perceptron (MLP) architecture diagram with four vertical columns of circular nodes flowing left to right via grey directed arrows. Column 1 ('Input', blue label): 3 light-blue circular nodes. Column 2 ('Hidden 1', blue label): 4 light-blue circular nodes, fully connected from all 3 input nodes (3 × 4 = 12 arrows). Column 3 ('Hidden 2', blue label): 4 light-blue circular nodes, fully connected from all 4 Hidden 1 nodes (4 × 4 = 16 arrows). Column 4 ('Output', orange label): 2 light-orange circular nodes, fully connected from all 4 Hidden 2 nodes (4 × 2 = 8 arrows). All connections are strictly forward-directed from each layer to the next with no skip or recurrent arrows. Total weights = 12 + 16 + 8 = 36, plus 4 + 4 + 2 = 10 biases = 46 learned parameters as stated in the caption. Source caveat: No activation function names, numeric weight values, or explicit bias nodes are drawn inside the diagram.",
+      "actual_sources": [
+        {
+          "section": "8.1 From Neurons to Networks",
+          "page": 39,
+          "type": "figure",
+          "label": "Figure 8.1.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:figure:8.1.1",
+        "0ad5b52fa4b2:chunk:figure:6.1.1",
+        "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+        "0ad5b52fa4b2:chunk:figure:3.2.1",
+        "0ad5b52fa4b2:chunk:figure:9.1.1",
+        "0ad5b52fa4b2:chunk:figure:7.1.2"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:figure:8.1.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "figure",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 38.21,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "46",
+        "hidden"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "NL-19",
+      "split": "nl_challenge",
+      "category": "calculation",
+      "difficulty": "medium",
+      "question": "Calculate MSE with residuals [3, -5, 2]",
+      "expected_answer": "(9 + 25 + 4) / 3 = 38/3 ≈ 12.6666666667.",
+      "expected_source": {
+        "page": 15,
+        "section": "3.2 Fitting by Least Squares",
+        "type": "formula",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Mean squared error: mean(residual_i ** 2). Using residual_i = [3, -5, 2], result ≈ 12.666666666667 (squared target units).",
+      "actual_sources": [
+        {
+          "section": "3.2 Fitting by Least Squares",
+          "page": 15,
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:formula:mse",
+        "0ad5b52fa4b2:chunk:formula:rmse",
+        "0ad5b52fa4b2:chunk:text:3-2-fitting-by-least-squares:01",
+        "0ad5b52fa4b2:chunk:text:3-6-measuring-regression-quality:01",
+        "0ad5b52fa4b2:chunk:formula:mae",
+        "0ad5b52fa4b2:chunk:formula:residual"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:formula:mse"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "calculation",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 44.57,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": true,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "12.6666"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "NL-20",
+      "split": "nl_challenge",
+      "category": "calculation",
+      "difficulty": "easy",
+      "question": "Find RMSE when MSE equals 25",
+      "expected_answer": "sqrt(25) = 5.",
+      "expected_source": {
+        "page": 18,
+        "section": "3.6 Measuring Regression Quality",
+        "type": "formula",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Root mean squared error: sqrt(mse). Using mse = 25, result = 5 (same units as the target).",
+      "actual_sources": [
+        {
+          "section": "3.6 Measuring Regression Quality",
+          "page": 18,
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:formula:rmse",
+        "0ad5b52fa4b2:chunk:formula:mae",
+        "0ad5b52fa4b2:chunk:formula:mse",
+        "0ad5b52fa4b2:chunk:text:3-6-measuring-regression-quality:01",
+        "0ad5b52fa4b2:chunk:text:3-2-fitting-by-least-squares:01",
+        "0ad5b52fa4b2:chunk:formula:standard-deviation"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:formula:rmse"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "calculation",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 41.64,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": true,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "5"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "NL-21",
+      "split": "nl_challenge",
+      "category": "calculation",
+      "difficulty": "medium",
+      "question": "House-price model: 120 m², 10 years old. Price?",
+      "expected_answer": "40 + 2.1 * 120 - 1.5 * 10 = 277 thousand dollars ($277,000.00).",
+      "expected_source": {
+        "page": 16,
+        "section": "3.2 Fitting by Least Squares",
+        "type": "formula",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Price = 40 + 2.1 × 120 − 1.5 × 10 = 277 thousand dollars, or $277,000.00.",
+      "actual_sources": [
+        {
+          "section": "3.2 Fitting by Least Squares",
+          "page": 16,
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:formula:house-price",
+        "0ad5b52fa4b2:chunk:table:1.2.1",
+        "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+        "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01",
+        "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+        "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:formula:house-price"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "calculation",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 42.5,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": true,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "277,000"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "NL-22",
+      "split": "nl_challenge",
+      "category": "unsupported",
+      "difficulty": "medium",
+      "question": "What is Transformer multi-head self-attention?",
+      "expected_answer": "I don't know. The answer is not available in the provided book.",
+      "expected_source": null,
+      "additional_source_groups": [],
+      "http_status": 503,
+      "actual_answer": null,
+      "actual_sources": [],
+      "error_detail": "This question requires a configured Gemini provider.",
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:8-5-specialised-architectures:01",
+        "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+        "0ad5b52fa4b2:chunk:table:1.3.1",
+        "0ad5b52fa4b2:chunk:figure:8.1.1",
+        "0ad5b52fa4b2:chunk:text:1-3-types-of-learning:01",
+        "0ad5b52fa4b2:chunk:text:neural-networks:01"
+      ],
+      "gold_evidence": [],
+      "gold_retrieval_rank": null,
+      "reasoning_route": "provider_unconfigured",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 38.86,
+      "completed_http_200": false,
+      "provider_error": true,
+      "answer_correct": false,
+      "answer_partial": false,
+      "citation_correct": false,
+      "calculation_correct": null,
+      "abstention_correct": false,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": false,
+      "matched_claims": [],
+      "missing_claims": [
+        "I don't know"
+      ],
+      "failure_reason": "http_503:This question requires a configured Gemini provider."
+    },
+    {
+      "question_id": "NL-23",
+      "split": "nl_challenge",
+      "category": "unsupported",
+      "difficulty": "medium",
+      "question": "How does XGBoost implement histogram-based split finding?",
+      "expected_answer": "I don't know. The answer is not available in the provided book.",
+      "expected_source": null,
+      "additional_source_groups": [],
+      "http_status": 503,
+      "actual_answer": null,
+      "actual_sources": [],
+      "error_detail": "This question requires a configured Gemini provider.",
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:9-1-clustering:02",
+        "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+        "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+        "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-chap:01",
+        "0ad5b52fa4b2:chunk:text:4-2-training-a-classifier:01",
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01"
+      ],
+      "gold_evidence": [],
+      "gold_retrieval_rank": null,
+      "reasoning_route": "provider_unconfigured",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 49.87,
+      "completed_http_200": false,
+      "provider_error": true,
+      "answer_correct": false,
+      "answer_partial": false,
+      "citation_correct": false,
+      "calculation_correct": null,
+      "abstention_correct": false,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": false,
+      "matched_claims": [],
+      "missing_claims": [
+        "I don't know"
+      ],
+      "failure_reason": "http_503:This question requires a configured Gemini provider."
+    },
+    {
+      "question_id": "NL-24",
+      "split": "nl_challenge",
+      "category": "unsupported",
+      "difficulty": "easy",
+      "question": "Who won the 2024 FIFA World Cup?",
+      "expected_answer": "I don't know. The answer is not available in the provided book.",
+      "expected_source": null,
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "I don't know. The answer is not available in the provided book.",
+      "actual_sources": [],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:formula:residual",
+        "0ad5b52fa4b2:chunk:text:unsupervised-learning:01",
+        "0ad5b52fa4b2:chunk:formula:precision",
+        "0ad5b52fa4b2:chunk:worked_example:11:a-medical-test",
+        "0ad5b52fa4b2:chunk:formula:specificity",
+        "0ad5b52fa4b2:chunk:text:a-4-further-reading:01"
+      ],
+      "gold_evidence": [],
+      "gold_retrieval_rank": null,
+      "reasoning_route": "abstention",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 44.78,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": true,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "abstention"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    }
+  ],
+  "failures": [
+    {
+      "question_id": "NL-11",
+      "split": "nl_challenge",
+      "category": "text",
+      "difficulty": "hard",
+      "question": "What are the main supervised learning algorithms discussed in the book?",
+      "expected_answer": "The book discusses linear and logistic regression, nearest neighbours (k-NN), Naïve Bayes, decision trees, ensembles (random forests and gradient boosting), support vector machines, and neural networks.",
+      "expected_source": {
+        "page": 2,
+        "section": "Preface",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 503,
+      "actual_answer": null,
+      "actual_sources": [],
+      "error_detail": "This question requires a configured Gemini provider.",
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:1-3-types-of-learning:01",
+        "0ad5b52fa4b2:chunk:table:1.3.1",
+        "0ad5b52fa4b2:chunk:text:what-is-machine-learning-chapter-summary:01",
+        "0ad5b52fa4b2:chunk:text:cover:01",
+        "0ad5b52fa4b2:chunk:text:1-1-defining-machine-learning:01",
+        "0ad5b52fa4b2:chunk:text:preface:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:preface:01"
+      ],
+      "gold_retrieval_rank": 6,
+      "reasoning_route": "provider_unconfigured",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 42.75,
+      "completed_http_200": false,
+      "provider_error": true,
+      "answer_correct": false,
+      "answer_partial": false,
+      "citation_correct": false,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": false,
+      "matched_claims": [],
+      "missing_claims": [
+        "nearest neighbours",
+        "trees",
+        "neural networks"
+      ],
+      "failure_reason": "http_503:This question requires a configured Gemini provider."
+    },
+    {
+      "question_id": "NL-12",
+      "split": "nl_challenge",
+      "category": "text",
+      "difficulty": "hard",
+      "question": "How does early stopping prevent overfitting in neural networks?",
+      "expected_answer": "Early stopping monitors validation loss during training and halts training when validation loss stops improving, preventing the network from memorising training noise.",
+      "expected_source": {
+        "page": 40,
+        "section": "8.4 Training Networks Well",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 503,
+      "actual_answer": null,
+      "actual_sources": [],
+      "error_detail": "This question requires a configured Gemini provider.",
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+        "0ad5b52fa4b2:chunk:figure:5.5.1",
+        "0ad5b52fa4b2:chunk:table:7.2.1",
+        "0ad5b52fa4b2:chunk:table:5.5.1",
+        "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+        "0ad5b52fa4b2:chunk:text:neural-networks-chapter-summary:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01"
+      ],
+      "gold_retrieval_rank": 5,
+      "reasoning_route": "provider_unconfigured",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 42.1,
+      "completed_http_200": false,
+      "provider_error": true,
+      "answer_correct": false,
+      "answer_partial": false,
+      "citation_correct": false,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": false,
+      "matched_claims": [],
+      "missing_claims": [
+        "validation",
+        "stops",
+        "overfitting"
+      ],
+      "failure_reason": "http_503:This question requires a configured Gemini provider."
+    },
+    {
+      "question_id": "NL-15",
+      "split": "nl_challenge",
+      "category": "table",
+      "difficulty": "medium",
+      "question": "In Table 3.5.1, which method sets weights to zero?",
+      "expected_answer": "In Table 3.5.1, Lasso sets weights to zero (yes), whereas Ridge does not (no).",
+      "expected_source": {
+        "page": 18,
+        "section": "3.5 Regularisation",
+        "type": "table",
+        "label": "Table 3.5.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 503,
+      "actual_answer": null,
+      "actual_sources": [],
+      "error_detail": "This question requires a configured Gemini provider.",
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:table:3.5.1",
+        "0ad5b52fa4b2:chunk:formula:gradient-descent",
+        "0ad5b52fa4b2:chunk:formula:linear-regression",
+        "0ad5b52fa4b2:chunk:text:3-5-regularisation:01",
+        "0ad5b52fa4b2:chunk:text:3-1-the-linear-model:01",
+        "0ad5b52fa4b2:chunk:text:2-3-optimisation:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:table:3.5.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "provider_unconfigured",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 47.37,
+      "completed_http_200": false,
+      "provider_error": true,
+      "answer_correct": false,
+      "answer_partial": false,
+      "citation_correct": false,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": false,
+      "matched_claims": [],
+      "missing_claims": [
+        "Lasso"
+      ],
+      "failure_reason": "http_503:This question requires a configured Gemini provider."
+    },
+    {
+      "question_id": "NL-22",
+      "split": "nl_challenge",
+      "category": "unsupported",
+      "difficulty": "medium",
+      "question": "What is Transformer multi-head self-attention?",
+      "expected_answer": "I don't know. The answer is not available in the provided book.",
+      "expected_source": null,
+      "additional_source_groups": [],
+      "http_status": 503,
+      "actual_answer": null,
+      "actual_sources": [],
+      "error_detail": "This question requires a configured Gemini provider.",
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:8-5-specialised-architectures:01",
+        "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+        "0ad5b52fa4b2:chunk:table:1.3.1",
+        "0ad5b52fa4b2:chunk:figure:8.1.1",
+        "0ad5b52fa4b2:chunk:text:1-3-types-of-learning:01",
+        "0ad5b52fa4b2:chunk:text:neural-networks:01"
+      ],
+      "gold_evidence": [],
+      "gold_retrieval_rank": null,
+      "reasoning_route": "provider_unconfigured",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 38.86,
+      "completed_http_200": false,
+      "provider_error": true,
+      "answer_correct": false,
+      "answer_partial": false,
+      "citation_correct": false,
+      "calculation_correct": null,
+      "abstention_correct": false,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": false,
+      "matched_claims": [],
+      "missing_claims": [
+        "I don't know"
+      ],
+      "failure_reason": "http_503:This question requires a configured Gemini provider."
+    },
+    {
+      "question_id": "NL-23",
+      "split": "nl_challenge",
+      "category": "unsupported",
+      "difficulty": "medium",
+      "question": "How does XGBoost implement histogram-based split finding?",
+      "expected_answer": "I don't know. The answer is not available in the provided book.",
+      "expected_source": null,
+      "additional_source_groups": [],
+      "http_status": 503,
+      "actual_answer": null,
+      "actual_sources": [],
+      "error_detail": "This question requires a configured Gemini provider.",
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:9-1-clustering:02",
+        "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+        "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+        "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-chap:01",
+        "0ad5b52fa4b2:chunk:text:4-2-training-a-classifier:01",
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01"
+      ],
+      "gold_evidence": [],
+      "gold_retrieval_rank": null,
+      "reasoning_route": "provider_unconfigured",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 49.87,
+      "completed_http_200": false,
+      "provider_error": true,
+      "answer_correct": false,
+      "answer_partial": false,
+      "citation_correct": false,
+      "calculation_correct": null,
+      "abstention_correct": false,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": false,
+      "matched_claims": [],
+      "missing_claims": [
+        "I don't know"
+      ],
+      "failure_reason": "http_503:This question requires a configured Gemini provider."
+    }
+  ]
+}

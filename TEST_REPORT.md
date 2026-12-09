@@ -162,3 +162,18 @@ Two source-checked synthesis prompts were frozen separately before execution. Th
 - **P05-SYN-02, boosting and early stopping. BLOCKED.** The retriever found the intended Table 7.2.1 and Figure 5.5.1. The request returned HTTP 503 because Gemini was unconfigured. No answer or source claim was recorded.
 
 Run a new live verification after configuring Gemini, retaining separate output paths. Use the [final verification report](docs/FINAL_VERIFICATION_REPORT.md) for the blocked-case commands and browser coverage.
+
+---
+
+## 8. Phase 05.1 Natural Language Regression & Independent 24-Question Challenge
+
+After fixing Video Failure A (`"What is ML?"`), Video Failure B (`"Talk about the book."`), and the frozen synthesis false abstention (`P05-SYN-01`), we reran the full 50-question benchmark, the 2 frozen synthesis probes, and a new 24-question independent natural-language challenge set ([evaluation/phase05_1_nl_challenge.json](evaluation/phase05_1_nl_challenge.json), SHA-256 `da41237110acd980d0527d2cb60bb76066fb0d765ef8311631afc3cf8dffacd9`):
+
+| Evaluation Suite | Overall Correct | Completed HTTP 200 Accuracy | Citation Accuracy (Completed) | Retrieval Recall@6 | False Abstentions | Provider 503s | Latency p50 / p95 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Phase 05.1 50-Q Regression** (`phase05_1_regression_50.json`) | **46/50 (92.00%)** | **46/46 (100.00%)** | **46/46 (100.00%)** | **40/40 (100.0%)** (`MRR 0.9083`) | **0/40 (0.0%)** | 4 (`8.0%`) | `42.43 / 50.85 ms` |
+| **Phase 05.1 Frozen Synthesis** (`phase05_1_synthesis.json`) | 0/2 (`2` blocked) | — | — | — | **0/2 (0.0%)** *(was `1/2`)* | 2 (`100.0%`) | `41.5 / 43.2 ms` |
+| **Phase 05.1 24-Q NL Challenge** (`phase05_1_nl_challenge.json`) | **19/24 (79.17%)** | **19/19 (100.00%)** | **19/19 (100.00%)** | **21/21 (100.0%)** (`MRR 0.8389`) | **0/21 (0.0%)** | 5 (`20.8%`) | `41.08 / 49.50 ms` |
+
+- **Automated tests:** **`151 passed, 1 skipped`** (native FAISS skipped on Windows).
+- **Live Gemini status:** Still **BLOCKED (`provider_unconfigured`)**, `0` live invocations, `null` live latency. See [docs/NATURAL_LANGUAGE_AUDIT.md](docs/NATURAL_LANGUAGE_AUDIT.md) and [docs/LIVE_LLM_VERIFICATION.md](docs/LIVE_LLM_VERIFICATION.md).

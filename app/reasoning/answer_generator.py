@@ -3,6 +3,7 @@ from time import perf_counter
 import re
 
 from app.retrieval.keyword_search import terms
+from app.retrieval.query_understanding import analyze_query, chapter_title_for, expand_abbreviations
 from app.reasoning.figure_reasoner import describe_figure, loan_answer
 from app.reasoning.grounding import (
     GroundingError, INJECTION, UNKNOWN, answer_from, prompt_for, validated_support,
@@ -41,23 +42,35 @@ class AnswerService:
             profile["route"] = "abstention"
             return answer_from(UNKNOWN, [])
 
+        analysis = found.query_analysis or analyze_query(question)
+        normalized_q = analysis.normalized
+
+        # Broad document-level and chapter-summary requests use actual Preface,
+        # Cover, and Chapter Summary chunks directly from the verified corpus.
+        if analysis.intent in {"book_overview", "chapter_summary"}:
+            overview = self._overview_answer(analysis, evidence)
+            if overview is not None:
+                answer_text, used_chunks = overview
+                profile["route"] = analysis.intent
+                return answer_from(answer_text, used_chunks)
+
         # Exact references constrain standalone local answers. Multi-source
         # requests retain their full evidence set for provider synthesis.
         local = [chunk for chunk in evidence if not found.exact_ids or chunk.chunk_id in found.exact_ids]
         if len(found.exact_ids) <= 1 and not COMPOUND.search(question) and question.count("?") <= 1:
             for chunk in local:
                 if chunk.content_type == "text":
-                    result = self._definition(question, chunk)
+                    result = self._definition(normalized_q, chunk)
                     if result is not None:
                         profile["route"] = "definition"
                         return answer_from(result, [chunk])
                 if chunk.content_type == "figure":
-                    result = self._figure(question, chunk)
+                    result = self._figure(normalized_q, chunk)
                     if result is not None:
                         profile["route"] = "figure"
                         return answer_from(result, [chunk])
                 if chunk.content_type == "table":
-                    result = table_answer(question, chunk)
+                    result = table_answer(question, chunk) or table_answer(normalized_q, chunk)
                     if result is not None:
                         profile["route"] = "table"
                         return answer_from(result, [chunk])
@@ -67,12 +80,12 @@ class AnswerService:
                 chunk for chunk in evidence
                 if not found.exact_ids or chunk.chunk_id in found.exact_ids | linked
             ]
-            matched = match_calculation(question, calculation_evidence)
+            matched = match_calculation(normalized_q, calculation_evidence)
             if len(matched) == 1:
                 chunk = matched[0]
                 start = perf_counter()
                 try:
-                    supplied = local_inputs(chunk.chunk_id.rsplit(":", 1)[-1], chunk.metadata["required_inputs"], question)
+                    supplied = local_inputs(chunk.chunk_id.rsplit(":", 1)[-1], chunk.metadata["required_inputs"], normalized_q)
                     # A provider can interpret unfamiliar phrasings when the
                     # deterministic parser found no inputs in scope.
                     has_numeric = re.search(r"\d", question)
@@ -136,10 +149,63 @@ class AnswerService:
             return describe_figure(question, description)
         return None
 
+    def _overview_answer(self, analysis, evidence):
+        def strip_header(text: str) -> str:
+            return text.split("\n", 1)[1].strip() if text.startswith("Chapter:") and "\n" in text else text.strip()
+
+        if analysis.intent == "book_overview":
+            preface = next((c for c in evidence if c.section == "Preface"), None)
+            cover = next((c for c in evidence if c.section == "Cover"), None)
+            if preface is None:
+                return None
+            paragraphs = [p.strip() for p in strip_header(preface.searchable_text).split("\n\n") if p.strip()]
+            parts = ["Machine Learning Essentials — Book Overview"]
+            if cover is not None:
+                cover_lines = [line.strip() for line in strip_header(cover.searchable_text).splitlines() if line.strip()]
+                if len(cover_lines) >= 2:
+                    parts.append(f"{cover_lines[0]}: {cover_lines[1]}")
+            if paragraphs:
+                parts.append(paragraphs[0])
+            for para in paragraphs[1:]:
+                if para.startswith("How to read this book."):
+                    parts.append("Structure & Topics\n" + para.removeprefix("How to read this book.").strip())
+                elif para.startswith("Prerequisites."):
+                    parts.append("Prerequisites\n" + para.removeprefix("Prerequisites.").strip())
+            used = [c for c in (preface, cover) if c is not None]
+            return "\n\n".join(parts), used
+
+        if analysis.intent == "chapter_summary" and analysis.chapter_target is not None:
+            title = chapter_title_for(analysis.chapter_target)
+            if analysis.chapter_target == "A":
+                app_chunks = [c for c in evidence if c.chapter == title]
+                if not app_chunks:
+                    return None
+                sections = list(dict.fromkeys(c.section for c in app_chunks))
+                lines = [
+                    f"Appendix — {title}",
+                    "The appendix covers: " + "; ".join(sections) + ".",
+                ]
+                return "\n\n".join(lines), app_chunks[:3]
+            summary_chunk = next(
+                (c for c in evidence if c.chapter == title
+                 and ("chapter-summary" in c.chunk_id or "Chapter Summary" in c.searchable_text)),
+                None,
+            )
+            if summary_chunk is None:
+                return None
+            body = strip_header(summary_chunk.searchable_text)
+            body = re.sub(r"^Chapter Summary\s*", "", body).strip()
+            return f"Chapter {analysis.chapter_target} — {title}\n\n{body}", [summary_chunk]
+
+        return None
+
     def _plausibly_relevant(self, question, found):
         if found.exact_ids:
             return True
-        query = {term for term in terms(question) if any(ch.isalpha() for ch in term)}
+        analysis = found.query_analysis or analyze_query(question)
+        if analysis.intent in {"book_overview", "chapter_summary"}:
+            return True
+        query = {term for term in terms(analysis.retrieval_query) if any(ch.isalpha() for ch in term)}
         query -= {"model", "data", "learning", "algorithm", "algorithms", "who", "many", "much",
                   "long", "new", "different", "called", "according", "given", "would"}
         if not query:
@@ -155,19 +221,25 @@ class AnswerService:
             return False
         corpus_vocab = getattr(self.retriever, "corpus_vocab", None)
         if corpus_vocab:
-            unseen = self._unseen_named_entities(question, corpus_vocab)
+            unseen = self._unseen_named_entities(question, corpus_vocab, analysis.expansions)
             if unseen and (best_overlap / len(query)) <= 0.60:
                 return False
         return True
 
     @staticmethod
-    def _unseen_named_entities(question: str, corpus_vocab: set[str]) -> set[str]:
-        ignored = {"PDF", "AI", "ML", "JSON", "API", "HTTP", "HTML", "URL", "CSV", "SQL"}
+    def _unseen_named_entities(question: str, corpus_vocab: set[str], expansions: dict[str, str] | None = None) -> set[str]:
+        ignored = {
+            "PDF", "AI", "ML", "JSON", "API", "HTTP", "HTML", "URL", "CSV", "SQL",
+            "SECTION", "SECTIONS", "CHAPTER", "CHAPTERS", "TABLE", "TABLES",
+            "FIGURE", "FIGURES", "EQUATION", "EQUATIONS", "DEFINITION", "DEFINITIONS",
+            "APPENDIX", "PREFACE", "BOOK", "DOCUMENT", "TEXTBOOK", "REFERENCE",
+        }
+        expanded_keys = {k.lower() for k in (expansions or {})}
         raw_tokens = re.findall(r"[A-Za-z][A-Za-z0-9'-]*", question)
         unseen: set[str] = set()
         for idx, tok in enumerate(raw_tokens):
             clean = tok.strip("'-")
-            if len(clean) < 2 or clean.upper() in ignored:
+            if len(clean) < 2 or clean.upper() in ignored or clean.lower() in expanded_keys:
                 continue
             is_acronym = clean.isupper() and len(clean) >= 2
             is_mixed_case = any(c.islower() for c in clean) and any(c.isupper() for c in clean[1:])
@@ -178,23 +250,42 @@ class AnswerService:
             if not norm:
                 continue
             for item in norm:
-                if item not in corpus_vocab and not (item.endswith("s") and item[:-1] in corpus_vocab):
+                if (item not in corpus_vocab
+                        and not (item.endswith("s") and item[:-1] in corpus_vocab)
+                        and item not in expanded_keys):
                     unseen.add(item)
         return unseen
 
     @staticmethod
     def _definition(question, chunk):
-        intent = re.fullmatch(r"(?:define|what is|what are)\s+(.+?)\s*[?.]?", question.strip(), re.I)
-        if not intent:
+        cleaned = question.strip()
+        intent = re.fullmatch(
+            r"(?:define|what is|what are|what does|meaning of|explain|tell me about)\s+(.+?)(?:\s+mean)?\s*[?.!]?",
+            cleaned,
+            re.I,
+        )
+        candidate = intent[1] if intent else (cleaned.rstrip("?.!") if len(cleaned.split()) <= 3 else None)
+        if not candidate:
             return None
-        subject = terms(intent[1])
+        expanded_candidate, _ = expand_abbreviations(candidate)
+        subjects = [s for s in (terms(candidate), terms(expanded_candidate)) if s]
+        if not subjects:
+            return None
         body = chunk.searchable_text
         if body.startswith("Chapter:") and "\n" in body:
             body = body.split("\n", 1)[1]
         for paragraph in body.split("\n\n"):
             match = DEFINITION.match(paragraph.strip())
-            if match and subject in (terms(match[2]), {"definition", match[1].lower()}):
-                return match[3]
+            if not match:
+                continue
+            def_expanded, _ = expand_abbreviations(match[2])
+            targets = (terms(match[2]), terms(def_expanded), {"definition", match[1].lower()})
+            for subject in subjects:
+                if subject in targets:
+                    return f"Definition {match[1]} — {match[2]}\n{match[3]}"
+                for target in targets[:2]:
+                    if len(subject) == len(target) and {t.rstrip("s") for t in subject} == {t.rstrip("s") for t in target}:
+                        return f"Definition {match[1]} — {match[2]}\n{match[3]}"
         return None
 
     @staticmethod

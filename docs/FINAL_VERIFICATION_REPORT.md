@@ -62,4 +62,14 @@ After an authorized key and account-supported model are configured locally, rest
 .\.venv\Scripts\python.exe -X utf8 -m evaluation.evaluate --mode api --split synthesis --base-url http://127.0.0.1:8000 --output data/indexes/live_synthesis.json
 ```
 
+## Phase 05.1 addendum (natural language intelligence & dashboard UX)
+
+Starting from checkpoint `d52523dc939f8041280f6418fcac7e767d1ff269`, Phase 05.1 resolved Video Failure A (`"What is ML?"`), Video Failure B (`"Talk about the book."`), and the frozen synthesis false abstention (`P05-SYN-01`), added honest capability status (`Local ready · LLM off` / `Gemini ready`) on `/ready` and `/api/status`, upgraded dashboard readability and Figure Lightbox Zoom, and verified:
+- **Automated suite:** **151 passed, 1 skipped** (native FAISS skipped on Windows).
+- **50-question regression:** **46/50 (92.0%)** overall, **46/46 (100%)** completed, **40/40** Recall@6, **0/40** false abstentions, `p50 = 42.43 ms`.
+- **Frozen synthesis probes (`P05-SYN-01..02`):** False abstentions reduced from `1/2` to **0/2** (both legitimately return `503 provider_unconfigured`).
+- **24-question independent NL challenge (`evaluation/phase05_1_nl_challenge.json`):** **19/24 (79.2%)** overall, **19/19 (100%)** completed, **21/21** Recall@6, **0/21** false abstentions, `5` provider-blocked `503`s.
+- **Browser smoke (`tests/browser_smoke.cjs`):** Passed in real Chrome at `360 / 768 / 1024 / 1440 px` with zero horizontal overflow, verified Figure Lightbox Zoom, and updated `docs/screenshots/phase05-overview.png`.
+- **Live Gemini status:** Still **BLOCKED (`provider_unconfigured`)** — see [docs/LIVE_LLM_VERIFICATION.md](LIVE_LLM_VERIFICATION.md) and [docs/PHASE_05_1_REPORT.md](PHASE_05_1_REPORT.md).
+
 See [the applicant checklist](SUBMISSION_CHECKLIST.md) for remaining release actions.

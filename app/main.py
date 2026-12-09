@@ -135,14 +135,33 @@ def create_app(settings: Settings | None = None, *, service_factory=load_service
             ),
         })
 
-    @instance.get("/ready")
-    def ready():
+    def runtime_status_payload():
         engine = get_service()
+        configured = bool(engine.provider)
+        model_name = settings.gemini_model.strip() if configured else None
         return {
             "status": "ready",
             "vector_backend": engine.retriever.store.manifest["backend"],
-            "provider": "configured" if engine.provider else "unconfigured",
+            "provider": "configured" if configured else "unconfigured",
+            "capabilities": {
+                "local_reasoning": True,
+                "llm_synthesis": configured,
+                "llm_model": model_name,
+                "summary": (
+                    f"Local reasoning + Gemini ({model_name}) ready"
+                    if configured
+                    else "Local reasoning ready · LLM synthesis unconfigured"
+                ),
+            },
         }
+
+    @instance.get("/ready")
+    def ready():
+        return runtime_status_payload()
+
+    @instance.get("/api/status")
+    def status_endpoint():
+        return runtime_status_payload()
 
     @instance.post("/ask", response_model=AskResponse)
     def ask(body: AskRequest, response: Response) -> AskResponse:

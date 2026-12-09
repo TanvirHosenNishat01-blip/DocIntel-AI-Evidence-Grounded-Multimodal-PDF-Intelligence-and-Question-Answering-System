@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>DocIntel AI | Reference assistant</title>
+  <title>DocIntel AI | Reference Assistant</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/static/style.css">
   <script src="/static/app.js" defer></script>
@@ -15,24 +15,41 @@
     <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true"><i></i></span>
-        <div><strong>DocIntel AI</strong><small>Reference assistant</small></div>
+        <div><strong>DocIntel AI</strong><small>PDF Intelligence Assistant</small></div>
         <button class="icon-button mobile-only close-panel" id="close-sidebar" type="button" aria-label="Close navigation">×</button>
       </div>
+
       <button class="new-chat" id="new-chat" type="button"><span aria-hidden="true">＋</span> New conversation</button>
+
       <section class="rail-section" aria-labelledby="reference-label">
-        <h2 id="reference-label">Reference</h2>
+        <h2 id="reference-label">Active Reference</h2>
         <div class="reference-card">
           <span class="file-mark" aria-hidden="true"><i></i></span>
-          <div><strong>Machine Learning Essentials</strong><small>PDF · 48 pages</small></div>
+          <div>
+            <strong>Machine Learning Essentials</strong>
+            <small>48 pages · 15 tables · 18 figures · 29 formulas</small>
+          </div>
         </div>
       </section>
+
       <section class="rail-section" aria-labelledby="questions-label">
-        <h2 id="questions-label">Try asking</h2>
+        <h2 id="questions-label">Quick explore</h2>
+        <button class="rail-question" type="button" data-question="Summarize Chapter 3.">Summarize Chapter 3<span aria-hidden="true">↗</span></button>
         <button class="rail-question" type="button" data-question="What is data leakage?">What is data leakage?<span aria-hidden="true">↗</span></button>
         <button class="rail-question" type="button" data-question="Does ridge regression set weights to exactly zero?">Does ridge set weights to zero?<span aria-hidden="true">↗</span></button>
-        <button class="rail-question" type="button" data-question="Who discovered penicillin?">Who discovered penicillin?<span aria-hidden="true">↗</span></button>
+        <button class="rail-question" type="button" data-question="Describe Figure 8.1.1.">Describe Figure 8.1.1<span aria-hidden="true">↗</span></button>
+        <button class="rail-question" type="button" data-question="Calculate precision when true positives are 80 and false positives are 40.">Precision (TP=80, FP=40)<span aria-hidden="true">↗</span></button>
       </section>
-      <div class="rail-footer"><span class="rail-dot" aria-hidden="true"></span> Answers grounded in the PDF</div>
+
+      <section class="rail-section" aria-labelledby="session-label">
+        <h2 id="session-label">Session</h2>
+        <div class="session-card">
+          <span class="session-count" id="session-count">No questions yet</span>
+          <small>Stateless API · Strict PDF grounding</small>
+        </div>
+      </section>
+
+      <div class="rail-footer"><span class="rail-dot" aria-hidden="true"></span> Only Machine Learning Essentials is indexed</div>
     </aside>
 
     <main class="chat" id="chat">
@@ -51,23 +68,32 @@
         <section class="welcome measure" id="welcome" aria-labelledby="welcome-title">
           <div class="welcome-mark" aria-hidden="true"><span class="brand-mark"><i></i></span></div>
           <h2 id="welcome-title">Ask the reference book</h2>
-          <p>Explore concepts, compare methods, or work through a calculation. Open the citations to see the evidence behind each answer.</p>
+          <p>Ask natural questions, use ML abbreviations, request book or chapter summaries, inspect tables and figures, or run book-grounded calculations. Click any citation to verify the source page.</p>
+          <div class="capability-note" id="capability-note" hidden></div>
           <div class="suggestions">
-            <button class="suggestion" type="button" data-question="What is k-fold cross-validation?">
+            <button class="suggestion" type="button" data-question="Talk about the book.">
+              <span class="suggestion-icon" aria-hidden="true">☰</span>
+              <span><strong>Book overview</strong><small>Talk about the book.</small></span><span class="suggestion-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="suggestion" type="button" data-question="What is ML?">
               <span class="suggestion-icon" aria-hidden="true">¶</span>
-              <span><strong>Explain a concept</strong><small>What is k-fold cross-validation?</small></span><span class="suggestion-arrow" aria-hidden="true">↗</span>
+              <span><strong>Core concept</strong><small>What is ML?</small></span><span class="suggestion-arrow" aria-hidden="true">↗</span>
             </button>
             <button class="suggestion" type="button" data-question="Which algorithms are slow to scale to big data?">
               <span class="suggestion-icon" aria-hidden="true">▦</span>
-              <span><strong>Compare algorithms</strong><small>Which methods scale poorly?</small></span><span class="suggestion-arrow" aria-hidden="true">↗</span>
+              <span><strong>Table comparison</strong><small>Which methods scale poorly?</small></span><span class="suggestion-arrow" aria-hidden="true">↗</span>
             </button>
             <button class="suggestion" type="button" data-question="Loan tree: income above 40k, debt ratio 0.5. Approve?">
               <span class="suggestion-icon" aria-hidden="true">◇</span>
-              <span><strong>Trace a decision tree</strong><small>Would this loan be approved?</small></span><span class="suggestion-arrow" aria-hidden="true">↗</span>
+              <span><strong>Figure decision tree</strong><small>Income &gt; 40k, debt ratio 0.5</small></span><span class="suggestion-arrow" aria-hidden="true">↗</span>
             </button>
             <button class="suggestion" type="button" data-question="House-price model: 70 m², 5 years old. Price?">
               <span class="suggestion-icon" aria-hidden="true">∑</span>
-              <span><strong>Work through the math</strong><small>Predict a house price.</small></span><span class="suggestion-arrow" aria-hidden="true">↗</span>
+              <span><strong>Book math formula</strong><small>House price (70 m², 5 yrs)</small></span><span class="suggestion-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="suggestion" type="button" data-question="Who discovered penicillin?">
+              <span class="suggestion-icon" aria-hidden="true">⊘</span>
+              <span><strong>Out-of-scope check</strong><small>Who discovered penicillin?</small></span><span class="suggestion-arrow" aria-hidden="true">↗</span>
             </button>
           </div>
         </section>
@@ -77,26 +103,43 @@
       <div class="composer-area">
         <form class="composer measure" id="question-form">
           <label class="sr-only" for="question">Question about the book</label>
-          <textarea id="question" rows="1" maxlength="1500" placeholder="Ask a question about the book…" aria-describedby="keyboard-hint" required></textarea>
+          <textarea id="question" rows="1" maxlength="1500" placeholder="Ask about ML concepts, chapters, tables, figures, or calculations…" aria-describedby="keyboard-hint" required></textarea>
           <button class="send-button" id="send" type="submit" disabled>Send <span aria-hidden="true">↑</span></button>
         </form>
-        <p class="keyboard-hint measure" id="keyboard-hint">Enter to send · Shift+Enter for a new line</p>
+        <div class="composer-meta measure">
+          <p class="keyboard-hint" id="keyboard-hint">Enter to send · Shift+Enter for a new line</p>
+          <span class="char-count" id="char-count" aria-live="off"></span>
+        </div>
       </div>
     </main>
 
     <aside class="evidence" id="evidence" aria-labelledby="evidence-title">
       <header class="evidence-header">
-        <div><h2 id="evidence-title">Evidence</h2><p>Sources for the selected answer</p></div>
+        <div><h2 id="evidence-title">Evidence</h2><p>Verified PDF source preview</p></div>
         <button class="icon-button close-panel" id="close-evidence" type="button" aria-label="Close evidence panel">×</button>
       </header>
       <div class="evidence-content" id="evidence-content">
         <div class="evidence-empty">
           <span class="file-mark large-file" aria-hidden="true"><i></i></span>
-          <strong>No sources selected</strong>
-          <p>Select a citation in an answer to inspect the matching PDF evidence.</p>
+          <strong>No source selected yet</strong>
+          <p>Ask a question or click any citation badge to inspect the exact table, figure crop, formula, or text excerpt from the PDF.</p>
         </div>
       </div>
     </aside>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-card">
+      <header class="lightbox-header">
+        <h2 id="lightbox-title">Figure preview</h2>
+        <button class="icon-button close-panel" id="close-lightbox" type="button" aria-label="Close zoomed figure">×</button>
+      </header>
+      <div class="lightbox-body">
+        <img class="lightbox-image" id="lightbox-image" alt="">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+      </div>
+    </div>
   </div>
 </body>
 </html>

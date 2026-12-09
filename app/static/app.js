@@ -11,7 +11,14 @@ const form = get("question-form");
 const input = get("question");
 const sendButton = get("send");
 const status = get("runtime-status");
+const capabilityNote = get("capability-note");
+const sessionCount = get("session-count");
+const charCount = get("char-count");
 const scrim = get("scrim");
+const lightbox = get("lightbox");
+const lightboxImage = get("lightbox-image");
+const lightboxCaption = get("lightbox-caption");
+const lightboxTitle = get("lightbox-title");
 const narrow = matchMedia("(max-width: 850px)");
 const overlayEvidence = matchMedia("(max-width: 1179px)");
 const suggestions = [...document.querySelectorAll("[data-question]")];
@@ -20,9 +27,11 @@ let pending = null;
 let previewRequest = null;
 let drawer = null;
 let drawerTrigger = null;
+let lightboxTrigger = null;
 let currentSources = [];
 let runtimeCheck = null;
 let mobileEvidenceOpen = false;
+let turnCount = 0;
 
 function make(tag, className, text) {
   const element = document.createElement(tag);
@@ -42,11 +51,21 @@ function latestMessage() {
   conversation.scrollTop = conversation.scrollHeight;
 }
 
+function updateSessionCount() {
+  if (!sessionCount) return;
+  if (turnCount === 0) sessionCount.textContent = "No questions yet";
+  else sessionCount.textContent = turnCount === 1 ? "1 question in session" : `${turnCount} questions in session`;
+}
+
 function syncComposer() {
   sendButton.disabled = Boolean(pending) || !input.value.trim();
   for (const button of suggestions) button.disabled = Boolean(pending);
   input.style.height = "auto";
-  input.style.height = Math.min(input.scrollHeight, 145) + "px";
+  input.style.height = Math.min(input.scrollHeight, 150) + "px";
+  if (charCount) {
+    const len = input.value.length;
+    charCount.textContent = len > 0 ? `${len} / 1500` : "";
+  }
 }
 
 function updatePanels() {
@@ -73,6 +92,26 @@ function dismissDrawer(restoreFocus = true) {
   drawerTrigger = null;
   updatePanels();
   if (restoreFocus && trigger?.isConnected) trigger.focus();
+}
+
+function openLightbox(src, title, caption, trigger) {
+  if (!lightbox) return;
+  lightboxTrigger = trigger;
+  lightboxTitle.textContent = title;
+  lightboxImage.src = src;
+  lightboxImage.alt = title + ". " + caption;
+  lightboxCaption.textContent = caption;
+  lightbox.hidden = false;
+  get("close-lightbox").focus();
+}
+
+function closeLightbox() {
+  if (!lightbox || lightbox.hidden) return;
+  lightbox.hidden = true;
+  lightboxImage.removeAttribute("src");
+  const trigger = lightboxTrigger;
+  lightboxTrigger = null;
+  if (trigger?.isConnected) trigger.focus();
 }
 
 function showEvidence(trigger) {
@@ -113,8 +152,13 @@ get("close-evidence").addEventListener("click", () => {
   }
 });
 scrim.addEventListener("click", () => dismissDrawer());
+get("close-lightbox")?.addEventListener("click", () => closeLightbox());
+get("lightbox-backdrop")?.addEventListener("click", () => closeLightbox());
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && drawer) dismissDrawer();
+  if (event.key === "Escape") {
+    if (lightbox && !lightbox.hidden) closeLightbox();
+    else if (drawer) dismissDrawer();
+  }
 });
 for (const query of [narrow, overlayEvidence]) {
   query.addEventListener("change", () => {
@@ -124,10 +168,16 @@ for (const query of [narrow, overlayEvidence]) {
   });
 }
 
-function showRuntime(state, display, description) {
+function showRuntime(state, providerState, display, description, bannerText) {
   status.dataset.state = state;
+  status.dataset.provider = providerState;
   status.lastElementChild.textContent = display;
   status.title = description;
+  if (capabilityNote && bannerText) {
+    capabilityNote.textContent = bannerText;
+    capabilityNote.classList.toggle("configured", providerState === "configured");
+    capabilityNote.hidden = false;
+  }
 }
 
 function checkRuntime() {
@@ -137,12 +187,32 @@ function checkRuntime() {
       if (!res.ok) throw new Error("Readiness failed");
       const info = await res.json();
       if (info.provider === "configured") {
-        showRuntime("ready", "Gemini configured", "Gemini is configured for synthesis.");
+        const model = info.capabilities?.llm_model;
+        const label = model ? `Gemini ready (${model})` : "Gemini ready";
+        showRuntime(
+          "ready",
+          "configured",
+          "Gemini ready",
+          `${label}. Local reasoning and grounded LLM synthesis are available.`,
+          `${label}: Local tables, figures, formulas, book overviews, and Gemini prose synthesis are active.`
+        );
       } else {
-        showRuntime("ready", "Local answers", "Gemini is unconfigured. Local evidence and calculation routes are available.");
+        showRuntime(
+          "ready",
+          "unconfigured",
+          "Local ready · LLM off",
+          "Local reasoning (definitions, overviews, tables, figures, decision trees, and 29 formulas) is ready. Set GEMINI_API_KEY and GEMINI_MODEL to enable open-ended LLM synthesis.",
+          "Local reasoning is active (definitions, book/chapter overviews, tables, figures, decision trees, and calculations). Open-ended prose synthesis requires GEMINI_API_KEY and GEMINI_MODEL."
+        );
       }
     })
-    .catch(() => showRuntime("error", "Workspace unavailable", "Check that the reference corpus and index have been built."))
+    .catch(() => showRuntime(
+      "error",
+      "unavailable",
+      "Workspace unavailable",
+      "Check that the verified corpus and vector index are built.",
+      "The local retrieval workspace could not be reached. Verify that the FastAPI server and index are running."
+    ))
     .finally(() => { runtimeCheck = null; });
   return runtimeCheck;
 }
@@ -197,15 +267,20 @@ function renderPreview(target, data) {
     const image = make("img", "source-image");
     image.alt = title + ". " + figure.caption;
     image.src = path;
-    const full = make("a", "expand-figure", "Open full crop");
+    image.title = "Click to zoom figure";
+    const actions = make("div", "figure-actions");
+    const zoom = action("Zoom figure", "zoom-button", () => openLightbox(path, title, figure.caption, zoom));
+    image.addEventListener("click", () => openLightbox(path, title, figure.caption, zoom));
+    const full = make("a", "expand-figure", "Open full crop ↗");
     full.href = path;
     full.target = "_blank";
     full.rel = "noopener noreferrer";
+    actions.append(zoom, full);
     image.addEventListener("error", () => {
       image.replaceWith(make("p", "error-text", "The verified figure crop is unavailable."));
-      full.remove();
+      actions.remove();
     }, {once: true});
-    target.append(image, full, make("p", "source-caption", figure.caption));
+    target.append(image, actions, make("p", "source-caption", figure.caption));
     const description = make("details", "source-caption");
     description.append(make("summary", "", "Verified visual description"), make("p", "", figure.description));
     target.append(description);
@@ -267,22 +342,86 @@ function clearEvidence() {
   evidenceContent.replaceChildren(initialEvidence.cloneNode(true));
 }
 
+/**
+ * Safely render structured plain text into clean typography using textContent only.
+ * Never parses HTML, keeping XSS payloads inert as literal text.
+ */
+function renderAnswerBody(text, sources) {
+  const container = make("div", "answer-text");
+  const isFormula = sources.length > 0 && sources.every((s) => s.type === "formula");
+  if (isFormula && /(?:=|≈)/.test(text)) {
+    container.append(make("div", "answer-math", text));
+    return container;
+  }
+
+  const blocks = text.split(/\n{2,}/);
+  for (const block of blocks) {
+    const lines = block.split("\n").map((line) => line.trim()).filter(Boolean);
+    if (!lines.length) continue;
+
+    // Bullet list block
+    if (lines.every((line) => /^[•\-]\s+/.test(line))) {
+      const list = make("ul", "answer-list");
+      for (const line of lines) {
+        list.append(make("li", "", line.replace(/^[•\-]\s+/, "")));
+      }
+      container.append(list);
+      continue;
+    }
+
+    // Heading + body inside a single block (e.g., "Definition 1.1.1 — Machine learning\n...")
+    if (lines.length >= 2 && (
+      /^(?:Definition|Chapter|Appendix|Machine Learning Essentials|Structure & Topics|Prerequisites)\b/.test(lines[0])
+      && lines[0].length <= 90
+    )) {
+      container.append(make("h4", "answer-heading", lines[0]));
+      const rest = lines.slice(1);
+      if (rest.every((line) => /^[•\-]\s+/.test(line))) {
+        const list = make("ul", "answer-list");
+        for (const line of rest) list.append(make("li", "", line.replace(/^[•\-]\s+/, "")));
+        container.append(list);
+      } else {
+        container.append(make("p", "answer-paragraph", rest.join("\n")));
+      }
+      continue;
+    }
+
+    // Standalone short heading block
+    if (lines.length === 1 && lines[0].length <= 75 && /^(?:Machine Learning Essentials —|Chapter [1-9] —|Appendix —|Structure & Topics|Prerequisites)/.test(lines[0])) {
+      container.append(make("h4", "answer-heading", lines[0]));
+      continue;
+    }
+
+    container.append(make("p", "answer-paragraph", lines.join("\n")));
+  }
+  return container;
+}
+
 function appendAssistant(turn) {
   const message = make("div", "assistant-message");
   const icon = make("span", "brand-mark assistant-mark");
   icon.setAttribute("aria-hidden", "true");
   icon.append(make("i"));
   const content = make("div", "assistant-content");
+  const header = make("div", "assistant-header");
   const name = make("h3", "assistant-name", "DocIntel AI");
+  header.append(name);
   const pane = make("div");
-  content.append(name, pane);
+  content.append(header, pane);
   message.append(icon, content);
   turn.append(message);
-  return pane;
+  return {pane, header};
 }
 
-function displayAnswer(pane, result) {
-  const text = make("p", "answer-text", result.answer);
+function displayAnswer(slot, result) {
+  const {pane, header} = slot;
+  const oldBadge = header.querySelector(".abstention-badge");
+  if (oldBadge) oldBadge.remove();
+  if (!result.sources.length && /^I don't know/i.test(result.answer)) {
+    header.append(make("span", "abstention-badge", "Not in reference book"));
+  }
+
+  const body = renderAnswerBody(result.answer, result.sources);
   const tools = make("div", "answer-tools");
   const copy = action("Copy answer", "copy-button", async () => {
     try {
@@ -297,10 +436,10 @@ function displayAnswer(pane, result) {
   tools.append(copy);
   for (const [index, source] of result.sources.entries()) {
     const button = action(sourceLabel(source), "citation-button", () => selectSource(result.sources, index, button));
-    button.title = source.section;
+    button.title = `${source.section} (PDF p. ${source.page})`;
     tools.append(button);
   }
-  pane.replaceChildren(text, tools);
+  pane.replaceChildren(body, tools);
   if (result.sources.length && !evidence.hidden && !overlayEvidence.matches) {
     selectSource(result.sources, 0);
   } else if (!result.sources.length && currentSources.length) {
@@ -310,40 +449,51 @@ function displayAnswer(pane, result) {
 
 function friendlyError(code, detail) {
   if (code === 503 && /configured Gemini provider/.test(detail)) {
-    return "This question needs Gemini synthesis. Configure Gemini, then try again. Local table, figure, and calculation questions are still available.";
+    return {
+      text: "This question needs Gemini synthesis. Configure GEMINI_API_KEY and GEMINI_MODEL in .env, restart the server, and retry. Local definitions, book/chapter overviews, tables, figures, and calculations work without an API key.",
+      providerNotice: true,
+    };
   }
-  if (code === 503 && /rate.limit/i.test(detail)) return "Gemini is rate-limiting requests. Wait a moment, then retry.";
-  if (code === 503 && /credentials|configured model/.test(detail)) return "Gemini rejected the configured credentials or model. Check the local configuration, then retry.";
-  if (code === 503) return "The workspace or answer provider is temporarily unavailable. Check the local service and retry.";
-  if (code === 504) return "The answer provider timed out. Try again.";
-  if (code === 502) return "The provider response could not be verified against the book. Try again or ask a more specific question.";
-  if (code === 413) return "The question is too long. Shorten it and try again.";
-  if (code === 400 || code === 422) return "Enter a valid question about the reference book.";
-  return "The request failed. Check your connection to the local service, then try again.";
+  if (code === 503 && /rate.limit/i.test(detail)) {
+    return {text: "Gemini is rate-limiting requests. Wait a moment, then retry.", providerNotice: true};
+  }
+  if (code === 503 && /credentials|configured model/.test(detail)) {
+    return {text: "Gemini rejected the configured credentials or model. Check the local configuration, then retry.", providerNotice: true};
+  }
+  if (code === 503) {
+    return {text: "The workspace or answer provider is temporarily unavailable. Check the local service and retry.", providerNotice: true};
+  }
+  if (code === 504) return {text: "The answer provider timed out. Try again.", providerNotice: true};
+  if (code === 502) return {text: "The provider response could not be verified against the book. Try again or ask a more specific question.", providerNotice: false};
+  if (code === 413) return {text: "The question is too long (maximum 1,500 characters). Shorten it and try again.", providerNotice: false};
+  if (code === 400 || code === 422) return {text: "Enter a valid non-empty question about the reference book.", providerNotice: false};
+  return {text: "The request failed. Check your connection to the local service, then try again.", providerNotice: false};
 }
 
-async function submitQuestion(question, existingPane = null) {
+async function submitQuestion(question, existingSlot = null) {
   question = question.trim();
   if (pending || !question) return;
-  if (!existingPane) {
+  if (!existingSlot) {
     const turn = make("article", "turn");
     const userMessage = make("p", "user-message", question);
     userMessage.setAttribute("aria-label", "Your question");
     turn.append(userMessage);
     get("welcome").hidden = true;
     get("messages").append(turn);
-    existingPane = appendAssistant(turn);
+    existingSlot = appendAssistant(turn);
     input.value = "";
+    turnCount += 1;
+    updateSessionCount();
   }
   const request = new AbortController();
   pending = request;
   const label = make("p", "loading-text", "Searching the reference…");
   label.setAttribute("role", "status");
-  existingPane.replaceChildren(label);
+  existingSlot.pane.replaceChildren(label);
   syncComposer();
   latestMessage();
 
-  let failure = "";
+  let failure = null;
   try {
     const res = await fetch("/ask", {
       method: "POST",
@@ -355,17 +505,19 @@ async function submitQuestion(question, existingPane = null) {
     if (pending !== request) return;
     if (!res.ok) failure = friendlyError(res.status, String(payload.detail ?? ""));
     else if (typeof payload.answer !== "string" || !Array.isArray(payload.sources)) failure = friendlyError(500, "");
-    else displayAnswer(existingPane, payload);
+    else displayAnswer(existingSlot, payload);
   } catch {
     if (!request.signal.aborted) failure = friendlyError(0, "");
   } finally {
     if (pending === request) {
       pending = null;
       if (failure) {
-        const alert = make("p", "error-text", failure);
+        const alert = make("p", failure.providerNotice ? "error-text provider-notice" : "error-text", failure.text);
         alert.setAttribute("role", "alert");
-        existingPane.replaceChildren(alert,
-          action("Retry", "retry-button", () => submitQuestion(question, existingPane)));
+        existingSlot.pane.replaceChildren(
+          alert,
+          action("Retry", "retry-button", () => submitQuestion(question, existingSlot))
+        );
       }
       syncComposer();
       latestMessage();
@@ -395,9 +547,12 @@ get("new-chat").addEventListener("click", () => {
   pending?.abort();
   pending = null;
   dismissDrawer(false);
+  closeLightbox();
   input.value = "";
   get("messages").replaceChildren();
   get("welcome").hidden = false;
+  turnCount = 0;
+  updateSessionCount();
   clearEvidence();
   syncComposer();
   input.focus();
@@ -405,5 +560,6 @@ get("new-chat").addEventListener("click", () => {
 
 evidence.hidden = overlayEvidence.matches;
 updatePanels();
+updateSessionCount();
 syncComposer();
 checkRuntime();

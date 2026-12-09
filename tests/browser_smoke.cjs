@@ -71,6 +71,9 @@ async function run() {
     assert.equal(posts, 1);
     assert.equal(await page.locator(".turn").count(), 1);
 
+    await submit("What is ML?", /learning from data/i);
+    await submit("Talk about the book.", /Machine Learning Essentials/i);
+    await submit("Summarize Chapter 3.", /Linear regression/i);
     await submit("Which algorithms are slow to scale to big data?", /k-nearest neighbours.*Kernel SVM/i);
     await turn().getByRole("button", {name: "Table A.1.1 · p. 47"}).click();
     const dataTable = page.getByRole("table");
@@ -89,6 +92,10 @@ async function run() {
       const image = document.querySelector(".source-image");
       return image?.src.endsWith("/7.1.1") && image.naturalWidth > 0;
     });
+    await page.getByRole("button", {name: "Zoom figure"}).click();
+    await page.getByRole("dialog").waitFor();
+    await page.keyboard.press("Escape");
+    assert.equal(await page.getByRole("dialog").isVisible(), false);
     await page.screenshot({path: path.join(localScreens, "phase05-loan-figure.png")});
 
     await submit("House-price model: 70 m², 5 years old. Price?", /179,500/);

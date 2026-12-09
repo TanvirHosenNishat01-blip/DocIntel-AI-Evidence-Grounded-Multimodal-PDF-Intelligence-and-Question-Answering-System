@@ -28,6 +28,7 @@ DEV_PATH = Path("evaluation/dev_questions.json")
 HELDOUT_PATH = Path("evaluation/heldout_questions.json")
 ALL_PATH = Path("evaluation/questions.json")
 SYNTHESIS_PATH = Path("evaluation/phase05_synthesis.json")
+NL_CHALLENGE_PATH = Path("evaluation/phase05_1_nl_challenge.json")
 
 _NUM_RX = re.compile(r"(?<![A-Za-z0-9])[-+−]?\d+(?:,\d{3})*(?:\.\d+)?%?")
 
@@ -188,7 +189,13 @@ def score_response(item: dict, http_status: int, body: dict) -> dict:
 
 
 def load_questions(split: str) -> tuple[list[dict], str]:
-    path = {"dev": DEV_PATH, "heldout": HELDOUT_PATH, "all": ALL_PATH, "synthesis": SYNTHESIS_PATH}[split]
+    path = {
+        "dev": DEV_PATH,
+        "heldout": HELDOUT_PATH,
+        "all": ALL_PATH,
+        "synthesis": SYNTHESIS_PATH,
+        "nl_challenge": NL_CHALLENGE_PATH,
+    }[split]
     raw = path.read_bytes()
     return json.loads(raw.decode("utf-8")), sha256(raw).hexdigest()
 
@@ -580,7 +587,7 @@ def compare_runs(baseline_path: Path, improved_path: Path) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=["retrieval", "ablation", "tune", "api", "compare", "probe-gemini"], required=True)
-    parser.add_argument("--split", choices=["dev", "heldout", "all", "synthesis"], default="dev")
+    parser.add_argument("--split", choices=["dev", "heldout", "all", "synthesis", "nl_challenge"], default="dev")
     parser.add_argument("--base-url", default="http://127.0.0.1:8765")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--failures-output", type=Path)

@@ -22,6 +22,14 @@ PREVIEW_HEADERS = {"Cache-Control": "no-store", "X-Content-Type-Options": "nosni
 def verification_headers(profile: dict) -> dict[str, str]:
     headers = {"X-DocIntel-Route": profile.get("route", "unresolved"),
                "X-DocIntel-Provider-Calls": str(int("llm" in profile))}
+    headers["X-DocIntel-Input-Language"] = profile.get("input_language", "en")
+    headers["X-DocIntel-Response-Language"] = profile.get("response_language", "en")
+    headers["X-DocIntel-Localization"] = profile.get("localization_outcome", "none")
+    language = profile.get("language_metrics")
+    headers["X-DocIntel-Language-Calls"] = str(language.generations if language else 0)
+    headers["X-DocIntel-Language-Attempts"] = str(language.attempts if language else 0)
+    if language and language.errors:
+        headers["X-DocIntel-Language-Errors"] = ",".join(language.errors)
     if "llm" in profile:
         headers["Server-Timing"] = f"provider;dur={profile['llm']:.2f}"
     if (metrics := profile.get("provider_metrics")) is not None:
@@ -37,6 +45,11 @@ def verification_headers(profile: dict) -> dict[str, str]:
                 headers[f"X-DocIntel-{name}-Tokens"] = str(count)
         if metrics.errors:
             headers["X-DocIntel-Provider-Errors"] = ",".join(metrics.errors)
+    timings = [f"{key};dur={profile[key]:.2f}" for key in ("normalization", "localization") if key in profile]
+    if timings:
+        if "Server-Timing" in headers:
+            timings.insert(0, headers["Server-Timing"])
+        headers["Server-Timing"] = ", ".join(timings)
     return headers
 
 
@@ -182,6 +195,7 @@ def create_app(settings: Settings | None = None, *, service_factory=load_service
             raise HTTPException(413, "Question exceeds the configured character limit.")
         engine = get_service()
         from app.reasoning.grounding import GroundingError
+        from app.reasoning.language import LanguageError
         from app.reasoning.llm_provider import ProviderFailure
         from app.retrieval.embeddings import InputTooLong
 
@@ -190,10 +204,15 @@ def create_app(settings: Settings | None = None, *, service_factory=load_service
             result = engine.ask(body.question, profile)
         except InputTooLong:
             raise HTTPException(413, "Question exceeds the embedding model's input limit.") from None
+        except LanguageError:
+            detail = ("প্রশ্নটির নির্ভরযোগ্য ইংরেজি রূপ যাচাই করা যায়নি।" if profile.get("response_language") == "bn"
+                      else "The normalized question could not be verified.")
+            raise HTTPException(502, detail, headers=verification_headers(profile)) from None
         except GroundingError as error:
             LOG.warning("Rejected an unverifiable provider response (%s).", error)
-            raise HTTPException(502, "The provider response failed evidence validation.",
-                                headers=verification_headers(profile)) from None
+            detail = ("প্রদাতার উত্তর প্রমাণ যাচাইয়ে উত্তীর্ণ হয়নি।" if profile.get("response_language") == "bn"
+                      else "The provider response failed evidence validation.")
+            raise HTTPException(502, detail, headers=verification_headers(profile)) from None
         except ProviderFailure as error:
             LOG.warning("Generation failed (%s).", error.kind)
             status, detail = {
@@ -204,6 +223,15 @@ def create_app(settings: Settings | None = None, *, service_factory=load_service
                 "provider_unavailable": (503, "The provider is temporarily unavailable."),
                 "invalid_provider_response": (502, "The provider returned an invalid response."),
             }[error.kind]
+            if profile.get("response_language") == "bn":
+                detail = {
+                    "provider_unconfigured": "এই প্রশ্নের জন্য Gemini সংযোগ প্রয়োজন।",
+                    "provider_configuration_error": "Gemini-এর সংযোগ বা মডেলের সেটিংস গ্রহণ করা হয়নি।",
+                    "provider_rate_limited": "প্রদাতার অনুরোধসীমা পৌঁছে গেছে। পরে আবার চেষ্টা করুন।",
+                    "provider_timeout": "প্রদাতা নির্ধারিত সময়ের মধ্যে উত্তর দেয়নি।",
+                    "provider_unavailable": "প্রদাতা সাময়িকভাবে অনুপলব্ধ।",
+                    "invalid_provider_response": "প্রদাতার উত্তর প্রত্যাশিত বিন্যাসে নেই।",
+                }[error.kind]
             raise HTTPException(status, detail, headers=verification_headers(profile)) from None
         except Exception as exc:
             LOG.error("Question processing failed (%s).", type(exc).__name__)

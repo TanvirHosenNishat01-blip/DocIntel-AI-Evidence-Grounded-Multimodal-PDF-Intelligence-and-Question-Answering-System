@@ -51,14 +51,20 @@ class GeminiProvider:
         )
 
     def generate(self, payload: str, *, metrics: ProviderMetrics | None = None, repair: bool = False) -> GroundedDraft:
+        return self._generate(SYSTEM, GroundedDraft, payload, metrics,
+                              retry_limit=0 if repair else self.settings.llm_max_retries)
+
+    def language_json(self, system, schema, payload: str, *, metrics: ProviderMetrics):
+        return self._generate(system, schema, payload, metrics, retry_limit=0)
+
+    def _generate(self, system, schema, payload, metrics, *, retry_limit):
         stats = metrics if metrics is not None else ProviderMetrics()
         stats.generations += 1
-        retry_limit = 0 if repair else self.settings.llm_max_retries
         config = types.GenerateContentConfig(
-            system_instruction=SYSTEM, temperature=self.settings.llm_temperature,
+            system_instruction=system, temperature=self.settings.llm_temperature,
             max_output_tokens=self.settings.llm_max_output_tokens,
             response_mime_type="application/json",
-            response_json_schema=GroundedDraft.model_json_schema(),
+            response_json_schema=schema.model_json_schema(),
             automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
         )
         for attempt in range(retry_limit + 1):
@@ -80,7 +86,7 @@ class GeminiProvider:
                                         ("thought_tokens", "thoughts_token_count")):
                         if (count := getattr(usage, field, None)) is not None:
                             setattr(stats, name, (getattr(stats, name) or 0) + count)
-                    return GroundedDraft.model_validate_json(result.text or "")
+                    return schema.model_validate_json(result.text or "")
                 finally:
                     stats.validation_ms += (perf_counter() - started) * 1000
             except TimeoutException:

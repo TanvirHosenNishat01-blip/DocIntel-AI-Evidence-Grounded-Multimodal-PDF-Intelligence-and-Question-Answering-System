@@ -9,6 +9,7 @@ from app.reasoning.figure_reasoner import describe_figure, loan_answer
 from app.reasoning.grounding import (
     GroundingError, INJECTION, UNKNOWN, answer_from, prompt_for, validated_support,
 )
+from app.reasoning.language import BN_UNKNOWN, detect_language, localize_answer, prepare_query
 from app.reasoning.llm_provider import GeminiProvider, ProviderFailure, ProviderMetrics
 from app.reasoning.math_engine import (
     InvalidInputs, calculate, house_sale_price, local_inputs, match_calculation, parse_bound_scalar, parse_numeric,
@@ -39,9 +40,39 @@ class AnswerService:
     def ask(self, question: str, profile: dict | None = None):
         if profile is None:
             profile = {}
+        intent = detect_language(question)
+        profile["input_language"], profile["response_language"] = intent.detected, intent.response
         if INJECTION.search(question):
             profile["route"] = "abstention"
-            return answer_from(UNKNOWN, [])
+            return answer_from(BN_UNKNOWN if intent.response == "bn" else UNKNOWN, [])
+        metrics = ProviderMetrics()
+        if intent.detected in {"bn", "banglish", "mixed"} or intent.response == "bn":
+            profile["language_metrics"] = metrics
+        started = perf_counter()
+        try:
+            normalized = prepare_query(intent, self.provider, metrics)
+        finally:
+            profile["normalization"] = (perf_counter() - started) * 1000
+        if normalized is None:
+            profile["route"] = "clarification"
+            response = ("প্রশ্নটি আরেকটু স্পষ্ট করে বলবেন? হিসাবের জন্য প্রতিটি মানের নাম ও একক দিন।"
+                        if intent.response == "bn" else
+                        "Could you rephrase the question? For a calculation, give each value with its role and unit.")
+            return answer_from(response, [])
+
+        if INJECTION.search(normalized):
+            profile["route"] = "abstention"
+            return answer_from(BN_UNKNOWN if intent.response == "bn" else UNKNOWN, [])
+        result = self._answer_english(normalized, profile)
+        if intent.response != "bn":
+            return result
+        started = perf_counter()
+        localized, outcome = localize_answer(result, profile["route"], self.provider, metrics)
+        profile["localization"] = (perf_counter() - started) * 1000
+        profile["localization_outcome"] = outcome
+        return localized
+
+    def _answer_english(self, question, profile):
         if UNLABELLED_SCORE.fullmatch(question.strip()):
             profile["route"] = "clarification"
             return answer_from("Which metric is that score, and what baseline, class balance or goal should it be compared with?", [])

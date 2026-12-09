@@ -349,8 +349,12 @@ function clearEvidence() {
 function renderAnswerBody(text, sources) {
   const container = make("div", "answer-text");
   const isFormula = sources.length > 0 && sources.every((s) => s.type === "formula");
+  const bengali = /[\u0985-\u09b9]/.test(text);
+  if (bengali) container.lang = "bn";
   if (isFormula && /(?:=|≈)/.test(text)) {
-    container.append(make("div", "answer-math", text));
+    const split = bengali ? text.indexOf("\n\n") : -1;
+    if (split >= 0) container.append(make("p", "answer-paragraph", text.slice(0, split)));
+    container.append(make("div", "answer-math", split >= 0 ? text.slice(split + 2) : text));
     return container;
   }
 
@@ -417,8 +421,9 @@ function displayAnswer(slot, result) {
   const {pane, header} = slot;
   const oldBadge = header.querySelector(".abstention-badge");
   if (oldBadge) oldBadge.remove();
-  if (!result.sources.length && /^I don't know/i.test(result.answer)) {
-    header.append(make("span", "abstention-badge", "Not in reference book"));
+  if (!result.sources.length && /^(?:I don't know|আমি জানি না)/i.test(result.answer)) {
+    const bengali = result.answer.startsWith("আমি জানি না");
+    header.append(make("span", "abstention-badge", bengali ? "বইটিতে নেই" : "Not in reference book"));
   }
 
   const body = renderAnswerBody(result.answer, result.sources);
@@ -476,6 +481,7 @@ async function submitQuestion(question, existingSlot = null) {
   if (!existingSlot) {
     const turn = make("article", "turn");
     const userMessage = make("p", "user-message", question);
+    if (/[\u0985-\u09b9]/.test(question)) userMessage.lang = "bn";
     userMessage.setAttribute("aria-label", "Your question");
     turn.append(userMessage);
     get("welcome").hidden = true;

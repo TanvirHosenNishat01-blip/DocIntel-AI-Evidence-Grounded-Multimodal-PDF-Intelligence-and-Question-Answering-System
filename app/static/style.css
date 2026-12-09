@@ -23,7 +23,7 @@
   --green-ink: #1c6540;
   --rail: 256px;
   --sources: 408px;
-  font: 15px/1.58 DocIntel, system-ui, -apple-system, sans-serif;
+  font: 15px/1.58 DocIntel, "Nirmala UI", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
   color: var(--ink);
   background: white;
 }
@@ -234,7 +234,7 @@ button:focus-visible, textarea:focus-visible, a:focus-visible, [tabindex="0"]:fo
 .answer-text .answer-math {
   margin: 4px 0 8px; padding: 12px 14px; border-radius: 10px;
   background: var(--surface); border: 1px solid var(--violet-border);
-  font-family: ui-monospace, Consolas, "Cascadia Mono", monospace;
+  font-family: ui-monospace, Consolas, "Cascadia Mono", "Nirmala UI", "Noto Sans Bengali", monospace;
   font-size: 13.5px; line-height: 1.65; color: var(--ink);
   white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%;
 }

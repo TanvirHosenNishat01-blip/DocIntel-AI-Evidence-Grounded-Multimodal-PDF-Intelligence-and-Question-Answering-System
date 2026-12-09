@@ -1,5 +1,9 @@
 # DocIntel AI evaluation and test report
 
+## Experimental multilingual evaluation
+
+On `feature/multilingual-support`, the frozen 32-case capture scored **32/32 language detection**, **25/32 requested reply language**, **27/32 factual answers**, **28/32 citations** and **28/32 HTTP 200**. The experimental historical English run scored **74/76 answers**, **73/76 citations** and **75/76 HTTP 200**. The only case-level change in historical scoring was a provider timeout. All 172 existing tests plus 18 new tests passed, with the expected optional native FAISS skip. The experimental branch missed the multilingual release targets. [Multilingual evaluation](docs/MULTILINGUAL_EVALUATION_REPORT.md)
+
 ## Phase 05.5 release check
 
 The selected application revision `aeb345b` earned **74/76 answers, 74/76 citations and 76/76 HTTP 200** on the reused release suite. The preceding result was **71/76 answers, 71/76 citations and 73/76 HTTP 200**. `NL-15`, `NL-22`, `P05-SYN-02`, `N02` and `N06` all recovered in focused or historical checks. Ten historical questions used Gemini, with 12 generations, 14 SDK attempts and two transport retries. [Historical responses](evaluation/results/phase05_5_76_regression.json) · [Focused responses](evaluation/results/phase05_5_focused.json)

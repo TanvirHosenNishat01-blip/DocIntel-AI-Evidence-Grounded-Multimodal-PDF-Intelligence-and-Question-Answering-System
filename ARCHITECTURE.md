@@ -33,6 +33,8 @@ NumPy computes exact inner products on normalized vectors, equivalent to cosine 
 
 ## Answers and evidence
 
+On the experimental branch, a language layer sits before retrieval and after verified answering. The first stage prepares an English query through book vocabulary, grammar patterns and optional schema-checked Gemini normalization. The second stage renders Bengali around deterministic arithmetic or uses bounded translation and an equivalence check. The existing English grounding stage and citation assembly run before localization. [Multilingual support](docs/MULTILINGUAL_SUPPORT.md)
+
 The local math parser runs first. A Gemini calculation plan can select an offered audited formula or one of seven registered book-derived operations. Every required role must bind to an unambiguous literal passage in the question. Python checks evidence identity, input roles, overlap, units and domains before computing. Gemini can make one corrective generation after a grounding rejection using the same evidence and a safe validation message. HTTP headers distinguish corrective generations from transport retries. [Phase 05.5 verification](docs/PHASE_05_5_FINAL_RELEASE_REPORT.md)
 
 Phase 05.4 audits a retrieved book rule before running new deterministic deductions. Confusion counts, neighbour targets, fully connected layer sizes, and one-dimensional clustering inputs are validated in Python. Related chapter or topic evidence can occupy a slot in the existing fused ranking. The evidence budget and complete-parent policy still apply. Chapter numbers count as source metadata only when the already validated quotes come from those chapters. [Reasoning changes](docs/REASONING_IMPROVEMENT_REPORT.md) · [Grounding analysis](docs/GROUNDING_REJECTION_ANALYSIS.md)

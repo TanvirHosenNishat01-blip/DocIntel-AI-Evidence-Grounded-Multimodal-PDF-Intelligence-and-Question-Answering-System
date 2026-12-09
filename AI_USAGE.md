@@ -79,6 +79,10 @@ OpenAI Codex reviewed the original PDFs, classified archived failures, captured 
 
 OpenAI Codex compared archived results with live baseline replays, read the original task PDF and relevant book pages, implemented the scoped math and grounding changes, and prepared tests and release documentation. Codex authored and froze 12 sanity questions and audited their responses against the PDF. Gemini generated the live application drafts. The replay reproduced malformed abstention fields, omitted table context and an invalid numeric binding. Archive gaps limited attribution for one historical rejection. [Phase 05.5 verification](docs/PHASE_05_5_FINAL_RELEASE_REPORT.md)
 
+### Experimental multilingual support
+
+Codex implemented and tested an experimental Bengali and Banglish layer, authored the frozen multilingual evaluation, and reviewed the live results against the original PDF. Gemini provided optional structured normalization, grounded English synthesis, and Bengali translation with a separate equivalence judgment. Codex reviewed the captured outputs as an AI reviewer. [Multilingual evaluation](docs/MULTILINGUAL_EVALUATION_REPORT.md)
+
 ### Applicant confirmation before submission
 
 - Confirm the actual Google Antigravity model names and reasoning variants used in Phases 02 and 04. Phase 02 records Gemini 4 Neon. The Phase 04 project history identifies Antigravity without establishing an exact model variant. List Gemini 4 Neon High, Claude Opus 5.5 Medium, or another tool only if you actually used it.

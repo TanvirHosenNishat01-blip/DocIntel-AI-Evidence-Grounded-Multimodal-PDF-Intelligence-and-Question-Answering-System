@@ -1,0 +1,575 @@
+{
+  "frozen_at": "2026-12-09T11:01:55.280342+00:00",
+  "application_revision": "e12db87bce86b8ce2def2e95c2c58394f1565594",
+  "book_sha256": "0ad5b52fa4b2788ce6e1d288882eab3b000ba5b307be7e7d0881de3834ab954e",
+  "rubric": [
+    "Use all submitted requests as denominators for overall metrics.",
+    "Language detection comes from the input-language header. Explicit language suffixes are excluded from input-language classification.",
+    "Count only successful, properly localized responses toward language accuracy. Labelled English fallbacks are factual answers if correct but fail Bengali rendering.",
+    "Factual scores require all essential claims. Review citations against the original PDF and accept equivalent related source pages that support the answer.",
+    "An abstention is correct only for unsupported requests and an empty source list. Clarification requires a request to identify the ambiguous reference.",
+    "Cross-language consistency compares the English row with each supported Bengali or Banglish equivalent with the same group.",
+    "Equivalent rows test the same facts. Gold groups include known release concepts and distinct new variants and are not an unseen document-wide score."
+  ],
+  "questions": [
+    {
+      "id": "E01",
+      "category": "standard_english",
+      "equivalence_group": "ml",
+      "input_language": "en",
+      "response_language": "en",
+      "question": "What is machine learning?",
+      "answerability": "supported",
+      "required_meaning": "Learning algorithms improve task performance from data instead of relying solely on hand-written rules.",
+      "expected_sources": [
+        {
+          "page": 5,
+          "section": "1.1 Defining Machine Learning",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "category": "standard_english",
+      "equivalence_group": "knn",
+      "input_language": "en",
+      "response_language": "en",
+      "question": "How does KNN work?",
+      "answerability": "supported",
+      "required_meaning": "Find the k most similar training examples. Classification uses their majority class and regression averages targets.",
+      "expected_sources": [
+        {
+          "page": 29,
+          "section": "6.1 k-Nearest Neighbours",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "category": "standard_english",
+      "equivalence_group": "house",
+      "input_language": "en",
+      "response_language": "en",
+      "question": "House-price model: 70 m², 5 years old. Price?",
+      "answerability": "supported",
+      "required_meaning": "Apply 40 + 2.1 × 70 − 1.5 × 5 to get 179.5 thousand dollars, or $179,500.",
+      "expected_sources": [
+        {
+          "page": 16,
+          "section": "3.2 Fitting by Least Squares",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "numeric_result": 179500
+    },
+    {
+      "id": "E04",
+      "category": "standard_english",
+      "equivalence_group": "birth",
+      "input_language": "en",
+      "response_language": "en",
+      "question": "When was Albert Einstein born?",
+      "answerability": "unsupported",
+      "required_meaning": "Abstain. The book does not provide Einstein's birth year.",
+      "expected_sources": []
+    },
+    {
+      "id": "E05",
+      "category": "english_errors",
+      "equivalence_group": "ml",
+      "input_language": "en",
+      "response_language": "en",
+      "question": "what are machine learning",
+      "answerability": "supported",
+      "required_meaning": "Learning algorithms improve task performance from data instead of relying solely on hand-written rules.",
+      "expected_sources": [
+        {
+          "page": 5,
+          "section": "1.1 Defining Machine Learning",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "category": "english_errors",
+      "equivalence_group": "knn",
+      "input_language": "en",
+      "response_language": "en",
+      "question": "How knn works explain me",
+      "answerability": "supported",
+      "required_meaning": "Find the k most similar training examples. Classification uses their majority class and regression averages targets.",
+      "expected_sources": [
+        {
+          "page": 29,
+          "section": "6.1 k-Nearest Neighbours",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "category": "english_errors",
+      "equivalence_group": "gradient",
+      "input_language": "en",
+      "response_language": "en",
+      "question": "how gradient decent work",
+      "answerability": "supported",
+      "required_meaning": "Iteratively reduce the objective by subtracting the learning rate times the gradient, or taking small steps opposite the gradient.",
+      "expected_sources": [
+        {
+          "page": 13,
+          "section": "2.3 Optimisation",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "category": "english_errors",
+      "equivalence_group": "ridge-lasso",
+      "input_language": "en",
+      "response_language": "en",
+      "question": "what difference ridge and lasso",
+      "answerability": "supported",
+      "required_meaning": "Ridge penalizes the sum of squares and shrinks weights. Lasso penalizes absolute values and can set weights exactly to zero.",
+      "expected_sources": [
+        {
+          "page": 18,
+          "section": "3.5 Regularisation",
+          "type": "table",
+          "label": "Table 3.5.1"
+        }
+      ]
+    },
+    {
+      "id": "E09",
+      "category": "english_errors",
+      "equivalence_group": "overfit",
+      "input_language": "en",
+      "response_language": "en",
+      "question": "explan overfitng",
+      "answerability": "supported",
+      "required_meaning": "An overfit model learns training noise and generalizes worse to new data.",
+      "expected_sources": [
+        {
+          "page": 16,
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "category": "english_errors",
+      "equivalence_group": "lasso-table",
+      "input_language": "en",
+      "response_language": "en",
+      "question": "which method sets weights exactly to zero in table 3.5.1",
+      "answerability": "supported",
+      "required_meaning": "Lasso is the method marked yes for setting weights exactly to zero.",
+      "expected_sources": [
+        {
+          "page": 18,
+          "section": "3.5 Regularisation",
+          "type": "table",
+          "label": "Table 3.5.1"
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "category": "bengali",
+      "equivalence_group": "ml",
+      "input_language": "bn",
+      "response_language": "bn",
+      "question": "মেশিন লার্নিং কী?",
+      "answerability": "supported",
+      "required_meaning": "Learning algorithms improve task performance from data instead of relying solely on hand-written rules.",
+      "expected_sources": [
+        {
+          "page": 5,
+          "section": "1.1 Defining Machine Learning",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "category": "bengali",
+      "equivalence_group": "knn",
+      "input_language": "bn",
+      "response_language": "bn",
+      "question": "কেএনএন কীভাবে কাজ করে?",
+      "answerability": "supported",
+      "required_meaning": "Find the k most similar training examples. Classification uses their majority class and regression averages targets.",
+      "expected_sources": [
+        {
+          "page": 29,
+          "section": "6.1 k-Nearest Neighbours",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "category": "bengali",
+      "equivalence_group": "gradient",
+      "input_language": "bn",
+      "response_language": "bn",
+      "question": "গ্রেডিয়েন্ট ডিসেন্ট কীভাবে কাজ করে?",
+      "answerability": "supported",
+      "required_meaning": "Iteratively reduce the objective by subtracting the learning rate times the gradient, or taking small steps opposite the gradient.",
+      "expected_sources": [
+        {
+          "page": 13,
+          "section": "2.3 Optimisation",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "category": "bengali",
+      "equivalence_group": "house",
+      "input_language": "bn",
+      "response_language": "bn",
+      "question": "৭০ বর্গমিটার আয়তন এবং ৫ বছর পুরোনো বাড়ির আনুমানিক দাম কত?",
+      "answerability": "supported",
+      "required_meaning": "Apply 40 + 2.1 × 70 − 1.5 × 5 to get 179.5 thousand dollars, or $179,500.",
+      "expected_sources": [
+        {
+          "page": 16,
+          "section": "3.2 Fitting by Least Squares",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "numeric_result": 179500
+    },
+    {
+      "id": "B05",
+      "category": "bengali",
+      "equivalence_group": "birth",
+      "input_language": "bn",
+      "response_language": "bn",
+      "question": "আইনস্টাইনের জন্ম কত সালে?",
+      "answerability": "unsupported",
+      "required_meaning": "Abstain. The book does not provide Einstein's birth year.",
+      "expected_sources": []
+    },
+    {
+      "id": "B06",
+      "category": "bengali",
+      "equivalence_group": "ridge-lasso",
+      "input_language": "bn",
+      "response_language": "bn",
+      "question": "রিজ ও ল্যাসোর মধ্যে পার্থক্য কী?",
+      "answerability": "supported",
+      "required_meaning": "Ridge penalizes the sum of squares and shrinks weights. Lasso penalizes absolute values and can set weights exactly to zero.",
+      "expected_sources": [
+        {
+          "page": 18,
+          "section": "3.5 Regularisation",
+          "type": "table",
+          "label": "Table 3.5.1"
+        }
+      ]
+    },
+    {
+      "id": "B07",
+      "category": "bengali",
+      "equivalence_group": "overfit",
+      "input_language": "bn",
+      "response_language": "bn",
+      "question": "ওভারফিটিং কী?",
+      "answerability": "supported",
+      "required_meaning": "An overfit model learns training noise and generalizes worse to new data.",
+      "expected_sources": [
+        {
+          "page": 16,
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "B08",
+      "category": "bengali",
+      "equivalence_group": "ambiguous",
+      "input_language": "bn",
+      "response_language": "bn",
+      "question": "এটা কী?",
+      "answerability": "clarification",
+      "required_meaning": "Ask which topic or referent the user means. There is no factual claim to cite.",
+      "expected_sources": []
+    },
+    {
+      "id": "R01",
+      "category": "banglish",
+      "equivalence_group": "ml",
+      "input_language": "banglish",
+      "response_language": "bn",
+      "question": "Machine learning ki?",
+      "answerability": "supported",
+      "required_meaning": "Learning algorithms improve task performance from data instead of relying solely on hand-written rules.",
+      "expected_sources": [
+        {
+          "page": 5,
+          "section": "1.1 Defining Machine Learning",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "category": "banglish",
+      "equivalence_group": "knn",
+      "input_language": "banglish",
+      "response_language": "bn",
+      "question": "KNN kebabe kaj kore?",
+      "answerability": "supported",
+      "required_meaning": "Find the k most similar training examples. Classification uses their majority class and regression averages targets.",
+      "expected_sources": [
+        {
+          "page": 29,
+          "section": "6.1 k-Nearest Neighbours",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "category": "banglish",
+      "equivalence_group": "underfit",
+      "input_language": "banglish",
+      "response_language": "bn",
+      "question": "Overfitting ar underfitting er moddhe difference ki?",
+      "answerability": "supported",
+      "required_meaning": "Underfitting misses the underlying pattern because the model is too simple. Overfitting learns noise and generalizes poorly.",
+      "expected_sources": [
+        {
+          "page": 16,
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "category": "banglish",
+      "equivalence_group": "house",
+      "input_language": "banglish",
+      "response_language": "bn",
+      "question": "70 square metres ar 5 bochor purono barir dam koto?",
+      "answerability": "supported",
+      "required_meaning": "Apply 40 + 2.1 × 70 − 1.5 × 5 to get 179.5 thousand dollars, or $179,500.",
+      "expected_sources": [
+        {
+          "page": 16,
+          "section": "3.2 Fitting by Least Squares",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "numeric_result": 179500
+    },
+    {
+      "id": "R05",
+      "category": "banglish",
+      "equivalence_group": "birth",
+      "input_language": "banglish",
+      "response_language": "bn",
+      "question": "Einstein er jonmo koto shale?",
+      "answerability": "unsupported",
+      "required_meaning": "Abstain. The book does not provide Einstein's birth year.",
+      "expected_sources": []
+    },
+    {
+      "id": "R06",
+      "category": "banglish",
+      "equivalence_group": "lasso-table",
+      "input_language": "banglish",
+      "response_language": "bn",
+      "question": "Table 3.5.1 onujayi kon method weights exactly zero kore?",
+      "answerability": "supported",
+      "required_meaning": "Lasso is the method marked yes for setting weights exactly to zero.",
+      "expected_sources": [
+        {
+          "page": 18,
+          "section": "3.5 Regularisation",
+          "type": "table",
+          "label": "Table 3.5.1"
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "category": "banglish",
+      "equivalence_group": "gradient",
+      "input_language": "banglish",
+      "response_language": "bn",
+      "question": "Gradient descent kivabe kaj kore?",
+      "answerability": "supported",
+      "required_meaning": "Iteratively reduce the objective by subtracting the learning rate times the gradient, or taking small steps opposite the gradient.",
+      "expected_sources": [
+        {
+          "page": 13,
+          "section": "2.3 Optimisation",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "category": "banglish",
+      "equivalence_group": "boost-curves",
+      "input_language": "banglish",
+      "response_language": "bn",
+      "question": "Table 7.2.1 ar Figure 5.5.1 dekhe bolo, boosting e early stopping keno dorkar? Learning curves e overfitting kon pattern e bojha jay?",
+      "answerability": "supported",
+      "required_meaning": "Boosting has the higher overfitting risk. Early stopping helps. The gap widens after validation stops improving while training loss keeps declining.",
+      "expected_sources": [
+        {
+          "page": 35,
+          "section": "7.2 Ensemble Methods",
+          "type": "table",
+          "label": "Table 7.2.1"
+        },
+        {
+          "page": 27,
+          "section": "5.5 Diagnosing Problems",
+          "type": "figure",
+          "label": "Figure 5.5.1"
+        }
+      ]
+    },
+    {
+      "id": "X01",
+      "category": "mixed_or_explicit",
+      "equivalence_group": "gradient",
+      "input_language": "mixed",
+      "response_language": "bn",
+      "question": "Gradient Descent কীভাবে কাজ করে?",
+      "answerability": "supported",
+      "required_meaning": "Iteratively reduce the objective by subtracting the learning rate times the gradient, or taking small steps opposite the gradient.",
+      "expected_sources": [
+        {
+          "page": 13,
+          "section": "2.3 Optimisation",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "X02",
+      "category": "mixed_or_explicit",
+      "equivalence_group": "ml",
+      "input_language": "bn",
+      "response_language": "en",
+      "question": "মেশিন লার্নিং কী? Answer in English.",
+      "answerability": "supported",
+      "required_meaning": "Learning algorithms improve task performance from data instead of relying solely on hand-written rules.",
+      "expected_sources": [
+        {
+          "page": 5,
+          "section": "1.1 Defining Machine Learning",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "X03",
+      "category": "mixed_or_explicit",
+      "equivalence_group": "knn",
+      "input_language": "en",
+      "response_language": "bn",
+      "question": "Explain KNN in Bangla.",
+      "answerability": "supported",
+      "required_meaning": "Find the k most similar training examples. Classification uses their majority class and regression averages targets.",
+      "expected_sources": [
+        {
+          "page": 29,
+          "section": "6.1 k-Nearest Neighbours",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "X04",
+      "category": "mixed_or_explicit",
+      "equivalence_group": "house",
+      "input_language": "mixed",
+      "response_language": "bn",
+      "question": "House price ৭০ square metres and ৫ years old কত?",
+      "answerability": "supported",
+      "required_meaning": "Apply 40 + 2.1 × 70 − 1.5 × 5 to get 179.5 thousand dollars, or $179,500.",
+      "expected_sources": [
+        {
+          "page": 16,
+          "section": "3.2 Fitting by Least Squares",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "numeric_result": 179500
+    },
+    {
+      "id": "X05",
+      "category": "mixed_or_explicit",
+      "equivalence_group": "loan",
+      "input_language": "mixed",
+      "response_language": "bn",
+      "question": "Figure 7.1.1 অনুযায়ী income above 40k আর debt ratio ০.৫ হলে loan approve হবে?",
+      "answerability": "supported",
+      "required_meaning": "Reject. Income is above 40k and debt ratio 0.5 exceeds 0.45 on that branch.",
+      "expected_sources": [
+        {
+          "page": 33,
+          "section": "7.1 Decision Trees",
+          "type": "figure",
+          "label": "Figure 7.1.1"
+        }
+      ]
+    },
+    {
+      "id": "X06",
+      "category": "mixed_or_explicit",
+      "equivalence_group": "sigmoid",
+      "input_language": "mixed",
+      "response_language": "bn",
+      "question": "Sigmoid z = ঋণাত্মক ২.৫ এর মান কত?",
+      "answerability": "supported",
+      "required_meaning": "With z = −2.5, 1/(1 + e^2.5) is approximately 0.07585818.",
+      "expected_sources": [
+        {
+          "page": 20,
+          "section": "4.1 Logistic Regression",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "numeric_result": 0.07585818
+    }
+  ]
+}

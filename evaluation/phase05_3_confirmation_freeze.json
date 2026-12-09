@@ -1,0 +1,49 @@
+{
+  "application_commit": "63066d475a250dff8737f6178d1253268e7ae37b",
+  "frozen_at": "2026-12-09T08:22:50.270769+00:00",
+  "question_count": 20,
+  "chapter_counts": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2,
+    "7": 2,
+    "8": 2,
+    "9": 2,
+    "A": 2
+  },
+  "difficulty_counts": {
+    "easy": 3,
+    "medium": 12,
+    "hard": 5
+  },
+  "category_counts": {
+    "application": 3,
+    "table": 4,
+    "figure": 1,
+    "calculation": 6,
+    "concept": 3,
+    "comparison": 2,
+    "unsupported": 1
+  },
+  "inputs": {
+    "questions": {
+      "path": "evaluation/phase05_3_confirmation_questions.json",
+      "sha256": "1b27bcf01d634fe3fc579401992c5b6f7f9ef606fbd2fdbfcba33ab4b26b8a3a"
+    },
+    "scoring": {
+      "path": "evaluation/phase05_3_scoring_spec.json",
+      "sha256": "82d011ecd1a3e562500835194966d90085aa43ac1213d8bf41239406d2d9239e"
+    },
+    "overlap": {
+      "path": "evaluation/results/phase05_3_confirmation_overlap.json",
+      "sha256": "cbaa7df07576ec33b16e1212b5f9b7dbc0b6a4620777d6c7e77b969e6fc87a1c"
+    },
+    "book": {
+      "path": "data/raw/Machine_Learning_Essentials.pdf",
+      "sha256": "0ad5b52fa4b2788ce6e1d288882eab3b000ba5b307be7e7d0881de3834ab954e"
+    }
+  }
+}

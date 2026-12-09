@@ -1,5 +1,9 @@
 # DocIntel AI evaluation and test report
 
+## Phase 05.3 independent document-wide stress test
+
+The frozen 60-case baseline scored 9/60 strict answers and 15/60 citations over every attempted request. The paced rerun scored 36/60 strict answers and 44/60 citations. The post-fix untouched confirmation scored 14/20 strict answers and 16/20 citations. The prior 76 questions retained 74/76 answers and 74/76 citations. The automated suite reported 157 passed and one optional FAISS skip. The original-PDF semantic audit and automated diagnostics are separate records. [Method and commands](docs/UNSEEN_QUESTION_STRESS_TEST.md) · [Generalisation scores](docs/GENERALISATION_REPORT.md)
+
 ## Phase 05.2 release results
 
 The real FastAPI application answered all 76 requests on 9 December 2026. Eleven used Gemini `gemini-3.5-flash-lite`. The exact frozen scoring produced **49/50** original regression answers, **23/24** natural-language regression answers, and **2/2** synthesis answers. Combined accuracy was **74/76** for answers and **74/76** for citations. The 24-case suite has influenced development. All 13 calculations and all 13 expected abstentions passed. Automated verification recorded **152 passed, 1 optional FAISS skip**. [Combined raw results](evaluation/results/phase05_2_release.json) · [Category and source audit](docs/PHASE_05_2_REPORT.md)

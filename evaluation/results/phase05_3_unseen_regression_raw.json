@@ -1,0 +1,3961 @@
+{
+  "application_revision": "63066d475a250dff8737f6178d1253268e7ae37b",
+  "freeze_path": "evaluation/phase05_3_freeze.json",
+  "freeze_sha256": "bef2257d2fe122394ba9ab70034c797f24c7ef2b2ab83a37e13ac86a8dba0f7e",
+  "readiness": {
+    "status": "ready",
+    "vector_backend": "numpy",
+    "provider": "configured",
+    "capabilities": {
+      "local_reasoning": true,
+      "llm_synthesis": true,
+      "llm_model": "gemini-3.5-flash-lite",
+      "summary": "Local reasoning + Gemini (gemini-3.5-flash-lite) ready"
+    }
+  },
+  "base_url": "http://127.0.0.1:8770",
+  "provider_interval_seconds": 4.5,
+  "quota_cooldown_seconds": 48.0,
+  "records": [
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1749.36, provider_sdk;dur=1746.23, provider_validation;dur=0.14",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2245",
+        "x-docintel-output-tokens": "321"
+      },
+      "body": {
+        "answer": "No, a split point learned from data and a maximum depth set before training are not the same kind of setting. A split point of a decision tree is an internal setting whose value is learned automatically from the training data, classifying it as a parameter. In contrast, the depth of a tree is a setting chosen by the practitioner before training begins that controls the learning process or the flexibility of the model, making it a hyperparameter.",
+        "sources": [
+          {
+            "section": "1.6 Parameters and Hyperparameters",
+            "page": 8,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "question_id": "U01",
+      "question": "In a tree, are a split point learned from data and a maximum depth set before training the same kind of setting?",
+      "latency_ms": 1824.76,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:text:1-6-parameters-and-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:formula:information-gain"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:text:1-6-parameters-and-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:formula:information-gain",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01",
+          "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-chap:01",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:02",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:table:1.3.1",
+          "0ad5b52fa4b2:chunk:formula:cross-validation-mean",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines:01",
+          "0ad5b52fa4b2:chunk:text:3-4-the-bias-variance-trade-off:01",
+          "0ad5b52fa4b2:chunk:table:4.4.1",
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:text:8-5-specialised-architectures:01"
+        ],
+        "essential_group_ranks": [
+          5
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "In a tree, are a split point learned from data and a maximum depth set before training the same kind of setting?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1367.81, provider_sdk;dur=1364.54, provider_validation;dur=0.25",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2487",
+        "x-docintel-output-tokens": "210"
+      },
+      "body": {
+        "answer": "In the workflow diagram, the tuning box loops back to train model, and deploy & monitor comes directly after the final test check.",
+        "sources": [
+          {
+            "section": "1.5 The Machine Learning Workflow",
+            "page": 8,
+            "type": "figure",
+            "label": "Figure 1.5.1"
+          }
+        ]
+      },
+      "question_id": "U02",
+      "question": "In the workflow diagram, what does the tuning box loop back to, and which box comes directly after the final test check?",
+      "latency_ms": 1462.84,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:text:1-5-the-machine-learning-workflow:01",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:text:1-5-the-machine-learning-workflow:01",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words",
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:figure:3.4.1",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks:01",
+          "0ad5b52fa4b2:chunk:text:8-3-how-networks-learn:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:table:5.3.2",
+          "0ad5b52fa4b2:chunk:text:1-6-parameters-and-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:figure:8.1.1",
+          "0ad5b52fa4b2:chunk:text:a-3-responsible-machine-learning:01",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:8.2.1"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "In the workflow diagram, what does the tuning box loop back to, and which box comes directly after the final test check?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 502,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=2027.52, provider_sdk;dur=2019.09, provider_validation;dur=0.20",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2904",
+        "x-docintel-output-tokens": "414"
+      },
+      "body": {
+        "detail": "The provider response failed evidence validation."
+      },
+      "question_id": "U03",
+      "question": "Of the houses with three bedrooms in Table 1.2.1, which is nearer the centre, and what prices does the table give for those two houses?",
+      "latency_ms": 2174.01,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+          "0ad5b52fa4b2:chunk:formula:house-price",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:text:9-2-gaussian-mixture-models:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+          "0ad5b52fa4b2:chunk:formula:house-price",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:text:9-2-gaussian-mixture-models:01",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:01",
+          "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:worked_example:22:from-scores-to-probabilities",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:01",
+          "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+          "0ad5b52fa4b2:chunk:worked_example:44:segmenting-customers",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:figure:8.1.1"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [
+          "0ad5b52fa4b2:chunk:table:1.2.1"
+        ],
+        "omitted_for_budget": false,
+        "normalized_question": "Of the houses with three bedrooms in Table 1.2.1, which is nearer the centre, and what prices does the table give for those two houses?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1820.24, provider_sdk;dur=1812.60, provider_validation;dur=0.20",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2231",
+        "x-docintel-output-tokens": "203"
+      },
+      "body": {
+        "answer": "Table 1.3.1 assigns \"Rewards from actions\" as the training signal for reinforcement learning and \"Labels derived from the data itself\" as the training signal for self-supervised learning.",
+        "sources": [
+          {
+            "section": "1.3 Types of Learning",
+            "page": 7,
+            "type": "table",
+            "label": "Table 1.3.1"
+          }
+        ]
+      },
+      "question_id": "U04",
+      "question": "What training signals does Table 1.3.1 assign to self-supervised and reinforcement learning?",
+      "latency_ms": 1958.28,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:table:1.3.1",
+          "0ad5b52fa4b2:chunk:text:1-3-types-of-learning:01",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:text:what-is-machine-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:text:what-is-machine-learning-chapter-summary:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:table:1.3.1",
+          "0ad5b52fa4b2:chunk:text:1-3-types-of-learning:01",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:text:what-is-machine-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:text:what-is-machine-learning-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning:01",
+          "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+          "0ad5b52fa4b2:chunk:table:8.2.1",
+          "0ad5b52fa4b2:chunk:text:8-2-activation-functions:01",
+          "0ad5b52fa4b2:chunk:table:2.3.1",
+          "0ad5b52fa4b2:chunk:worked_example:11:a-medical-test",
+          "0ad5b52fa4b2:chunk:formula:multiple-regression",
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+          "0ad5b52fa4b2:chunk:table:4.4.1"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [
+          "0ad5b52fa4b2:chunk:table:1.3.1"
+        ],
+        "omitted_for_budget": false,
+        "normalized_question": "What training signals does Table 1.3.1 assign to self-supervised and reinforcement learning?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1900.61, provider_sdk;dur=1897.31, provider_validation;dur=0.15",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2593",
+        "x-docintel-output-tokens": "176"
+      },
+      "body": {
+        "answer": "The hypothesis space is defined as the complete set of candidate models a learning algorithm is allowed to choose from, such as all decision trees up to a given depth. Limiting trees up to a fixed depth restricts this hypothesis space to candidate models that do not exceed that specified depth.",
+        "sources": [
+          {
+            "section": "1.4 Learning and Generalisation",
+            "page": 7,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "question_id": "U05",
+      "question": "If I only allow trees up to a fixed depth, what does that limit do to the hypothesis space?",
+      "latency_ms": 2054.51,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:formula:bayes-theorem"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:formula:bayes-theorem",
+          "0ad5b52fa4b2:chunk:formula:information-gain",
+          "0ad5b52fa4b2:chunk:formula:multiple-regression",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:formula:manhattan-distance",
+          "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:4-2-training-a-classifier:01",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:01",
+          "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-chap:01",
+          "0ad5b52fa4b2:chunk:table:7.3.1",
+          "0ad5b52fa4b2:chunk:formula:within-cluster-ss",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01",
+          "0ad5b52fa4b2:chunk:text:1-6-parameters-and-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:02",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks-chapter-summary:01"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "If I only allow trees up to a fixed depth, what does that limit do to the hypothesis space?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1186.91, provider_sdk;dur=1181.36, provider_validation;dur=0.12",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2901",
+        "x-docintel-output-tokens": "129"
+      },
+      "body": {
+        "answer": "In a design matrix, each row represents one example, and each column represents one feature.",
+        "sources": [
+          {
+            "section": "2.1 Representing Data",
+            "page": 10,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "question_id": "U06",
+      "question": "In a design matrix, what do the rows and columns represent?",
+      "latency_ms": 1291.85,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:text:8-2-activation-functions:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:text:8-2-activation-functions:01",
+          "0ad5b52fa4b2:chunk:text:1-6-parameters-and-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:formula:precision",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:formula:recall",
+          "0ad5b52fa4b2:chunk:formula:specificity",
+          "0ad5b52fa4b2:chunk:table:7.3.1",
+          "0ad5b52fa4b2:chunk:formula:accuracy",
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:formula:f1",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation:01",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:02",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01",
+          "0ad5b52fa4b2:chunk:table:1.3.1",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:figure:8.1.1",
+          "0ad5b52fa4b2:chunk:figure:7.3.1"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "In a design matrix, what do the rows and columns represent?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=2166.73, provider_sdk;dur=2163.16, provider_validation;dur=0.18",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "4825",
+        "x-docintel-output-tokens": "160"
+      },
+      "body": {
+        "answer": "When sigma goes from 1 to 2 at a mean of zero, the bell curve widens and its peak height is halved from approximately 0.40 to approximately 0.20.",
+        "sources": [
+          {
+            "section": "2.2 Probability and Uncertainty",
+            "page": 12,
+            "type": "figure",
+            "label": "Figure 2.2.1"
+          }
+        ]
+      },
+      "question_id": "U07",
+      "question": "In the left panel of Figure 2.2.1, two curves have mean zero. What happens to the width and peak when sigma goes from 1 to 2?",
+      "latency_ms": 2288.04,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:figure:2.2.1",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:02",
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:figure:4.1.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:figure:2.2.1",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:02",
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:figure:4.1.1",
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:figure:7.3.1",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:02",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:figure:5.3.1",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:figure:8.1.1",
+          "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+          "0ad5b52fa4b2:chunk:figure:3.2.1"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [
+          "0ad5b52fa4b2:chunk:figure:2.2.1"
+        ],
+        "omitted_for_budget": false,
+        "normalized_question": "In the left panel of Figure 2.2.1, two curves have mean zero. What happens to the width and peak when sigma goes from 1 to 2?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "abstention",
+        "x-docintel-provider-calls": "0"
+      },
+      "body": {
+        "answer": "I don't know. The answer is not available in the provided book.",
+        "sources": []
+      },
+      "question_id": "U08",
+      "question": "Use the medical-test example's method for a new scenario. Prevalence is 4%, sensitivity is 90%, and the false-positive rate is 5%. Of the positives, what percentage are true cases?",
+      "latency_ms": 132.48,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:worked_example:11:a-medical-test",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ex:01",
+          "0ad5b52fa4b2:chunk:figure:5.3.1",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:02"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:worked_example:11:a-medical-test",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ex:01",
+          "0ad5b52fa4b2:chunk:figure:5.3.1",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:02",
+          "0ad5b52fa4b2:chunk:formula:precision",
+          "0ad5b52fa4b2:chunk:formula:recall",
+          "0ad5b52fa4b2:chunk:formula:specificity",
+          "0ad5b52fa4b2:chunk:worked_example:26:why-accuracy-can-mislead",
+          "0ad5b52fa4b2:chunk:table:5.3.2",
+          "0ad5b52fa4b2:chunk:formula:gradient-descent",
+          "0ad5b52fa4b2:chunk:text:4-1-logistic-regression:01",
+          "0ad5b52fa4b2:chunk:worked_example:31:filtering-a-message",
+          "0ad5b52fa4b2:chunk:table:1.3.1",
+          "0ad5b52fa4b2:chunk:formula:accuracy",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "Use the medical-test example's method for a new scenario. Prevalence is 4%, sensitivity is 90%, and the false-positive rate is 5%. Of the positives, what percentage are true cases?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=2275.15, provider_sdk;dur=2271.48, provider_validation;dur=0.08",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2474",
+        "x-docintel-output-tokens": "209"
+      },
+      "body": {
+        "answer": "According to Table 2.3.1, batch gradient descent uses the \"whole dataset\" for its cost per step, whereas stochastic gradient descent (SGD) uses \"one example\". In terms of stability and noisiness, batch gradient descent is \"very smooth\", while stochastic gradient descent is \"noisy\".",
+        "sources": [
+          {
+            "section": "2.3 Optimisation",
+            "page": 13,
+            "type": "table",
+            "label": "Table 2.3.1"
+          }
+        ]
+      },
+      "question_id": "U09",
+      "question": "Compare batch gradient descent and plain stochastic gradient descent in Table 2.3.1. What does each step use, and which is noisier?",
+      "latency_ms": 2351.71,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:table:2.3.1",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:02",
+          "0ad5b52fa4b2:chunk:formula:gradient-descent",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:01",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:table:2.3.1",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:02",
+          "0ad5b52fa4b2:chunk:formula:gradient-descent",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:01",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01",
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ex:01",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:text:3-2-fitting-by-least-squares:01",
+          "0ad5b52fa4b2:chunk:text:5-4-choosing-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:8-3-how-networks-learn:01",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:table:1.3.1",
+          "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+          "0ad5b52fa4b2:chunk:table:5.3.1"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [
+          "0ad5b52fa4b2:chunk:table:2.3.1"
+        ],
+        "omitted_for_budget": false,
+        "normalized_question": "Compare batch gradient descent and plain stochastic gradient descent in Table 2.3.1. What does each step use, and which is noisier?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1649.76, provider_sdk;dur=1646.73, provider_validation;dur=0.07",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "1446",
+        "x-docintel-output-tokens": "199"
+      },
+      "body": {
+        "answer": "According to the chapter summary, data and examples are stored as vectors and matrices, with distances measuring how alike examples are. Beliefs are updated with evidence using Bayes’ theorem, while priors matter. Finally, model settings are fitted through optimisation, where one chooses model settings that minimise an objective.",
+        "sources": [
+          {
+            "section": "Foundations: Data, Probability and Optimisation",
+            "page": 14,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "question_id": "U10",
+      "question": "Give me a short recap of Chapter 2: how are examples stored, how are beliefs updated, and how are model settings fitted?",
+      "latency_ms": 1790.03,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+          "0ad5b52fa4b2:chunk:table:7.3.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+          "0ad5b52fa4b2:chunk:table:7.3.1",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:text:what-is-machine-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:house-price",
+          "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:table:1.3.1",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:figure:3.2.1",
+          "0ad5b52fa4b2:chunk:table:4.4.1",
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:text:a-4-further-reading:01",
+          "0ad5b52fa4b2:chunk:text:5-4-choosing-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection:01",
+          "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ex:01"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "Give me a short recap of Chapter 2: how are examples stored, how are beliefs updated, and how are model settings fitted?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1311.97, provider_sdk;dur=1308.46, provider_validation;dur=0.11",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "1795",
+        "x-docintel-output-tokens": "177"
+      },
+      "body": {
+        "answer": "MAE is less affected by occasional extreme errors than RMSE. MAE is averaging the size of the residuals ignoring their sign.",
+        "sources": [
+          {
+            "section": "3.6 Measuring Regression Quality",
+            "page": 18,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "3.6 Measuring Regression Quality",
+            "page": 19,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "question_id": "U11",
+      "question": "My residuals have a few very large errors. Which is less affected by those errors, MAE or RMSE, and what is it averaging?",
+      "latency_ms": 1432.91,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:formula:mae",
+          "0ad5b52fa4b2:chunk:formula:rmse",
+          "0ad5b52fa4b2:chunk:text:3-6-measuring-regression-quality:01",
+          "0ad5b52fa4b2:chunk:formula:mse",
+          "0ad5b52fa4b2:chunk:text:3-2-fitting-by-least-squares:01",
+          "0ad5b52fa4b2:chunk:table:5.5.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:formula:mae",
+          "0ad5b52fa4b2:chunk:formula:rmse",
+          "0ad5b52fa4b2:chunk:text:3-6-measuring-regression-quality:01",
+          "0ad5b52fa4b2:chunk:formula:mse",
+          "0ad5b52fa4b2:chunk:text:3-2-fitting-by-least-squares:01",
+          "0ad5b52fa4b2:chunk:table:5.5.1",
+          "0ad5b52fa4b2:chunk:formula:residual",
+          "0ad5b52fa4b2:chunk:formula:variance",
+          "0ad5b52fa4b2:chunk:formula:standard-deviation",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01",
+          "0ad5b52fa4b2:chunk:text:3-5-regularisation:01",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:02",
+          "0ad5b52fa4b2:chunk:table:3.5.1",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:formula:standardisation",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-chap:01",
+          "0ad5b52fa4b2:chunk:formula:f1",
+          "0ad5b52fa4b2:chunk:text:3-4-the-bias-variance-trade-off:01",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "My residuals have a few very large errors. Which is less affected by those errors, mean absolute error or root mean squared error, and what is it averaging?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 502,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1845.01, provider_sdk;dur=1840.48, provider_validation;dur=0.07",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "4596",
+        "x-docintel-output-tokens": "245"
+      },
+      "body": {
+        "detail": "The provider response failed evidence validation."
+      },
+      "question_id": "U12",
+      "question": "Why does the degree-12 curve in Figure 3.3.1 look risky for prediction compared with the degree-3 curve?",
+      "latency_ms": 1941.14,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+          "0ad5b52fa4b2:chunk:figure:2.2.1",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:01",
+          "0ad5b52fa4b2:chunk:figure:3.4.1",
+          "0ad5b52fa4b2:chunk:figure:7.1.2"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+          "0ad5b52fa4b2:chunk:figure:2.2.1",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:01",
+          "0ad5b52fa4b2:chunk:figure:3.4.1",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:figure:5.3.1",
+          "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+          "0ad5b52fa4b2:chunk:text:a-3-responsible-machine-learning:01",
+          "0ad5b52fa4b2:chunk:formula:log-odds",
+          "0ad5b52fa4b2:chunk:table:7.3.1",
+          "0ad5b52fa4b2:chunk:figure:4.1.1",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:02",
+          "0ad5b52fa4b2:chunk:formula:odds",
+          "0ad5b52fa4b2:chunk:figure:8.2.1",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:3.2.1",
+          "0ad5b52fa4b2:chunk:figure:9.3.1"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [
+          "0ad5b52fa4b2:chunk:figure:3.3.1"
+        ],
+        "omitted_for_budget": false,
+        "normalized_question": "Why does the degree-12 curve in Figure 3.3.1 look risky for prediction compared with the degree-3 curve?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "calculation",
+        "x-docintel-provider-calls": "0"
+      },
+      "body": {
+        "answer": "Price = 40 + 2.1 × 84 − 1.5 × 12 = 198.4 thousand dollars, or $198,400.00. Residual = actual − predicted = $210,000.00 − $198,400.00 = +11,600.00 dollars.",
+        "sources": [
+          {
+            "section": "3.2 Fitting by Least Squares",
+            "page": 16,
+            "type": "formula",
+            "label": ""
+          },
+          {
+            "section": "3.2 Fitting by Least Squares",
+            "page": 15,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      },
+      "question_id": "U13",
+      "question": "Using the book's house-price model, a home of 84 m² and age 12 years sold for $210,000. What is its signed residual in dollars?",
+      "latency_ms": 123.45,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:formula:house-price",
+          "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:residual"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:formula:house-price",
+          "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:residual",
+          "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words",
+          "0ad5b52fa4b2:chunk:formula:mae",
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:formula:mse",
+          "0ad5b52fa4b2:chunk:text:3-6-measuring-regression-quality:01",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:formula:expected-value",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:figure:3.2.1",
+          "0ad5b52fa4b2:chunk:text:3-2-fitting-by-least-squares:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "Using the book's house-price model, a home of 84 m² and age 12 years sold for $210,000. What is its signed residual in dollars?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1449.60, provider_sdk;dur=1446.16, provider_validation;dur=0.13",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2126",
+        "x-docintel-output-tokens": "189"
+      },
+      "body": {
+        "answer": "According to Table 3.5.1, ridge handles correlated features better than ordinary least squares, as ordinary least squares handles them \"poorly\" while ridge handles them \"well\". Both ordinary least squares and ridge have a direct formula available.",
+        "sources": [
+          {
+            "section": "3.5 Regularisation",
+            "page": 18,
+            "type": "table",
+            "label": "Table 3.5.1"
+          }
+        ]
+      },
+      "question_id": "U14",
+      "question": "According to Table 3.5.1, which handles correlated features better, ordinary least squares or ridge, and do both have a direct formula?",
+      "latency_ms": 1527.79,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:table:3.5.1",
+          "0ad5b52fa4b2:chunk:text:3-5-regularisation:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:formula:standardisation",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:3.2.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:table:3.5.1",
+          "0ad5b52fa4b2:chunk:text:3-5-regularisation:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:formula:standardisation",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:3.2.1",
+          "0ad5b52fa4b2:chunk:figure:2.2.1",
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:text:3-2-fitting-by-least-squares:01",
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+          "0ad5b52fa4b2:chunk:formula:residual",
+          "0ad5b52fa4b2:chunk:table:4.4.1",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:02",
+          "0ad5b52fa4b2:chunk:formula:mse",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:formula:within-cluster-ss",
+          "0ad5b52fa4b2:chunk:formula:house-price",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:formula:accuracy"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [
+          "0ad5b52fa4b2:chunk:table:3.5.1"
+        ],
+        "omitted_for_budget": false,
+        "normalized_question": "According to Table 3.5.1, which handles correlated features better, ordinary least squares or ridge, and do both have a direct formula?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1196.47, provider_sdk;dur=1192.48, provider_validation;dur=0.10",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "1873",
+        "x-docintel-output-tokens": "140"
+      },
+      "body": {
+        "answer": "A regression model that achieves a high score on training data and a low score on validation data suggests overfitting (high variance). Two book-supported ways to counter overfitting are regularisation and using a simpler model.",
+        "sources": [
+          {
+            "section": "5.5 Diagnosing Problems",
+            "page": 28,
+            "type": "table",
+            "label": "Table 5.5.1"
+          }
+        ]
+      },
+      "question_id": "U15",
+      "question": "A regression model scores R² = 0.93 during training and 0.38 on validation. What problem does that suggest, and give two book-supported ways to counter it?",
+      "latency_ms": 1285.69,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:r-squared",
+          "0ad5b52fa4b2:chunk:table:5.5.1",
+          "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+          "0ad5b52fa4b2:chunk:worked_example:22:from-scores-to-probabilities",
+          "0ad5b52fa4b2:chunk:figure:5.2.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:r-squared",
+          "0ad5b52fa4b2:chunk:table:5.5.1",
+          "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+          "0ad5b52fa4b2:chunk:worked_example:22:from-scores-to-probabilities",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:cross-validation-mean",
+          "0ad5b52fa4b2:chunk:text:1-3-types-of-learning:01",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:formula:accuracy",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:text:3-2-fitting-by-least-squares:01",
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:formula:multiple-regression",
+          "0ad5b52fa4b2:chunk:text:3-1-the-linear-model:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:mse",
+          "0ad5b52fa4b2:chunk:formula:residual"
+        ],
+        "essential_group_ranks": [
+          2,
+          null
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "A regression model scores R² = 0.93 during training and 0.38 on validation. What problem does that suggest, and give two book-supported ways to counter it?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1455.70, provider_sdk;dur=1450.92, provider_validation;dur=0.11",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2651",
+        "x-docintel-output-tokens": "167"
+      },
+      "body": {
+        "answer": "A classifier is well calibrated when its stated probabilities match observed frequencies, meaning that among all cases to which it assigns a given probability (such as a 70% probability), about that same percentage actually belong to the positive class.",
+        "sources": [
+          {
+            "section": "4.2 Training a Classifier",
+            "page": 21,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "question_id": "U16",
+      "question": "In the classifier chapter, what makes a probability forecast calibrated?",
+      "latency_ms": 1567.19,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:4-2-training-a-classifier:01",
+          "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:text:4-1-logistic-regression:01",
+          "0ad5b52fa4b2:chunk:figure:4.1.1",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:4-2-training-a-classifier:01",
+          "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:text:4-1-logistic-regression:01",
+          "0ad5b52fa4b2:chunk:figure:4.1.1",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation:01",
+          "0ad5b52fa4b2:chunk:worked_example:21:interpreting-a-credit-model",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:01",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:02",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+          "0ad5b52fa4b2:chunk:formula:mse",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+          "0ad5b52fa4b2:chunk:formula:odds",
+          "0ad5b52fa4b2:chunk:text:4-3-more-than-two-classes:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification:01",
+          "0ad5b52fa4b2:chunk:text:what-is-machine-learning-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:3-4-the-bias-variance-trade-off:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "In the classifier chapter, what makes a probability forecast calibrated?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "calculation",
+        "x-docintel-provider-calls": "0"
+      },
+      "body": {
+        "answer": "Sigmoid: 1 / (1 + exp(-z)). Using z = -1.6, result ≈ 0.167981614866 (dimensionless).",
+        "sources": [
+          {
+            "section": "4.1 Logistic Regression",
+            "page": 20,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      },
+      "question_id": "U17",
+      "question": "Logistic regression gives a score of minus 1.6. What positive-class probability does the book's sigmoid produce?",
+      "latency_ms": 80.42,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:4-1-logistic-regression:01",
+          "0ad5b52fa4b2:chunk:figure:4.1.1",
+          "0ad5b52fa4b2:chunk:formula:sigmoid",
+          "0ad5b52fa4b2:chunk:formula:log-odds",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:formula:odds"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:4-1-logistic-regression:01",
+          "0ad5b52fa4b2:chunk:figure:4.1.1",
+          "0ad5b52fa4b2:chunk:formula:sigmoid",
+          "0ad5b52fa4b2:chunk:formula:log-odds",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:formula:odds",
+          "0ad5b52fa4b2:chunk:text:4-3-more-than-two-classes:01",
+          "0ad5b52fa4b2:chunk:text:4-2-training-a-classifier:01",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:figure:5.3.1",
+          "0ad5b52fa4b2:chunk:worked_example:21:interpreting-a-credit-model",
+          "0ad5b52fa4b2:chunk:worked_example:22:from-scores-to-probabilities",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:02",
+          "0ad5b52fa4b2:chunk:text:4-4-generative-and-discriminative-approaches:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification:01",
+          "0ad5b52fa4b2:chunk:formula:f1"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "Logistic regression gives a score of minus 1.6. What positive-class probability does the book's sigmoid produce?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=3246.50, provider_sdk;dur=3243.46, provider_validation;dur=0.07",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "4811",
+        "x-docintel-output-tokens": "226"
+      },
+      "body": {
+        "answer": "In the right-hand panel of Figure 4.1.1, the black line marks the decision boundary at a probability of one half, and the line is straight.",
+        "sources": [
+          {
+            "section": "4.1 Logistic Regression",
+            "page": 21,
+            "type": "figure",
+            "label": "Figure 4.1.1"
+          }
+        ]
+      },
+      "question_id": "U18",
+      "question": "In the right-hand panel of Figure 4.1.1, what probability does the black line mark, and is the line straight or curved?",
+      "latency_ms": 3544.94,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:figure:4.1.1",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:7.3.1",
+          "0ad5b52fa4b2:chunk:text:4-1-logistic-regression:01",
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:figure:3.4.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:figure:4.1.1",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:7.3.1",
+          "0ad5b52fa4b2:chunk:text:4-1-logistic-regression:01",
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:figure:3.4.1",
+          "0ad5b52fa4b2:chunk:figure:2.2.1",
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:figure:3.2.1",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:01",
+          "0ad5b52fa4b2:chunk:figure:8.2.1",
+          "0ad5b52fa4b2:chunk:formula:log-odds"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [
+          "0ad5b52fa4b2:chunk:figure:4.1.1"
+        ],
+        "omitted_for_budget": false,
+        "normalized_question": "In the right-hand panel of Figure 4.1.1, what probability does the black line mark, and is the line straight or curved?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1856.77, provider_sdk;dur=1850.90, provider_validation;dur=0.12",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2468",
+        "x-docintel-output-tokens": "172"
+      },
+      "body": {
+        "answer": "According to Table 4.4.1, generative classifiers can create new examples, whereas discriminative classifiers need missing features filled in first.",
+        "sources": [
+          {
+            "section": "4.4 Generative and Discriminative Approaches",
+            "page": 22,
+            "type": "table",
+            "label": "Table 4.4.1"
+          }
+        ]
+      },
+      "question_id": "U19",
+      "question": "Table 4.4.1 compares classifiers. Which kind can create new examples and which needs missing features filled in first?",
+      "latency_ms": 1977.58,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:table:4.4.1",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:text:4-4-generative-and-discriminative-approaches:01",
+          "0ad5b52fa4b2:chunk:formula:manhattan-distance",
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:table:4.4.1",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:text:4-4-generative-and-discriminative-approaches:01",
+          "0ad5b52fa4b2:chunk:formula:manhattan-distance",
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+          "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01",
+          "0ad5b52fa4b2:chunk:table:1.3.1",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:text:1-3-types-of-learning:01",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:text:what-is-machine-learning-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines:01",
+          "0ad5b52fa4b2:chunk:text:4-1-logistic-regression:01",
+          "0ad5b52fa4b2:chunk:text:4-2-training-a-classifier:01",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [
+          "0ad5b52fa4b2:chunk:table:4.4.1"
+        ],
+        "omitted_for_budget": false,
+        "normalized_question": "Table 4.4.1 compares classifiers. Which kind can create new examples and which needs missing features filled in first?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1915.36, provider_sdk;dur=1911.77, provider_validation;dur=0.05",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "1751",
+        "x-docintel-output-tokens": "330"
+      },
+      "body": {
+        "answer": "One-versus-rest is a strategy for multiclass problems that trains one binary classifier per class, each separating that class from all the others, and predicts the class whose classifier is most confident. In contrast, softmax regression extends logistic regression to many classes by learning a separate weight vector for each class, computing one score per class, and converting the scores into probabilities with the softmax function.",
+        "sources": [
+          {
+            "section": "4.3 More Than Two Classes",
+            "page": 21,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "4.3 More Than Two Classes",
+            "page": 22,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "question_id": "U20",
+      "question": "I have three classes. How does one-versus-rest turn binary classifiers into one prediction, and how is softmax regression different?",
+      "latency_ms": 2035.88,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:4-3-more-than-two-classes:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:worked_example:22:from-scores-to-probabilities",
+          "0ad5b52fa4b2:chunk:text:4-1-logistic-regression:01",
+          "0ad5b52fa4b2:chunk:text:4-4-generative-and-discriminative-approaches:01",
+          "0ad5b52fa4b2:chunk:formula:cross-validation-mean"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:4-3-more-than-two-classes:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:worked_example:22:from-scores-to-probabilities",
+          "0ad5b52fa4b2:chunk:text:4-1-logistic-regression:01",
+          "0ad5b52fa4b2:chunk:text:4-4-generative-and-discriminative-approaches:01",
+          "0ad5b52fa4b2:chunk:formula:cross-validation-mean",
+          "0ad5b52fa4b2:chunk:text:1-3-types-of-learning:01",
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:table:4.4.1",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+          "0ad5b52fa4b2:chunk:text:3-4-the-bias-variance-trade-off:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:multiple-regression",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:4-2-training-a-classifier:01",
+          "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words",
+          "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+          "0ad5b52fa4b2:chunk:table:8.2.1",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:dot-product",
+          "0ad5b52fa4b2:chunk:text:preface:01",
+          "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:text:what-is-machine-learning-exercises:01"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "I have three classes. How does one-versus-rest turn binary classifiers into one prediction, and how is softmax regression different?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=2671.58, provider_sdk;dur=2416.87, provider_validation;dur=0.11",
+        "x-docintel-provider-attempts": "2",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2410",
+        "x-docintel-output-tokens": "179",
+        "x-docintel-provider-errors": "provider_unavailable"
+      },
+      "body": {
+        "answer": "In nested cross-validation, one cross-validation loop is used to tune hyperparameters while the other loop estimates final performance. Keeping the other loop separate prevents the optimistic bias that occurs when the same folds are used both to choose a model and to report its score.",
+        "sources": [
+          {
+            "section": "5.2 Cross-Validation",
+            "page": 24,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "5.2 Cross-Validation",
+            "page": 25,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "question_id": "U21",
+      "question": "For nested CV, which loop tunes the model, and why keep the other loop separate?",
+      "latency_ms": 2796.93,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:formula:cross-validation-mean",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:formula:cross-validation-mean",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:text:1-5-the-machine-learning-workflow:01",
+          "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:02",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:3.4.1",
+          "0ad5b52fa4b2:chunk:text:4-2-training-a-classifier:01",
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01",
+          "0ad5b52fa4b2:chunk:text:5-4-choosing-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "For nested cross-validation, which loop tunes the model, and why keep the other loop separate?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=3294.37, provider_sdk;dur=3290.26, provider_validation;dur=0.13",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "3341",
+        "x-docintel-output-tokens": "176"
+      },
+      "body": {
+        "answer": "In the five-fold cross-validation diagram, Round 3 uses the middle block (fold 3) for validation, where the orange validation fold shifts one position right in each consecutive round—fold 1 in Round 1, fold 2 in Round 2, fold 3 in Round 3, fold 4 in Round 4, and fold 5 in Round 5.",
+        "sources": [
+          {
+            "section": "5.2 Cross-Validation",
+            "page": 25,
+            "type": "figure",
+            "label": "Figure 5.2.1"
+          }
+        ]
+      },
+      "question_id": "U22",
+      "question": "In the five-fold diagram, which round uses the middle block for validation?",
+      "latency_ms": 3402.17,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:formula:cross-validation-mean",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:figure:5.5.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:formula:cross-validation-mean",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:text:5-4-choosing-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+          "0ad5b52fa4b2:chunk:table:5.5.1",
+          "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+          "0ad5b52fa4b2:chunk:figure:3.4.1",
+          "0ad5b52fa4b2:chunk:figure:8.1.1",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:table:5.3.2",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:text:cover:01",
+          "0ad5b52fa4b2:chunk:figure:7.1.1"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "In the five-fold diagram, which round uses the middle block for validation?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1602.39, provider_sdk;dur=1599.16, provider_validation;dur=0.15",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "3355",
+        "x-docintel-output-tokens": "256"
+      },
+      "body": {
+        "answer": "According to Table 5.5.1, when both training error and validation error are high, the diagnosis is underfitting (high bias). A distinct remedy for this is richer features, more flexible model, less regularisation, or longer training. When training error is low and validation error is high, the diagnosis is overfitting (high variance). A distinct remedy for this is more data, regularisation, simpler model, early stopping, or augmentation.",
+        "sources": [
+          {
+            "section": "5.5 Diagnosing Problems",
+            "page": 28,
+            "type": "table",
+            "label": "Table 5.5.1"
+          }
+        ]
+      },
+      "question_id": "U23",
+      "question": "Using Table 5.5.1, diagnose both errors high versus only validation error high, and give one distinct remedy for each.",
+      "latency_ms": 1681.27,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:table:5.5.1",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:figure:3.4.1",
+          "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:figure:5.5.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:table:5.5.1",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:figure:3.4.1",
+          "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:table:5.3.2",
+          "0ad5b52fa4b2:chunk:text:3-2-fitting-by-least-squares:01",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:text:5-4-choosing-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:formula:precision",
+          "0ad5b52fa4b2:chunk:text:3-4-the-bias-variance-trade-off:01",
+          "0ad5b52fa4b2:chunk:formula:mae",
+          "0ad5b52fa4b2:chunk:formula:mse",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ex:01",
+          "0ad5b52fa4b2:chunk:formula:rmse",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:f1",
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:worked_example:11:a-medical-test"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [
+          "0ad5b52fa4b2:chunk:table:5.5.1"
+        ],
+        "omitted_for_budget": false,
+        "normalized_question": "Using Table 5.5.1, diagnose both errors high versus only validation error high, and give one distinct remedy for each.",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 502,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1032.72, provider_sdk;dur=1030.40, provider_validation;dur=0.27",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2171",
+        "x-docintel-output-tokens": "109"
+      },
+      "body": {
+        "detail": "The provider response failed evidence validation."
+      },
+      "question_id": "U24",
+      "question": "A fraud check saw 1,000 transactions, of which 50 really were fraud. It flagged 75, including 35 of the frauds. What's its specificity?",
+      "latency_ms": 1118.43,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:worked_example:26:why-accuracy-can-mislead",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:table:5.3.2",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:formula:specificity"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:worked_example:26:why-accuracy-can-mislead",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:table:5.3.2",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:formula:specificity",
+          "0ad5b52fa4b2:chunk:worked_example:11:a-medical-test",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:text:preface:01",
+          "0ad5b52fa4b2:chunk:text:3-4-the-bias-variance-trade-off:01",
+          "0ad5b52fa4b2:chunk:worked_example:44:segmenting-customers",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:02",
+          "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:worked_example:31:filtering-a-message",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:figure:8.1.1",
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:figure:5.3.1"
+        ],
+        "essential_group_ranks": [
+          4
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "A fraud check saw 1,000 transactions, of which 50 really were fraud. It flagged 75, including 35 of the frauds. What's its specificity?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1245.03, provider_sdk;dur=1239.11, provider_validation;dur=0.18",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2230",
+        "x-docintel-output-tokens": "163"
+      },
+      "body": {
+        "answer": "The area under the ROC curve, or AUC, equals the probability that the model assigns a higher score to a randomly chosen positive case than to a randomly chosen negative case.",
+        "sources": [
+          {
+            "section": "5.3 Measuring Classification Performance",
+            "page": 26,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "question_id": "U25",
+      "question": "What's the AUC saying about a randomly selected positive and negative case?",
+      "latency_ms": 1362.74,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:02",
+          "0ad5b52fa4b2:chunk:figure:5.3.1",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:formula:specificity",
+          "0ad5b52fa4b2:chunk:formula:recall"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:02",
+          "0ad5b52fa4b2:chunk:figure:5.3.1",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:formula:specificity",
+          "0ad5b52fa4b2:chunk:formula:recall",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:2.2.1",
+          "0ad5b52fa4b2:chunk:formula:house-price",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ex:01",
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:figure:8.2.1",
+          "0ad5b52fa4b2:chunk:formula:precision",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:formula:residual",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:accuracy",
+          "0ad5b52fa4b2:chunk:figure:3.4.1",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:4.1.1"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "What's the area under the ROC curve saying about a randomly selected positive and negative case?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 502,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1391.66, provider_sdk;dur=1389.09, provider_validation;dur=0.11",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2215",
+        "x-docintel-output-tokens": "131"
+      },
+      "body": {
+        "detail": "The provider response failed evidence validation."
+      },
+      "question_id": "U26",
+      "question": "For k-NN regression, the three nearest records have targets 18, 24, and 42. What's the unweighted prediction?",
+      "latency_ms": 1579.67,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:figure:5.3.1",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:manhattan-distance",
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-chapter-summary:01"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "For k-nearest neighbours regression, the three nearest records have targets 18, 24, and 42. What's the unweighted prediction?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1189.43, provider_sdk;dur=1185.59, provider_validation;dur=0.08",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "3897",
+        "x-docintel-output-tokens": "226"
+      },
+      "body": {
+        "answer": "The middle panel of Figure 6.1.1, corresponding to k = 15, is the middle-ground choice because it captures the curved two-crescent geometry smoothly, cleanly following the curved interface between the two crescents while ignoring isolated noisy points.",
+        "sources": [
+          {
+            "section": "6.1 k-Nearest Neighbours",
+            "page": 29,
+            "type": "figure",
+            "label": "Figure 6.1.1"
+          }
+        ]
+      },
+      "question_id": "U27",
+      "question": "Which of the three panels of Figure 6.1.1 is the middle-ground choice for those crescent data, and why?",
+      "latency_ms": 1322.47,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:7.3.1",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:figure:3.3.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:7.3.1",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:4.1.1",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:table:3.5.1",
+          "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:text:5-4-choosing-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:3.4.1",
+          "0ad5b52fa4b2:chunk:figure:8.2.1"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [
+          "0ad5b52fa4b2:chunk:figure:6.1.1"
+        ],
+        "omitted_for_budget": false,
+        "normalized_question": "Which of the three panels of Figure 6.1.1 is the middle-ground choice for those crescent data, and why?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1579.45, provider_sdk;dur=1575.63, provider_validation;dur=0.14",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2383",
+        "x-docintel-output-tokens": "171"
+      },
+      "body": {
+        "answer": "For binary codes, the Hamming distance is chosen, and for direction-only comparison of word embeddings, the cosine distance is chosen.",
+        "sources": [
+          {
+            "section": "6.1 k-Nearest Neighbours",
+            "page": 30,
+            "type": "table",
+            "label": "Table 6.1.1"
+          }
+        ]
+      },
+      "question_id": "U28",
+      "question": "Which distances in Table 6.1.1 would you choose for binary codes and for direction-only comparison of word embeddings?",
+      "latency_ms": 1648.76,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+          "0ad5b52fa4b2:chunk:formula:manhattan-distance",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+          "0ad5b52fa4b2:chunk:formula:manhattan-distance",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02",
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:worked_example:31:filtering-a-message",
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:table:1.3.1",
+          "0ad5b52fa4b2:chunk:table:4.4.1",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+          "0ad5b52fa4b2:chunk:text:1-3-types-of-learning:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [
+          "0ad5b52fa4b2:chunk:table:6.1.1"
+        ],
+        "omitted_for_budget": false,
+        "normalized_question": "Which distances in Table 6.1.1 would you choose for binary codes and for direction-only comparison of word embeddings?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1678.41, provider_sdk;dur=1674.37, provider_validation;dur=0.21",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "1766",
+        "x-docintel-output-tokens": "155"
+      },
+      "body": {
+        "answer": "Bernoulli Naïve Bayes models whether each feature is present or absent, whereas multinomial Naïve Bayes models how many times each feature occurs, as with word counts in a document.",
+        "sources": [
+          {
+            "section": "6.2 Naïve Bayes",
+            "page": 30,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "6.2 Naïve Bayes",
+            "page": 31,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "question_id": "U29",
+      "question": "For Naive Bayes, which version uses word presence and which uses word counts?",
+      "latency_ms": 1907.27,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:worked_example:31:filtering-a-message",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:worked_example:31:filtering-a-message",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+          "0ad5b52fa4b2:chunk:table:1.3.1",
+          "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01",
+          "0ad5b52fa4b2:chunk:text:4-4-generative-and-discriminative-approaches:01",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+          "0ad5b52fa4b2:chunk:text:5-4-choosing-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:table:4.4.1",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:01",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "For Naive Bayes, which version uses word presence and which uses word counts?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1003.70, provider_sdk;dur=997.73, provider_validation;dur=0.07",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "1783",
+        "x-docintel-output-tokens": "6"
+      },
+      "body": {
+        "answer": "I don't know. The answer is not available in the provided book.",
+        "sources": []
+      },
+      "question_id": "U30",
+      "question": "If a classifier gets annual income and an income band derived from it, why is that pair a problem for Naïve Bayes even within a single class?",
+      "latency_ms": 1131.35,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:4-4-generative-and-discriminative-approaches:01",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:text:4-2-training-a-classifier:01",
+          "0ad5b52fa4b2:chunk:text:preface:01",
+          "0ad5b52fa4b2:chunk:text:1-3-types-of-learning:01",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:worked_example:31:filtering-a-message",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01",
+          "0ad5b52fa4b2:chunk:table:4.4.1"
+        ],
+        "essential_group_ranks": [
+          1,
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "If a classifier gets annual income and an income band derived from it, why is that pair a problem for Naïve Bayes even within a single class?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1432.45, provider_sdk;dur=1428.89, provider_validation;dur=0.13",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2540",
+        "x-docintel-output-tokens": "199"
+      },
+      "body": {
+        "answer": "Figure 7.1.2 shows that all three impurity measures (Entropy, Gini x2, and Misclassification) equal 0.0 at pure endpoints where one class owns the whole group (p = 0.0 and p = 1.0). When the classes are split evenly (p = 0.5), all three impurity measures reach their peak values.",
+        "sources": [
+          {
+            "section": "7.1 Decision Trees",
+            "page": 34,
+            "type": "figure",
+            "label": "Figure 7.1.2"
+          }
+        ]
+      },
+      "question_id": "U31",
+      "question": "What does Figure 7.1.2 say about impurity when one class owns the whole node versus when the classes split it evenly?",
+      "latency_ms": 1532.06,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:formula:information-gain",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+          "0ad5b52fa4b2:chunk:text:4-3-more-than-two-classes:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:formula:information-gain",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+          "0ad5b52fa4b2:chunk:text:4-3-more-than-two-classes:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-chap:01",
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:table:2.3.1",
+          "0ad5b52fa4b2:chunk:text:cover:01",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:text:4-1-logistic-regression:01",
+          "0ad5b52fa4b2:chunk:table:4.4.1",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ex:01",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:text:4-4-generative-and-discriminative-approaches:01",
+          "0ad5b52fa4b2:chunk:figure:8.1.1"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [
+          "0ad5b52fa4b2:chunk:figure:7.1.2"
+        ],
+        "omitted_for_budget": false,
+        "normalized_question": "What does Figure 7.1.2 say about impurity when one class owns the whole node versus when the classes split it evenly?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "calculation",
+        "x-docintel-provider-calls": "0"
+      },
+      "body": {
+        "answer": "Information gain: parent_impurity - sum(child_count_i * child_impurity_i) / total_count. Using parent_impurity = 0.48, child_impurity_i = [0.2, 0.4], child_count_i = [30, 70], total_count = 100, result = 0.14 (units of the chosen impurity measure).",
+        "sources": [
+          {
+            "section": "7.1 Decision Trees",
+            "page": 34,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      },
+      "question_id": "U32",
+      "question": "A tree split has parent impurity 0.48. The children have impurity 0.20 and 0.40 and contain 30 and 70 of the 100 examples, respectively. What's the information gain?",
+      "latency_ms": 138.99,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:formula:information-gain",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-chap:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:formula:information-gain",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-chap:01",
+          "0ad5b52fa4b2:chunk:figure:2.2.1",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:formula:house-price",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ex:01",
+          "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:text:1-6-parameters-and-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:figure:5.3.1"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "A tree split has parent impurity 0.48. The children have impurity 0.20 and 0.40 and contain 30 and 70 of the 100 examples, respectively. What's the information gain?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 502,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1319.86, provider_sdk;dur=1316.90, provider_validation;dur=0.12",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "1725",
+        "x-docintel-output-tokens": "168"
+      },
+      "body": {
+        "detail": "The provider response failed evidence validation."
+      },
+      "question_id": "U33",
+      "question": "In the ensemble comparison, which normally uses deeper base trees, and which lists learning rate among its key settings?",
+      "latency_ms": 1383.68,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:02",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:02",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines:01",
+          "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+          "0ad5b52fa4b2:chunk:table:7.3.1",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-chap:01",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:01",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:table:1.3.1",
+          "0ad5b52fa4b2:chunk:text:5-4-choosing-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:table:2.3.1",
+          "0ad5b52fa4b2:chunk:text:4-4-generative-and-discriminative-approaches:01",
+          "0ad5b52fa4b2:chunk:formula:gradient-descent",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:text:a-3-responsible-machine-learning:01",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:01"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "In the ensemble comparison, which normally uses deeper base trees, and which lists learning rate among its key settings?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1324.96, provider_sdk;dur=1320.66, provider_validation;dur=0.11",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2153",
+        "x-docintel-output-tokens": "175"
+      },
+      "body": {
+        "answer": "Turning C down increases the soft-margin SVM's tolerance of training violations, as a small C prefers a wide, tolerant margin.",
+        "sources": [
+          {
+            "section": "7.3 Support Vector Machines",
+            "page": 35,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "7.3 Support Vector Machines",
+            "page": 36,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "question_id": "U34",
+      "question": "What does turning C down do to the soft-margin SVM's tolerance of training violations?",
+      "latency_ms": 1429.04,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-chap:01",
+          "0ad5b52fa4b2:chunk:figure:7.3.1",
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:02",
+          "0ad5b52fa4b2:chunk:table:7.3.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-chap:01",
+          "0ad5b52fa4b2:chunk:figure:7.3.1",
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:02",
+          "0ad5b52fa4b2:chunk:table:7.3.1",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:table:1.3.1",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:text:a-4-further-reading:01",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:9-2-gaussian-mixture-models:01",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:text:preface:01",
+          "0ad5b52fa4b2:chunk:text:4-3-more-than-two-classes:01",
+          "0ad5b52fa4b2:chunk:figure:5.5.1"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "What does turning C down do to the soft-margin support vector machine's tolerance of training violations?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1077.35, provider_sdk;dur=1072.23, provider_validation;dur=0.08",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2960",
+        "x-docintel-output-tokens": "12"
+      },
+      "body": {
+        "answer": "I don't know. The answer is not available in the provided book.",
+        "sources": []
+      },
+      "question_id": "U35",
+      "question": "What two examples does the book give for measuring a tree model's feature importance?",
+      "latency_ms": 1178.64,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+          "0ad5b52fa4b2:chunk:table:4.4.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+          "0ad5b52fa4b2:chunk:table:4.4.1",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines:01",
+          "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:02",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:text:a-3-responsible-machine-learning:01",
+          "0ad5b52fa4b2:chunk:text:a-4-further-reading:01",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:text:1-6-parameters-and-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:preface:01",
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:01",
+          "0ad5b52fa4b2:chunk:text:4-4-generative-and-discriminative-approaches:01",
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:02"
+        ],
+        "essential_group_ranks": [
+          7
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "What two examples does the book give for measuring a tree model's feature importance?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=2188.59, provider_sdk;dur=2185.10, provider_validation;dur=0.10",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "1859",
+        "x-docintel-output-tokens": "140"
+      },
+      "body": {
+        "answer": "No, removing the activation functions means that any number of stacked layers will collapse into a single linear model rather than buying you nonlinear predictions.",
+        "sources": [
+          {
+            "section": "8.2 Activation Functions",
+            "page": 39,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "question_id": "U36",
+      "question": "If I remove the activation functions from a deep feed-forward net, does stacking layers still buy me nonlinear predictions?",
+      "latency_ms": 2242.73,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:8-2-activation-functions:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks:01",
+          "0ad5b52fa4b2:chunk:table:8.2.1",
+          "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:8-2-activation-functions:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks:01",
+          "0ad5b52fa4b2:chunk:table:8.2.1",
+          "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:figure:8.1.1",
+          "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01",
+          "0ad5b52fa4b2:chunk:text:8-3-how-networks-learn:01",
+          "0ad5b52fa4b2:chunk:figure:8.2.1",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:8-5-specialised-architectures:01",
+          "0ad5b52fa4b2:chunk:text:3-4-the-bias-variance-trade-off:01",
+          "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words",
+          "0ad5b52fa4b2:chunk:table:2.3.1",
+          "0ad5b52fa4b2:chunk:table:7.2.1"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "If I remove the activation functions from a deep feed-forward net, does stacking layers still buy me nonlinear predictions?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1384.07, provider_sdk;dur=1380.58, provider_validation;dur=0.09",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2856",
+        "x-docintel-output-tokens": "130"
+      },
+      "body": {
+        "answer": "For negative inputs, the ReLU curve stays strictly at zero, whereas the leaky ReLU curve has a small positive slope and remains slightly negative.",
+        "sources": [
+          {
+            "section": "8.2 Activation Functions",
+            "page": 39,
+            "type": "figure",
+            "label": "Figure 8.2.1"
+          }
+        ]
+      },
+      "question_id": "U37",
+      "question": "Looking only at negative inputs in Figure 8.2.1, how do the ReLU and leaky ReLU curves differ?",
+      "latency_ms": 1458.98,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:figure:8.2.1",
+          "0ad5b52fa4b2:chunk:text:8-2-activation-functions:01",
+          "0ad5b52fa4b2:chunk:table:8.2.1",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+          "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:figure:8.2.1",
+          "0ad5b52fa4b2:chunk:text:8-2-activation-functions:01",
+          "0ad5b52fa4b2:chunk:table:8.2.1",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+          "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:8.1.1",
+          "0ad5b52fa4b2:chunk:text:3-1-the-linear-model:01",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:02",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:formula:specificity",
+          "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:recall",
+          "0ad5b52fa4b2:chunk:worked_example:21:interpreting-a-credit-model",
+          "0ad5b52fa4b2:chunk:figure:5.3.1",
+          "0ad5b52fa4b2:chunk:formula:standardisation",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:formula:residual",
+          "0ad5b52fa4b2:chunk:text:3-2-fitting-by-least-squares:01",
+          "0ad5b52fa4b2:chunk:figure:2.2.1",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:formula:gradient-descent"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [
+          "0ad5b52fa4b2:chunk:figure:8.2.1"
+        ],
+        "omitted_for_budget": false,
+        "normalized_question": "Looking only at negative inputs in Figure 8.2.1, how do the rectified linear unit and leaky rectified linear unit curves differ?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1148.66, provider_sdk;dur=1145.17, provider_validation;dur=0.05",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2458",
+        "x-docintel-output-tokens": "12"
+      },
+      "body": {
+        "answer": "I don't know. The answer is not available in the provided book.",
+        "sources": []
+      },
+      "question_id": "U38",
+      "question": "Use the fully connected counting rule in Figure 8.1.1 for a modified net with four inputs, one hidden layer of three units, and two output units. How many trainable weights and biases together?",
+      "latency_ms": 1235.45,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:figure:8.1.1",
+          "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:text:8-3-how-networks-learn:01",
+          "0ad5b52fa4b2:chunk:table:8.2.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:figure:8.1.1",
+          "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:text:8-3-how-networks-learn:01",
+          "0ad5b52fa4b2:chunk:table:8.2.1",
+          "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:02",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:4-3-more-than-two-classes:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:multiple-regression",
+          "0ad5b52fa4b2:chunk:text:neural-networks:01",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:02",
+          "0ad5b52fa4b2:chunk:text:8-2-activation-functions:01",
+          "0ad5b52fa4b2:chunk:text:8-5-specialised-architectures:01",
+          "0ad5b52fa4b2:chunk:figure:8.2.1",
+          "0ad5b52fa4b2:chunk:formula:log-odds",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:formula:expected-value",
+          "0ad5b52fa4b2:chunk:figure:1.5.1"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [
+          "0ad5b52fa4b2:chunk:figure:8.1.1"
+        ],
+        "omitted_for_budget": false,
+        "normalized_question": "Use the fully connected counting rule in Figure 8.1.1 for a modified net with four inputs, one hidden layer of three units, and two output units. How many trainable weights and biases together?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1475.60, provider_sdk;dur=1473.15, provider_validation;dur=0.11",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2705",
+        "x-docintel-output-tokens": "189"
+      },
+      "body": {
+        "answer": "The table recommends the Sigmoid activation function row for binary classification outputs and the Softmax activation function row for multiclass classification outputs.",
+        "sources": [
+          {
+            "section": "8.2 Activation Functions",
+            "page": 40,
+            "type": "table",
+            "label": "Table 8.2.1"
+          }
+        ]
+      },
+      "question_id": "U39",
+      "question": "Which two activation rows does the table recommend for binary and multiclass outputs, respectively?",
+      "latency_ms": 1549.8,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:table:8.2.1",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:text:8-2-activation-functions:01",
+          "0ad5b52fa4b2:chunk:figure:8.2.1",
+          "0ad5b52fa4b2:chunk:figure:8.1.1",
+          "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:table:8.2.1",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:text:8-2-activation-functions:01",
+          "0ad5b52fa4b2:chunk:figure:8.2.1",
+          "0ad5b52fa4b2:chunk:figure:8.1.1",
+          "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01",
+          "0ad5b52fa4b2:chunk:text:4-3-more-than-two-classes:01",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:text:1-3-types-of-learning:01",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:text:8-3-how-networks-learn:01",
+          "0ad5b52fa4b2:chunk:worked_example:22:from-scores-to-probabilities",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+          "0ad5b52fa4b2:chunk:formula:recall",
+          "0ad5b52fa4b2:chunk:formula:information-gain",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification:01",
+          "0ad5b52fa4b2:chunk:table:4.4.1"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "Which two activation rows does the table recommend for binary and multiclass outputs, respectively?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1552.49, provider_sdk;dur=1548.84, provider_validation;dur=0.13",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "1816",
+        "x-docintel-output-tokens": "305"
+      },
+      "body": {
+        "answer": "According to the book, batch normalisation rescales the values flowing through a layer so that they have a consistent average and spread within each mini-batch, which stabilises and speeds up training of deep networks. Meanwhile, a residual or skip connection adds a layer's input directly to its output, meaning the layer only needs to learn a correction, which makes it possible to train networks with hundreds of layers.",
+        "sources": [
+          {
+            "section": "8.4 Training Networks Well",
+            "page": 40,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "8.4 Training Networks Well",
+            "page": 41,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "question_id": "U40",
+      "question": "People mention both batch norm and skip connections when training deep nets. What does each actually do to the signals in the book?",
+      "latency_ms": 1662.36,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:table:2.3.1",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:02",
+          "0ad5b52fa4b2:chunk:text:8-2-activation-functions:01",
+          "0ad5b52fa4b2:chunk:text:8-3-how-networks-learn:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:table:2.3.1",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:02",
+          "0ad5b52fa4b2:chunk:text:8-2-activation-functions:01",
+          "0ad5b52fa4b2:chunk:text:8-3-how-networks-learn:01",
+          "0ad5b52fa4b2:chunk:figure:8.1.1",
+          "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+          "0ad5b52fa4b2:chunk:table:8.2.1",
+          "0ad5b52fa4b2:chunk:worked_example:11:a-medical-test",
+          "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01",
+          "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+          "0ad5b52fa4b2:chunk:table:4.4.1",
+          "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words",
+          "0ad5b52fa4b2:chunk:table:1.3.1",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:text:a-3-responsible-machine-learning:01"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "People mention both batch norm and skip connections when training deep nets. What does each actually do to the signals in the book?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1060.69, provider_sdk;dur=1057.19, provider_validation;dur=0.16",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "3030",
+        "x-docintel-output-tokens": "12"
+      },
+      "body": {
+        "answer": "I don't know. The answer is not available in the provided book.",
+        "sources": []
+      },
+      "question_id": "U41",
+      "question": "In one round of the book's k-means method, start with 1D centres at 0 and 10 and points at 1, 3, 8, and 10. Where do the centres move after assignment and update?",
+      "latency_ms": 1198.64,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:01",
+          "0ad5b52fa4b2:chunk:formula:within-cluster-ss",
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:figure:6.1.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:01",
+          "0ad5b52fa4b2:chunk:formula:within-cluster-ss",
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:figure:4.1.1",
+          "0ad5b52fa4b2:chunk:text:9-2-gaussian-mixture-models:01",
+          "0ad5b52fa4b2:chunk:figure:3.2.1",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+          "0ad5b52fa4b2:chunk:figure:8.1.1",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-chapter-summary:01"
+        ],
+        "essential_group_ranks": [
+          3
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "In one round of the book's k-means method, start with 1D centres at 0 and 10 and points at 1, 3, 8, and 10. Where do the centres move after assignment and update?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 502,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1326.78, provider_sdk;dur=1322.93, provider_validation;dur=0.10",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2170",
+        "x-docintel-output-tokens": "73"
+      },
+      "body": {
+        "detail": "The provider response failed evidence validation."
+      },
+      "question_id": "U42",
+      "question": "For two clean concentric rings, which method in Chapter 9 can recover the rings as clusters, and why doesn't ordinary k-means suit them?",
+      "latency_ms": 1445.64,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:01",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:formula:within-cluster-ss",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:table:9.3.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:01",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:formula:within-cluster-ss",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:02",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:worked_example:44:segmenting-customers",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:table:3.5.1",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:text:preface:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:worked_example:11:a-medical-test",
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:02"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "For two clean concentric rings, which method in Chapter 9 can recover the rings as clusters, and why doesn't ordinary k-means suit them?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1698.63, provider_sdk;dur=1695.12, provider_validation;dur=0.16",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "3476",
+        "x-docintel-output-tokens": "272"
+      },
+      "body": {
+        "answer": "In the scree plot of Figure 9.3.1, the blue vertical bars represent the individual explained variance of each component, while the orange rising curve shows the cumulative explained variance. To find the total variation retained by a given number of components, you should use the cumulative line.",
+        "sources": [
+          {
+            "section": "9.3 Dimensionality Reduction",
+            "page": 45,
+            "type": "figure",
+            "label": "Figure 9.3.1"
+          }
+        ]
+      },
+      "question_id": "U43",
+      "question": "In the scree panel of Figure 9.3.1, what do the bars versus the line show, and which should I use for total variation retained?",
+      "latency_ms": 1817.88,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01",
+          "0ad5b52fa4b2:chunk:formula:r-squared",
+          "0ad5b52fa4b2:chunk:figure:5.5.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01",
+          "0ad5b52fa4b2:chunk:formula:r-squared",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:figure:4.1.1",
+          "0ad5b52fa4b2:chunk:formula:information-gain",
+          "0ad5b52fa4b2:chunk:formula:multiple-regression",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:formula:manhattan-distance",
+          "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:formula:expected-value",
+          "0ad5b52fa4b2:chunk:figure:3.4.1",
+          "0ad5b52fa4b2:chunk:formula:accuracy",
+          "0ad5b52fa4b2:chunk:figure:2.2.1",
+          "0ad5b52fa4b2:chunk:figure:7.3.1",
+          "0ad5b52fa4b2:chunk:formula:residual",
+          "0ad5b52fa4b2:chunk:figure:7.1.1"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [
+          "0ad5b52fa4b2:chunk:figure:9.3.1"
+        ],
+        "omitted_for_budget": false,
+        "normalized_question": "In the scree panel of Figure 9.3.1, what do the bars versus the line show, and which should I use for total variation retained?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1373.14, provider_sdk;dur=1370.73, provider_validation;dur=0.06",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2557",
+        "x-docintel-output-tokens": "183"
+      },
+      "body": {
+        "answer": "Table 9.3.1 lists the output for an autoencoder as a learned compact code, and the output for PCA as compact coordinates.",
+        "sources": [
+          {
+            "section": "9.3 Dimensionality Reduction",
+            "page": 46,
+            "type": "table",
+            "label": "Table 9.3.1"
+          }
+        ]
+      },
+      "question_id": "U44",
+      "question": "What outputs does Table 9.3.1 list for an autoencoder and for PCA?",
+      "latency_ms": 1436.97,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01",
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:02",
+          "0ad5b52fa4b2:chunk:worked_example:45:compressing-images",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01",
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:02",
+          "0ad5b52fa4b2:chunk:worked_example:45:compressing-images",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:02",
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+          "0ad5b52fa4b2:chunk:table:8.2.1",
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:text:what-is-machine-learning:01",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:text:4-3-more-than-two-classes:01",
+          "0ad5b52fa4b2:chunk:table:1.3.1",
+          "0ad5b52fa4b2:chunk:text:9-2-gaussian-mixture-models:01",
+          "0ad5b52fa4b2:chunk:table:4.4.1",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:table:6.2.1"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [
+          "0ad5b52fa4b2:chunk:table:9.3.1"
+        ],
+        "omitted_for_budget": false,
+        "normalized_question": "What outputs does Table 9.3.1 list for an autoencoder and for principal component analysis?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=2148.30, provider_sdk;dur=2142.94, provider_validation;dur=0.14",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2417",
+        "x-docintel-output-tokens": "363"
+      },
+      "body": {
+        "answer": "The chapter summary contrasts clustering approaches and dimensionality reduction by noting that clustering groups similar examples, with k-means being simple and fast while assuming compact, round clusters, whereas Gaussian mixtures give soft, elliptical clusters. For reducing features, PCA keeps the directions of greatest variation and is the standard linear dimensionality reduction. Regarding feature scales, the advice is to scale features before any distance- or variance-based method.",
+        "sources": [
+          {
+            "section": "Unsupervised Learning",
+            "page": 46,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "question_id": "U45",
+      "question": "Give a short Chapter 9 recap that contrasts hard clustering, soft clustering, reducing features, and the advice about scales.",
+      "latency_ms": 2269.06,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:02",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:01",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:formula:within-cluster-ss",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:figure:9.1.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:02",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:01",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:formula:within-cluster-ss",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:text:what-is-machine-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:worked_example:44:segmenting-customers",
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:text:9-2-gaussian-mixture-models:01",
+          "0ad5b52fa4b2:chunk:text:a-4-further-reading:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-chap:01",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:01",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01"
+        ],
+        "essential_group_ranks": [
+          3
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "Give a short Chapter 9 recap that contrasts hard clustering, soft clustering, reducing features, and the advice about scales.",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1228.36, provider_sdk;dur=1222.95, provider_validation;dur=0.13",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2445",
+        "x-docintel-output-tokens": "186"
+      },
+      "body": {
+        "answer": "The rows in Table A.1.1 that simultaneously have medium interpretability, no feature scaling (no under Needs scaling), and yes for scaling to big data are Naïve Bayes and Random forest.",
+        "sources": [
+          {
+            "section": "A.1 Algorithm Selection Guide",
+            "page": 47,
+            "type": "table",
+            "label": "Table A.1.1"
+          }
+        ]
+      },
+      "question_id": "U46",
+      "question": "Which rows in Table A.1.1 simultaneously say medium interpretability, no feature scaling, and yes for scaling to big data?",
+      "latency_ms": 1350.87,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:table:3.5.1",
+          "0ad5b52fa4b2:chunk:text:3-5-regularisation:01",
+          "0ad5b52fa4b2:chunk:text:a-3-responsible-machine-learning:01",
+          "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:table:3.5.1",
+          "0ad5b52fa4b2:chunk:text:3-5-regularisation:01",
+          "0ad5b52fa4b2:chunk:text:a-3-responsible-machine-learning:01",
+          "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:table:4.4.1",
+          "0ad5b52fa4b2:chunk:table:5.3.2",
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:formula:f1",
+          "0ad5b52fa4b2:chunk:formula:manhattan-distance",
+          "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+          "0ad5b52fa4b2:chunk:table:1.3.1",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+          "0ad5b52fa4b2:chunk:table:9.3.1"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [
+          "0ad5b52fa4b2:chunk:table:A.1.1"
+        ],
+        "omitted_for_budget": false,
+        "normalized_question": "Which rows in Table A.1.1 simultaneously say medium interpretability, no feature scaling, and yes for scaling to big data?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1218.60, provider_sdk;dur=1212.85, provider_validation;dur=0.11",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "1343",
+        "x-docintel-output-tokens": "114"
+      },
+      "body": {
+        "answer": "The appendix instructs building a trivial baseline so that later results have context.",
+        "sources": [
+          {
+            "section": "A.2 Project Checklist",
+            "page": 47,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "A.2 Project Checklist",
+            "page": 48,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "question_id": "U47",
+      "question": "Why does the appendix tell us to build a trivial baseline?",
+      "latency_ms": 1314.64,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ex:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ex:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01",
+          "0ad5b52fa4b2:chunk:text:preface:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks:01",
+          "0ad5b52fa4b2:chunk:figure:3.4.1",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression:01",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:worked_example:21:interpreting-a-credit-model",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:formula:r-squared",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "Why does the appendix tell us to build a trivial baseline?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1393.28, provider_sdk;dur=1388.24, provider_validation;dur=0.13",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2945",
+        "x-docintel-output-tokens": "198"
+      },
+      "body": {
+        "answer": "According to the project checklist, you should report the uncertainty of the estimate alongside the final test result. After deployment, you should monitor inputs and performance for drift, and plan for retraining.",
+        "sources": [
+          {
+            "section": "A.2 Project Checklist",
+            "page": 47,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "A.2 Project Checklist",
+            "page": 48,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "question_id": "U48",
+      "question": "What does the project checklist want reported alongside the final test result, and what should you watch once deployed?",
+      "latency_ms": 1518.09,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:figure:5.3.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:figure:5.3.1",
+          "0ad5b52fa4b2:chunk:figure:3.4.1",
+          "0ad5b52fa4b2:chunk:text:preface:01",
+          "0ad5b52fa4b2:chunk:table:5.3.2",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:table:5.5.1",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:text:1-6-parameters-and-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:worked_example:11:a-medical-test",
+          "0ad5b52fa4b2:chunk:text:1-5-the-machine-learning-workflow:01",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:text:5-4-choosing-hyperparameters:01"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "What does the project checklist want reported alongside the final test result, and what should you watch once deployed?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=847.34, provider_sdk;dur=844.72, provider_validation;dur=0.10",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2089",
+        "x-docintel-output-tokens": "12"
+      },
+      "body": {
+        "answer": "I don't know. The answer is not available in the provided book.",
+        "sources": []
+      },
+      "question_id": "U49",
+      "question": "What records does the appendix say to keep if someone else should be able to reproduce the run?",
+      "latency_ms": 914.87,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:worked_example:21:interpreting-a-credit-model",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:02",
+          "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:02"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:worked_example:21:interpreting-a-credit-model",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:02",
+          "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:02",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:worked_example:11:a-medical-test",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:01",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:text:preface:01",
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:formula:expected-value",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:text:1-6-parameters-and-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification:01",
+          "0ad5b52fa4b2:chunk:worked_example:26:why-accuracy-can-mislead",
+          "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:text:5-4-choosing-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:text:4-2-training-a-classifier:01",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:02",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection:01"
+        ],
+        "essential_group_ranks": [
+          null
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "What records does the appendix say to keep if someone else should be able to reproduce the run?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1569.69, provider_sdk;dur=1563.12, provider_validation;dur=0.10",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "1937",
+        "x-docintel-output-tokens": "141"
+      },
+      "body": {
+        "answer": "The suggested follow-up book that focuses on the foundations of neural networks is Deep Learning, written by I. Goodfellow, Y. Bengio, and A. Courville.",
+        "sources": [
+          {
+            "section": "A.4 Further Reading",
+            "page": 48,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "question_id": "U50",
+      "question": "Which suggested follow-up book focuses on neural network foundations, and who wrote it?",
+      "latency_ms": 1690.32,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words",
+          "0ad5b52fa4b2:chunk:text:a-4-further-reading:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+          "0ad5b52fa4b2:chunk:text:8-5-specialised-architectures:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words",
+          "0ad5b52fa4b2:chunk:text:a-4-further-reading:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+          "0ad5b52fa4b2:chunk:text:8-5-specialised-architectures:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01",
+          "0ad5b52fa4b2:chunk:text:preface:01",
+          "0ad5b52fa4b2:chunk:text:8-3-how-networks-learn:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:worked_example:11:a-medical-test",
+          "0ad5b52fa4b2:chunk:text:4-3-more-than-two-classes:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation:01",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+          "0ad5b52fa4b2:chunk:text:cover:01",
+          "0ad5b52fa4b2:chunk:text:4-4-generative-and-discriminative-approaches:01",
+          "0ad5b52fa4b2:chunk:formula:gradient-descent",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:02",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:01"
+        ],
+        "essential_group_ranks": [
+          2
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "Which suggested follow-up book focuses on neural network foundations, and who wrote it?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 502,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1827.50, provider_sdk;dur=1821.69, provider_validation;dur=0.14",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2895",
+        "x-docintel-output-tokens": "412"
+      },
+      "body": {
+        "detail": "The provider response failed evidence validation."
+      },
+      "question_id": "U51",
+      "question": "What connects the covariance eigenvectors in Chapter 2 to the principal directions in Chapter 9, and what determines which one comes first?",
+      "latency_ms": 1933.4,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01",
+          "0ad5b52fa4b2:chunk:formula:dot-product",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:02",
+          "0ad5b52fa4b2:chunk:text:cover:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01",
+          "0ad5b52fa4b2:chunk:formula:dot-product",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:02",
+          "0ad5b52fa4b2:chunk:text:cover:01",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+          "0ad5b52fa4b2:chunk:text:neural-networks:01",
+          "0ad5b52fa4b2:chunk:text:a-4-further-reading:01",
+          "0ad5b52fa4b2:chunk:figure:2.2.1",
+          "0ad5b52fa4b2:chunk:formula:manhattan-distance",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:9-2-gaussian-mixture-models:01",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:worked_example:45:compressing-images",
+          "0ad5b52fa4b2:chunk:figure:4.1.1",
+          "0ad5b52fa4b2:chunk:text:preface:01",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:worked_example:11:a-medical-test"
+        ],
+        "essential_group_ranks": [
+          2,
+          3
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "What connects the covariance eigenvectors in Chapter 2 to the principal directions in Chapter 9, and what determines which one comes first?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1707.28, provider_sdk;dur=1704.16, provider_validation;dur=0.08",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "1876",
+        "x-docintel-output-tokens": "282"
+      },
+      "body": {
+        "answer": "Ridge regression constrains the model by adding a penalty to the training objective that is proportional to the sum of the squared weights, which shrinks all weights smoothly towards zero. Dropout constrains the model by randomly switching off a fraction of the units during each training step, which forces the network not to rely on any single unit.",
+        "sources": [
+          {
+            "section": "3.5 Regularisation",
+            "page": 17,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "3.5 Regularisation",
+            "page": 18,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "8.4 Training Networks Well",
+            "page": 40,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "8.4 Training Networks Well",
+            "page": 41,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "question_id": "U52",
+      "question": "Ridge and dropout both try to prevent overfitting. How do they constrain the model in different ways?",
+      "latency_ms": 1858.7,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:3-5-regularisation:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:table:3.5.1",
+          "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:3-5-regularisation:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:table:3.5.1",
+          "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+          "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:text:3-4-the-bias-variance-trade-off:01",
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:formula:dot-product",
+          "0ad5b52fa4b2:chunk:figure:3.4.1",
+          "0ad5b52fa4b2:chunk:table:5.5.1",
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:01",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01"
+        ],
+        "essential_group_ranks": [
+          1,
+          2
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "Ridge and dropout both try to prevent overfitting. How do they constrain the model in different ways?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1434.88, provider_sdk;dur=1429.63, provider_validation;dur=0.15",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2006",
+        "x-docintel-output-tokens": "281"
+      },
+      "body": {
+        "answer": "A classifier is well calibrated when its stated probabilities match observed frequencies, meaning that among all cases assigned a certain probability, approximately that fraction actually belong to the positive class. Naïve Bayes typically ranks examples well, but it is poorly calibrated because it treats correlated clues as independent evidence, causing it to be overconfident.",
+        "sources": [
+          {
+            "section": "4.2 Training a Classifier",
+            "page": 21,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "6.2 Naïve Bayes",
+            "page": 30,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "6.2 Naïve Bayes",
+            "page": 31,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "question_id": "U53",
+      "question": "How could a model rank examples well but still be badly calibrated, using Chapter 4's calibration idea and Chapter 6's Naive Bayes discussion?",
+      "latency_ms": 1569.26,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:text:4-2-training-a-classifier:01",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:text:preface:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:text:4-2-training-a-classifier:01",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:text:preface:01",
+          "0ad5b52fa4b2:chunk:table:4.4.1",
+          "0ad5b52fa4b2:chunk:text:4-4-generative-and-discriminative-approaches:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:text:5-4-choosing-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:worked_example:26:why-accuracy-can-mislead",
+          "0ad5b52fa4b2:chunk:worked_example:31:filtering-a-message",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02",
+          "0ad5b52fa4b2:chunk:text:what-is-machine-learning-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01",
+          "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01"
+        ],
+        "essential_group_ranks": [
+          2,
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "How could a model rank examples well but still be badly calibrated, using Chapter 4's calibration idea and Chapter 6's Naive Bayes discussion?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=2027.06, provider_sdk;dur=2024.32, provider_validation;dur=0.10",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "1767",
+        "x-docintel-output-tokens": "349"
+      },
+      "body": {
+        "answer": "The claim is incorrect because ridge regression is a single linear model that uses a penalty on weights (the sum of squares) rather than an ensemble that averages trees. Random forests, on the other hand, are bagged ensembles of decision trees that average many decorrelated trees. Ridge regression achieves stability through regularization rather than tree averaging.",
+        "sources": [
+          {
+            "section": "3.5 Regularisation",
+            "page": 18,
+            "type": "table",
+            "label": "Table 3.5.1"
+          },
+          {
+            "section": "Trees, Ensembles and Support Vector Machines",
+            "page": 37,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "question_id": "U54",
+      "question": "Someone says both ridge and random forests get stability by averaging trees. What's wrong with that claim?",
+      "latency_ms": 2108.07,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-chap:01",
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines:01",
+          "0ad5b52fa4b2:chunk:table:3.5.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-chap:01",
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines:01",
+          "0ad5b52fa4b2:chunk:table:3.5.1",
+          "0ad5b52fa4b2:chunk:table:2.3.1",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+          "0ad5b52fa4b2:chunk:text:3-5-regularisation:01",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:02",
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:02",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:01"
+        ],
+        "essential_group_ranks": [
+          10,
+          2
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "Someone says both ridge and random forests get stability by averaging trees. What's wrong with that claim?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 502,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1710.23, provider_sdk;dur=1706.65, provider_validation;dur=0.14",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "3081",
+        "x-docintel-output-tokens": "276"
+      },
+      "body": {
+        "detail": "The provider response failed evidence validation."
+      },
+      "question_id": "U55",
+      "question": "For handwritten images, what does Chapter 8 mean by data augmentation, and what exact rotation angle does it prescribe?",
+      "latency_ms": 1825.34,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01",
+          "0ad5b52fa4b2:chunk:worked_example:45:compressing-images",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:figure:5.5.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01",
+          "0ad5b52fa4b2:chunk:worked_example:45:compressing-images",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:table:5.5.1",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+          "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks:01",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:formula:variance",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:formula:standardisation",
+          "0ad5b52fa4b2:chunk:formula:standard-deviation",
+          "0ad5b52fa4b2:chunk:text:3-5-regularisation:01",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:text:8-5-specialised-architectures:01",
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:figure:8.2.1",
+          "0ad5b52fa4b2:chunk:text:what-is-machine-learning-exercises:01"
+        ],
+        "essential_group_ranks": [
+          5
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "For handwritten images, what does Chapter 8 mean by data augmentation, and what exact rotation angle does it prescribe?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 502,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1980.18, provider_sdk;dur=1977.68, provider_validation;dur=0.12",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2413",
+        "x-docintel-output-tokens": "324"
+      },
+      "body": {
+        "detail": "The provider response failed evidence validation."
+      },
+      "question_id": "U56",
+      "question": "My classifier got 0.82. Is that good?",
+      "latency_ms": 2027.94,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:02",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01",
+          "0ad5b52fa4b2:chunk:table:5.3.2",
+          "0ad5b52fa4b2:chunk:table:5.5.1",
+          "0ad5b52fa4b2:chunk:figure:3.3.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:02",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01",
+          "0ad5b52fa4b2:chunk:table:5.3.2",
+          "0ad5b52fa4b2:chunk:table:5.5.1",
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:worked_example:26:why-accuracy-can-mislead",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:text:what-is-machine-learning-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:text:4-1-logistic-regression:01",
+          "0ad5b52fa4b2:chunk:formula:accuracy",
+          "0ad5b52fa4b2:chunk:text:4-2-training-a-classifier:01",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:text:4-3-more-than-two-classes:01",
+          "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:precision",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification:01",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:text:3-2-fitting-by-least-squares:01",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:worked_example:21:interpreting-a-credit-model",
+          "0ad5b52fa4b2:chunk:figure:5.3.1",
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:01"
+        ],
+        "essential_group_ranks": [],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "My classifier got 0.82. Is that good?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1428.22, provider_sdk;dur=1424.21, provider_validation;dur=0.09",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "1297",
+        "x-docintel-output-tokens": "12"
+      },
+      "body": {
+        "answer": "I don't know. The answer is not available in the provided book.",
+        "sources": []
+      },
+      "question_id": "U57",
+      "question": "In the chapter's offer-versus-meeting spam example, how many unique words were in the whole training vocabulary?",
+      "latency_ms": 1543.14,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:worked_example:31:filtering-a-message",
+          "0ad5b52fa4b2:chunk:text:what-is-machine-learning:01",
+          "0ad5b52fa4b2:chunk:text:what-is-machine-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01",
+          "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:worked_example:31:filtering-a-message",
+          "0ad5b52fa4b2:chunk:text:what-is-machine-learning:01",
+          "0ad5b52fa4b2:chunk:text:what-is-machine-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01",
+          "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:text:preface:01",
+          "0ad5b52fa4b2:chunk:table:1.3.1",
+          "0ad5b52fa4b2:chunk:table:5.3.2",
+          "0ad5b52fa4b2:chunk:text:3-4-the-bias-variance-trade-off:01",
+          "0ad5b52fa4b2:chunk:worked_example:44:segmenting-customers",
+          "0ad5b52fa4b2:chunk:text:1-3-types-of-learning:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:4-3-more-than-two-classes:01",
+          "0ad5b52fa4b2:chunk:table:2.3.1",
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:02",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:text:9-2-gaussian-mixture-models:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ex:01"
+        ],
+        "essential_group_ranks": [],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "In the chapter's offer-versus-meeting spam example, how many unique words were in the whole training vocabulary?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1157.74, provider_sdk;dur=1153.73, provider_validation;dur=0.08",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2095",
+        "x-docintel-output-tokens": "6"
+      },
+      "body": {
+        "answer": "I don't know. The answer is not available in the provided book.",
+        "sources": []
+      },
+      "question_id": "U58",
+      "question": "What exact DBSCAN neighbourhood-size value does the book use for the concentric-rings exercise?",
+      "latency_ms": 1272.97,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:02",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:02",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02",
+          "0ad5b52fa4b2:chunk:figure:5.3.1",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:text:3-6-measuring-regression-quality:01",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:figure:2.2.1",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:formula:expected-value",
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:formula:variance",
+          "0ad5b52fa4b2:chunk:formula:standardisation",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:01",
+          "0ad5b52fa4b2:chunk:figure:2.3.1"
+        ],
+        "essential_group_ranks": [],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "What exact DBSCAN neighbourhood-size value does the book use for the concentric-rings exercise?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1111.29, provider_sdk;dur=1105.55, provider_validation;dur=0.08",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "3605",
+        "x-docintel-output-tokens": "6"
+      },
+      "body": {
+        "answer": "I don't know. The answer is not available in the provided book.",
+        "sources": []
+      },
+      "question_id": "U59",
+      "question": "What maximum percentage difference in approval rates does the appendix set as the fairness limit?",
+      "latency_ms": 1218.38,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:figure:5.3.1",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:02",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:text:preface:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:figure:5.3.1",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:02",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:text:preface:01",
+          "0ad5b52fa4b2:chunk:figure:3.4.1",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:text:4-2-training-a-classifier:01",
+          "0ad5b52fa4b2:chunk:formula:residual",
+          "0ad5b52fa4b2:chunk:worked_example:11:a-medical-test",
+          "0ad5b52fa4b2:chunk:worked_example:26:why-accuracy-can-mislead",
+          "0ad5b52fa4b2:chunk:text:3-2-fitting-by-least-squares:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ex:01",
+          "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+          "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:7.3.1",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:02",
+          "0ad5b52fa4b2:chunk:worked_example:21:interpreting-a-credit-model"
+        ],
+        "essential_group_ranks": [],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "What maximum percentage difference in approval rates does the appendix set as the fairness limit?",
+        "intent": "standard"
+      }
+    },
+    {
+      "http_status": 502,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1133.44, provider_sdk;dur=1128.91, provider_validation;dur=0.16",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2796",
+        "x-docintel-output-tokens": "165"
+      },
+      "body": {
+        "detail": "The provider response failed evidence validation."
+      },
+      "question_id": "U60",
+      "question": "What does stratified CV preserve in each fold, and what's the minimum number of positive cases per fold specified by the book?",
+      "latency_ms": 1220.56,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:formula:cross-validation-mean",
+          "0ad5b52fa4b2:chunk:text:4-2-training-a-classifier:01",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:table:9.3.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:formula:cross-validation-mean",
+          "0ad5b52fa4b2:chunk:text:4-2-training-a-classifier:01",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ex:01",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:figure:3.4.1",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:formula:precision",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:text:4-3-more-than-two-classes:01",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:01",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:recall",
+          "0ad5b52fa4b2:chunk:worked_example:11:a-medical-test",
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:formula:f1"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "What does stratified cross-validation preserve in each fold, and what's the minimum number of positive cases per fold specified by the book?",
+        "intent": "standard"
+      }
+    }
+  ]
+}

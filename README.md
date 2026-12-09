@@ -59,6 +59,8 @@ The successful response contains `answer` and `sources`. Each source carries `se
 
 ## Verification and limitations
 
+Phase 05.3 independently stress-tested the application across all nine chapters and the appendix. The first 60-case run earned **9/60** strict correctness with 42 HTTP failures, including 27 provider rate limits. The paced rerun after fixes earned **36/60** strict correctness. The distinct 20-case confirmation earned **14/20** strict correctness and **16/20** citation correctness. The historical 76-case regression held at **74/76** for both measures. New multi-step calculations, table comparisons, and clarification requests remain less reliable. [Generalisation report](docs/GENERALISATION_REPORT.md)
+
 Phase 05.2 verified live Gemini through FastAPI. All **76/76** requests returned HTTP 200. The frozen scorer accepted **74/76** answers and **74/76** citation results. Both synthesis probes passed. Eleven requests used Gemini and one timeout recovered on retry. Median warm local HTTP latency was **66.73 ms**, and median provider latency was **2.19 s**. The automated suite passed **152 tests** with one optional native FAISS skip. [Release audit](docs/PHASE_05_2_REPORT.md) · [Test report](TEST_REPORT.md) · [Live Gemini verification](docs/LIVE_LLM_VERIFICATION.md)
 
 Book-wide lists can be incomplete, and source-verified wording can differ from the frozen citation target. The hosted provider can take several seconds or time out. Earlier results remain in the Phase 05.1 archive. [Phase 05.1 report](docs/PHASE_05_1_REPORT.md)

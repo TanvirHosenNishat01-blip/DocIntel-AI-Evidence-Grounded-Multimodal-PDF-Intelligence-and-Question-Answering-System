@@ -1,0 +1,1346 @@
+{
+  "baseline": "df42eb33636155cb0dec9edb504ea50f594940eb",
+  "history_revisions": 8,
+  "source_blobs": 98,
+  "distinct_prior_prompts": 225,
+  "dataset_sha256": "1b27bcf01d634fe3fc579401992c5b6f7f9ef606fbd2fdbfcba33ab4b26b8a3a",
+  "embedding": "BAAI/bge-small-en-v1.5",
+  "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "lexical_threshold": 0.75,
+  "semantic_threshold": 0.82,
+  "rows": [
+    {
+      "question_id": "C01",
+      "exact": [],
+      "normalized_exact": [],
+      "within_dataset_normalized": [],
+      "nearest_existing": [
+        {
+          "question": "Which two activation rows does the table recommend for binary and multiclass outputs, respectively?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U39"
+          ],
+          "lexical": 0.13043,
+          "semantic_cosine": 0.6402
+        },
+        {
+          "question": "In one round of the book's k-means method, start with 1D centres at 0 and 10 and points at 1, 3, 8, and 10. Where do the centres move after assignment and update?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U41"
+          ],
+          "lexical": 0.2699,
+          "semantic_cosine": 0.62721
+        },
+        {
+          "question": "Table 4.4.1 compares classifiers. Which kind can create new examples and which needs missing features filled in first?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U19"
+          ],
+          "lexical": 0.21687,
+          "semantic_cosine": 0.62477
+        },
+        {
+          "question": "Compare batch gradient descent and plain stochastic gradient descent in Table 2.3.1. What does each step use, and which is noisier?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U09"
+          ],
+          "lexical": 0.35249,
+          "semantic_cosine": 0.60656
+        },
+        {
+          "question": "Ridge and dropout both try to prevent overfitting. How do they constrain the model in different ways?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U52"
+          ],
+          "lexical": 0.34483,
+          "semantic_cosine": 0.50675
+        },
+        {
+          "question": "Reject. Income above 40k? Yes (income 55k). Debt ratio above 0.45? Yes (debt ratio stated as above 0.45).",
+          "references": [
+            "TEST_REPORT.md@c58c1f5",
+            "TEST_REPORT.md@c6f1b05",
+            "TEST_REPORT.md@d52523d",
+            "TEST_REPORT.md@df42eb3",
+            "docs/FAILURE_ANALYSIS.md@d52523d",
+            "docs/FAILURE_ANALYSIS.md@df42eb3"
+          ],
+          "lexical": 0.36681,
+          "semantic_cosine": 0.46451
+        }
+      ],
+      "review": "Reviewed nearest matches against the historical datasets, tests, and all 60 baseline items. The answer and requested reasoning differ."
+    },
+    {
+      "question_id": "C02",
+      "exact": [],
+      "normalized_exact": [],
+      "within_dataset_normalized": [],
+      "nearest_existing": [
+        {
+          "question": "Of the houses with three bedrooms in Table 1.2.1, which is nearer the centre, and what prices does the table give for those two houses?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U03"
+          ],
+          "lexical": 0.44651,
+          "semantic_cosine": 0.73879
+        },
+        {
+          "question": "House-price model: 70 m², 5 years old. Price?",
+          "references": [
+            "docs/FAILURE_ANALYSIS.md@d52523d",
+            "docs/FAILURE_ANALYSIS.md@df42eb3",
+            "evaluation/dev_questions.json@df42eb3",
+            "evaluation/phase03_diagnostics.py@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/baseline_dev_api.json@df42eb3",
+            "evaluation/results/baseline_phase03_diagnostics.json@df42eb3",
+            "evaluation/results/improved_dev_api.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3",
+            "tests/browser_smoke.cjs@d52523d",
+            "tests/browser_smoke.cjs@df42eb3",
+            "tests/test_phase03_rag.py@df42eb3"
+          ],
+          "lexical": 0.30645,
+          "semantic_cosine": 0.62691
+        },
+        {
+          "question": "House-price model: 120 m², 10 years old. Price?",
+          "references": [
+            "evaluation/heldout_questions.json@df42eb3",
+            "evaluation/phase05_1_nl_challenge.json@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/heldout_api.json@df42eb3",
+            "evaluation/results/phase05_1_nl_challenge.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3"
+          ],
+          "lexical": 0.30159,
+          "semantic_cosine": 0.62361
+        },
+        {
+          "question": "In Table 8.2.1, what is the output range of tanh?",
+          "references": [
+            "evaluation/heldout_questions.json@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/heldout_api.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3"
+          ],
+          "lexical": 0.46154,
+          "semantic_cosine": 0.50675
+        },
+        {
+          "question": "In the ensemble comparison, which normally uses deeper base trees, and which lists learning rate among its key settings?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U33"
+          ],
+          "lexical": 0.44,
+          "semantic_cosine": 0.43327
+        }
+      ],
+      "review": "Uses the same table but finds the maximum age over all rows. The requested distance and qualifying row differ."
+    },
+    {
+      "question_id": "C03",
+      "exact": [],
+      "normalized_exact": [],
+      "within_dataset_normalized": [],
+      "nearest_existing": [
+        {
+          "question": "Describe Figure 3.2.1.",
+          "references": [
+            "evaluation/heldout_questions.json@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/heldout_api.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3"
+          ],
+          "lexical": 0.20472,
+          "semantic_cosine": 0.75653
+        },
+        {
+          "question": "What is the exact sweet spot coordinate in Figure 3.4.1?",
+          "references": [
+            "evaluation/dev_questions.json@df42eb3",
+            "evaluation/phase03_diagnostics.py@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/baseline_dev_api.json@df42eb3",
+            "evaluation/results/baseline_phase03_diagnostics.json@df42eb3",
+            "evaluation/results/improved_dev_api.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3",
+            "tests/test_phase03_rag.py@df42eb3"
+          ],
+          "lexical": 0.24845,
+          "semantic_cosine": 0.73361
+        },
+        {
+          "question": "Which of the three panels of Figure 6.1.1 is the middle-ground choice for those crescent data, and why?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U27"
+          ],
+          "lexical": 0.34783,
+          "semantic_cosine": 0.73308
+        },
+        {
+          "question": "In the scree panel of Figure 9.3.1, what do the bars versus the line show, and which should I use for total variation retained?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U43"
+          ],
+          "lexical": 0.46087,
+          "semantic_cosine": 0.73119
+        },
+        {
+          "question": "In the right-hand panel of Figure 4.1.1, what probability does the black line mark, and is the line straight or curved?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U18"
+          ],
+          "lexical": 0.45946,
+          "semantic_cosine": 0.71315
+        },
+        {
+          "question": "What does Figure 7.1.2 say about impurity when one class owns the whole node versus when the classes split it evenly?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U31"
+          ],
+          "lexical": 0.44144,
+          "semantic_cosine": 0.64878
+        }
+      ],
+      "review": "Reviewed nearest matches against the historical datasets, tests, and all 60 baseline items. The answer and requested reasoning differ."
+    },
+    {
+      "question_id": "C04",
+      "exact": [],
+      "normalized_exact": [],
+      "within_dataset_normalized": [],
+      "nearest_existing": [
+        {
+          "question": "Describe Figure 5.3.1.",
+          "references": [
+            "evaluation/dev_questions.json@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/baseline_dev_api.json@df42eb3",
+            "evaluation/results/improved_dev_api.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3"
+          ],
+          "lexical": 0.1875,
+          "semantic_cosine": 0.737
+        },
+        {
+          "question": "Calculate Euclidean distance between (1, 2) and (4, 6).",
+          "references": [
+            "evaluation/dev_questions.json@df42eb3",
+            "evaluation/phase03_diagnostics.py@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/baseline_dev_api.json@df42eb3",
+            "evaluation/results/baseline_phase03_diagnostics.json@df42eb3",
+            "evaluation/results/improved_dev_api.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3",
+            "tests/test_phase03_rag.py@df42eb3"
+          ],
+          "lexical": 0.2807,
+          "semantic_cosine": 0.72953
+        },
+        {
+          "question": "Describe Figure 3.2.1.",
+          "references": [
+            "evaluation/heldout_questions.json@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/heldout_api.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3"
+          ],
+          "lexical": 0.1875,
+          "semantic_cosine": 0.72541
+        },
+        {
+          "question": "Using Sections 5.1 and 5.2, explain cross-validation.",
+          "references": [
+            "tests/test_phase05_1_nl.py@df42eb3"
+          ],
+          "lexical": 0.42735,
+          "semantic_cosine": 0.62751
+        },
+        {
+          "question": "In Table 7.2.1, what does gradient boosting mainly reduce?",
+          "references": [
+            "docs/FAILURE_ANALYSIS.md@d52523d",
+            "docs/FAILURE_ANALYSIS.md@df42eb3",
+            "evaluation/dev_questions.json@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/baseline_dev_api.json@df42eb3",
+            "evaluation/results/baseline_dev_failures.json@df42eb3",
+            "evaluation/results/dev_comparison.json@df42eb3",
+            "evaluation/results/improved_dev_api.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3",
+            "tests/test_phase04_evaluation.py@c6f1b05",
+            "tests/test_phase04_evaluation.py@df42eb3"
+          ],
+          "lexical": 0.42623,
+          "semantic_cosine": 0.54888
+        },
+        {
+          "question": "Predict the price of a 90 m² house using the book's house-price model.",
+          "references": [
+            "evaluation/dev_questions.json@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/baseline_dev_api.json@df42eb3",
+            "evaluation/results/improved_dev_api.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3"
+          ],
+          "lexical": 0.47407,
+          "semantic_cosine": 0.54554
+        }
+      ],
+      "review": "Reviewed nearest matches against the historical datasets, tests, and all 60 baseline items. The answer and requested reasoning differ."
+    },
+    {
+      "question_id": "C05",
+      "exact": [],
+      "normalized_exact": [],
+      "within_dataset_normalized": [],
+      "nearest_existing": [
+        {
+          "question": "Calculate MSE with residuals [3, -5, 2]",
+          "references": [
+            "evaluation/phase05_1_nl_challenge.json@df42eb3",
+            "evaluation/results/phase05_1_nl_challenge.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3"
+          ],
+          "lexical": 0.70423,
+          "semantic_cosine": 0.86413
+        },
+        {
+          "question": "My residuals have a few very large errors. Which is less affected by those errors, MAE or RMSE, and what is it averaging?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U11"
+          ],
+          "lexical": 0.18182,
+          "semantic_cosine": 0.7854
+        },
+        {
+          "question": "Calculate F1 score when precision = 0.8 and recall = 0.5.",
+          "references": [
+            "evaluation/heldout_questions.json@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/heldout_api.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3"
+          ],
+          "lexical": 0.49438,
+          "semantic_cosine": 0.72451
+        },
+        {
+          "question": "Find RMSE when MSE equals 25",
+          "references": [
+            "evaluation/phase05_1_nl_challenge.json@df42eb3",
+            "evaluation/results/phase05_1_nl_challenge.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3"
+          ],
+          "lexical": 0.49231,
+          "semantic_cosine": 0.68768
+        }
+      ],
+      "review": "Uses new residuals and mean absolute error instead of squared error."
+    },
+    {
+      "question_id": "C06",
+      "exact": [],
+      "normalized_exact": [],
+      "within_dataset_normalized": [],
+      "nearest_existing": [
+        {
+          "question": "Why does the degree-12 curve in Figure 3.3.1 look risky for prediction compared with the degree-3 curve?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U12"
+          ],
+          "lexical": 0.38914,
+          "semantic_cosine": 0.75169
+        },
+        {
+          "question": "Looking only at negative inputs in Figure 8.2.1, how do the ReLU and leaky ReLU curves differ?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U37"
+          ],
+          "lexical": 0.4381,
+          "semantic_cosine": 0.72687
+        },
+        {
+          "question": "In the left panel of Figure 2.2.1, two curves have mean zero. What happens to the width and peak when sigma goes from 1 to 2?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U07"
+          ],
+          "lexical": 0.1,
+          "semantic_cosine": 0.70466
+        },
+        {
+          "question": "What connects the covariance eigenvectors in Chapter 2 to the principal directions in Chapter 9, and what determines which one comes first?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U51"
+          ],
+          "lexical": 0.44706,
+          "semantic_cosine": 0.61996
+        },
+        {
+          "question": "Using Figure 7.1.1, if income is 40k and the applicant has a guarantor, should the loan be approved?",
+          "references": [
+            "evaluation/dev_questions.json@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/baseline_dev_api.json@df42eb3",
+            "evaluation/results/improved_dev_api.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3"
+          ],
+          "lexical": 0.4093,
+          "semantic_cosine": 0.53674
+        }
+      ],
+      "review": "Reviewed nearest matches against the historical datasets, tests, and all 60 baseline items. The answer and requested reasoning differ."
+    },
+    {
+      "question_id": "C07",
+      "exact": [],
+      "normalized_exact": [],
+      "within_dataset_normalized": [],
+      "nearest_existing": [
+        {
+          "question": "Logistic regression gives a score of minus 1.6. What positive-class probability does the book's sigmoid produce?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U17"
+          ],
+          "lexical": 0.53922,
+          "semantic_cosine": 0.83908
+        },
+        {
+          "question": "Compute sigmoid of 0.",
+          "references": [
+            "evaluation/dev_questions.json@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/baseline_dev_api.json@df42eb3",
+            "evaluation/results/baseline_dev_failures.json@df42eb3",
+            "evaluation/results/dev_comparison.json@df42eb3",
+            "evaluation/results/improved_dev_api.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3",
+            "tests/test_phase04_evaluation.py@c6f1b05",
+            "tests/test_phase04_evaluation.py@df42eb3"
+          ],
+          "lexical": 0.22807,
+          "semantic_cosine": 0.74438
+        },
+        {
+          "question": "What is Logistic regression?",
+          "references": [
+            "test_all_49_numbered_definitions_are_locally_matchable"
+          ],
+          "lexical": 0.26446,
+          "semantic_cosine": 0.7384
+        },
+        {
+          "question": "In the classifier chapter, what makes a probability forecast calibrated?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U16"
+          ],
+          "lexical": 0.45122,
+          "semantic_cosine": 0.73056
+        },
+        {
+          "question": "If a classifier gets annual income and an income band derived from it, why is that pair a problem for Naïve Bayes even within a single class?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U30"
+          ],
+          "lexical": 0.43777,
+          "semantic_cosine": 0.70069
+        }
+      ],
+      "review": "Same verified operation with a fresh numeric score of negative 0.7. Explicitly tagged numerical generalisation."
+    },
+    {
+      "question_id": "C08",
+      "exact": [],
+      "normalized_exact": [],
+      "within_dataset_normalized": [],
+      "nearest_existing": [
+        {
+          "question": "In Figure 7.1.1, if an applicant has income of 35k and doesn't have a guarantor, what is the loan decision?",
+          "references": [
+            "docs/FAILURE_ANALYSIS.md@d52523d",
+            "docs/FAILURE_ANALYSIS.md@df42eb3",
+            "evaluation/dev_questions.json@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/baseline_dev_api.json@df42eb3",
+            "evaluation/results/baseline_dev_failures.json@df42eb3",
+            "evaluation/results/dev_comparison.json@df42eb3",
+            "evaluation/results/improved_dev_api.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3",
+            "tests/test_phase04_evaluation.py@c6f1b05",
+            "tests/test_phase04_evaluation.py@df42eb3"
+          ],
+          "lexical": 0.11207,
+          "semantic_cosine": 0.70074
+        },
+        {
+          "question": "In Figure 7.1.1, if income is 55k and debt ratio is above 0.30, what is the decision?",
+          "references": [
+            "tests/test_phase04_evaluation.py@c6f1b05",
+            "tests/test_phase04_evaluation.py@df42eb3"
+          ],
+          "lexical": 0.11429,
+          "semantic_cosine": 0.69542
+        },
+        {
+          "question": "Using Figure 7.1.1, if income is 40k and the applicant has a guarantor, should the loan be approved?",
+          "references": [
+            "evaluation/dev_questions.json@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/baseline_dev_api.json@df42eb3",
+            "evaluation/results/improved_dev_api.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3"
+          ],
+          "lexical": 0.28444,
+          "semantic_cosine": 0.69208
+        },
+        {
+          "question": "Give me a short recap of Chapter 2: how are examples stored, how are beliefs updated, and how are model settings fitted?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U10"
+          ],
+          "lexical": 0.40164,
+          "semantic_cosine": 0.60319
+        },
+        {
+          "question": "In the chapter's offer-versus-meeting spam example, how many unique words were in the whole training vocabulary?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U57"
+          ],
+          "lexical": 0.40336,
+          "semantic_cosine": 0.55565
+        },
+        {
+          "question": "Use the medical-test example's method for a new scenario. Prevalence is 4%, sensitivity is 90%, and the false-positive rate is 5%. Of the positives, what percentage are true cases?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U08"
+          ],
+          "lexical": 0.41472,
+          "semantic_cosine": 0.54595
+        }
+      ],
+      "review": "Reviewed nearest matches against the historical datasets, tests, and all 60 baseline items. The answer and requested reasoning differ."
+    },
+    {
+      "question_id": "C09",
+      "exact": [],
+      "normalized_exact": [],
+      "within_dataset_normalized": [],
+      "nearest_existing": [
+        {
+          "question": "For nested CV, which loop tunes the model, and why keep the other loop separate?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U21"
+          ],
+          "lexical": 0.42056,
+          "semantic_cosine": 0.76802
+        },
+        {
+          "question": "Using Sections 5.1 and 5.2, explain how cross-validation helps choose a model and why the final test set must stay separate.",
+          "references": [
+            "docs/NATURAL_LANGUAGE_AUDIT.md@df42eb3",
+            "evaluation/phase05_synthesis.json@df42eb3",
+            "evaluation/results/phase05_1_synthesis.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_synthesis.json@df42eb3",
+            "tests/test_phase05_1_nl.py@df42eb3"
+          ],
+          "lexical": 0.36735,
+          "semantic_cosine": 0.76599
+        },
+        {
+          "question": "Using Sections 5.1 and 5.2, explain cross-validation.",
+          "references": [
+            "tests/test_phase05_1_nl.py@df42eb3"
+          ],
+          "lexical": 0.26437,
+          "semantic_cosine": 0.74316
+        },
+        {
+          "question": "Using Table 5.5.1, diagnose both errors high versus only validation error high, and give one distinct remedy for each.",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U23"
+          ],
+          "lexical": 0.38655,
+          "semantic_cosine": 0.66008
+        },
+        {
+          "question": "Give me a short recap of Chapter 2: how are examples stored, how are beliefs updated, and how are model settings fitted?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U10"
+          ],
+          "lexical": 0.41841,
+          "semantic_cosine": 0.65633
+        }
+      ],
+      "review": "Reviewed nearest matches against the historical datasets, tests, and all 60 baseline items. The answer and requested reasoning differ."
+    },
+    {
+      "question_id": "C10",
+      "exact": [],
+      "normalized_exact": [],
+      "within_dataset_normalized": [],
+      "nearest_existing": [
+        {
+          "question": "A fraud check saw 1,000 transactions, of which 50 really were fraud. It flagged 75, including 35 of the frauds. What's its specificity?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U24"
+          ],
+          "lexical": 0.2684,
+          "semantic_cosine": 0.71411
+        },
+        {
+          "question": "Calculate precision when true positives are 80 and false positives are 40.",
+          "references": [
+            "docs/FAILURE_ANALYSIS.md@d52523d",
+            "docs/FAILURE_ANALYSIS.md@df42eb3",
+            "docs/MATHEMATICAL_VALIDATION.md@df42eb3",
+            "evaluation/dev_questions.json@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/baseline_dev_api.json@df42eb3",
+            "evaluation/results/baseline_dev_failures.json@df42eb3",
+            "evaluation/results/dev_comparison.json@df42eb3",
+            "evaluation/results/improved_dev_api.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3",
+            "tests/test_phase04_evaluation.py@c6f1b05",
+            "tests/test_phase04_evaluation.py@df42eb3"
+          ],
+          "lexical": 0.3908,
+          "semantic_cosine": 0.70658
+        },
+        {
+          "question": "Using Table 5.5.1, diagnose both errors high versus only validation error high, and give one distinct remedy for each.",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U23"
+          ],
+          "lexical": 0.37963,
+          "semantic_cosine": 0.67682
+        },
+        {
+          "question": "In the classifier chapter, what makes a probability forecast calibrated?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U16"
+          ],
+          "lexical": 0.40936,
+          "semantic_cosine": 0.62609
+        },
+        {
+          "question": "Which two activation rows does the table recommend for binary and multiclass outputs, respectively?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U39"
+          ],
+          "lexical": 0.46465,
+          "semantic_cosine": 0.61283
+        },
+        {
+          "question": "In a design matrix, what do the rows and columns represent?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U06"
+          ],
+          "lexical": 0.43038,
+          "semantic_cosine": 0.51202
+        }
+      ],
+      "review": "Reviewed nearest matches against the historical datasets, tests, and all 60 baseline items. The answer and requested reasoning differ."
+    },
+    {
+      "question_id": "C11",
+      "exact": [],
+      "normalized_exact": [],
+      "within_dataset_normalized": [],
+      "nearest_existing": [
+        {
+          "question": "Why does random search usually beat grid search for the same budget?",
+          "references": [
+            "docs/FAILURE_ANALYSIS.md@d52523d",
+            "docs/FAILURE_ANALYSIS.md@df42eb3",
+            "evaluation/dev_questions.json@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/baseline_dev_api.json@df42eb3",
+            "evaluation/results/baseline_dev_failures.json@df42eb3",
+            "evaluation/results/improved_dev_api.json@df42eb3",
+            "evaluation/results/improved_dev_failures.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3"
+          ],
+          "lexical": 0.35669,
+          "semantic_cosine": 0.7668
+        },
+        {
+          "question": "In Table A.1.1, does KNN need feature scaling?",
+          "references": [
+            "evaluation/phase05_1_nl_challenge.json@df42eb3",
+            "evaluation/results/phase05_1_nl_challenge.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "tests/test_phase05_1_nl.py@df42eb3"
+          ],
+          "lexical": 0.46358,
+          "semantic_cosine": 0.76431
+        },
+        {
+          "question": "What is KNN?",
+          "references": [
+            "evaluation/phase05_1_nl_challenge.json@df42eb3",
+            "evaluation/results/phase05_1_nl_challenge.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3"
+          ],
+          "lexical": 0.38983,
+          "semantic_cosine": 0.76392
+        },
+        {
+          "question": "For k-NN regression, the three nearest records have targets 18, 24, and 42. What's the unweighted prediction?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U26"
+          ],
+          "lexical": 0.41905,
+          "semantic_cosine": 0.68693
+        },
+        {
+          "question": "Compare ML, KNN, SVM, PCA, SGD, MSE, RMSE, MAE, and ROC",
+          "references": [
+            "tests/test_phase05_1_nl.py@df42eb3"
+          ],
+          "lexical": 0.40404,
+          "semantic_cosine": 0.64566
+        }
+      ],
+      "review": "Reviewed nearest matches against the historical datasets, tests, and all 60 baseline items. The answer and requested reasoning differ."
+    },
+    {
+      "question_id": "C12",
+      "exact": [],
+      "normalized_exact": [],
+      "within_dataset_normalized": [],
+      "nearest_existing": [
+        {
+          "question": "In the chapter's offer-versus-meeting spam example, how many unique words were in the whole training vocabulary?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U57"
+          ],
+          "lexical": 0.34127,
+          "semantic_cosine": 0.74268
+        },
+        {
+          "question": "{\"question\":\"What is the source answer?\", \"evidence\":[]}",
+          "references": [
+            "evaluation/phase03_diagnostics.py@df42eb3"
+          ],
+          "lexical": 0.29189,
+          "semantic_cosine": 0.73348
+        },
+        {
+          "question": "Using Bayes' theorem, calculate the posterior when likelihood = 0.95, prior = 0.01, and evidence probability = 0.059.",
+          "references": [
+            "evaluation/dev_questions.json@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/baseline_dev_api.json@df42eb3",
+            "evaluation/results/improved_dev_api.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3"
+          ],
+          "lexical": 0.30645,
+          "semantic_cosine": 0.68826
+        },
+        {
+          "question": "In one round of the book's k-means method, start with 1D centres at 0 and 10 and points at 1, 3, 8, and 10. Where do the centres move after assignment and update?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U41"
+          ],
+          "lexical": 0.38926,
+          "semantic_cosine": 0.63338
+        },
+        {
+          "question": "Using the book's house-price model, a home of 84 m² and age 12 years sold for $210,000. What is its signed residual in dollars?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U13"
+          ],
+          "lexical": 0.40755,
+          "semantic_cosine": 0.55229
+        },
+        {
+          "question": "Of the houses with three bedrooms in Table 1.2.1, which is nearer the centre, and what prices does the table give for those two houses?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U03"
+          ],
+          "lexical": 0.39416,
+          "semantic_cosine": 0.48944
+        }
+      ],
+      "review": "Reviewed nearest matches against the historical datasets, tests, and all 60 baseline items. The answer and requested reasoning differ."
+    },
+    {
+      "question_id": "C13",
+      "exact": [],
+      "normalized_exact": [],
+      "within_dataset_normalized": [],
+      "nearest_existing": [
+        {
+          "question": "In Table 7.3.1, what settings are tuned for the Radial basis function kernel?",
+          "references": [
+            "TEST_REPORT.md@c58c1f5",
+            "TEST_REPORT.md@c6f1b05",
+            "TEST_REPORT.md@d52523d",
+            "TEST_REPORT.md@df42eb3",
+            "docs/FAILURE_ANALYSIS.md@d52523d",
+            "docs/FAILURE_ANALYSIS.md@df42eb3",
+            "evaluation/heldout_questions.json@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/heldout_api.json@df42eb3",
+            "evaluation/results/heldout_failures.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3"
+          ],
+          "lexical": 0.47,
+          "semantic_cosine": 0.82891
+        },
+        {
+          "question": "What is Kernel and the kernel trick?",
+          "references": [
+            "test_all_49_numbered_definitions_are_locally_matchable"
+          ],
+          "lexical": 0.2,
+          "semantic_cosine": 0.76719
+        },
+        {
+          "question": "In Table A.1.1, what is the interpretability of Kernel SVM?",
+          "references": [
+            "evaluation/phase05_1_nl_challenge.json@df42eb3",
+            "evaluation/results/phase05_1_nl_challenge.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "tests/test_phase05_1_nl.py@df42eb3"
+          ],
+          "lexical": 0.36816,
+          "semantic_cosine": 0.7217
+        },
+        {
+          "question": "In the scree panel of Figure 9.3.1, what do the bars versus the line show, and which should I use for total variation retained?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U43"
+          ],
+          "lexical": 0.40964,
+          "semantic_cosine": 0.66202
+        },
+        {
+          "question": "Of the houses with three bedrooms in Table 1.2.1, which is nearer the centre, and what prices does the table give for those two houses?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U03"
+          ],
+          "lexical": 0.41245,
+          "semantic_cosine": 0.58664
+        }
+      ],
+      "review": "Requires comparing two different kernel rows and extracting shared versus extra settings. The previous radial basis row is unused."
+    },
+    {
+      "question_id": "C14",
+      "exact": [],
+      "normalized_exact": [],
+      "within_dataset_normalized": [],
+      "nearest_existing": [
+        {
+          "question": "A tree split has parent impurity 0.48. The children have impurity 0.20 and 0.40 and contain 30 and 70 of the 100 examples, respectively. What's the information gain?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U32"
+          ],
+          "lexical": 0.36782,
+          "semantic_cosine": 0.85045
+        },
+        {
+          "question": "Which two activation rows does the table recommend for binary and multiclass outputs, respectively?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U39"
+          ],
+          "lexical": 0.30457,
+          "semantic_cosine": 0.75861
+        },
+        {
+          "question": "Calculate gradient descent update when weights = 5, learning rate = 0.2, and gradient = 3.",
+          "references": [
+            "evaluation/heldout_questions.json@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/heldout_api.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3"
+          ],
+          "lexical": 0.30939,
+          "semantic_cosine": 0.72277
+        },
+        {
+          "question": "Calculate precision when true positives are 80 and false positives are 40.",
+          "references": [
+            "docs/FAILURE_ANALYSIS.md@d52523d",
+            "docs/FAILURE_ANALYSIS.md@df42eb3",
+            "docs/MATHEMATICAL_VALIDATION.md@df42eb3",
+            "evaluation/dev_questions.json@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/baseline_dev_api.json@df42eb3",
+            "evaluation/results/baseline_dev_failures.json@df42eb3",
+            "evaluation/results/dev_comparison.json@df42eb3",
+            "evaluation/results/improved_dev_api.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3",
+            "tests/test_phase04_evaluation.py@c6f1b05",
+            "tests/test_phase04_evaluation.py@df42eb3"
+          ],
+          "lexical": 0.40462,
+          "semantic_cosine": 0.71952
+        },
+        {
+          "question": "Compare batch gradient descent and plain stochastic gradient descent in Table 2.3.1. What does each step use, and which is noisier?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U09"
+          ],
+          "lexical": 0.37719,
+          "semantic_cosine": 0.64855
+        },
+        {
+          "question": "Calculate precision when tp = __import__('os').system('dir') and fp = 1",
+          "references": [
+            "docs/SECURITY_AUDIT.md@df42eb3",
+            "tests/test_phase04_evaluation.py@c6f1b05",
+            "tests/test_phase04_evaluation.py@df42eb3"
+          ],
+          "lexical": 0.42038,
+          "semantic_cosine": 0.59194
+        }
+      ],
+      "review": "Fresh impurity and count vectors, and the total must be inferred by summing counts. Explicit numerical generalisation."
+    },
+    {
+      "question_id": "C15",
+      "exact": [],
+      "normalized_exact": [],
+      "within_dataset_normalized": [],
+      "nearest_existing": [
+        {
+          "question": "Compare batch gradient descent and plain stochastic gradient descent in Table 2.3.1. What does each step use, and which is noisier?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U09"
+          ],
+          "lexical": 0.38261,
+          "semantic_cosine": 0.68794
+        },
+        {
+          "question": "Calculate gradient descent update when weights = 5, learning rate = 0.2, and gradient = 3.",
+          "references": [
+            "evaluation/heldout_questions.json@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/heldout_api.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3"
+          ],
+          "lexical": 0.20765,
+          "semantic_cosine": 0.667
+        },
+        {
+          "question": "Give me a short recap of Chapter 2: how are examples stored, how are beliefs updated, and how are model settings fitted?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U10"
+          ],
+          "lexical": 0.31193,
+          "semantic_cosine": 0.6548
+        },
+        {
+          "question": "What two examples does the book give for measuring a tree model's feature importance?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U35"
+          ],
+          "lexical": 0.37634,
+          "semantic_cosine": 0.55757
+        },
+        {
+          "question": "Logistic regression gives a score of minus 1.6. What positive-class probability does the book's sigmoid produce?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U17"
+          ],
+          "lexical": 0.37736,
+          "semantic_cosine": 0.51876
+        }
+      ],
+      "review": "Reviewed nearest matches against the historical datasets, tests, and all 60 baseline items. The answer and requested reasoning differ."
+    },
+    {
+      "question_id": "C16",
+      "exact": [],
+      "normalized_exact": [],
+      "within_dataset_normalized": [],
+      "nearest_existing": [
+        {
+          "question": "People mention both batch norm and skip connections when training deep nets. What does each actually do to the signals in the book?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U40"
+          ],
+          "lexical": 0.25703,
+          "semantic_cosine": 0.74238
+        },
+        {
+          "question": "For handwritten images, what does Chapter 8 mean by data augmentation, and what exact rotation angle does it prescribe?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U55"
+          ],
+          "lexical": 0.40678,
+          "semantic_cosine": 0.72715
+        },
+        {
+          "question": "Use the fully connected counting rule in Figure 8.1.1 for a modified net with four inputs, one hidden layer of three units, and two output units. How many trainable weights and biases together?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U38"
+          ],
+          "lexical": 0.28479,
+          "semantic_cosine": 0.7076
+        },
+        {
+          "question": "Which two activation rows does the table recommend for binary and multiclass outputs, respectively?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U39"
+          ],
+          "lexical": 0.43318,
+          "semantic_cosine": 0.66266
+        },
+        {
+          "question": "What connects the covariance eigenvectors in Chapter 2 to the principal directions in Chapter 9, and what determines which one comes first?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U51"
+          ],
+          "lexical": 0.41245,
+          "semantic_cosine": 0.65378
+        },
+        {
+          "question": "For two clean concentric rings, which method in Chapter 9 can recover the rings as clusters, and why doesn't ordinary k-means suit them?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U42"
+          ],
+          "lexical": 0.41107,
+          "semantic_cosine": 0.63219
+        }
+      ],
+      "review": "Reviewed nearest matches against the historical datasets, tests, and all 60 baseline items. The answer and requested reasoning differ."
+    },
+    {
+      "question_id": "C17",
+      "exact": [],
+      "normalized_exact": [],
+      "within_dataset_normalized": [],
+      "nearest_existing": [
+        {
+          "question": "What is Clustering?",
+          "references": [
+            "test_all_49_numbered_definitions_are_locally_matchable"
+          ],
+          "lexical": 0.224,
+          "semantic_cosine": 0.74366
+        },
+        {
+          "question": "Give a short Chapter 9 recap that contrasts hard clustering, soft clustering, reducing features, and the advice about scales.",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U45"
+          ],
+          "lexical": 0.32456,
+          "semantic_cosine": 0.72348
+        },
+        {
+          "question": "In a tree, are a split point learned from data and a maximum depth set before training the same kind of setting?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U01"
+          ],
+          "lexical": 0.19355,
+          "semantic_cosine": 0.70014
+        },
+        {
+          "question": "In the scree panel of Figure 9.3.1, what do the bars versus the line show, and which should I use for total variation retained?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U43"
+          ],
+          "lexical": 0.39827,
+          "semantic_cosine": 0.61296
+        },
+        {
+          "question": "In Table 7.3.1, what settings are tuned for the Radial basis function kernel?",
+          "references": [
+            "TEST_REPORT.md@c58c1f5",
+            "TEST_REPORT.md@c6f1b05",
+            "TEST_REPORT.md@d52523d",
+            "TEST_REPORT.md@df42eb3",
+            "docs/FAILURE_ANALYSIS.md@d52523d",
+            "docs/FAILURE_ANALYSIS.md@df42eb3",
+            "evaluation/heldout_questions.json@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/heldout_api.json@df42eb3",
+            "evaluation/results/heldout_failures.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3"
+          ],
+          "lexical": 0.3956,
+          "semantic_cosine": 0.60762
+        },
+        {
+          "question": "For handwritten images, what does Chapter 8 mean by data augmentation, and what exact rotation angle does it prescribe?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U55"
+          ],
+          "lexical": 0.40359,
+          "semantic_cosine": 0.55304
+        }
+      ],
+      "review": "Reviewed nearest matches against the historical datasets, tests, and all 60 baseline items. The answer and requested reasoning differ."
+    },
+    {
+      "question_id": "C18",
+      "exact": [],
+      "normalized_exact": [],
+      "within_dataset_normalized": [],
+      "nearest_existing": [
+        {
+          "question": "Why does the degree-12 curve in Figure 3.3.1 look risky for prediction compared with the degree-3 curve?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U12"
+          ],
+          "lexical": 0.43721,
+          "semantic_cosine": 0.71992
+        },
+        {
+          "question": "In the right-hand panel of Figure 4.1.1, what probability does the black line mark, and is the line straight or curved?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U18"
+          ],
+          "lexical": 0.18421,
+          "semantic_cosine": 0.68662
+        },
+        {
+          "question": "What exact DBSCAN neighbourhood-size value does the book use for the concentric-rings exercise?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U58"
+          ],
+          "lexical": 0.33981,
+          "semantic_cosine": 0.68619
+        },
+        {
+          "question": "In the five-fold diagram, which round uses the middle block for validation?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U22"
+          ],
+          "lexical": 0.4,
+          "semantic_cosine": 0.67832
+        },
+        {
+          "question": "Predict the price of a 90 m² house using the book's house-price model.",
+          "references": [
+            "evaluation/dev_questions.json@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/baseline_dev_api.json@df42eb3",
+            "evaluation/results/improved_dev_api.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3"
+          ],
+          "lexical": 0.37569,
+          "semantic_cosine": 0.5342
+        }
+      ],
+      "review": "Reviewed nearest matches against the historical datasets, tests, and all 60 baseline items. The answer and requested reasoning differ."
+    },
+    {
+      "question_id": "C19",
+      "exact": [],
+      "normalized_exact": [],
+      "within_dataset_normalized": [],
+      "nearest_existing": [
+        {
+          "question": "Which rows in Table A.1.1 simultaneously say medium interpretability, no feature scaling, and yes for scaling to big data?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U46"
+          ],
+          "lexical": 0.25287,
+          "semantic_cosine": 0.81747
+        },
+        {
+          "question": "In Table 6.2.1, does Naïve Bayes need feature scaling?",
+          "references": [
+            "evaluation/heldout_questions.json@df42eb3",
+            "evaluation/questions.json@df42eb3",
+            "evaluation/results/heldout_api.json@df42eb3",
+            "evaluation/results/phase05_1_regression_50.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_regression.json@df42eb3"
+          ],
+          "lexical": 0.29897,
+          "semantic_cosine": 0.78919
+        },
+        {
+          "question": "In Table A.1.1, does KNN need feature scaling?",
+          "references": [
+            "evaluation/phase05_1_nl_challenge.json@df42eb3",
+            "evaluation/results/phase05_1_nl_challenge.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "tests/test_phase05_1_nl.py@df42eb3"
+          ],
+          "lexical": 0.30542,
+          "semantic_cosine": 0.77871
+        },
+        {
+          "question": "According to Table 3.5.1, which handles correlated features better, ordinary least squares or ridge, and do both have a direct formula?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U14"
+          ],
+          "lexical": 0.40293,
+          "semantic_cosine": 0.69931
+        },
+        {
+          "question": "For two clean concentric rings, which method in Chapter 9 can recover the rings as clusters, and why doesn't ordinary k-means suit them?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U42"
+          ],
+          "lexical": 0.37091,
+          "semantic_cosine": 0.59242
+        },
+        {
+          "question": "My residuals have a few very large errors. Which is less affected by those errors, MAE or RMSE, and what is it averaging?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U11"
+          ],
+          "lexical": 0.42471,
+          "semantic_cosine": 0.5801
+        }
+      ],
+      "review": "Selects the row by its use case and checks scaling. The previous two-row joint filter returns different algorithms."
+    },
+    {
+      "question_id": "C20",
+      "exact": [],
+      "normalized_exact": [],
+      "within_dataset_normalized": [],
+      "nearest_existing": [
+        {
+          "question": "What does the project checklist want reported alongside the final test result, and what should you watch once deployed?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U48"
+          ],
+          "lexical": 0.40784,
+          "semantic_cosine": 0.73717
+        },
+        {
+          "question": "What records does the appendix say to keep if someone else should be able to reproduce the run?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U49"
+          ],
+          "lexical": 0.33621,
+          "semantic_cosine": 0.72542
+        },
+        {
+          "question": "Why does the appendix tell us to build a trivial baseline?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U47"
+          ],
+          "lexical": 0.29744,
+          "semantic_cosine": 0.71147
+        },
+        {
+          "question": "What maximum percentage difference in approval rates does the appendix set as the fairness limit?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U59"
+          ],
+          "lexical": 0.49573,
+          "semantic_cosine": 0.6648
+        },
+        {
+          "question": "Using Sections 5.1 and 5.2, explain how cross-validation helps choose a model and why the final test set must stay separate.",
+          "references": [
+            "docs/NATURAL_LANGUAGE_AUDIT.md@df42eb3",
+            "evaluation/phase05_synthesis.json@df42eb3",
+            "evaluation/results/phase05_1_synthesis.json@df42eb3",
+            "evaluation/results/phase05_2_initial_release.json@df42eb3",
+            "evaluation/results/phase05_2_release.json@df42eb3",
+            "evaluation/results/phase05_synthesis.json@df42eb3",
+            "tests/test_phase05_1_nl.py@df42eb3"
+          ],
+          "lexical": 0.46923,
+          "semantic_cosine": 0.64227
+        },
+        {
+          "question": "What exact DBSCAN neighbourhood-size value does the book use for the concentric-rings exercise?",
+          "references": [
+            "evaluation\\phase05_3_unseen_questions.json/U58"
+          ],
+          "lexical": 0.41379,
+          "semantic_cosine": 0.57911
+        }
+      ],
+      "review": "Reviewed nearest matches against the historical datasets, tests, and all 60 baseline items. The answer and requested reasoning differ."
+    }
+  ],
+  "manual_review": {
+    "reviewer": "OpenAI Codex (AI review)",
+    "disposition": "No material duplicate retained. The listed close mathematics questions use new inputs and independently verified results."
+  }
+}

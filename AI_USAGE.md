@@ -65,6 +65,12 @@ The applicant reported configuring and independently probing `gemini-3.5-flash-l
 
 In the live audit, Gemini included internal evidence IDs in an answer. Their numbers tripped the numerical-claim check. It also quoted a list of algorithms without the row context that connected it to supervised learning. Codex used the rejected responses to clarify the prompt and retained the recorded failures as evidence. The applicant’s editing, review, and personal decision about an AI suggestion remain for the applicant to confirm. [Release audit](docs/PHASE_05_2_REPORT.md)
 
+### Phase 05.3
+
+OpenAI Codex audited the existing question sets and Git history, read the original reference PDF and task specification, authored and froze the new questions and rubric, performed semantic review against the original PDF, and implemented scoped fixes with regression tests. Gemini generated live application drafts. AI semantic judgments and automated diagnostics are recorded separately. The applicant's personal review or authorship can only be confirmed by the applicant. [Unseen evaluation method](docs/UNSEEN_QUESTION_STRESS_TEST.md)
+
+The first sequential evaluation hit the provider's rate limit. Codex retained the failed requests and paced later runs. The audit also exposed consequential mistakes, including a response that calculated a prediction when the question asked for a signed residual and a single table cell returned for a two-part diagnosis. [Failure analysis](docs/FAILURE_ANALYSIS.md)
+
 ### Applicant confirmation before submission
 
 - Confirm the actual Google Antigravity model names and reasoning variants used in Phases 02 and 04. Phase 02 records Gemini 4 Neon. The Phase 04 project history identifies Antigravity without establishing an exact model variant. List Gemini 4 Neon High, Claude Opus 5.5 Medium, or another tool only if you actually used it.

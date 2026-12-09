@@ -1,5 +1,9 @@
 # DocIntel AI release verification
 
+## Phase 05.3 reliability addendum
+
+The core application and historical release regression were verified again. The independent confirmation scored 14/20 strict answers and 16/20 citations. That falls below the project's internal unseen-answer and citation targets. External submission still requires applicant disclosure, private reviewer access and a demo. [Phase 05.3 audit](PHASE_05_3_REPORT.md)
+
 **Technical verification passed. External submission is pending.** Phase 05.2 verified `gemini-3.5-flash-lite`, 76 successful HTTP requests, both synthesis probes, 74/76 answer accuracy, and 74/76 citation correctness. The applicant still needs to confirm the AI disclosure, provide private repository access, and record and submit the demo. [Phase 05.2 audit](PHASE_05_2_REPORT.md) · [Submission checklist](SUBMISSION_CHECKLIST.md)
 
 ## Historical clean install and baseline

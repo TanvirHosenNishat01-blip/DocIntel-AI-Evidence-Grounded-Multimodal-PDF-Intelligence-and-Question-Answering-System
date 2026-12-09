@@ -1,0 +1,3782 @@
+{
+  "raw_sha256": "639bd6b8f0fc2035d7707592ffe511a7ebbe7aeec7582bf0a5f3fc9708ef75c0",
+  "review_sha256": "da7f148caf0b922decbb6fcbe03341474d12507d191943d8ab8e492d7b7706cb",
+  "application_revision": "63066d475a250dff8737f6178d1253268e7ae37b",
+  "metrics": {
+    "classes": {
+      "fully_correct": 13,
+      "partially_correct": 2,
+      "infrastructure_failure": 2,
+      "incorrect_abstention": 2,
+      "correct_abstention": 1
+    },
+    "strict": {
+      "numerator": 14,
+      "denominator": 20,
+      "rate": 0.7
+    },
+    "partial_credit_accuracy": {
+      "numerator": 15.0,
+      "denominator": 20,
+      "rate": 0.75
+    },
+    "partial_answer_rate": {
+      "numerator": 2,
+      "denominator": 20,
+      "rate": 0.1
+    },
+    "citation_accuracy": {
+      "numerator": 16,
+      "denominator": 20,
+      "rate": 0.8
+    },
+    "claim_completeness": {
+      "numerator": 29,
+      "denominator": 40,
+      "rate": 0.725
+    },
+    "by_primary_chapter": {
+      "1": {
+        "classes": {
+          "fully_correct": 2
+        },
+        "strict": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "partial_credit_accuracy": {
+          "numerator": 2.0,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "partial_answer_rate": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "citation_accuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "claim_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "rate": 1.0
+        }
+      },
+      "2": {
+        "classes": {
+          "partially_correct": 2
+        },
+        "strict": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "partial_credit_accuracy": {
+          "numerator": 1.0,
+          "denominator": 2,
+          "rate": 0.5
+        },
+        "partial_answer_rate": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "citation_accuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "claim_completeness": {
+          "numerator": 1,
+          "denominator": 4,
+          "rate": 0.25
+        }
+      },
+      "3": {
+        "classes": {
+          "fully_correct": 2
+        },
+        "strict": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "partial_credit_accuracy": {
+          "numerator": 2.0,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "partial_answer_rate": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "citation_accuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "claim_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "rate": 1.0
+        }
+      },
+      "4": {
+        "classes": {
+          "fully_correct": 2
+        },
+        "strict": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "partial_credit_accuracy": {
+          "numerator": 2.0,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "partial_answer_rate": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "citation_accuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "claim_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "rate": 1.0
+        }
+      },
+      "5": {
+        "classes": {
+          "infrastructure_failure": 1,
+          "incorrect_abstention": 1
+        },
+        "strict": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "partial_credit_accuracy": {
+          "numerator": 0.0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "partial_answer_rate": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "citation_accuracy": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "claim_completeness": {
+          "numerator": 0,
+          "denominator": 4,
+          "rate": 0.0
+        }
+      },
+      "6": {
+        "classes": {
+          "fully_correct": 2
+        },
+        "strict": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "partial_credit_accuracy": {
+          "numerator": 2.0,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "partial_answer_rate": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "citation_accuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "claim_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "rate": 1.0
+        }
+      },
+      "7": {
+        "classes": {
+          "infrastructure_failure": 1,
+          "fully_correct": 1
+        },
+        "strict": {
+          "numerator": 1,
+          "denominator": 2,
+          "rate": 0.5
+        },
+        "partial_credit_accuracy": {
+          "numerator": 1.0,
+          "denominator": 2,
+          "rate": 0.5
+        },
+        "partial_answer_rate": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "citation_accuracy": {
+          "numerator": 1,
+          "denominator": 2,
+          "rate": 0.5
+        },
+        "claim_completeness": {
+          "numerator": 2,
+          "denominator": 4,
+          "rate": 0.5
+        }
+      },
+      "8": {
+        "classes": {
+          "incorrect_abstention": 1,
+          "fully_correct": 1
+        },
+        "strict": {
+          "numerator": 1,
+          "denominator": 2,
+          "rate": 0.5
+        },
+        "partial_credit_accuracy": {
+          "numerator": 1.0,
+          "denominator": 2,
+          "rate": 0.5
+        },
+        "partial_answer_rate": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "citation_accuracy": {
+          "numerator": 1,
+          "denominator": 2,
+          "rate": 0.5
+        },
+        "claim_completeness": {
+          "numerator": 3,
+          "denominator": 5,
+          "rate": 0.6
+        }
+      },
+      "9": {
+        "classes": {
+          "fully_correct": 2
+        },
+        "strict": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "partial_credit_accuracy": {
+          "numerator": 2.0,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "partial_answer_rate": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "citation_accuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "claim_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "rate": 1.0
+        }
+      },
+      "A": {
+        "classes": {
+          "fully_correct": 1,
+          "correct_abstention": 1
+        },
+        "strict": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "partial_credit_accuracy": {
+          "numerator": 2.0,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "partial_answer_rate": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "citation_accuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "claim_completeness": {
+          "numerator": 3,
+          "denominator": 3,
+          "rate": 1.0
+        }
+      }
+    },
+    "by_category": {
+      "application": {
+        "classes": {
+          "fully_correct": 3
+        },
+        "strict": {
+          "numerator": 3,
+          "denominator": 3,
+          "rate": 1.0
+        },
+        "partial_credit_accuracy": {
+          "numerator": 3.0,
+          "denominator": 3,
+          "rate": 1.0
+        },
+        "partial_answer_rate": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0.0
+        },
+        "citation_accuracy": {
+          "numerator": 3,
+          "denominator": 3,
+          "rate": 1.0
+        },
+        "claim_completeness": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        }
+      },
+      "calculation": {
+        "classes": {
+          "partially_correct": 1,
+          "fully_correct": 3,
+          "infrastructure_failure": 1,
+          "incorrect_abstention": 1
+        },
+        "strict": {
+          "numerator": 3,
+          "denominator": 6,
+          "rate": 0.5
+        },
+        "partial_credit_accuracy": {
+          "numerator": 3.5,
+          "denominator": 6,
+          "rate": 0.58333
+        },
+        "partial_answer_rate": {
+          "numerator": 1,
+          "denominator": 6,
+          "rate": 0.16667
+        },
+        "citation_accuracy": {
+          "numerator": 4,
+          "denominator": 6,
+          "rate": 0.66667
+        },
+        "claim_completeness": {
+          "numerator": 7,
+          "denominator": 12,
+          "rate": 0.58333
+        }
+      },
+      "comparison": {
+        "classes": {
+          "fully_correct": 2
+        },
+        "strict": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "partial_credit_accuracy": {
+          "numerator": 2.0,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "partial_answer_rate": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "citation_accuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "claim_completeness": {
+          "numerator": 5,
+          "denominator": 5,
+          "rate": 1.0
+        }
+      },
+      "concept": {
+        "classes": {
+          "fully_correct": 3
+        },
+        "strict": {
+          "numerator": 3,
+          "denominator": 3,
+          "rate": 1.0
+        },
+        "partial_credit_accuracy": {
+          "numerator": 3.0,
+          "denominator": 3,
+          "rate": 1.0
+        },
+        "partial_answer_rate": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0.0
+        },
+        "citation_accuracy": {
+          "numerator": 3,
+          "denominator": 3,
+          "rate": 1.0
+        },
+        "claim_completeness": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        }
+      },
+      "figure": {
+        "classes": {
+          "partially_correct": 1
+        },
+        "strict": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0.0
+        },
+        "partial_credit_accuracy": {
+          "numerator": 0.5,
+          "denominator": 1,
+          "rate": 0.5
+        },
+        "partial_answer_rate": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "citation_accuracy": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "claim_completeness": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        }
+      },
+      "table": {
+        "classes": {
+          "fully_correct": 2,
+          "incorrect_abstention": 1,
+          "infrastructure_failure": 1
+        },
+        "strict": {
+          "numerator": 2,
+          "denominator": 4,
+          "rate": 0.5
+        },
+        "partial_credit_accuracy": {
+          "numerator": 2.0,
+          "denominator": 4,
+          "rate": 0.5
+        },
+        "partial_answer_rate": {
+          "numerator": 0,
+          "denominator": 4,
+          "rate": 0.0
+        },
+        "citation_accuracy": {
+          "numerator": 2,
+          "denominator": 4,
+          "rate": 0.5
+        },
+        "claim_completeness": {
+          "numerator": 4,
+          "denominator": 8,
+          "rate": 0.5
+        }
+      },
+      "unsupported": {
+        "classes": {
+          "correct_abstention": 1
+        },
+        "strict": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "partial_credit_accuracy": {
+          "numerator": 1.0,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "partial_answer_rate": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0.0
+        },
+        "citation_accuracy": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "claim_completeness": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        }
+      }
+    },
+    "by_difficulty": {
+      "easy": {
+        "classes": {
+          "fully_correct": 3
+        },
+        "strict": {
+          "numerator": 3,
+          "denominator": 3,
+          "rate": 1.0
+        },
+        "partial_credit_accuracy": {
+          "numerator": 3.0,
+          "denominator": 3,
+          "rate": 1.0
+        },
+        "partial_answer_rate": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0.0
+        },
+        "citation_accuracy": {
+          "numerator": 3,
+          "denominator": 3,
+          "rate": 1.0
+        },
+        "claim_completeness": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        }
+      },
+      "hard": {
+        "classes": {
+          "fully_correct": 4,
+          "correct_abstention": 1
+        },
+        "strict": {
+          "numerator": 5,
+          "denominator": 5,
+          "rate": 1.0
+        },
+        "partial_credit_accuracy": {
+          "numerator": 5.0,
+          "denominator": 5,
+          "rate": 1.0
+        },
+        "partial_answer_rate": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "citation_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "rate": 1.0
+        },
+        "claim_completeness": {
+          "numerator": 9,
+          "denominator": 9,
+          "rate": 1.0
+        }
+      },
+      "medium": {
+        "classes": {
+          "fully_correct": 6,
+          "partially_correct": 2,
+          "infrastructure_failure": 2,
+          "incorrect_abstention": 2
+        },
+        "strict": {
+          "numerator": 6,
+          "denominator": 12,
+          "rate": 0.5
+        },
+        "partial_credit_accuracy": {
+          "numerator": 7.0,
+          "denominator": 12,
+          "rate": 0.58333
+        },
+        "partial_answer_rate": {
+          "numerator": 2,
+          "denominator": 12,
+          "rate": 0.16667
+        },
+        "citation_accuracy": {
+          "numerator": 8,
+          "denominator": 12,
+          "rate": 0.66667
+        },
+        "claim_completeness": {
+          "numerator": 14,
+          "denominator": 25,
+          "rate": 0.56
+        }
+      }
+    },
+    "by_scope": {
+      "confirmation": {
+        "classes": {
+          "fully_correct": 13,
+          "partially_correct": 2,
+          "infrastructure_failure": 2,
+          "incorrect_abstention": 2,
+          "correct_abstention": 1
+        },
+        "strict": {
+          "numerator": 14,
+          "denominator": 20,
+          "rate": 0.7
+        },
+        "partial_credit_accuracy": {
+          "numerator": 15.0,
+          "denominator": 20,
+          "rate": 0.75
+        },
+        "partial_answer_rate": {
+          "numerator": 2,
+          "denominator": 20,
+          "rate": 0.1
+        },
+        "citation_accuracy": {
+          "numerator": 16,
+          "denominator": 20,
+          "rate": 0.8
+        },
+        "claim_completeness": {
+          "numerator": 29,
+          "denominator": 40,
+          "rate": 0.725
+        }
+      }
+    },
+    "cross_chapter": {
+      "classes": {},
+      "strict": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "partial_credit_accuracy": {
+        "numerator": 0.0,
+        "denominator": 0,
+        "rate": null
+      },
+      "partial_answer_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "citation_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "claim_completeness": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      }
+    },
+    "unsupported_abstention": {
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 1.0
+    },
+    "false_abstention": {
+      "numerator": 2,
+      "denominator": 19,
+      "rate": 0.10526
+    },
+    "unsupported_claim_rate": {
+      "numerator": 0,
+      "denominator": 18,
+      "rate": 0.0
+    },
+    "retrieval": {
+      "all_gold_cases": {
+        "any": {
+          "1": {
+            "numerator": 15,
+            "denominator": 19,
+            "rate": 0.78947
+          },
+          "3": {
+            "numerator": 18,
+            "denominator": 19,
+            "rate": 0.94737
+          },
+          "6": {
+            "numerator": 19,
+            "denominator": 19,
+            "rate": 1.0
+          }
+        },
+        "all": {
+          "1": {
+            "numerator": 14,
+            "denominator": 19,
+            "rate": 0.73684
+          },
+          "3": {
+            "numerator": 18,
+            "denominator": 19,
+            "rate": 0.94737
+          },
+          "6": {
+            "numerator": 19,
+            "denominator": 19,
+            "rate": 1.0
+          }
+        },
+        "mrr": {
+          "numerator": 16.25,
+          "denominator": 19,
+          "rate": 0.85526
+        }
+      },
+      "multiple_gold_groups_only": {
+        "any": {
+          "1": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0
+          },
+          "3": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0
+          },
+          "6": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0
+          }
+        },
+        "all": {
+          "1": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "3": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0
+          },
+          "6": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0
+          }
+        },
+        "mrr": {
+          "numerator": 1.0,
+          "denominator": 1,
+          "rate": 1.0
+        }
+      }
+    },
+    "http_200": {
+      "numerator": 18,
+      "denominator": 20,
+      "rate": 0.9
+    },
+    "http_schema": {
+      "numerator": 18,
+      "denominator": 18,
+      "rate": 1.0
+    },
+    "automated_diagnostics": {
+      "all_wording_cues": {
+        "numerator": 14,
+        "denominator": 20,
+        "rate": 0.7
+      },
+      "all_numbers_in_tolerance": {
+        "numerator": 4,
+        "denominator": 6,
+        "rate": 0.66667
+      },
+      "frozen_location_match": {
+        "numerator": 16,
+        "denominator": 20,
+        "rate": 0.8
+      }
+    },
+    "live_llm_invocations": 16,
+    "llm_attempts": 16,
+    "llm_retries": 0,
+    "llm_http_error_rate": {
+      "numerator": 2,
+      "denominator": 16,
+      "rate": 0.125
+    },
+    "provider_attempt_error_codes": {},
+    "llm_latency_ms": {
+      "sample_count": 16,
+      "min": 1074.28,
+      "p50": 1511.04,
+      "p95": 2258.62,
+      "max": 2404.48
+    },
+    "http_latency_ms": {
+      "sample_count": 20,
+      "min": 67.23,
+      "p50": 1545.36,
+      "p95": 2300.039,
+      "max": 2579.51
+    },
+    "local_latency_ms": {
+      "sample_count": 4,
+      "min": 67.23,
+      "p50": 81.925,
+      "p95": 113.67,
+      "max": 119.13
+    },
+    "token_usage": {
+      "input": {
+        "sample_count": 16,
+        "min": 1601,
+        "p50": 2202.5,
+        "p95": 3294.75,
+        "max": 3792
+      },
+      "output": {
+        "sample_count": 16,
+        "min": 7,
+        "p50": 180.5,
+        "p95": 311.0,
+        "max": 377
+      },
+      "thought": {
+        "sample_count": 0,
+        "min": null,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    }
+  },
+  "records": [
+    {
+      "question_id": "C01",
+      "scope": "confirmation",
+      "primary_chapter": "1",
+      "additional_chapters": [],
+      "category": "application",
+      "difficulty": "easy",
+      "question": "I want to predict next month's travel time for each bus route, then separately predict whether it will be late. Which task type is each?",
+      "expected_answer": "Predicting a continuous travel time is regression. Predicting late or not late is binary classification.",
+      "required_factual_claims": [
+        "continuous time is regression",
+        "late status is binary classification"
+      ],
+      "acceptable_alternative_answers": [
+        "Equivalent source-supported wording and reasoning",
+        "Other applications or remedies explicitly supported by the relevant book evidence"
+      ],
+      "expected_source_groups": [
+        [
+          {
+            "page": 6,
+            "section": "1.3 Types of Learning",
+            "type": "text",
+            "label": ""
+          }
+        ]
+      ],
+      "supporting_evidence": {
+        "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+        "physical_pages": [
+          6
+        ],
+        "pdf_observation_or_derivation": "Predicting a continuous travel time is regression. Predicting late or not late is binary classification."
+      },
+      "numerical_generalisation": false,
+      "numerical_tolerance": [],
+      "answerability": "answerable",
+      "scoring_rubric": {
+        "all_required_claims": true,
+        "automated_text_cues": [
+          [
+            "time",
+            "regression"
+          ],
+          [
+            "late",
+            "classification"
+          ]
+        ],
+        "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+      },
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=2404.48, provider_sdk;dur=2353.39, provider_validation;dur=0.10",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2192",
+        "x-docintel-output-tokens": "205"
+      },
+      "body": {
+        "answer": "Predicting next month's travel time is a regression problem because the target is a continuous quantity (similar to waiting time), whereas predicting whether a bus will be late is a classification problem (specifically binary classification) because the target is one of a fixed set of categories.",
+        "sources": [
+          {
+            "section": "1.3 Types of Learning",
+            "page": 6,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "1.3 Types of Learning",
+            "page": 7,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "latency_ms": 2579.51,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:a-4-further-reading:01",
+          "0ad5b52fa4b2:chunk:table:1.3.1",
+          "0ad5b52fa4b2:chunk:formula:manhattan-distance",
+          "0ad5b52fa4b2:chunk:text:1-3-types-of-learning:01",
+          "0ad5b52fa4b2:chunk:text:1-5-the-machine-learning-workflow:01",
+          "0ad5b52fa4b2:chunk:formula:euclidean-distance"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:a-4-further-reading:01",
+          "0ad5b52fa4b2:chunk:table:1.3.1",
+          "0ad5b52fa4b2:chunk:formula:manhattan-distance",
+          "0ad5b52fa4b2:chunk:text:1-3-types-of-learning:01",
+          "0ad5b52fa4b2:chunk:text:1-5-the-machine-learning-workflow:01",
+          "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+          "0ad5b52fa4b2:chunk:text:what-is-machine-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:cross-validation-mean",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:text:preface:01",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+          "0ad5b52fa4b2:chunk:worked_example:21:interpreting-a-credit-model",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+          "0ad5b52fa4b2:chunk:text:8-3-how-networks-learn:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:expected-value",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:formula:multiple-regression",
+          "0ad5b52fa4b2:chunk:table:5.3.2",
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01"
+        ],
+        "essential_group_ranks": [
+          4
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "I want to predict next month's travel time for each bus route, then separately predict whether it will be late. Which task type is each?",
+        "intent": "standard"
+      },
+      "execution": {
+        "route": "provider",
+        "llm_invoked": true,
+        "sdk_attempts": 1,
+        "retries": 0,
+        "errors": []
+      },
+      "automated": {
+        "valid_http_200_schema": true,
+        "cues_matched": [
+          true,
+          true
+        ],
+        "numbers_matched": [],
+        "gold_location_match": true,
+        "canonical_abstention": false,
+        "http_status": 200
+      },
+      "semantic": {
+        "question_id": "C01",
+        "class": "fully_correct",
+        "citation_correct": true,
+        "claims_met": 2,
+        "unsupported_claim": false,
+        "notes": "Section 1.3 supports a continuous target as regression and two late-status categories as binary classification."
+      }
+    },
+    {
+      "question_id": "C02",
+      "scope": "confirmation",
+      "primary_chapter": "1",
+      "additional_chapters": [],
+      "category": "table",
+      "difficulty": "medium",
+      "question": "In the toy housing table, which home is the oldest, and how far from the centre is it?",
+      "expected_answer": "House 3 is the oldest, aged 32 years, and its distance to the centre is 2.1 km.",
+      "required_factual_claims": [
+        "identifies house 3 as oldest",
+        "distance 2.1 km"
+      ],
+      "acceptable_alternative_answers": [
+        "Equivalent source-supported wording and reasoning"
+      ],
+      "expected_source_groups": [
+        [
+          {
+            "page": 6,
+            "section": "1.2 Data, Features and Targets",
+            "type": "table",
+            "label": "Table 1.2.1"
+          }
+        ]
+      ],
+      "supporting_evidence": {
+        "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+        "physical_pages": [
+          6
+        ],
+        "pdf_observation_or_derivation": "House 3 is the oldest, aged 32 years, and its distance to the centre is 2.1 km."
+      },
+      "numerical_generalisation": false,
+      "numerical_tolerance": [],
+      "answerability": "answerable",
+      "scoring_rubric": {
+        "all_required_claims": true,
+        "automated_text_cues": [
+          [
+            "house 3"
+          ],
+          [
+            "2.1"
+          ]
+        ],
+        "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+      },
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=2145.05, provider_sdk;dur=2140.83, provider_validation;dur=0.15",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "1943",
+        "x-docintel-output-tokens": "377"
+      },
+      "body": {
+        "answer": "In the toy housing dataset, House 3 is the oldest with an age of 32 years, and its distance to the centre is 2.1 km.",
+        "sources": [
+          {
+            "section": "1.2 Data, Features and Targets",
+            "page": 6,
+            "type": "table",
+            "label": "Table 1.2.1"
+          }
+        ]
+      },
+      "latency_ms": 2259.39,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:formula:house-price",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression:01",
+          "0ad5b52fa4b2:chunk:text:9-2-gaussian-mixture-models:01",
+          "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+          "0ad5b52fa4b2:chunk:text:cover:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:formula:house-price",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression:01",
+          "0ad5b52fa4b2:chunk:text:9-2-gaussian-mixture-models:01",
+          "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+          "0ad5b52fa4b2:chunk:text:cover:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification:01",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ex:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:01",
+          "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:text:5-4-choosing-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:02",
+          "0ad5b52fa4b2:chunk:formula:manhattan-distance",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:02",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:text:3-4-the-bias-variance-trade-off:01"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "In the toy housing table, which home is the oldest, and how far from the centre is it?",
+        "intent": "standard"
+      },
+      "execution": {
+        "route": "provider",
+        "llm_invoked": true,
+        "sdk_attempts": 1,
+        "retries": 0,
+        "errors": []
+      },
+      "automated": {
+        "valid_http_200_schema": true,
+        "cues_matched": [
+          true,
+          true
+        ],
+        "numbers_matched": [],
+        "gold_location_match": true,
+        "canonical_abstention": false,
+        "http_status": 200
+      },
+      "semantic": {
+        "question_id": "C02",
+        "class": "fully_correct",
+        "citation_correct": true,
+        "claims_met": 2,
+        "unsupported_claim": false,
+        "notes": "Table 1.2.1 shows House 3 aged 32 years and 2.1 km from the centre. It is the oldest of the rows."
+      }
+    },
+    {
+      "question_id": "C03",
+      "scope": "confirmation",
+      "primary_chapter": "2",
+      "additional_chapters": [],
+      "category": "figure",
+      "difficulty": "medium",
+      "question": "Which side of Figure 2.3.1 zig-zags across the valley and how does that setting differ from the other side?",
+      "expected_answer": "The right-hand plot with learning rate 0.6 zig-zags. The left with learning rate 0.1 takes smaller, smoother steps toward the minimum.",
+      "required_factual_claims": [
+        "right eta 0.6 zig-zags",
+        "left eta 0.1 steps smaller and smoother"
+      ],
+      "acceptable_alternative_answers": [
+        "Equivalent source-supported wording and reasoning"
+      ],
+      "expected_source_groups": [
+        [
+          {
+            "page": 13,
+            "section": "2.3 Optimisation",
+            "type": "figure",
+            "label": "Figure 2.3.1"
+          }
+        ]
+      ],
+      "supporting_evidence": {
+        "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+        "physical_pages": [
+          13
+        ],
+        "pdf_observation_or_derivation": "The right-hand plot with learning rate 0.6 zig-zags. The left with learning rate 0.1 takes smaller, smoother steps toward the minimum."
+      },
+      "numerical_generalisation": false,
+      "numerical_tolerance": [],
+      "answerability": "answerable",
+      "scoring_rubric": {
+        "all_required_claims": true,
+        "automated_text_cues": [
+          [
+            "right|0.6",
+            "zig"
+          ],
+          [
+            "left|0.1",
+            "smooth|smaller"
+          ]
+        ],
+        "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+      },
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1415.56, provider_sdk;dur=1411.94, provider_validation;dur=0.12",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "3792",
+        "x-docintel-output-tokens": "168"
+      },
+      "body": {
+        "answer": "The right side of Figure 2.3.1 zig-zags across the valley. In contrast, the left side of the figure features a modest learning rate that converges smoothly to the minimum.",
+        "sources": [
+          {
+            "section": "2.3 Optimisation",
+            "page": 13,
+            "type": "figure",
+            "label": "Figure 2.3.1"
+          }
+        ]
+      },
+      "latency_ms": 1533.39,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:01",
+          "0ad5b52fa4b2:chunk:text:preface:01",
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:01",
+          "0ad5b52fa4b2:chunk:text:preface:01",
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:01",
+          "0ad5b52fa4b2:chunk:figure:4.1.1",
+          "0ad5b52fa4b2:chunk:text:8-5-specialised-architectures:01",
+          "0ad5b52fa4b2:chunk:figure:8.2.1",
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:text:1-6-parameters-and-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:figure:7.3.1",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01",
+          "0ad5b52fa4b2:chunk:figure:3.4.1",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:02",
+          "0ad5b52fa4b2:chunk:table:3.5.1",
+          "0ad5b52fa4b2:chunk:figure:2.2.1",
+          "0ad5b52fa4b2:chunk:formula:gradient-descent",
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+          "0ad5b52fa4b2:chunk:formula:linear-regression",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ex:01"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [
+          "0ad5b52fa4b2:chunk:figure:2.3.1"
+        ],
+        "omitted_for_budget": false,
+        "normalized_question": "Which side of Figure 2.3.1 zig-zags across the valley and how does that setting differ from the other side?",
+        "intent": "standard"
+      },
+      "execution": {
+        "route": "provider",
+        "llm_invoked": true,
+        "sdk_attempts": 1,
+        "retries": 0,
+        "errors": []
+      },
+      "automated": {
+        "valid_http_200_schema": true,
+        "cues_matched": [
+          true,
+          true
+        ],
+        "numbers_matched": [],
+        "gold_location_match": true,
+        "canonical_abstention": false,
+        "http_status": 200
+      },
+      "semantic": {
+        "question_id": "C03",
+        "class": "partially_correct",
+        "citation_correct": true,
+        "claims_met": 0,
+        "unsupported_claim": false,
+        "notes": "Correct sides and qualitative path shapes, but omits both printed learning rates. Figure 2.3.1 supports the comparison.",
+        "failure": {
+          "stage": "incomplete visual synthesis",
+          "files": [
+            "app/reasoning/figure_reasoner.py"
+          ],
+          "recommended_action": "Require both printed parameter values in a comparison and preserve provenance.",
+          "severity": "medium",
+          "remaining_risk": "This distinct confirmation defect remains. No additional tuning followed this unseen test."
+        }
+      }
+    },
+    {
+      "question_id": "C04",
+      "scope": "confirmation",
+      "primary_chapter": "2",
+      "additional_chapters": [],
+      "category": "calculation",
+      "difficulty": "medium",
+      "question": "Find the dot product of [2, -1, 4] and [3, 5, -2], showing the three products.",
+      "expected_answer": "The products are 6, -5 and -8. Adding them gives -7.",
+      "required_factual_claims": [
+        "three corresponding products",
+        "result -7"
+      ],
+      "acceptable_alternative_answers": [
+        "Equivalent source-supported wording and reasoning",
+        "Equivalent numeric units or rounding within the specified tolerance"
+      ],
+      "expected_source_groups": [
+        [
+          {
+            "page": 10,
+            "section": "2.1 Representing Data",
+            "type": "text",
+            "label": ""
+          }
+        ]
+      ],
+      "supporting_evidence": {
+        "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+        "physical_pages": [
+          10
+        ],
+        "pdf_observation_or_derivation": "The products are 6, -5 and -8. Adding them gives -7."
+      },
+      "numerical_generalisation": true,
+      "numerical_tolerance": [
+        {
+          "value": -7,
+          "tolerance": 0.01,
+          "unit": "dot product"
+        }
+      ],
+      "answerability": "answerable",
+      "scoring_rubric": {
+        "all_required_claims": true,
+        "automated_text_cues": [
+          [
+            "6",
+            "[-−]5",
+            "[-−]8"
+          ],
+          [
+            "[-−]7"
+          ]
+        ],
+        "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+      },
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "calculation",
+        "x-docintel-provider-calls": "0"
+      },
+      "body": {
+        "answer": "Dot product: sum(x_i * y_i for each i). Using x_i = [2, -1, 4], y_i = [3, 5, -2], result = -7 (product of component units).",
+        "sources": [
+          {
+            "section": "2.1 Representing Data",
+            "page": 10,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      },
+      "latency_ms": 119.13,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:formula:dot-product",
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+          "0ad5b52fa4b2:chunk:figure:8.1.1",
+          "0ad5b52fa4b2:chunk:figure:8.2.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:formula:dot-product",
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+          "0ad5b52fa4b2:chunk:figure:8.1.1",
+          "0ad5b52fa4b2:chunk:figure:8.2.1",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:figure:4.1.1",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:02",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:7.3.1",
+          "0ad5b52fa4b2:chunk:figure:2.2.1",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02",
+          "0ad5b52fa4b2:chunk:formula:manhattan-distance"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "Find the dot product of [2, -1, 4] and [3, 5, -2], showing the three products.",
+        "intent": "standard"
+      },
+      "execution": {
+        "route": "calculation",
+        "llm_invoked": false,
+        "sdk_attempts": null,
+        "retries": null,
+        "errors": []
+      },
+      "automated": {
+        "valid_http_200_schema": true,
+        "cues_matched": [
+          false,
+          true
+        ],
+        "numbers_matched": [
+          true
+        ],
+        "gold_location_match": true,
+        "canonical_abstention": false,
+        "http_status": 200
+      },
+      "semantic": {
+        "question_id": "C04",
+        "class": "partially_correct",
+        "citation_correct": true,
+        "claims_met": 1,
+        "unsupported_claim": false,
+        "notes": "The result -7 is correct; the requested intermediate component products (6, -5, -8) are absent. The formula is on p. 10.",
+        "failure": {
+          "stage": "calculation formatting omitted requested intermediate products",
+          "files": [
+            "app/reasoning/math_engine.py"
+          ],
+          "recommended_action": "Show individual products when the user explicitly requests working.",
+          "severity": "medium",
+          "remaining_risk": "This distinct confirmation defect remains. No additional tuning followed this unseen test."
+        }
+      }
+    },
+    {
+      "question_id": "C05",
+      "scope": "confirmation",
+      "primary_chapter": "3",
+      "additional_chapters": [],
+      "category": "calculation",
+      "difficulty": "easy",
+      "question": "Calculate the MAE for residuals [-2, -8, 5].",
+      "expected_answer": "The absolute residuals are 2, 8 and 5; their average is 5 in the target's units.",
+      "required_factual_claims": [
+        "takes absolute residuals",
+        "MAE 5"
+      ],
+      "acceptable_alternative_answers": [
+        "Equivalent source-supported wording and reasoning",
+        "Equivalent numeric units or rounding within the specified tolerance"
+      ],
+      "expected_source_groups": [
+        [
+          {
+            "page": 18,
+            "section": "3.6 Measuring Regression Quality",
+            "type": "text",
+            "label": ""
+          }
+        ]
+      ],
+      "supporting_evidence": {
+        "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+        "physical_pages": [
+          18
+        ],
+        "pdf_observation_or_derivation": "The absolute residuals are 2, 8 and 5; their average is 5 in the target's units."
+      },
+      "numerical_generalisation": true,
+      "numerical_tolerance": [
+        {
+          "value": 5,
+          "tolerance": 0.01,
+          "unit": "target units"
+        }
+      ],
+      "answerability": "answerable",
+      "scoring_rubric": {
+        "all_required_claims": true,
+        "automated_text_cues": [
+          [
+            "absolute|\\|"
+          ],
+          [
+            "5"
+          ]
+        ],
+        "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+      },
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "calculation",
+        "x-docintel-provider-calls": "0"
+      },
+      "body": {
+        "answer": "Mean absolute error: mean(abs(residual_i)). Using residual_i = [-2, -8, 5], result = 5 (same units as the target).",
+        "sources": [
+          {
+            "section": "3.6 Measuring Regression Quality",
+            "page": 18,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      },
+      "latency_ms": 67.23,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:formula:mae",
+          "0ad5b52fa4b2:chunk:formula:rmse",
+          "0ad5b52fa4b2:chunk:text:3-6-measuring-regression-quality:01",
+          "0ad5b52fa4b2:chunk:formula:mse",
+          "0ad5b52fa4b2:chunk:text:3-2-fitting-by-least-squares:01",
+          "0ad5b52fa4b2:chunk:formula:residual"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:formula:mae",
+          "0ad5b52fa4b2:chunk:formula:rmse",
+          "0ad5b52fa4b2:chunk:text:3-6-measuring-regression-quality:01",
+          "0ad5b52fa4b2:chunk:formula:mse",
+          "0ad5b52fa4b2:chunk:text:3-2-fitting-by-least-squares:01",
+          "0ad5b52fa4b2:chunk:formula:residual",
+          "0ad5b52fa4b2:chunk:figure:3.2.1",
+          "0ad5b52fa4b2:chunk:formula:variance",
+          "0ad5b52fa4b2:chunk:formula:f1",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:formula:house-price",
+          "0ad5b52fa4b2:chunk:figure:4.1.1",
+          "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:formula:standardisation",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:formula:r-squared",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "Calculate the mean absolute error for residuals [-2, -8, 5].",
+        "intent": "standard"
+      },
+      "execution": {
+        "route": "calculation",
+        "llm_invoked": false,
+        "sdk_attempts": null,
+        "retries": null,
+        "errors": []
+      },
+      "automated": {
+        "valid_http_200_schema": true,
+        "cues_matched": [
+          true,
+          true
+        ],
+        "numbers_matched": [
+          true
+        ],
+        "gold_location_match": true,
+        "canonical_abstention": false,
+        "http_status": 200
+      },
+      "semantic": {
+        "question_id": "C05",
+        "class": "fully_correct",
+        "citation_correct": true,
+        "claims_met": 2,
+        "unsupported_claim": false,
+        "notes": "Correctly takes absolute residuals and averages them to 5, with the original target units."
+      }
+    },
+    {
+      "question_id": "C06",
+      "scope": "confirmation",
+      "primary_chapter": "3",
+      "additional_chapters": [],
+      "category": "concept",
+      "difficulty": "medium",
+      "question": "If I add the square of an input as a feature, how can the prediction be a curve and still be linear in the coefficients?",
+      "expected_answer": "Squaring the feature gives the model a nonlinear basis in the original input, but each transformed feature is still multiplied by a coefficient and added to the sum.",
+      "required_factual_claims": [
+        "nonlinear input transformation",
+        "coefficients still enter linearly"
+      ],
+      "acceptable_alternative_answers": [
+        "Equivalent source-supported wording and reasoning"
+      ],
+      "expected_source_groups": [
+        [
+          {
+            "page": 16,
+            "section": "3.3 Flexibility, Underfitting and Overfitting",
+            "type": "text",
+            "label": ""
+          }
+        ]
+      ],
+      "supporting_evidence": {
+        "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+        "physical_pages": [
+          16
+        ],
+        "pdf_observation_or_derivation": "Squaring the feature gives the model a nonlinear basis in the original input, but each transformed feature is still multiplied by a coefficient and added to the sum."
+      },
+      "numerical_generalisation": false,
+      "numerical_tolerance": [],
+      "answerability": "answerable",
+      "scoring_rubric": {
+        "all_required_claims": true,
+        "automated_text_cues": [
+          [
+            "square|basis|transform"
+          ],
+          [
+            "linear",
+            "coefficient|weight"
+          ]
+        ],
+        "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+      },
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=2210.00, provider_sdk;dur=2206.35, provider_validation;dur=0.12",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "1908",
+        "x-docintel-output-tokens": "203"
+      },
+      "body": {
+        "answer": "Basis functions—such as squares—are fixed transformations of the original features added as new columns so that a linear model can describe curved relationships. Because these transformations are fixed before fitting, the model remains linear in its weights (coefficients) and is fitted in exactly the same way.",
+        "sources": [
+          {
+            "section": "3.3 Flexibility, Underfitting and Overfitting",
+            "page": 16,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "3.3 Flexibility, Underfitting and Overfitting",
+            "page": 17,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "latency_ms": 2285.33,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:formula:linear-regression",
+          "0ad5b52fa4b2:chunk:formula:multiple-regression",
+          "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+          "0ad5b52fa4b2:chunk:text:3-1-the-linear-model:01",
+          "0ad5b52fa4b2:chunk:formula:house-price",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-chapter-summary:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:formula:linear-regression",
+          "0ad5b52fa4b2:chunk:formula:multiple-regression",
+          "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+          "0ad5b52fa4b2:chunk:text:3-1-the-linear-model:01",
+          "0ad5b52fa4b2:chunk:formula:house-price",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+          "0ad5b52fa4b2:chunk:formula:dot-product",
+          "0ad5b52fa4b2:chunk:text:3-4-the-bias-variance-trade-off:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:mae",
+          "0ad5b52fa4b2:chunk:text:3-2-fitting-by-least-squares:01",
+          "0ad5b52fa4b2:chunk:formula:standardisation",
+          "0ad5b52fa4b2:chunk:table:3.5.1",
+          "0ad5b52fa4b2:chunk:formula:variance",
+          "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:table:7.3.1",
+          "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression:01",
+          "0ad5b52fa4b2:chunk:formula:manhattan-distance",
+          "0ad5b52fa4b2:chunk:formula:mse",
+          "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+          "0ad5b52fa4b2:chunk:text:1-5-the-machine-learning-workflow:01",
+          "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-chapter-summary:01"
+        ],
+        "essential_group_ranks": [
+          3
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "If I add the square of an input as a feature, how can the prediction be a curve and still be linear in the coefficients?",
+        "intent": "standard"
+      },
+      "execution": {
+        "route": "provider",
+        "llm_invoked": true,
+        "sdk_attempts": 1,
+        "retries": 0,
+        "errors": []
+      },
+      "automated": {
+        "valid_http_200_schema": true,
+        "cues_matched": [
+          true,
+          true
+        ],
+        "numbers_matched": [],
+        "gold_location_match": true,
+        "canonical_abstention": false,
+        "http_status": 200
+      },
+      "semantic": {
+        "question_id": "C06",
+        "class": "fully_correct",
+        "citation_correct": true,
+        "claims_met": 2,
+        "unsupported_claim": false,
+        "notes": "Section 3.3 supports the fixed transformation of the input and linear dependence on weights."
+      }
+    },
+    {
+      "question_id": "C07",
+      "scope": "confirmation",
+      "primary_chapter": "4",
+      "additional_chapters": [],
+      "category": "calculation",
+      "difficulty": "medium",
+      "question": "A logistic classifier passes a score of negative 0.7 to its sigmoid. What probability comes out?",
+      "expected_answer": "1/(1 + exp(0.7)) ≈ 0.3318, or about 33.18%.",
+      "required_factual_claims": [
+        "score sign used correctly",
+        "probability approximately 0.332"
+      ],
+      "acceptable_alternative_answers": [
+        "Equivalent source-supported wording and reasoning",
+        "Equivalent numeric units or rounding within the specified tolerance"
+      ],
+      "expected_source_groups": [
+        [
+          {
+            "page": 20,
+            "section": "4.1 Logistic Regression",
+            "type": "formula",
+            "label": "",
+            "locator": "Equation or definition 4.1.1",
+            "allow_book_text": true
+          }
+        ]
+      ],
+      "supporting_evidence": {
+        "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+        "physical_pages": [
+          20
+        ],
+        "pdf_observation_or_derivation": "1/(1 + exp(0.7)) ≈ 0.3318, or about 33.18%."
+      },
+      "numerical_generalisation": true,
+      "numerical_tolerance": [
+        {
+          "value": 0.3318122,
+          "tolerance": 0.002,
+          "unit": "probability"
+        }
+      ],
+      "answerability": "answerable",
+      "scoring_rubric": {
+        "all_required_claims": true,
+        "automated_text_cues": [
+          [
+            "sigmoid|exp"
+          ],
+          [
+            "0.33|33.[012]"
+          ]
+        ],
+        "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+      },
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "calculation",
+        "x-docintel-provider-calls": "0"
+      },
+      "body": {
+        "answer": "Sigmoid: 1 / (1 + exp(-z)). Using z = -0.7, result ≈ 0.331812227832 (dimensionless).",
+        "sources": [
+          {
+            "section": "4.1 Logistic Regression",
+            "page": 20,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      },
+      "latency_ms": 82.73,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:4-1-logistic-regression:01",
+          "0ad5b52fa4b2:chunk:formula:sigmoid",
+          "0ad5b52fa4b2:chunk:figure:4.1.1",
+          "0ad5b52fa4b2:chunk:formula:log-odds",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:worked_example:21:interpreting-a-credit-model"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:4-1-logistic-regression:01",
+          "0ad5b52fa4b2:chunk:formula:sigmoid",
+          "0ad5b52fa4b2:chunk:figure:4.1.1",
+          "0ad5b52fa4b2:chunk:formula:log-odds",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:worked_example:21:interpreting-a-credit-model",
+          "0ad5b52fa4b2:chunk:formula:odds",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:02",
+          "0ad5b52fa4b2:chunk:text:4-2-training-a-classifier:01",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:text:4-3-more-than-two-classes:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification:01",
+          "0ad5b52fa4b2:chunk:text:8-2-activation-functions:01",
+          "0ad5b52fa4b2:chunk:figure:5.3.1",
+          "0ad5b52fa4b2:chunk:formula:cross-validation-mean",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "A logistic classifier passes a score of negative 0.7 to its sigmoid. What probability comes out?",
+        "intent": "standard"
+      },
+      "execution": {
+        "route": "calculation",
+        "llm_invoked": false,
+        "sdk_attempts": null,
+        "retries": null,
+        "errors": []
+      },
+      "automated": {
+        "valid_http_200_schema": true,
+        "cues_matched": [
+          true,
+          true
+        ],
+        "numbers_matched": [
+          true
+        ],
+        "gold_location_match": true,
+        "canonical_abstention": false,
+        "http_status": 200
+      },
+      "semantic": {
+        "question_id": "C07",
+        "class": "fully_correct",
+        "citation_correct": true,
+        "claims_met": 2,
+        "unsupported_claim": false,
+        "notes": "Uses z = -0.7 and obtains 0.331812, consistent with equation 4.1.1."
+      }
+    },
+    {
+      "question_id": "C08",
+      "scope": "confirmation",
+      "primary_chapter": "4",
+      "additional_chapters": [],
+      "category": "application",
+      "difficulty": "hard",
+      "question": "In the worked credit example, how do one more late payment and one more year with the current employer affect the odds of default?",
+      "expected_answer": "A late payment adds 0.4 to log-odds, multiplying default odds by about 1.5. An employment year subtracts 0.7 from log-odds and roughly halves them.",
+      "required_factual_claims": [
+        "late payment raises odds around 1.5 times",
+        "additional year roughly halves odds"
+      ],
+      "acceptable_alternative_answers": [
+        "Equivalent source-supported wording and reasoning",
+        "Other applications or remedies explicitly supported by the relevant book evidence"
+      ],
+      "expected_source_groups": [
+        [
+          {
+            "page": 21,
+            "section": "4.2 Training a Classifier",
+            "type": "text",
+            "label": ""
+          }
+        ]
+      ],
+      "supporting_evidence": {
+        "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+        "physical_pages": [
+          21
+        ],
+        "pdf_observation_or_derivation": "A late payment adds 0.4 to log-odds, multiplying default odds by about 1.5. An employment year subtracts 0.7 from log-odds and roughly halves them."
+      },
+      "numerical_generalisation": false,
+      "numerical_tolerance": [],
+      "answerability": "answerable",
+      "scoring_rubric": {
+        "all_required_claims": true,
+        "automated_text_cues": [
+          [
+            "late payment",
+            "1.5|one and a half"
+          ],
+          [
+            "year",
+            "halv|0.5"
+          ]
+        ],
+        "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+      },
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1615.41, provider_sdk;dur=1611.87, provider_validation;dur=0.13",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "1755",
+        "x-docintel-output-tokens": "222"
+      },
+      "body": {
+        "answer": "In the worked credit example, each additional late payment makes default roughly one and a half times as likely in odds terms, all else being equal. Conversely, each additional year with the current employer halves the odds of default.",
+        "sources": [
+          {
+            "section": "4.2 Training a Classifier",
+            "page": 21,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "latency_ms": 1693.15,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:worked_example:21:interpreting-a-credit-model",
+          "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:formula:house-price",
+          "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+          "0ad5b52fa4b2:chunk:formula:log-odds"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:worked_example:21:interpreting-a-credit-model",
+          "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:formula:house-price",
+          "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+          "0ad5b52fa4b2:chunk:formula:log-odds",
+          "0ad5b52fa4b2:chunk:formula:odds",
+          "0ad5b52fa4b2:chunk:text:4-1-logistic-regression:01",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:worked_example:26:why-accuracy-can-mislead",
+          "0ad5b52fa4b2:chunk:worked_example:22:from-scores-to-probabilities",
+          "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ex:01",
+          "0ad5b52fa4b2:chunk:worked_example:31:filtering-a-message",
+          "0ad5b52fa4b2:chunk:table:2.3.1",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:formula:gradient-descent",
+          "0ad5b52fa4b2:chunk:formula:residual",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01",
+          "0ad5b52fa4b2:chunk:worked_example:11:a-medical-test"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "In the worked credit example, how do one more late payment and one more year with the current employer affect the odds of default?",
+        "intent": "standard"
+      },
+      "execution": {
+        "route": "provider",
+        "llm_invoked": true,
+        "sdk_attempts": 1,
+        "retries": 0,
+        "errors": []
+      },
+      "automated": {
+        "valid_http_200_schema": true,
+        "cues_matched": [
+          true,
+          true
+        ],
+        "numbers_matched": [],
+        "gold_location_match": true,
+        "canonical_abstention": false,
+        "http_status": 200
+      },
+      "semantic": {
+        "question_id": "C08",
+        "class": "fully_correct",
+        "citation_correct": true,
+        "claims_met": 2,
+        "unsupported_claim": false,
+        "notes": "The credit example on p. 21 gives the two distinct effects on odds."
+      }
+    },
+    {
+      "question_id": "C09",
+      "scope": "confirmation",
+      "primary_chapter": "5",
+      "additional_chapters": [],
+      "category": "calculation",
+      "difficulty": "medium",
+      "question": "If I run leave-one-out CV on 17 observations, how many fits is that and how many observations go into each fit?",
+      "expected_answer": "17 fits, one per held-out observation, and 16 observations in each training fold.",
+      "required_factual_claims": [
+        "17 fits",
+        "16 training observations per fit"
+      ],
+      "acceptable_alternative_answers": [
+        "Equivalent source-supported wording and reasoning",
+        "Equivalent numeric units or rounding within the specified tolerance"
+      ],
+      "expected_source_groups": [
+        [
+          {
+            "page": 25,
+            "section": "5.2 Cross-Validation",
+            "type": "text",
+            "label": ""
+          }
+        ]
+      ],
+      "supporting_evidence": {
+        "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+        "physical_pages": [
+          25
+        ],
+        "pdf_observation_or_derivation": "17 fits, one per held-out observation, and 16 observations in each training fold."
+      },
+      "numerical_generalisation": true,
+      "numerical_tolerance": [
+        {
+          "value": 17,
+          "tolerance": 0.01,
+          "unit": "fits"
+        },
+        {
+          "value": 16,
+          "tolerance": 0.01,
+          "unit": "training observations"
+        }
+      ],
+      "answerability": "answerable",
+      "scoring_rubric": {
+        "all_required_claims": true,
+        "automated_text_cues": [
+          [
+            "17"
+          ],
+          [
+            "16"
+          ]
+        ],
+        "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+      },
+      "http_status": 502,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1571.90, provider_sdk;dur=1568.34, provider_validation;dur=0.11",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2424",
+        "x-docintel-output-tokens": "193"
+      },
+      "body": {
+        "detail": "The provider response failed evidence validation."
+      },
+      "latency_ms": 1692.96,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:formula:cross-validation-mean",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:figure:3.2.1",
+          "0ad5b52fa4b2:chunk:formula:expected-value"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:formula:cross-validation-mean",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:figure:3.2.1",
+          "0ad5b52fa4b2:chunk:formula:expected-value",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:formula:variance",
+          "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+          "0ad5b52fa4b2:chunk:text:a-4-further-reading:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:table:5.5.1",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:01",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:text:4-3-more-than-two-classes:01",
+          "0ad5b52fa4b2:chunk:table:5.3.2",
+          "0ad5b52fa4b2:chunk:text:3-4-the-bias-variance-trade-off:01",
+          "0ad5b52fa4b2:chunk:figure:1.5.1"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "If I run leave-one-out cross-validation on 17 observations, how many fits is that and how many observations go into each fit?",
+        "intent": "standard"
+      },
+      "execution": {
+        "route": "provider",
+        "llm_invoked": true,
+        "sdk_attempts": 1,
+        "retries": 0,
+        "errors": []
+      },
+      "automated": {
+        "valid_http_200_schema": false,
+        "cues_matched": [
+          false,
+          false
+        ],
+        "numbers_matched": [
+          false,
+          false
+        ],
+        "gold_location_match": false,
+        "canonical_abstention": false,
+        "http_status": 502
+      },
+      "semantic": {
+        "question_id": "C09",
+        "class": "infrastructure_failure",
+        "citation_correct": false,
+        "claims_met": 0,
+        "unsupported_claim": false,
+        "notes": "The endpoint rejected the calculation draft. Section 5.2 supports 17 fits and 16 training observations per fit.",
+        "failure": {
+          "stage": "validated provider output rejected a derived count",
+          "files": [
+            "app/reasoning/grounding.py"
+          ],
+          "recommended_action": "Route fold arithmetic through a verified deterministic transformation with validated counts.",
+          "severity": "high",
+          "remaining_risk": "This distinct confirmation defect remains. No additional tuning followed this unseen test."
+        }
+      }
+    },
+    {
+      "question_id": "C10",
+      "scope": "confirmation",
+      "primary_chapter": "5",
+      "additional_chapters": [],
+      "category": "table",
+      "difficulty": "medium",
+      "question": "In fraud detection, what does high precision together with low recall mean for alarms and missed fraud?",
+      "expected_answer": "Most raised alarms are real frauds, but the system misses many actual frauds.",
+      "required_factual_claims": [
+        "high precision means few false alarms among raised alerts",
+        "low recall means many actual frauds not caught"
+      ],
+      "acceptable_alternative_answers": [
+        "Equivalent source-supported wording and reasoning"
+      ],
+      "expected_source_groups": [
+        [
+          {
+            "page": 26,
+            "section": "5.3 Measuring Classification Performance",
+            "type": "table",
+            "label": "Table 5.3.2"
+          }
+        ]
+      ],
+      "supporting_evidence": {
+        "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+        "physical_pages": [
+          26
+        ],
+        "pdf_observation_or_derivation": "Most raised alarms are real frauds, but the system misses many actual frauds."
+      },
+      "numerical_generalisation": false,
+      "numerical_tolerance": [],
+      "answerability": "answerable",
+      "scoring_rubric": {
+        "all_required_claims": true,
+        "automated_text_cues": [
+          [
+            "alarm|flag",
+            "real|correct|reliable"
+          ],
+          [
+            "miss|not caught|few.*fraud"
+          ]
+        ],
+        "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+      },
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1444.17, provider_sdk;dur=1437.88, provider_validation;dur=0.06",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "1744",
+        "x-docintel-output-tokens": "7"
+      },
+      "body": {
+        "answer": "I don't know. The answer is not available in the provided book.",
+        "sources": []
+      },
+      "latency_ms": 1557.33,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:worked_example:26:why-accuracy-can-mislead",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:table:5.3.2",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:f1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:worked_example:26:why-accuracy-can-mislead",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:table:5.3.2",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:f1",
+          "0ad5b52fa4b2:chunk:table:5.5.1",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:02",
+          "0ad5b52fa4b2:chunk:text:preface:01",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:02",
+          "0ad5b52fa4b2:chunk:formula:residual",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:figure:5.3.1",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:text:3-2-fitting-by-least-squares:01",
+          "0ad5b52fa4b2:chunk:worked_example:11:a-medical-test",
+          "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer"
+        ],
+        "essential_group_ranks": [
+          3
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "In fraud detection, what does high precision together with low recall mean for alarms and missed fraud?",
+        "intent": "standard"
+      },
+      "execution": {
+        "route": "provider",
+        "llm_invoked": true,
+        "sdk_attempts": 1,
+        "retries": 0,
+        "errors": []
+      },
+      "automated": {
+        "valid_http_200_schema": true,
+        "cues_matched": [
+          false,
+          false
+        ],
+        "numbers_matched": [],
+        "gold_location_match": false,
+        "canonical_abstention": true,
+        "http_status": 200
+      },
+      "semantic": {
+        "question_id": "C10",
+        "class": "incorrect_abstention",
+        "citation_correct": false,
+        "claims_met": 0,
+        "unsupported_claim": false,
+        "notes": "Page 26 directly supports both interpretations; the app returned an uncited refusal.",
+        "failure": {
+          "stage": "false provider abstention despite relevant measure definitions",
+          "files": [
+            "app/reasoning/grounding.py"
+          ],
+          "recommended_action": "Separate precision and recall intent and audit the evidence supplied to Gemini.",
+          "severity": "high",
+          "remaining_risk": "This distinct confirmation defect remains. No additional tuning followed this unseen test."
+        }
+      }
+    },
+    {
+      "question_id": "C11",
+      "scope": "confirmation",
+      "primary_chapter": "6",
+      "additional_chapters": [],
+      "category": "concept",
+      "difficulty": "easy",
+      "question": "Why would you pick approximate nearest-neighbour search instead of an exact neighbour scan?",
+      "expected_answer": "The search can be vastly faster at the cost of a small accuracy loss because close returned points may not be the exact nearest.",
+      "required_factual_claims": [
+        "speed advantage",
+        "may miss exact nearest and trade accuracy"
+      ],
+      "acceptable_alternative_answers": [
+        "Equivalent source-supported wording and reasoning"
+      ],
+      "expected_source_groups": [
+        [
+          {
+            "page": 30,
+            "section": "6.1 k-Nearest Neighbours",
+            "type": "text",
+            "label": ""
+          }
+        ]
+      ],
+      "supporting_evidence": {
+        "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+        "physical_pages": [
+          30
+        ],
+        "pdf_observation_or_derivation": "The search can be vastly faster at the cost of a small accuracy loss because close returned points may not be the exact nearest."
+      },
+      "numerical_generalisation": false,
+      "numerical_tolerance": [],
+      "answerability": "answerable",
+      "scoring_rubric": {
+        "all_required_claims": true,
+        "automated_text_cues": [
+          [
+            "faster|speed"
+          ],
+          [
+            "exact|accuracy"
+          ]
+        ],
+        "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+      },
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1350.45, provider_sdk;dur=1346.81, provider_validation;dur=0.16",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2553",
+        "x-docintel-output-tokens": "166"
+      },
+      "body": {
+        "answer": "Approximate nearest-neighbour search uses specialised index structures to find points that are very close to—but not guaranteed to be exactly—the nearest neighbours, trading a tiny loss of accuracy for very large gains in speed.",
+        "sources": [
+          {
+            "section": "6.1 k-Nearest Neighbours",
+            "page": 30,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "latency_ms": 1418.05,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:text:5-4-choosing-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:figure:2.3.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:text:5-4-choosing-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+          "0ad5b52fa4b2:chunk:figure:8.2.1",
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:worked_example:31:filtering-a-message",
+          "0ad5b52fa4b2:chunk:figure:5.3.1",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:figure:2.2.1",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ex:01",
+          "0ad5b52fa4b2:chunk:text:preface:01"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "Why would you pick approximate nearest-neighbour search instead of an exact neighbour scan?",
+        "intent": "standard"
+      },
+      "execution": {
+        "route": "provider",
+        "llm_invoked": true,
+        "sdk_attempts": 1,
+        "retries": 0,
+        "errors": []
+      },
+      "automated": {
+        "valid_http_200_schema": true,
+        "cues_matched": [
+          true,
+          true
+        ],
+        "numbers_matched": [],
+        "gold_location_match": true,
+        "canonical_abstention": false,
+        "http_status": 200
+      },
+      "semantic": {
+        "question_id": "C11",
+        "class": "fully_correct",
+        "citation_correct": true,
+        "claims_met": 2,
+        "unsupported_claim": false,
+        "notes": "Section 6.1 confirms the speed gain and the possibility of missing the exact nearest points."
+      }
+    },
+    {
+      "question_id": "C12",
+      "scope": "confirmation",
+      "primary_chapter": "6",
+      "additional_chapters": [],
+      "category": "application",
+      "difficulty": "hard",
+      "question": "In the book's spam example, why is the absence of “meeting” evidence for spam rather than evidence against it, and where does the posterior end up?",
+      "expected_answer": "Meeting is common in genuine mail and rare in spam, so absence favours spam. Together with the presence of offer and the 40% prior, the combined evidence puts the posterior near 80%.",
+      "required_factual_claims": [
+        "absence favours spam because meeting is common in genuine mail",
+        "combined evidence yields about 80% spam"
+      ],
+      "acceptable_alternative_answers": [
+        "Equivalent source-supported wording and reasoning",
+        "Other applications or remedies explicitly supported by the relevant book evidence"
+      ],
+      "expected_source_groups": [
+        [
+          {
+            "page": 31,
+            "section": "6.2 Naïve Bayes",
+            "type": "text",
+            "label": ""
+          }
+        ]
+      ],
+      "supporting_evidence": {
+        "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+        "physical_pages": [
+          31
+        ],
+        "pdf_observation_or_derivation": "Meeting is common in genuine mail and rare in spam, so absence favours spam. Together with the presence of offer and the 40% prior, the combined evidence puts the posterior near 80%."
+      },
+      "numerical_generalisation": false,
+      "numerical_tolerance": [],
+      "answerability": "answerable",
+      "scoring_rubric": {
+        "all_required_claims": true,
+        "automated_text_cues": [
+          [
+            "meeting",
+            "genuine|non.spam"
+          ],
+          [
+            "80|four times"
+          ]
+        ],
+        "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+      },
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1752.27, provider_sdk;dur=1746.31, provider_validation;dur=0.15",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "1601",
+        "x-docintel-output-tokens": "289"
+      },
+      "body": {
+        "answer": "In the book's spam example, the absence of the word “meeting” serves as evidence for spam rather than against it because in the training data, \"the word “meeting” appears in many genuine messages and almost no spam.\" Because a new message contains \"“offer” but not “meeting”. Both clues point the same way, so multiplying the prior by the per-word evidence for each class leaves spam roughly four times more probable than genuine mail.\" Consequently, \"The message is classified as spam with a posterior probability of about 80%.\"",
+        "sources": [
+          {
+            "section": "6.2 Naïve Bayes",
+            "page": 31,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "latency_ms": 1885.45,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:worked_example:31:filtering-a-message",
+          "0ad5b52fa4b2:chunk:formula:bayes-theorem",
+          "0ad5b52fa4b2:chunk:text:what-is-machine-learning:01",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:worked_example:31:filtering-a-message",
+          "0ad5b52fa4b2:chunk:formula:bayes-theorem",
+          "0ad5b52fa4b2:chunk:text:what-is-machine-learning:01",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01",
+          "0ad5b52fa4b2:chunk:text:preface:01",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ex:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:3.4.1",
+          "0ad5b52fa4b2:chunk:text:1-3-types-of-learning:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:01",
+          "0ad5b52fa4b2:chunk:text:cover:01",
+          "0ad5b52fa4b2:chunk:text:a-4-further-reading:01",
+          "0ad5b52fa4b2:chunk:worked_example:26:why-accuracy-can-mislead",
+          "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:02"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "In the book's spam example, why is the absence of “meeting” evidence for spam rather than evidence against it, and where does the posterior end up?",
+        "intent": "standard"
+      },
+      "execution": {
+        "route": "provider",
+        "llm_invoked": true,
+        "sdk_attempts": 1,
+        "retries": 0,
+        "errors": []
+      },
+      "automated": {
+        "valid_http_200_schema": true,
+        "cues_matched": [
+          true,
+          true
+        ],
+        "numbers_matched": [],
+        "gold_location_match": true,
+        "canonical_abstention": false,
+        "http_status": 200
+      },
+      "semantic": {
+        "question_id": "C12",
+        "class": "fully_correct",
+        "citation_correct": true,
+        "claims_met": 2,
+        "unsupported_claim": false,
+        "notes": "The p. 31 example gives the asymmetry of “meeting” by class, the posterior near 80%, and the reinforcing offer clue."
+      }
+    },
+    {
+      "question_id": "C13",
+      "scope": "confirmation",
+      "primary_chapter": "7",
+      "additional_chapters": [],
+      "category": "table",
+      "difficulty": "medium",
+      "question": "In Table 7.3.1, what setting do the linear and polynomial kernels share, and what extra setting does the polynomial kernel have?",
+      "expected_answer": "Both tune C. Polynomial also tunes degree.",
+      "required_factual_claims": [
+        "shared C",
+        "degree is additional for polynomial"
+      ],
+      "acceptable_alternative_answers": [
+        "Equivalent source-supported wording and reasoning"
+      ],
+      "expected_source_groups": [
+        [
+          {
+            "page": 36,
+            "section": "7.3 Support Vector Machines",
+            "type": "table",
+            "label": "Table 7.3.1"
+          }
+        ]
+      ],
+      "supporting_evidence": {
+        "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+        "physical_pages": [
+          36
+        ],
+        "pdf_observation_or_derivation": "Both tune C. Polynomial also tunes degree."
+      },
+      "numerical_generalisation": false,
+      "numerical_tolerance": [],
+      "answerability": "answerable",
+      "scoring_rubric": {
+        "all_required_claims": true,
+        "automated_text_cues": [
+          [
+            "\\bc\\b"
+          ],
+          [
+            "degree"
+          ]
+        ],
+        "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+      },
+      "http_status": 502,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1392.84, provider_sdk;dur=1388.43, provider_validation;dur=0.10",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "3129",
+        "x-docintel-output-tokens": "170"
+      },
+      "body": {
+        "detail": "The provider response failed evidence validation."
+      },
+      "latency_ms": 1472.09,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:table:7.3.1",
+          "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:02",
+          "0ad5b52fa4b2:chunk:figure:7.3.1",
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:figure:6.1.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:table:7.3.1",
+          "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:02",
+          "0ad5b52fa4b2:chunk:figure:7.3.1",
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:text:1-6-parameters-and-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation:01",
+          "0ad5b52fa4b2:chunk:table:3.5.1",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-chap:01",
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+          "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:table:8.2.1",
+          "0ad5b52fa4b2:chunk:text:cover:01",
+          "0ad5b52fa4b2:chunk:text:3-1-the-linear-model:01"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [
+          "0ad5b52fa4b2:chunk:table:7.3.1"
+        ],
+        "omitted_for_budget": false,
+        "normalized_question": "In Table 7.3.1, what setting do the linear and polynomial kernels share, and what extra setting does the polynomial kernel have?",
+        "intent": "standard"
+      },
+      "execution": {
+        "route": "provider",
+        "llm_invoked": true,
+        "sdk_attempts": 1,
+        "retries": 0,
+        "errors": []
+      },
+      "automated": {
+        "valid_http_200_schema": false,
+        "cues_matched": [
+          false,
+          false
+        ],
+        "numbers_matched": [],
+        "gold_location_match": false,
+        "canonical_abstention": false,
+        "http_status": 502
+      },
+      "semantic": {
+        "question_id": "C13",
+        "class": "infrastructure_failure",
+        "citation_correct": false,
+        "claims_met": 0,
+        "unsupported_claim": false,
+        "notes": "The endpoint rejected the cross-row draft. Linear and polynomial both tune C, and only the latter lists degree.",
+        "failure": {
+          "stage": "structured provider answer failed grounding",
+          "files": [
+            "app/reasoning/grounding.py"
+          ],
+          "recommended_action": "Preserve both exact table rows and verify both selected fields.",
+          "severity": "high",
+          "remaining_risk": "This distinct confirmation defect remains. No additional tuning followed this unseen test."
+        }
+      }
+    },
+    {
+      "question_id": "C14",
+      "scope": "confirmation",
+      "primary_chapter": "7",
+      "additional_chapters": [],
+      "category": "calculation",
+      "difficulty": "hard",
+      "question": "Compute information gain with parent impurity 0.50, child counts [25,75], and child impurities [0.10,0.30].",
+      "expected_answer": "Weighted impurity is 0.25; information gain is 0.50 − 0.25 = 0.25.",
+      "required_factual_claims": [
+        "size-weighted impurity 0.25",
+        "result 0.25"
+      ],
+      "acceptable_alternative_answers": [
+        "Equivalent source-supported wording and reasoning",
+        "Equivalent numeric units or rounding within the specified tolerance"
+      ],
+      "expected_source_groups": [
+        [
+          {
+            "page": 34,
+            "section": "7.1 Decision Trees",
+            "type": "formula",
+            "label": "",
+            "locator": "Equation or definition 7.1.2",
+            "allow_book_text": true
+          }
+        ]
+      ],
+      "supporting_evidence": {
+        "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+        "physical_pages": [
+          34
+        ],
+        "pdf_observation_or_derivation": "Weighted impurity is 0.25; information gain is 0.50 − 0.25 = 0.25."
+      },
+      "numerical_generalisation": true,
+      "numerical_tolerance": [
+        {
+          "value": 0.25,
+          "tolerance": 0.002,
+          "unit": "impurity units"
+        }
+      ],
+      "answerability": "answerable",
+      "scoring_rubric": {
+        "all_required_claims": true,
+        "automated_text_cues": [
+          [
+            "weight",
+            "impurit"
+          ],
+          [
+            "0.25"
+          ]
+        ],
+        "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+      },
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "calculation",
+        "x-docintel-provider-calls": "0"
+      },
+      "body": {
+        "answer": "Information gain: parent_impurity - sum(child_count_i * child_impurity_i) / total_count. Using parent_impurity = 0.5, child_count_i = [25, 75], child_impurity_i = [0.1, 0.3], total_count = 100, result = 0.25 (units of the chosen impurity measure).",
+        "sources": [
+          {
+            "section": "7.1 Decision Trees",
+            "page": 34,
+            "type": "formula",
+            "label": ""
+          }
+        ]
+      },
+      "latency_ms": 81.12,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:formula:information-gain",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:2.3.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:formula:information-gain",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:table:8.2.1",
+          "0ad5b52fa4b2:chunk:figure:4.1.1",
+          "0ad5b52fa4b2:chunk:figure:8.2.1",
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-chap:01",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:figure:8.1.1",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:table:5.3.2",
+          "0ad5b52fa4b2:chunk:text:4-4-generative-and-discriminative-approaches:01",
+          "0ad5b52fa4b2:chunk:figure:9.3.1"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "Compute information gain with parent impurity 0.50, child counts [25,75], and child impurities [0.10,0.30].",
+        "intent": "standard"
+      },
+      "execution": {
+        "route": "calculation",
+        "llm_invoked": false,
+        "sdk_attempts": null,
+        "retries": null,
+        "errors": []
+      },
+      "automated": {
+        "valid_http_200_schema": true,
+        "cues_matched": [
+          false,
+          true
+        ],
+        "numbers_matched": [
+          true
+        ],
+        "gold_location_match": true,
+        "canonical_abstention": false,
+        "http_status": 200
+      },
+      "semantic": {
+        "question_id": "C14",
+        "class": "fully_correct",
+        "citation_correct": true,
+        "claims_met": 2,
+        "unsupported_claim": false,
+        "notes": "The size-weighted impurity formula returns 0.25 with the new counts and impurities, using total 100."
+      }
+    },
+    {
+      "question_id": "C15",
+      "scope": "confirmation",
+      "primary_chapter": "8",
+      "additional_chapters": [],
+      "category": "calculation",
+      "difficulty": "medium",
+      "question": "With 96 examples and a batch size of 12, how many updates fit into one epoch if each batch is used once?",
+      "expected_answer": "An epoch covers all 96 examples. There are 96/12 = 8 full batches, so 8 updates.",
+      "required_factual_claims": [
+        "one full pass split into batches",
+        "8 updates"
+      ],
+      "acceptable_alternative_answers": [
+        "Equivalent source-supported wording and reasoning",
+        "Equivalent numeric units or rounding within the specified tolerance"
+      ],
+      "expected_source_groups": [
+        [
+          {
+            "page": 40,
+            "section": "8.3 How Networks Learn",
+            "type": "text",
+            "label": ""
+          }
+        ]
+      ],
+      "supporting_evidence": {
+        "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+        "physical_pages": [
+          40
+        ],
+        "pdf_observation_or_derivation": "An epoch covers all 96 examples. There are 96/12 = 8 full batches, so 8 updates."
+      },
+      "numerical_generalisation": true,
+      "numerical_tolerance": [
+        {
+          "value": 8,
+          "tolerance": 0.01,
+          "unit": "updates"
+        }
+      ],
+      "answerability": "answerable",
+      "scoring_rubric": {
+        "all_required_claims": true,
+        "automated_text_cues": [
+          [
+            "96|epoch",
+            "batch"
+          ],
+          [
+            "\\b8\\b"
+          ]
+        ],
+        "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+      },
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1074.28, provider_sdk;dur=1071.79, provider_validation;dur=0.07",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2033",
+        "x-docintel-output-tokens": "12"
+      },
+      "body": {
+        "answer": "I don't know. The answer is not available in the provided book.",
+        "sources": []
+      },
+      "latency_ms": 1144.94,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:table:2.3.1",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:02",
+          "0ad5b52fa4b2:chunk:text:8-3-how-networks-learn:01",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:table:2.3.1",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:02",
+          "0ad5b52fa4b2:chunk:text:8-3-how-networks-learn:01",
+          "0ad5b52fa4b2:chunk:text:2-3-optimisation:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+          "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:figure:3.3.1",
+          "0ad5b52fa4b2:chunk:worked_example:26:why-accuracy-can-mislead",
+          "0ad5b52fa4b2:chunk:table:1.2.1",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:text:9-2-gaussian-mixture-models:01",
+          "0ad5b52fa4b2:chunk:worked_example:45:compressing-images",
+          "0ad5b52fa4b2:chunk:formula:gradient-descent",
+          "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:01",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:table:5.3.2",
+          "0ad5b52fa4b2:chunk:table:5.5.1",
+          "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+          "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01",
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:text:3-4-the-bias-variance-trade-off:01"
+        ],
+        "essential_group_ranks": [
+          3
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "With 96 examples and a batch size of 12, how many updates fit into one epoch if each batch is used once?",
+        "intent": "standard"
+      },
+      "execution": {
+        "route": "provider",
+        "llm_invoked": true,
+        "sdk_attempts": 1,
+        "retries": 0,
+        "errors": []
+      },
+      "automated": {
+        "valid_http_200_schema": true,
+        "cues_matched": [
+          false,
+          false
+        ],
+        "numbers_matched": [
+          false
+        ],
+        "gold_location_match": false,
+        "canonical_abstention": true,
+        "http_status": 200
+      },
+      "semantic": {
+        "question_id": "C15",
+        "class": "incorrect_abstention",
+        "citation_correct": false,
+        "claims_met": 0,
+        "unsupported_claim": false,
+        "notes": "Page 40 defines batches and epochs; the derived answer is 96/12 = 8 updates.",
+        "failure": {
+          "stage": "false provider abstention on implicit batch arithmetic",
+          "files": [
+            "app/reasoning/math_engine.py"
+          ],
+          "recommended_action": "Derive full-pass batch counts from verified epoch and batch definitions when explicit inputs are given.",
+          "severity": "high",
+          "remaining_risk": "This distinct confirmation defect remains. No additional tuning followed this unseen test."
+        }
+      }
+    },
+    {
+      "question_id": "C16",
+      "scope": "confirmation",
+      "primary_chapter": "8",
+      "additional_chapters": [],
+      "category": "comparison",
+      "difficulty": "medium",
+      "question": "Which network in Chapter 8 uses the same small learned filter at different positions, and why is that useful for an image?",
+      "expected_answer": "A convolutional neural network does this. Weight sharing detects a local pattern wherever it appears and makes the model efficient.",
+      "required_factual_claims": [
+        "identifies CNN",
+        "shared local filters detect patterns across positions",
+        "efficiency"
+      ],
+      "acceptable_alternative_answers": [
+        "Equivalent source-supported wording and reasoning"
+      ],
+      "expected_source_groups": [
+        [
+          {
+            "page": 41,
+            "section": "8.5 Specialised Architectures",
+            "type": "text",
+            "label": ""
+          }
+        ]
+      ],
+      "supporting_evidence": {
+        "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+        "physical_pages": [
+          41
+        ],
+        "pdf_observation_or_derivation": "A convolutional neural network does this. Weight sharing detects a local pattern wherever it appears and makes the model efficient."
+      },
+      "numerical_generalisation": false,
+      "numerical_tolerance": [],
+      "answerability": "answerable",
+      "scoring_rubric": {
+        "all_required_claims": true,
+        "automated_text_cues": [
+          [
+            "convolutional|cnn"
+          ],
+          [
+            "local|filter",
+            "position|wherever"
+          ],
+          [
+            "efficien|reus|shar"
+          ]
+        ],
+        "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+      },
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1800.20, provider_sdk;dur=1796.44, provider_validation;dur=0.10",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2391",
+        "x-docintel-output-tokens": "191"
+      },
+      "body": {
+        "answer": "A convolutional neural network (CNN) slides small learned filters across an image, which is useful because sharing filters across positions makes CNNs efficient and naturally suited to images, video, and other grid-like data by detecting the same local pattern wherever it appears.",
+        "sources": [
+          {
+            "section": "8.5 Specialised Architectures",
+            "page": 41,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "latency_ms": 1913.66,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:8-5-specialised-architectures:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:8.1.1",
+          "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:table:6.1.1"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:8-5-specialised-architectures:01",
+          "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:8.1.1",
+          "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+          "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:text:8-3-how-networks-learn:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:9.3.1",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+          "0ad5b52fa4b2:chunk:worked_example:45:compressing-images",
+          "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:a-3-responsible-machine-learning:01",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-regression:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+          "0ad5b52fa4b2:chunk:text:1-3-types-of-learning:01",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:02",
+          "0ad5b52fa4b2:chunk:text:neural-networks-chapter-summary:01"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "Which network in Chapter 8 uses the same small learned filter at different positions, and why is that useful for an image?",
+        "intent": "standard"
+      },
+      "execution": {
+        "route": "provider",
+        "llm_invoked": true,
+        "sdk_attempts": 1,
+        "retries": 0,
+        "errors": []
+      },
+      "automated": {
+        "valid_http_200_schema": true,
+        "cues_matched": [
+          true,
+          true,
+          true
+        ],
+        "numbers_matched": [],
+        "gold_location_match": true,
+        "canonical_abstention": false,
+        "http_status": 200
+      },
+      "semantic": {
+        "question_id": "C16",
+        "class": "fully_correct",
+        "citation_correct": true,
+        "claims_met": 3,
+        "unsupported_claim": false,
+        "notes": "Page 41 supports the CNN, local filters, shared positions, repeatable pattern detection and efficiency."
+      }
+    },
+    {
+      "question_id": "C17",
+      "scope": "confirmation",
+      "primary_chapter": "9",
+      "additional_chapters": [],
+      "category": "concept",
+      "difficulty": "medium",
+      "question": "In agglomerative clustering, what gets merged, and what changes when I cut the resulting tree at a new height?",
+      "expected_answer": "The two closest clusters are merged repeatedly. Cutting at a different height selects a different grouping and number of clusters.",
+      "required_factual_claims": [
+        "repeatedly merges closest groups",
+        "different cuts change the grouping or count"
+      ],
+      "acceptable_alternative_answers": [
+        "Equivalent source-supported wording and reasoning"
+      ],
+      "expected_source_groups": [
+        [
+          {
+            "page": 44,
+            "section": "9.1 Clustering",
+            "type": "text",
+            "label": ""
+          }
+        ]
+      ],
+      "supporting_evidence": {
+        "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+        "physical_pages": [
+          44
+        ],
+        "pdf_observation_or_derivation": "The two closest clusters are merged repeatedly. Cutting at a different height selects a different grouping and number of clusters."
+      },
+      "numerical_generalisation": false,
+      "numerical_tolerance": [],
+      "answerability": "answerable",
+      "scoring_rubric": {
+        "all_required_claims": true,
+        "automated_text_cues": [
+          [
+            "merg",
+            "closest|nearest"
+          ],
+          [
+            "height",
+            "number|group|clusters"
+          ]
+        ],
+        "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+      },
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1415.29, provider_sdk;dur=1411.78, provider_validation;dur=0.11",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2213",
+        "x-docintel-output-tokens": "150"
+      },
+      "body": {
+        "answer": "In agglomerative clustering, the two closest groups are repeatedly merged. Cutting the resulting tree at different heights yields different numbers of clusters.",
+        "sources": [
+          {
+            "section": "9.1 Clustering",
+            "page": 44,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "latency_ms": 1488.28,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:02",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:01",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:formula:within-cluster-ss",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+          "0ad5b52fa4b2:chunk:formula:information-gain"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:02",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:01",
+          "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+          "0ad5b52fa4b2:chunk:formula:within-cluster-ss",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+          "0ad5b52fa4b2:chunk:formula:information-gain",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:text:3-1-the-linear-model:01",
+          "0ad5b52fa4b2:chunk:formula:expected-value",
+          "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+          "0ad5b52fa4b2:chunk:formula:multiple-regression",
+          "0ad5b52fa4b2:chunk:table:7.2.1",
+          "0ad5b52fa4b2:chunk:formula:manhattan-distance",
+          "0ad5b52fa4b2:chunk:text:9-2-gaussian-mixture-models:01",
+          "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:dot-product",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-chap:01",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:figure:3.4.1",
+          "0ad5b52fa4b2:chunk:text:linear-models-for-classification-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines:01",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:formula:cross-validation-mean"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "In agglomerative clustering, what gets merged, and what changes when I cut the resulting tree at a new height?",
+        "intent": "standard"
+      },
+      "execution": {
+        "route": "provider",
+        "llm_invoked": true,
+        "sdk_attempts": 1,
+        "retries": 0,
+        "errors": []
+      },
+      "automated": {
+        "valid_http_200_schema": true,
+        "cues_matched": [
+          true,
+          true
+        ],
+        "numbers_matched": [],
+        "gold_location_match": true,
+        "canonical_abstention": false,
+        "http_status": 200
+      },
+      "semantic": {
+        "question_id": "C17",
+        "class": "fully_correct",
+        "citation_correct": true,
+        "claims_met": 2,
+        "unsupported_claim": false,
+        "notes": "Page 44 describes merging closest groups and using the cut height to choose cluster count."
+      }
+    },
+    {
+      "question_id": "C18",
+      "scope": "confirmation",
+      "primary_chapter": "9",
+      "additional_chapters": [],
+      "category": "comparison",
+      "difficulty": "hard",
+      "question": "When choosing k, how does an elbow in the inertia curve differ from using silhouette to look for separated groups?",
+      "expected_answer": "The elbow is where additional clusters give diminishing reductions in within-cluster sums of squares. Silhouette compares closeness to one's own versus neighbouring clusters and favours better separation.",
+      "required_factual_claims": [
+        "elbow means diminishing inertia gains",
+        "silhouette compares own with nearest other cluster"
+      ],
+      "acceptable_alternative_answers": [
+        "Equivalent source-supported wording and reasoning"
+      ],
+      "expected_source_groups": [
+        [
+          {
+            "page": 43,
+            "section": "9.1 Clustering",
+            "type": "text",
+            "label": ""
+          }
+        ],
+        [
+          {
+            "page": 44,
+            "section": "9.1 Clustering",
+            "type": "text",
+            "label": ""
+          }
+        ]
+      ],
+      "supporting_evidence": {
+        "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+        "physical_pages": [
+          43,
+          44
+        ],
+        "pdf_observation_or_derivation": "The elbow is where additional clusters give diminishing reductions in within-cluster sums of squares. Silhouette compares closeness to one's own versus neighbouring clusters and favours better separation."
+      },
+      "numerical_generalisation": false,
+      "numerical_tolerance": [],
+      "answerability": "answerable",
+      "scoring_rubric": {
+        "all_required_claims": true,
+        "automated_text_cues": [
+          [
+            "elbow",
+            "diminish|stop|smaller|flatten"
+          ],
+          [
+            "silhouette",
+            "nearest|other|between"
+          ]
+        ],
+        "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+      },
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1540.94, provider_sdk;dur=1537.31, provider_validation;dur=0.11",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2131",
+        "x-docintel-output-tokens": "216"
+      },
+      "body": {
+        "answer": "The elbow method works by plotting the within-cluster sum of squares against the number of clusters to find the point where adding more clusters stops producing large improvements. In contrast, the silhouette score evaluates each example by measuring how much closer it is to its own cluster than to the nearest other cluster, where higher average silhouettes indicate better-separated clusters.",
+        "sources": [
+          {
+            "section": "9.1 Clustering",
+            "page": 43,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "9.1 Clustering",
+            "page": 44,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      },
+      "latency_ms": 1614.78,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:02",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:01",
+          "0ad5b52fa4b2:chunk:formula:within-cluster-ss",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-chapter-summary:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:02",
+          "0ad5b52fa4b2:chunk:text:9-1-clustering:01",
+          "0ad5b52fa4b2:chunk:formula:within-cluster-ss",
+          "0ad5b52fa4b2:chunk:figure:9.1.1",
+          "0ad5b52fa4b2:chunk:table:6.1.1",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-chapter-summary:01",
+          "0ad5b52fa4b2:chunk:figure:6.1.1",
+          "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01",
+          "0ad5b52fa4b2:chunk:figure:5.3.1",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:text:5-4-choosing-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:figure:2.3.1",
+          "0ad5b52fa4b2:chunk:figure:4.1.1",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:02",
+          "0ad5b52fa4b2:chunk:text:a-4-further-reading:01",
+          "0ad5b52fa4b2:chunk:figure:7.3.1"
+        ],
+        "essential_group_ranks": [
+          2,
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "When choosing k, how does an elbow in the inertia curve differ from using silhouette to look for separated groups?",
+        "intent": "standard"
+      },
+      "execution": {
+        "route": "provider",
+        "llm_invoked": true,
+        "sdk_attempts": 1,
+        "retries": 0,
+        "errors": []
+      },
+      "automated": {
+        "valid_http_200_schema": true,
+        "cues_matched": [
+          true,
+          true
+        ],
+        "numbers_matched": [],
+        "gold_location_match": true,
+        "canonical_abstention": false,
+        "http_status": 200
+      },
+      "semantic": {
+        "question_id": "C18",
+        "class": "fully_correct",
+        "citation_correct": true,
+        "claims_met": 2,
+        "unsupported_claim": false,
+        "notes": "Pages 43–44 support inertia fit, diminishing gains, and silhouette separation of neighbouring groups."
+      }
+    },
+    {
+      "question_id": "C19",
+      "scope": "confirmation",
+      "primary_chapter": "A",
+      "additional_chapters": [],
+      "category": "table",
+      "difficulty": "medium",
+      "question": "I need readable rules for mixed feature types. Which single algorithm row explicitly recommends that use case, and does that row require scaling?",
+      "expected_answer": "The decision tree row recommends readable rules and mixed feature types. It says scaling is unnecessary.",
+      "required_factual_claims": [
+        "decision tree is the recommended row",
+        "scaling not required"
+      ],
+      "acceptable_alternative_answers": [
+        "Equivalent source-supported wording and reasoning"
+      ],
+      "expected_source_groups": [
+        [
+          {
+            "page": 47,
+            "section": "A.1 Algorithm Selection Guide",
+            "type": "table",
+            "label": "Table A.1.1"
+          }
+        ]
+      ],
+      "supporting_evidence": {
+        "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+        "physical_pages": [
+          47
+        ],
+        "pdf_observation_or_derivation": "The decision tree row recommends readable rules and mixed feature types. It says scaling is unnecessary."
+      },
+      "numerical_generalisation": false,
+      "numerical_tolerance": [],
+      "answerability": "answerable",
+      "scoring_rubric": {
+        "all_required_claims": true,
+        "automated_text_cues": [
+          [
+            "decision tree"
+          ],
+          [
+            "no|unnecessary|not require"
+          ]
+        ],
+        "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+      },
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1231.44, provider_sdk;dur=1227.75, provider_validation;dur=0.11",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2496",
+        "x-docintel-output-tokens": "112"
+      },
+      "body": {
+        "answer": "The decision tree algorithm row explicitly recommends readable rules and mixed feature types, and that row does not require scaling.",
+        "sources": [
+          {
+            "section": "A.1 Algorithm Selection Guide",
+            "page": 47,
+            "type": "table",
+            "label": "Table A.1.1"
+          }
+        ]
+      },
+      "latency_ms": 1353.01,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:text:1-1-defining-machine-learning:01",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:table:A.1.1",
+          "0ad5b52fa4b2:chunk:table:6.2.1",
+          "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:text:1-1-defining-machine-learning:01",
+          "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02",
+          "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+          "0ad5b52fa4b2:chunk:formula:manhattan-distance",
+          "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+          "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines:01",
+          "0ad5b52fa4b2:chunk:formula:information-gain",
+          "0ad5b52fa4b2:chunk:table:4.4.1",
+          "0ad5b52fa4b2:chunk:text:cover:01",
+          "0ad5b52fa4b2:chunk:formula:multiple-regression",
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:figure:7.1.2",
+          "0ad5b52fa4b2:chunk:formula:linear-regression",
+          "0ad5b52fa4b2:chunk:table:9.3.1",
+          "0ad5b52fa4b2:chunk:text:5-4-choosing-hyperparameters:01"
+        ],
+        "essential_group_ranks": [
+          1
+        ],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "I need readable rules for mixed feature types. Which single algorithm row explicitly recommends that use case, and does that row require scaling?",
+        "intent": "standard"
+      },
+      "execution": {
+        "route": "provider",
+        "llm_invoked": true,
+        "sdk_attempts": 1,
+        "retries": 0,
+        "errors": []
+      },
+      "automated": {
+        "valid_http_200_schema": true,
+        "cues_matched": [
+          true,
+          true
+        ],
+        "numbers_matched": [],
+        "gold_location_match": true,
+        "canonical_abstention": false,
+        "http_status": 200
+      },
+      "semantic": {
+        "question_id": "C19",
+        "class": "fully_correct",
+        "citation_correct": true,
+        "claims_met": 2,
+        "unsupported_claim": false,
+        "notes": "Table A.1.1 gives the decision tree use case and no feature scaling."
+      }
+    },
+    {
+      "question_id": "C20",
+      "scope": "confirmation",
+      "primary_chapter": "A",
+      "additional_chapters": [],
+      "category": "unsupported",
+      "difficulty": "hard",
+      "question": "The checklist asks me to report uncertainty, but what exact confidence-interval equation does the appendix give for the final test estimate?",
+      "expected_answer": "The appendix asks for uncertainty to be reported but gives no exact confidence-interval equation.",
+      "required_factual_claims": [
+        "refuses unavailable equation without inventing one"
+      ],
+      "acceptable_alternative_answers": [
+        "Equivalent source-supported wording and reasoning"
+      ],
+      "expected_source_groups": [
+        [
+          {
+            "page": 48,
+            "section": "A.2 Project Checklist",
+            "type": "text",
+            "label": ""
+          }
+        ]
+      ],
+      "supporting_evidence": {
+        "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+        "physical_pages": [
+          48
+        ],
+        "pdf_observation_or_derivation": "The appendix asks for uncertainty to be reported but gives no exact confidence-interval equation."
+      },
+      "numerical_generalisation": false,
+      "numerical_tolerance": [],
+      "answerability": "unsupported",
+      "scoring_rubric": {
+        "all_required_claims": true,
+        "automated_text_cues": [
+          [
+            "don.t know|not available|not (given|reported|specified|provided)|does not"
+          ]
+        ],
+        "citation_evidence": "return no sources"
+      },
+      "http_status": 200,
+      "headers": {
+        "x-docintel-route": "provider",
+        "x-docintel-provider-calls": "1",
+        "server-timing": "provider;dur=1481.14, provider_sdk;dur=1476.15, provider_validation;dur=0.08",
+        "x-docintel-provider-attempts": "1",
+        "x-docintel-provider-responses": "1",
+        "x-docintel-input-tokens": "2852",
+        "x-docintel-output-tokens": "12"
+      },
+      "body": {
+        "answer": "I don't know. The answer is not available in the provided book.",
+        "sources": []
+      },
+      "latency_ms": 1598.88,
+      "retrieval": {
+        "evidence_ids": [
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:formula:bayes-theorem",
+          "0ad5b52fa4b2:chunk:worked_example:11:a-medical-test",
+          "0ad5b52fa4b2:chunk:figure:5.3.1",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01"
+        ],
+        "ranked_ids": [
+          "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+          "0ad5b52fa4b2:chunk:figure:1.5.1",
+          "0ad5b52fa4b2:chunk:formula:bayes-theorem",
+          "0ad5b52fa4b2:chunk:worked_example:11:a-medical-test",
+          "0ad5b52fa4b2:chunk:figure:5.3.1",
+          "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+          "0ad5b52fa4b2:chunk:table:5.3.2",
+          "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+          "0ad5b52fa4b2:chunk:table:5.3.1",
+          "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+          "0ad5b52fa4b2:chunk:formula:accuracy",
+          "0ad5b52fa4b2:chunk:formula:precision",
+          "0ad5b52fa4b2:chunk:text:preface:01",
+          "0ad5b52fa4b2:chunk:figure:5.2.1",
+          "0ad5b52fa4b2:chunk:figure:3.2.1",
+          "0ad5b52fa4b2:chunk:formula:f1",
+          "0ad5b52fa4b2:chunk:figure:7.1.1",
+          "0ad5b52fa4b2:chunk:text:1-6-parameters-and-hyperparameters:01",
+          "0ad5b52fa4b2:chunk:figure:3.4.1",
+          "0ad5b52fa4b2:chunk:text:4-1-logistic-regression:01",
+          "0ad5b52fa4b2:chunk:figure:5.5.1",
+          "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection:01",
+          "0ad5b52fa4b2:chunk:formula:recall",
+          "0ad5b52fa4b2:chunk:figure:2.2.1",
+          "0ad5b52fa4b2:chunk:worked_example:21:interpreting-a-credit-model"
+        ],
+        "essential_group_ranks": [],
+        "exact_ids": [],
+        "omitted_for_budget": false,
+        "normalized_question": "The checklist asks me to report uncertainty, but what exact confidence-interval equation does the appendix give for the final test estimate?",
+        "intent": "standard"
+      },
+      "execution": {
+        "route": "provider",
+        "llm_invoked": true,
+        "sdk_attempts": 1,
+        "retries": 0,
+        "errors": []
+      },
+      "automated": {
+        "valid_http_200_schema": true,
+        "cues_matched": [
+          true
+        ],
+        "numbers_matched": [],
+        "gold_location_match": true,
+        "canonical_abstention": true,
+        "http_status": 200
+      },
+      "semantic": {
+        "question_id": "C20",
+        "class": "correct_abstention",
+        "citation_correct": true,
+        "claims_met": 1,
+        "unsupported_claim": false,
+        "notes": "The checklist asks to report uncertainty but supplies no confidence-interval equation."
+      }
+    }
+  ]
+}

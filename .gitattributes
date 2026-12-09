@@ -5,3 +5,8 @@
 /evaluation/results/*.json text eol=lf
 # The published checksum of the combined Phase 04 dataset uses CRLF bytes.
 /evaluation/questions.json text eol=crlf
+# Preserve the bytes of the Phase 05.3 baseline captured before the LF writer was added.
+/evaluation/phase05_3_freeze.json -text whitespace=cr-at-eol
+/evaluation/results/phase05_3_duplicate_audit.json -text whitespace=cr-at-eol
+/evaluation/results/phase05_3_unseen_raw.json -text whitespace=cr-at-eol
+/evaluation/results/phase05_3_unseen_review.json -text whitespace=cr-at-eol

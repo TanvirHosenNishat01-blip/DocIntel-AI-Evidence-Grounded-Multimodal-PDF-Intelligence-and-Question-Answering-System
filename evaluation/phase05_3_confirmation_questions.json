@@ -1,0 +1,1063 @@
+[
+  {
+    "question_id": "C01",
+    "scope": "confirmation",
+    "primary_chapter": "1",
+    "additional_chapters": [],
+    "category": "application",
+    "difficulty": "easy",
+    "question": "I want to predict next month's travel time for each bus route, then separately predict whether it will be late. Which task type is each?",
+    "expected_answer": "Predicting a continuous travel time is regression. Predicting late or not late is binary classification.",
+    "required_factual_claims": [
+      "continuous time is regression",
+      "late status is binary classification"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent source-supported wording and reasoning",
+      "Other applications or remedies explicitly supported by the relevant book evidence"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 6,
+          "section": "1.3 Types of Learning",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        6
+      ],
+      "pdf_observation_or_derivation": "Predicting a continuous travel time is regression. Predicting late or not late is binary classification."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "time",
+          "regression"
+        ],
+        [
+          "late",
+          "classification"
+        ]
+      ],
+      "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+    }
+  },
+  {
+    "question_id": "C02",
+    "scope": "confirmation",
+    "primary_chapter": "1",
+    "additional_chapters": [],
+    "category": "table",
+    "difficulty": "medium",
+    "question": "In the toy housing table, which home is the oldest, and how far from the centre is it?",
+    "expected_answer": "House 3 is the oldest, aged 32 years, and its distance to the centre is 2.1 km.",
+    "required_factual_claims": [
+      "identifies house 3 as oldest",
+      "distance 2.1 km"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent source-supported wording and reasoning"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 6,
+          "section": "1.2 Data, Features and Targets",
+          "type": "table",
+          "label": "Table 1.2.1"
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        6
+      ],
+      "pdf_observation_or_derivation": "House 3 is the oldest, aged 32 years, and its distance to the centre is 2.1 km."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "house 3"
+        ],
+        [
+          "2.1"
+        ]
+      ],
+      "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+    }
+  },
+  {
+    "question_id": "C03",
+    "scope": "confirmation",
+    "primary_chapter": "2",
+    "additional_chapters": [],
+    "category": "figure",
+    "difficulty": "medium",
+    "question": "Which side of Figure 2.3.1 zig-zags across the valley and how does that setting differ from the other side?",
+    "expected_answer": "The right-hand plot with learning rate 0.6 zig-zags. The left with learning rate 0.1 takes smaller, smoother steps toward the minimum.",
+    "required_factual_claims": [
+      "right eta 0.6 zig-zags",
+      "left eta 0.1 steps smaller and smoother"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent source-supported wording and reasoning"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 13,
+          "section": "2.3 Optimisation",
+          "type": "figure",
+          "label": "Figure 2.3.1"
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        13
+      ],
+      "pdf_observation_or_derivation": "The right-hand plot with learning rate 0.6 zig-zags. The left with learning rate 0.1 takes smaller, smoother steps toward the minimum."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "right|0.6",
+          "zig"
+        ],
+        [
+          "left|0.1",
+          "smooth|smaller"
+        ]
+      ],
+      "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+    }
+  },
+  {
+    "question_id": "C04",
+    "scope": "confirmation",
+    "primary_chapter": "2",
+    "additional_chapters": [],
+    "category": "calculation",
+    "difficulty": "medium",
+    "question": "Find the dot product of [2, -1, 4] and [3, 5, -2], showing the three products.",
+    "expected_answer": "The products are 6, -5 and -8. Adding them gives -7.",
+    "required_factual_claims": [
+      "three corresponding products",
+      "result -7"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent source-supported wording and reasoning",
+      "Equivalent numeric units or rounding within the specified tolerance"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 10,
+          "section": "2.1 Representing Data",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        10
+      ],
+      "pdf_observation_or_derivation": "The products are 6, -5 and -8. Adding them gives -7."
+    },
+    "numerical_generalisation": true,
+    "numerical_tolerance": [
+      {
+        "value": -7,
+        "tolerance": 0.01,
+        "unit": "dot product"
+      }
+    ],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "6",
+          "[-−]5",
+          "[-−]8"
+        ],
+        [
+          "[-−]7"
+        ]
+      ],
+      "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+    }
+  },
+  {
+    "question_id": "C05",
+    "scope": "confirmation",
+    "primary_chapter": "3",
+    "additional_chapters": [],
+    "category": "calculation",
+    "difficulty": "easy",
+    "question": "Calculate the MAE for residuals [-2, -8, 5].",
+    "expected_answer": "The absolute residuals are 2, 8 and 5; their average is 5 in the target's units.",
+    "required_factual_claims": [
+      "takes absolute residuals",
+      "MAE 5"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent source-supported wording and reasoning",
+      "Equivalent numeric units or rounding within the specified tolerance"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 18,
+          "section": "3.6 Measuring Regression Quality",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        18
+      ],
+      "pdf_observation_or_derivation": "The absolute residuals are 2, 8 and 5; their average is 5 in the target's units."
+    },
+    "numerical_generalisation": true,
+    "numerical_tolerance": [
+      {
+        "value": 5,
+        "tolerance": 0.01,
+        "unit": "target units"
+      }
+    ],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "absolute|\\|"
+        ],
+        [
+          "5"
+        ]
+      ],
+      "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+    }
+  },
+  {
+    "question_id": "C06",
+    "scope": "confirmation",
+    "primary_chapter": "3",
+    "additional_chapters": [],
+    "category": "concept",
+    "difficulty": "medium",
+    "question": "If I add the square of an input as a feature, how can the prediction be a curve and still be linear in the coefficients?",
+    "expected_answer": "Squaring the feature gives the model a nonlinear basis in the original input, but each transformed feature is still multiplied by a coefficient and added to the sum.",
+    "required_factual_claims": [
+      "nonlinear input transformation",
+      "coefficients still enter linearly"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent source-supported wording and reasoning"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 16,
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        16
+      ],
+      "pdf_observation_or_derivation": "Squaring the feature gives the model a nonlinear basis in the original input, but each transformed feature is still multiplied by a coefficient and added to the sum."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "square|basis|transform"
+        ],
+        [
+          "linear",
+          "coefficient|weight"
+        ]
+      ],
+      "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+    }
+  },
+  {
+    "question_id": "C07",
+    "scope": "confirmation",
+    "primary_chapter": "4",
+    "additional_chapters": [],
+    "category": "calculation",
+    "difficulty": "medium",
+    "question": "A logistic classifier passes a score of negative 0.7 to its sigmoid. What probability comes out?",
+    "expected_answer": "1/(1 + exp(0.7)) ≈ 0.3318, or about 33.18%.",
+    "required_factual_claims": [
+      "score sign used correctly",
+      "probability approximately 0.332"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent source-supported wording and reasoning",
+      "Equivalent numeric units or rounding within the specified tolerance"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 20,
+          "section": "4.1 Logistic Regression",
+          "type": "formula",
+          "label": "",
+          "locator": "Equation or definition 4.1.1",
+          "allow_book_text": true
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        20
+      ],
+      "pdf_observation_or_derivation": "1/(1 + exp(0.7)) ≈ 0.3318, or about 33.18%."
+    },
+    "numerical_generalisation": true,
+    "numerical_tolerance": [
+      {
+        "value": 0.3318122,
+        "tolerance": 0.002,
+        "unit": "probability"
+      }
+    ],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "sigmoid|exp"
+        ],
+        [
+          "0.33|33.[012]"
+        ]
+      ],
+      "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+    }
+  },
+  {
+    "question_id": "C08",
+    "scope": "confirmation",
+    "primary_chapter": "4",
+    "additional_chapters": [],
+    "category": "application",
+    "difficulty": "hard",
+    "question": "In the worked credit example, how do one more late payment and one more year with the current employer affect the odds of default?",
+    "expected_answer": "A late payment adds 0.4 to log-odds, multiplying default odds by about 1.5. An employment year subtracts 0.7 from log-odds and roughly halves them.",
+    "required_factual_claims": [
+      "late payment raises odds around 1.5 times",
+      "additional year roughly halves odds"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent source-supported wording and reasoning",
+      "Other applications or remedies explicitly supported by the relevant book evidence"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 21,
+          "section": "4.2 Training a Classifier",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        21
+      ],
+      "pdf_observation_or_derivation": "A late payment adds 0.4 to log-odds, multiplying default odds by about 1.5. An employment year subtracts 0.7 from log-odds and roughly halves them."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "late payment",
+          "1.5|one and a half"
+        ],
+        [
+          "year",
+          "halv|0.5"
+        ]
+      ],
+      "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+    }
+  },
+  {
+    "question_id": "C09",
+    "scope": "confirmation",
+    "primary_chapter": "5",
+    "additional_chapters": [],
+    "category": "calculation",
+    "difficulty": "medium",
+    "question": "If I run leave-one-out CV on 17 observations, how many fits is that and how many observations go into each fit?",
+    "expected_answer": "17 fits, one per held-out observation, and 16 observations in each training fold.",
+    "required_factual_claims": [
+      "17 fits",
+      "16 training observations per fit"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent source-supported wording and reasoning",
+      "Equivalent numeric units or rounding within the specified tolerance"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 25,
+          "section": "5.2 Cross-Validation",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        25
+      ],
+      "pdf_observation_or_derivation": "17 fits, one per held-out observation, and 16 observations in each training fold."
+    },
+    "numerical_generalisation": true,
+    "numerical_tolerance": [
+      {
+        "value": 17,
+        "tolerance": 0.01,
+        "unit": "fits"
+      },
+      {
+        "value": 16,
+        "tolerance": 0.01,
+        "unit": "training observations"
+      }
+    ],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "17"
+        ],
+        [
+          "16"
+        ]
+      ],
+      "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+    }
+  },
+  {
+    "question_id": "C10",
+    "scope": "confirmation",
+    "primary_chapter": "5",
+    "additional_chapters": [],
+    "category": "table",
+    "difficulty": "medium",
+    "question": "In fraud detection, what does high precision together with low recall mean for alarms and missed fraud?",
+    "expected_answer": "Most raised alarms are real frauds, but the system misses many actual frauds.",
+    "required_factual_claims": [
+      "high precision means few false alarms among raised alerts",
+      "low recall means many actual frauds not caught"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent source-supported wording and reasoning"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 26,
+          "section": "5.3 Measuring Classification Performance",
+          "type": "table",
+          "label": "Table 5.3.2"
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        26
+      ],
+      "pdf_observation_or_derivation": "Most raised alarms are real frauds, but the system misses many actual frauds."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "alarm|flag",
+          "real|correct|reliable"
+        ],
+        [
+          "miss|not caught|few.*fraud"
+        ]
+      ],
+      "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+    }
+  },
+  {
+    "question_id": "C11",
+    "scope": "confirmation",
+    "primary_chapter": "6",
+    "additional_chapters": [],
+    "category": "concept",
+    "difficulty": "easy",
+    "question": "Why would you pick approximate nearest-neighbour search instead of an exact neighbour scan?",
+    "expected_answer": "The search can be vastly faster at the cost of a small accuracy loss because close returned points may not be the exact nearest.",
+    "required_factual_claims": [
+      "speed advantage",
+      "may miss exact nearest and trade accuracy"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent source-supported wording and reasoning"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 30,
+          "section": "6.1 k-Nearest Neighbours",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        30
+      ],
+      "pdf_observation_or_derivation": "The search can be vastly faster at the cost of a small accuracy loss because close returned points may not be the exact nearest."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "faster|speed"
+        ],
+        [
+          "exact|accuracy"
+        ]
+      ],
+      "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+    }
+  },
+  {
+    "question_id": "C12",
+    "scope": "confirmation",
+    "primary_chapter": "6",
+    "additional_chapters": [],
+    "category": "application",
+    "difficulty": "hard",
+    "question": "In the book's spam example, why is the absence of “meeting” evidence for spam rather than evidence against it, and where does the posterior end up?",
+    "expected_answer": "Meeting is common in genuine mail and rare in spam, so absence favours spam. Together with the presence of offer and the 40% prior, the combined evidence puts the posterior near 80%.",
+    "required_factual_claims": [
+      "absence favours spam because meeting is common in genuine mail",
+      "combined evidence yields about 80% spam"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent source-supported wording and reasoning",
+      "Other applications or remedies explicitly supported by the relevant book evidence"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 31,
+          "section": "6.2 Naïve Bayes",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        31
+      ],
+      "pdf_observation_or_derivation": "Meeting is common in genuine mail and rare in spam, so absence favours spam. Together with the presence of offer and the 40% prior, the combined evidence puts the posterior near 80%."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "meeting",
+          "genuine|non.spam"
+        ],
+        [
+          "80|four times"
+        ]
+      ],
+      "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+    }
+  },
+  {
+    "question_id": "C13",
+    "scope": "confirmation",
+    "primary_chapter": "7",
+    "additional_chapters": [],
+    "category": "table",
+    "difficulty": "medium",
+    "question": "In Table 7.3.1, what setting do the linear and polynomial kernels share, and what extra setting does the polynomial kernel have?",
+    "expected_answer": "Both tune C. Polynomial also tunes degree.",
+    "required_factual_claims": [
+      "shared C",
+      "degree is additional for polynomial"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent source-supported wording and reasoning"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 36,
+          "section": "7.3 Support Vector Machines",
+          "type": "table",
+          "label": "Table 7.3.1"
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        36
+      ],
+      "pdf_observation_or_derivation": "Both tune C. Polynomial also tunes degree."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "\\bc\\b"
+        ],
+        [
+          "degree"
+        ]
+      ],
+      "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+    }
+  },
+  {
+    "question_id": "C14",
+    "scope": "confirmation",
+    "primary_chapter": "7",
+    "additional_chapters": [],
+    "category": "calculation",
+    "difficulty": "hard",
+    "question": "Compute information gain with parent impurity 0.50, child counts [25,75], and child impurities [0.10,0.30].",
+    "expected_answer": "Weighted impurity is 0.25; information gain is 0.50 − 0.25 = 0.25.",
+    "required_factual_claims": [
+      "size-weighted impurity 0.25",
+      "result 0.25"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent source-supported wording and reasoning",
+      "Equivalent numeric units or rounding within the specified tolerance"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 34,
+          "section": "7.1 Decision Trees",
+          "type": "formula",
+          "label": "",
+          "locator": "Equation or definition 7.1.2",
+          "allow_book_text": true
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        34
+      ],
+      "pdf_observation_or_derivation": "Weighted impurity is 0.25; information gain is 0.50 − 0.25 = 0.25."
+    },
+    "numerical_generalisation": true,
+    "numerical_tolerance": [
+      {
+        "value": 0.25,
+        "tolerance": 0.002,
+        "unit": "impurity units"
+      }
+    ],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "weight",
+          "impurit"
+        ],
+        [
+          "0.25"
+        ]
+      ],
+      "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+    }
+  },
+  {
+    "question_id": "C15",
+    "scope": "confirmation",
+    "primary_chapter": "8",
+    "additional_chapters": [],
+    "category": "calculation",
+    "difficulty": "medium",
+    "question": "With 96 examples and a batch size of 12, how many updates fit into one epoch if each batch is used once?",
+    "expected_answer": "An epoch covers all 96 examples. There are 96/12 = 8 full batches, so 8 updates.",
+    "required_factual_claims": [
+      "one full pass split into batches",
+      "8 updates"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent source-supported wording and reasoning",
+      "Equivalent numeric units or rounding within the specified tolerance"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 40,
+          "section": "8.3 How Networks Learn",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        40
+      ],
+      "pdf_observation_or_derivation": "An epoch covers all 96 examples. There are 96/12 = 8 full batches, so 8 updates."
+    },
+    "numerical_generalisation": true,
+    "numerical_tolerance": [
+      {
+        "value": 8,
+        "tolerance": 0.01,
+        "unit": "updates"
+      }
+    ],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "96|epoch",
+          "batch"
+        ],
+        [
+          "\\b8\\b"
+        ]
+      ],
+      "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+    }
+  },
+  {
+    "question_id": "C16",
+    "scope": "confirmation",
+    "primary_chapter": "8",
+    "additional_chapters": [],
+    "category": "comparison",
+    "difficulty": "medium",
+    "question": "Which network in Chapter 8 uses the same small learned filter at different positions, and why is that useful for an image?",
+    "expected_answer": "A convolutional neural network does this. Weight sharing detects a local pattern wherever it appears and makes the model efficient.",
+    "required_factual_claims": [
+      "identifies CNN",
+      "shared local filters detect patterns across positions",
+      "efficiency"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent source-supported wording and reasoning"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 41,
+          "section": "8.5 Specialised Architectures",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        41
+      ],
+      "pdf_observation_or_derivation": "A convolutional neural network does this. Weight sharing detects a local pattern wherever it appears and makes the model efficient."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "convolutional|cnn"
+        ],
+        [
+          "local|filter",
+          "position|wherever"
+        ],
+        [
+          "efficien|reus|shar"
+        ]
+      ],
+      "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+    }
+  },
+  {
+    "question_id": "C17",
+    "scope": "confirmation",
+    "primary_chapter": "9",
+    "additional_chapters": [],
+    "category": "concept",
+    "difficulty": "medium",
+    "question": "In agglomerative clustering, what gets merged, and what changes when I cut the resulting tree at a new height?",
+    "expected_answer": "The two closest clusters are merged repeatedly. Cutting at a different height selects a different grouping and number of clusters.",
+    "required_factual_claims": [
+      "repeatedly merges closest groups",
+      "different cuts change the grouping or count"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent source-supported wording and reasoning"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 44,
+          "section": "9.1 Clustering",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        44
+      ],
+      "pdf_observation_or_derivation": "The two closest clusters are merged repeatedly. Cutting at a different height selects a different grouping and number of clusters."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "merg",
+          "closest|nearest"
+        ],
+        [
+          "height",
+          "number|group|clusters"
+        ]
+      ],
+      "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+    }
+  },
+  {
+    "question_id": "C18",
+    "scope": "confirmation",
+    "primary_chapter": "9",
+    "additional_chapters": [],
+    "category": "comparison",
+    "difficulty": "hard",
+    "question": "When choosing k, how does an elbow in the inertia curve differ from using silhouette to look for separated groups?",
+    "expected_answer": "The elbow is where additional clusters give diminishing reductions in within-cluster sums of squares. Silhouette compares closeness to one's own versus neighbouring clusters and favours better separation.",
+    "required_factual_claims": [
+      "elbow means diminishing inertia gains",
+      "silhouette compares own with nearest other cluster"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent source-supported wording and reasoning"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 43,
+          "section": "9.1 Clustering",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      [
+        {
+          "page": 44,
+          "section": "9.1 Clustering",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        43,
+        44
+      ],
+      "pdf_observation_or_derivation": "The elbow is where additional clusters give diminishing reductions in within-cluster sums of squares. Silhouette compares closeness to one's own versus neighbouring clusters and favours better separation."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "elbow",
+          "diminish|stop|smaller|flatten"
+        ],
+        [
+          "silhouette",
+          "nearest|other|between"
+        ]
+      ],
+      "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+    }
+  },
+  {
+    "question_id": "C19",
+    "scope": "confirmation",
+    "primary_chapter": "A",
+    "additional_chapters": [],
+    "category": "table",
+    "difficulty": "medium",
+    "question": "I need readable rules for mixed feature types. Which single algorithm row explicitly recommends that use case, and does that row require scaling?",
+    "expected_answer": "The decision tree row recommends readable rules and mixed feature types. It says scaling is unnecessary.",
+    "required_factual_claims": [
+      "decision tree is the recommended row",
+      "scaling not required"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent source-supported wording and reasoning"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 47,
+          "section": "A.1 Algorithm Selection Guide",
+          "type": "table",
+          "label": "Table A.1.1"
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        47
+      ],
+      "pdf_observation_or_derivation": "The decision tree row recommends readable rules and mixed feature types. It says scaling is unnecessary."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "answerable",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "decision tree"
+        ],
+        [
+          "no|unnecessary|not require"
+        ]
+      ],
+      "citation_evidence": "verify each essential source or equivalent support; clarification may be uncited"
+    }
+  },
+  {
+    "question_id": "C20",
+    "scope": "confirmation",
+    "primary_chapter": "A",
+    "additional_chapters": [],
+    "category": "unsupported",
+    "difficulty": "hard",
+    "question": "The checklist asks me to report uncertainty, but what exact confidence-interval equation does the appendix give for the final test estimate?",
+    "expected_answer": "The appendix asks for uncertainty to be reported but gives no exact confidence-interval equation.",
+    "required_factual_claims": [
+      "refuses unavailable equation without inventing one"
+    ],
+    "acceptable_alternative_answers": [
+      "Equivalent source-supported wording and reasoning"
+    ],
+    "expected_source_groups": [
+      [
+        {
+          "page": 48,
+          "section": "A.2 Project Checklist",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "supporting_evidence": {
+      "source_file": "data/raw/Machine_Learning_Essentials.pdf",
+      "physical_pages": [
+        48
+      ],
+      "pdf_observation_or_derivation": "The appendix asks for uncertainty to be reported but gives no exact confidence-interval equation."
+    },
+    "numerical_generalisation": false,
+    "numerical_tolerance": [],
+    "answerability": "unsupported",
+    "scoring_rubric": {
+      "all_required_claims": true,
+      "automated_text_cues": [
+        [
+          "don.t know|not available|not (given|reported|specified|provided)|does not"
+        ]
+      ],
+      "citation_evidence": "return no sources"
+    }
+  }
+]

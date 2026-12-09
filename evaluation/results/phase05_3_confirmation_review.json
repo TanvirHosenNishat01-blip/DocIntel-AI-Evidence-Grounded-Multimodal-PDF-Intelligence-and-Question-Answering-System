@@ -1,0 +1,220 @@
+{
+  "reviewer": "OpenAI Codex, original-PDF semantic audit",
+  "raw_sha256": "639bd6b8f0fc2035d7707592ffe511a7ebbe7aeec7582bf0a5f3fc9708ef75c0",
+  "records": [
+    {
+      "question_id": "C01",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Section 1.3 supports a continuous target as regression and two late-status categories as binary classification."
+    },
+    {
+      "question_id": "C02",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Table 1.2.1 shows House 3 aged 32 years and 2.1 km from the centre. It is the oldest of the rows."
+    },
+    {
+      "question_id": "C03",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Correct sides and qualitative path shapes, but omits both printed learning rates. Figure 2.3.1 supports the comparison.",
+      "failure": {
+        "stage": "incomplete visual synthesis",
+        "files": [
+          "app/reasoning/figure_reasoner.py"
+        ],
+        "recommended_action": "Require both printed parameter values in a comparison and preserve provenance.",
+        "severity": "medium",
+        "remaining_risk": "This distinct confirmation defect remains. No additional tuning followed this unseen test."
+      }
+    },
+    {
+      "question_id": "C04",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "The result -7 is correct; the requested intermediate component products (6, -5, -8) are absent. The formula is on p. 10.",
+      "failure": {
+        "stage": "calculation formatting omitted requested intermediate products",
+        "files": [
+          "app/reasoning/math_engine.py"
+        ],
+        "recommended_action": "Show individual products when the user explicitly requests working.",
+        "severity": "medium",
+        "remaining_risk": "This distinct confirmation defect remains. No additional tuning followed this unseen test."
+      }
+    },
+    {
+      "question_id": "C05",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Correctly takes absolute residuals and averages them to 5, with the original target units."
+    },
+    {
+      "question_id": "C06",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Section 3.3 supports the fixed transformation of the input and linear dependence on weights."
+    },
+    {
+      "question_id": "C07",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Uses z = -0.7 and obtains 0.331812, consistent with equation 4.1.1."
+    },
+    {
+      "question_id": "C08",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The credit example on p. 21 gives the two distinct effects on odds."
+    },
+    {
+      "question_id": "C09",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The endpoint rejected the calculation draft. Section 5.2 supports 17 fits and 16 training observations per fit.",
+      "failure": {
+        "stage": "validated provider output rejected a derived count",
+        "files": [
+          "app/reasoning/grounding.py"
+        ],
+        "recommended_action": "Route fold arithmetic through a verified deterministic transformation with validated counts.",
+        "severity": "high",
+        "remaining_risk": "This distinct confirmation defect remains. No additional tuning followed this unseen test."
+      }
+    },
+    {
+      "question_id": "C10",
+      "class": "incorrect_abstention",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Page 26 directly supports both interpretations; the app returned an uncited refusal.",
+      "failure": {
+        "stage": "false provider abstention despite relevant measure definitions",
+        "files": [
+          "app/reasoning/grounding.py"
+        ],
+        "recommended_action": "Separate precision and recall intent and audit the evidence supplied to Gemini.",
+        "severity": "high",
+        "remaining_risk": "This distinct confirmation defect remains. No additional tuning followed this unseen test."
+      }
+    },
+    {
+      "question_id": "C11",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Section 6.1 confirms the speed gain and the possibility of missing the exact nearest points."
+    },
+    {
+      "question_id": "C12",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The p. 31 example gives the asymmetry of “meeting” by class, the posterior near 80%, and the reinforcing offer clue."
+    },
+    {
+      "question_id": "C13",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The endpoint rejected the cross-row draft. Linear and polynomial both tune C, and only the latter lists degree.",
+      "failure": {
+        "stage": "structured provider answer failed grounding",
+        "files": [
+          "app/reasoning/grounding.py"
+        ],
+        "recommended_action": "Preserve both exact table rows and verify both selected fields.",
+        "severity": "high",
+        "remaining_risk": "This distinct confirmation defect remains. No additional tuning followed this unseen test."
+      }
+    },
+    {
+      "question_id": "C14",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The size-weighted impurity formula returns 0.25 with the new counts and impurities, using total 100."
+    },
+    {
+      "question_id": "C15",
+      "class": "incorrect_abstention",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Page 40 defines batches and epochs; the derived answer is 96/12 = 8 updates.",
+      "failure": {
+        "stage": "false provider abstention on implicit batch arithmetic",
+        "files": [
+          "app/reasoning/math_engine.py"
+        ],
+        "recommended_action": "Derive full-pass batch counts from verified epoch and batch definitions when explicit inputs are given.",
+        "severity": "high",
+        "remaining_risk": "This distinct confirmation defect remains. No additional tuning followed this unseen test."
+      }
+    },
+    {
+      "question_id": "C16",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 3,
+      "unsupported_claim": false,
+      "notes": "Page 41 supports the CNN, local filters, shared positions, repeatable pattern detection and efficiency."
+    },
+    {
+      "question_id": "C17",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Page 44 describes merging closest groups and using the cut height to choose cluster count."
+    },
+    {
+      "question_id": "C18",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Pages 43–44 support inertia fit, diminishing gains, and silhouette separation of neighbouring groups."
+    },
+    {
+      "question_id": "C19",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Table A.1.1 gives the decision tree use case and no feature scaling."
+    },
+    {
+      "question_id": "C20",
+      "class": "correct_abstention",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "The checklist asks to report uncertainty but supplies no confidence-interval equation."
+    }
+  ]
+}

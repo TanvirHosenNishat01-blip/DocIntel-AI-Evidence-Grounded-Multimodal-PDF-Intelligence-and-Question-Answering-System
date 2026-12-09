@@ -28,6 +28,8 @@ Open the code and demonstrate a question when possible. Use the actual report fo
 | FastAPI and Pydantic | FastAPI handles HTTP. Pydantic validates requests, response shapes and source fields. | FastAPI HTTP অনুরোধ নেয়। Pydantic অনুরোধ, উত্তর ও citation-এর ধরন যাচাই করে। |
 | Recall@K and MRR | Recall@K checks whether gold evidence enters the first K results. MRR measures how early the first gold match appears. | প্রথম K ফলে প্রমাণ আছে কি না Recall@K বলে। প্রথম সঠিক ফল কত আগে এসেছে MRR তা মাপে। |
 | Accuracy and latency | Overall accuracy divides correct answers by all questions. p50 is median time, and 95% of samples fall at or below p95. | সব প্রশ্ন দিয়ে সঠিক উত্তরের সংখ্যা ভাগ করলে overall accuracy। p50 মাঝের সময়, আর ৯৫% অনুরোধের সময় p95-এর সমান বা কম। |
+| Unseen vs. regression | The first score tests a frozen unseen dataset. After it informed fixes, rerunning the same questions measured regression. The 20 confirmation questions provide a separate unseen check. | প্রথম স্কোর নতুন প্রশ্নে পাওয়া। সেই ফল দেখে কোড বদলানোর পর একই প্রশ্নের রান regression। নতুন ২০টি প্রশ্ন দিয়ে আলাদা যাচাই হয়েছে। |
+| Multi-source recall | Any-source recall asks whether one gold group was found. All-source recall requires every essential group. | Any-source recall-এ অন্তত একটি দরকারি উৎস লাগবে। All-source recall-এ প্রতিটি দরকারি উৎস লাগবে। |
 | Query understanding | Expand verified book abbreviations (ML, KNN, SVM, PCA) without blindly expanding ambiguous acronyms like CV; route book/chapter overview requests to actual Preface and Chapter Summary chunks. | বইয়ে যাচাই করা সংক্ষিপ্ত রূপ (ML, KNN, SVM, PCA) প্রসারিত করি, কিন্তু অস্পষ্ট সংক্ষিপ্ত রূপ (যেমন CV) অনুমান করি না; বই বা অধ্যায়ের সারসংক্ষেপ সরাসরি Preface ও Chapter Summary থেকে দেখাই। |
 
 ## Practice questions

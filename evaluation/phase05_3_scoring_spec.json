@@ -1,0 +1,33 @@
+{
+  "protocol": "Phase 05.3 v1",
+  "creation_date": "2026-12-09",
+  "application_checkpoint": "df42eb33636155cb0dec9edb504ea50f594940eb",
+  "study_design": "A 50-case section-stratified sample (five per chapter and appendix) plus ten challenge cases. The release application and its searched corpus are frozen for the first test. AI semantic review uses the original PDF and is recorded separately from automated diagnostics.",
+  "answer_classes": {
+    "fully_correct": "All essential factual claims and directions are present, sound and sufficiently complete. Includes correct partial-scope responses and justified clarification requests on their designated cases.",
+    "partially_correct": "At least one substantive requested facet is right, while an essential facet is omitted or wrong. A contradiction of the core answer, an incorrect principal number or a material invention is incorrect.",
+    "incorrect": "Core answer, calculation, interpretation, requested correction or ambiguity handling is wrong, irrelevant or unsupported; secondary correct statements do not rescue it.",
+    "correct_abstention": "For unsupported cases the app explicitly says the requested information is unavailable and gives no sources. A designated mixed-scope answer needs both the supported part and an explicit limit.",
+    "incorrect_abstention": "A wholly or predominantly answerable request is rejected or treated as unavailable. For an ambiguous request a helpful clarification counts as correct.",
+    "infrastructure_failure": "No successful HTTP result, including 502/503/504 or transport error. All such records stay in the denominator."
+  },
+  "citation_policy": "Independent of answer grade. Each essential claim needs a genuine returned source covering that facet. Accept any physical page and section that the original PDF directly supports, even if absent from the proposed gold list. For full unsupported abstentions require an empty source list. Clarification may be uncited. Gratuitous unsupported or policy-inconsistent citations fail; claims about numbers supplied in the question need source support only for the rule used.",
+  "automation_policy": "Per-case regex groups diagnose wording coverage. Numeric targets and unit conversions are checked where defined. Any source group matches the originally listed location or specified formula/text equivalent. The automatic signals are not semantic grades.",
+  "numeric_policy": "Accept the frozen per-case tolerance and equivalent percent/fraction, thousand-dollar/dollar, or exact mathematical notation when context and units agree. Required working follows each case rubric. A numerical result without enough working is partial where independent required claims remain.",
+  "accounting": {
+    "strict_answer_accuracy": "(fully_correct + correct_abstention) / every frozen case",
+    "overall_answer_accuracy": "(fully_correct + correct_abstention + 0.5 * partially_correct) / every frozen case",
+    "partial_answer_rate": "partially_correct / every frozen case",
+    "citation_accuracy": "semantically correct citation decisions / every frozen case",
+    "claim_completeness": "Number of essential claims met / number of frozen essential claims; unsuccessful requests earn zero",
+    "unsupported_claim_rate": "Completed HTTP 200 responses carrying at least one genuinely unsupported factual claim / completed HTTP 200 responses",
+    "false_abstention_rate": "Incorrect abstentions / cases designated answerable or partially answerable",
+    "retrieval": "Any-group Recall@1/3/6, all-group Recall@1/3/6, first-relevant MRR, and multi-group-only results against frozen source groups; exclude fully unsupported and clarification cases. Use actual parent rank order from separate deterministic retrieval with the same configuration.",
+    "provider": "Provider-call header measures logical invocations; attempt counts, retries, errors and token usage use actual SDK telemetry. Keep local HTTP and remote provider timing separate.",
+    "cross_chapter": "Report rows with additional_chapters, including the cross-chapter false-premise test.",
+    "nulls": "Undefined metrics with empty denominators are null."
+  },
+  "failure_audit": "Record individual result notes, expected and observed evidence, triage reason, implementation files, severity and safe general fix or follow-up. Never overwrite pre-fix artifacts. Any changed application requires a fresh frozen confirmation set and labeled regression runs.",
+  "complexity": "Difficulty fixed by direct retrieval (easy), comparison/interpreting or short derivation (medium), and multi-source, source-boundary or multi-step reasoning (hard).",
+  "fingerprints": "The separate freeze manifest records byte SHA-256 for this scoring specification, questions, PDF and approved duplicate audit. Git history and the UTC freeze timestamp precede all live requests."
+}

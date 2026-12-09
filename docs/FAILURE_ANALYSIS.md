@@ -1,4 +1,20 @@
-# DocIntel AI — Independent Failure Analysis (Phase 04)
+# DocIntel AI failure analysis
+
+## Phase 05.3 unseen cases
+
+The case-by-case audit records raw responses, expected and actual sources, retrieved evidence IDs, failure stages, severity, and remaining risks. [Scored baseline](../evaluation/results/phase05_3_unseen_scored.json)
+
+| Case | What happened | Correction or remaining risk |
+| --- | --- | --- |
+| `U08` | The changed-input medical test was refused despite its worked example ranking first. The expected posterior was 42.86%. | The relevance gate is still brittle for some paraphrased probability applications. A future fix must verify the user-supplied event rates and derive their marginal probability safely. |
+| `U13` | The answer returned a $198,400 price but omitted the requested +$11,600 residual. | Compose the two audited formulas, use the explicit sale amount in dollars, and cite the prediction and residual sources. |
+| `U21`, `U60` | Qualified “CV” prompts reached an early abstention, even though the relevant cross-validation section appeared in the retrieved evidence. | Expand only the qualified cross-validation usages. Bare `CV` remains ambiguous. |
+| `U23` | The table route returned only “Validation error = High.” Neither diagnostic comparison nor the requested remedies were present. | Explicit follow-up clauses route through synthesis instead of returning a single-cell fragment. Complex synthesized tables can still miss a facet. |
+| `U32` | The calculator found the information-gain formula but asked for already stated counts and impurities. | Parse named vectors and common paired inputs. Keep the existing count and total validation. |
+| `U03`, `U04`, `U07`, `U09` | The validator rejected structured drafts on numeric checks even though the cited asset was at the top of retrieval. | Treat an explicitly named table or figure ID already present in the selected source metadata as a reference. Continue to reject unsupported factual numbers. |
+| `U54`, `U56` | One draft supplied an invalid quote or ID. Another used quotes unrelated to an ambiguous question. | The exact-quotation checks still apply. Source selection across chapters and clarification remain limitations. |
+
+## Archived Phase 04–05.1 failures
 
 This document catalogs every genuine failure observed on the unmodified Phase 03 baseline (`1da5e3dcfbb58755902990dcd9cccf25ba05a80a`) against the 30-question development benchmark (`evaluation/dev_questions.json`) and the 2 remaining provider-blocked failures on the frozen 20-question held-out benchmark (`evaluation/heldout_questions.json`).
 

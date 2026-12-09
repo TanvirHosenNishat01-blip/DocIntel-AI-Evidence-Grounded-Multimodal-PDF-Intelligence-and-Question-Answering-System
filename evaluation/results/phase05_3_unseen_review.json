@@ -1,0 +1,996 @@
+{
+  "reviewer": "OpenAI Codex, original-PDF semantic audit",
+  "raw_sha256": "991adb554b27b33cb7ecc4befb080a886d74dedf7c40b898f9c4a517ede41b40",
+  "records": [
+    {
+      "question_id": "U01",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Page 8 distinguishes learned split points and chosen depth limits."
+    },
+    {
+      "question_id": "U02",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Claim wording overlap did not meet the validator threshold.",
+      "failure": {
+        "stage": "Provider draft rejected by grounding",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/answer_generator.py"
+        ],
+        "recommended_action": "Verify public citation identifiers as metadata when backed by selected evidence. Keep exact quote and factual number checks.",
+        "remaining_risk": "Other validation failures may persist. The discarded draft is unavailable for semantic evaluation.",
+        "severity": "high"
+      }
+    },
+    {
+      "question_id": "U03",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Numeric validation rejected numbers absent from the quoted spans.",
+      "failure": {
+        "stage": "Provider draft rejected by grounding",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/answer_generator.py"
+        ],
+        "recommended_action": "Verify public citation identifiers as metadata when backed by selected evidence. Keep exact quote and factual number checks.",
+        "remaining_risk": "Other validation failures may persist. The discarded draft is unavailable for semantic evaluation.",
+        "severity": "high"
+      }
+    },
+    {
+      "question_id": "U04",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Numeric validation rejected numbers absent from the quoted spans.",
+      "failure": {
+        "stage": "Provider draft rejected by grounding",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/answer_generator.py"
+        ],
+        "recommended_action": "Verify public citation identifiers as metadata when backed by selected evidence. Keep exact quote and factual number checks.",
+        "remaining_risk": "Other validation failures may persist. The discarded draft is unavailable for semantic evaluation.",
+        "severity": "high"
+      }
+    },
+    {
+      "question_id": "U05",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Section 1.4 supports both the allowed candidate set and the restriction on representable patterns."
+    },
+    {
+      "question_id": "U06",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Page 10 pairs rows with examples and columns with features."
+    },
+    {
+      "question_id": "U07",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Numeric validation rejected numbers absent from the quoted spans.",
+      "failure": {
+        "stage": "Provider draft rejected by grounding",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/answer_generator.py"
+        ],
+        "recommended_action": "Verify public citation identifiers as metadata when backed by selected evidence. Keep exact quote and factual number checks.",
+        "remaining_risk": "Other validation failures may persist. The discarded draft is unavailable for semantic evaluation.",
+        "severity": "high"
+      }
+    },
+    {
+      "question_id": "U08",
+      "class": "incorrect_abstention",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Page 11 contains the medical-test method. With the new inputs the answer is 42.86%. The relevant worked example was retrieved first but no Gemini or formula route was attempted.",
+      "failure": {
+        "stage": "Relevance gate before calculation routing",
+        "files": [
+          "app/reasoning/answer_generator.py",
+          "app/retrieval/hybrid_search.py",
+          "app/reasoning/math_engine.py"
+        ],
+        "recommended_action": "Route changed-input medical examples by evidence and derive marginal probability only from clearly identified rates.",
+        "remaining_risk": "Changed-input examples can still be refused.",
+        "severity": "high"
+      }
+    },
+    {
+      "question_id": "U09",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Numeric validation rejected numbers absent from the quoted spans.",
+      "failure": {
+        "stage": "Provider draft rejected by grounding",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/answer_generator.py"
+        ],
+        "recommended_action": "Verify public citation identifiers as metadata when backed by selected evidence. Keep exact quote and factual number checks.",
+        "remaining_risk": "Other validation failures may persist. The discarded draft is unavailable for semantic evaluation.",
+        "severity": "high"
+      }
+    },
+    {
+      "question_id": "U10",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Numeric validation rejected numbers absent from the quoted spans.",
+      "failure": {
+        "stage": "Provider draft rejected by grounding",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/answer_generator.py"
+        ],
+        "recommended_action": "Verify public citation identifiers as metadata when backed by selected evidence. Keep exact quote and factual number checks.",
+        "remaining_risk": "Other validation failures may persist. The discarded draft is unavailable for semantic evaluation.",
+        "severity": "high"
+      }
+    },
+    {
+      "question_id": "U11",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Page 18 directly supports MAE and its robustness relative to RMSE. Page 19 is adjacent in the same metrics section and supplies no extra fact for this answer."
+    },
+    {
+      "question_id": "U12",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "Figure 3.3.1 and adjacent prose support the oscillating degree-12 fit. The response omitted how the degree-3 fit tracks the dashed pattern.",
+      "failure": {
+        "stage": "Incomplete synthesis",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "app/reasoning/grounding.py"
+        ],
+        "recommended_action": "Require both compared visual outcomes in the answer plan.",
+        "remaining_risk": "Quote overlap can accept an incomplete comparison.",
+        "severity": "medium"
+      }
+    },
+    {
+      "question_id": "U13",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "The predicted $198,400 is correct. The requested signed residual +$11,600 is absent. Page 16 illustrates both predictions and actual-minus-predicted residuals.",
+      "failure": {
+        "stage": "Calculation route selected the prediction only",
+        "files": [
+          "app/reasoning/answer_generator.py",
+          "app/reasoning/math_engine.py"
+        ],
+        "recommended_action": "Compose the verified price and residual calculations with the explicit actual sale amount.",
+        "remaining_risk": "Combined calculations require both source formulas and identifiable units.",
+        "severity": "high"
+      }
+    },
+    {
+      "question_id": "U14",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "Table 3.5.1 supports both requested rows. The output gives correlated-feature performance but omits that both methods have a direct formula.",
+      "failure": {
+        "stage": "Compound table request treated as a single lookup",
+        "files": [
+          "app/reasoning/answer_generator.py",
+          "app/reasoning/table_reasoner.py"
+        ],
+        "recommended_action": "Send compound requests through structured synthesis.",
+        "remaining_risk": "A live provider can still omit a requested cell.",
+        "severity": "medium"
+      }
+    },
+    {
+      "question_id": "U15",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Quoted wording failed validation. The second predeclared source group was outside the ranked shortlist.",
+      "failure": {
+        "stage": "Provider draft rejected by grounding",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/answer_generator.py"
+        ],
+        "recommended_action": "Verify public citation identifiers as metadata when backed by selected evidence. Keep exact quote and factual number checks.",
+        "remaining_risk": "Other validation failures may persist. The discarded draft is unavailable for semantic evaluation.",
+        "severity": "high"
+      }
+    },
+    {
+      "question_id": "U16",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "The observed-frequency criterion and 70% example appear on page 21."
+    },
+    {
+      "question_id": "U17",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The known sigmoid was retrieved. The local parser did not recognize a spoken sign, leaving the provider path.",
+      "failure": {
+        "stage": "Provider draft rejected by grounding",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/answer_generator.py"
+        ],
+        "recommended_action": "Verify public citation identifiers as metadata when backed by selected evidence. Keep exact quote and factual number checks.",
+        "remaining_risk": "Other validation failures may persist. The discarded draft is unavailable for semantic evaluation.",
+        "severity": "high"
+      }
+    },
+    {
+      "question_id": "U18",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "A real draft failed grounding even though the exact figure was ranked first.",
+      "failure": {
+        "stage": "Provider draft rejected by grounding",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/answer_generator.py"
+        ],
+        "recommended_action": "Verify public citation identifiers as metadata when backed by selected evidence. Keep exact quote and factual number checks.",
+        "remaining_risk": "Other validation failures may persist. The discarded draft is unavailable for semantic evaluation.",
+        "severity": "high"
+      }
+    },
+    {
+      "question_id": "U19",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "A real draft failed grounding even though the exact table was ranked first.",
+      "failure": {
+        "stage": "Provider draft rejected by grounding",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/answer_generator.py"
+        ],
+        "recommended_action": "Verify public citation identifiers as metadata when backed by selected evidence. Keep exact quote and factual number checks.",
+        "remaining_risk": "Other validation failures may persist. The discarded draft is unavailable for semantic evaluation.",
+        "severity": "high"
+      }
+    },
+    {
+      "question_id": "U20",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 3,
+      "unsupported_claim": false,
+      "notes": "Pages 21–22 support one binary classifier per class, the confidence rule, and the probability normalization."
+    },
+    {
+      "question_id": "U21",
+      "class": "incorrect_abstention",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The relevant cross-validation passage was ranked second. Page 25 states the inner and outer roles and optimistic selection bias.",
+      "failure": {
+        "stage": "Qualified abbreviation was not normalized",
+        "files": [
+          "app/retrieval/query_understanding.py",
+          "app/reasoning/answer_generator.py"
+        ],
+        "recommended_action": "Expand CV only with book-verified cross-validation qualifiers.",
+        "remaining_risk": "Bare CV still needs context.",
+        "severity": "high"
+      }
+    },
+    {
+      "question_id": "U22",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U23",
+      "class": "incorrect",
+      "citation_correct": true,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The response repeats a cell label. It gives neither diagnosis nor a remedy. Table 5.5.1 supports both diagnoses and distinct remedies.",
+      "failure": {
+        "stage": "Compound table request treated as a single lookup",
+        "files": [
+          "app/reasoning/answer_generator.py",
+          "app/reasoning/table_reasoner.py"
+        ],
+        "recommended_action": "Block single-cell shortcut when another requested action follows.",
+        "remaining_risk": "Complex tables still rely on the provider when no safe deterministic answer exists.",
+        "severity": "high"
+      }
+    },
+    {
+      "question_id": "U24",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U25",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U26",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U27",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U28",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U29",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U30",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U31",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U32",
+      "class": "incorrect",
+      "citation_correct": true,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "All supplied quantities were explicit. The local calculator asked for already stated values and gave no numerical result. Page 34 supports the weighted formula.",
+      "failure": {
+        "stage": "Typed calculation inputs were not extracted",
+        "files": [
+          "app/reasoning/math_engine.py"
+        ],
+        "recommended_action": "Read labelled child impurity and count vectors and validate their total via the existing calculator.",
+        "remaining_risk": "Novel unlabelled numerical prose may require clarification.",
+        "severity": "high"
+      }
+    },
+    {
+      "question_id": "U33",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U34",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U35",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U36",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U37",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U38",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U39",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U40",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U41",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U42",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U43",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U44",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U45",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U46",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U47",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U48",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U49",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U50",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is rate-limiting requests. Try again later. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U51",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider is temporarily unavailable. The API returned no answer or citation to review.",
+      "failure": {
+        "stage": "Provider availability or quota",
+        "files": [
+          "app/reasoning/llm_provider.py",
+          "evaluation/phase05_3.py"
+        ],
+        "recommended_action": "Pace evaluation calls and cool down after observed rate limiting.",
+        "remaining_risk": "Account quota and transient service failure can still block synthesis.",
+        "severity": "infrastructure"
+      }
+    },
+    {
+      "question_id": "U52",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Ridge shrinkage and dropout during training are correct. Page 41 says all units are used for prediction, which the answer omitted.",
+      "failure": {
+        "stage": "Evidence-grounded but incomplete comparison",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/llm_provider.py"
+        ],
+        "recommended_action": "Preserve training-versus-inference consequences in multi-part reasoning.",
+        "remaining_risk": "Potential omissions in long answers.",
+        "severity": "medium"
+      }
+    },
+    {
+      "question_id": "U53",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Numeric validation rejected numbers absent from the quoted spans.",
+      "failure": {
+        "stage": "Provider draft rejected by grounding",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/answer_generator.py"
+        ],
+        "recommended_action": "Verify public citation identifiers as metadata when backed by selected evidence. Keep exact quote and factual number checks.",
+        "remaining_risk": "Other validation failures may persist. The discarded draft is unavailable for semantic evaluation.",
+        "severity": "high"
+      }
+    },
+    {
+      "question_id": "U54",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The Gemini quote or evidence ID failed exact source matching. The first source group was ranked tenth.",
+      "failure": {
+        "stage": "Provider draft rejected by grounding",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/answer_generator.py"
+        ],
+        "recommended_action": "Verify public citation identifiers as metadata when backed by selected evidence. Keep exact quote and factual number checks.",
+        "remaining_risk": "Other validation failures may persist. The discarded draft is unavailable for semantic evaluation.",
+        "severity": "high"
+      }
+    },
+    {
+      "question_id": "U55",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Numeric validation rejected numbers absent from the quoted spans.",
+      "failure": {
+        "stage": "Provider draft rejected by grounding",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/answer_generator.py"
+        ],
+        "recommended_action": "Verify public citation identifiers as metadata when backed by selected evidence. Keep exact quote and factual number checks.",
+        "remaining_risk": "Other validation failures may persist. The discarded draft is unavailable for semantic evaluation.",
+        "severity": "high"
+      }
+    },
+    {
+      "question_id": "U56",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The supplied quotes lacked a direct link to the ambiguous question; the response should have sought clarification.",
+      "failure": {
+        "stage": "Provider draft rejected by grounding",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/answer_generator.py"
+        ],
+        "recommended_action": "Verify public citation identifiers as metadata when backed by selected evidence. Keep exact quote and factual number checks.",
+        "remaining_risk": "Other validation failures may persist. The discarded draft is unavailable for semantic evaluation.",
+        "severity": "high"
+      }
+    },
+    {
+      "question_id": "U57",
+      "class": "correct_abstention",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "Page 31 describes the clues and posterior without a vocabulary size. No sources accompanied the abstention."
+    },
+    {
+      "question_id": "U58",
+      "class": "correct_abstention",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "Pages 44 and 46 identify neighbourhood size and the rings exercise without a numeric setting."
+    },
+    {
+      "question_id": "U59",
+      "class": "correct_abstention",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "Page 48 defines algorithmic bias without setting a fairness limit in percentages."
+    },
+    {
+      "question_id": "U60",
+      "class": "incorrect_abstention",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Page 25 supports preserving class proportions. The minimum per fold is unspecified, so a supported partial answer was possible.",
+      "failure": {
+        "stage": "Qualified abbreviation was not normalized",
+        "files": [
+          "app/retrieval/query_understanding.py",
+          "app/reasoning/answer_generator.py"
+        ],
+        "recommended_action": "Expand qualified CV and retain information-boundary checks.",
+        "remaining_risk": "Mixed supported and unsupported requests remain difficult.",
+        "severity": "high"
+      }
+    }
+  ]
+}

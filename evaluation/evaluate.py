@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 import re
 from statistics import median
-from time import perf_counter
+from time import perf_counter, sleep
 
 import httpx
 
@@ -384,6 +384,9 @@ def run_api_evaluation(
     split: str,
     dataset_sha256: str,
     retriever: HybridRetriever | None = None,
+    *,
+    provider_interval: float = 0.0,
+    quota_cooldown: float = 0.0,
 ) -> dict:
     """Execute live HTTP POST /ask evaluation and compute full Phase 04 metrics."""
     records = []
@@ -467,6 +470,9 @@ def run_api_evaluation(
                 "latency_ms": latency_ms,
                 **scored,
             })
+            if invocation_count:
+                limited = "provider_rate_limited" in resp.headers.get("X-DocIntel-Provider-Errors", "")
+                sleep(max(provider_interval, quota_cooldown if limited else 0))
 
     return summarize_api(records, questions, split, dataset_sha256, readiness, retriever is not None)
 
@@ -626,7 +632,11 @@ def main() -> int:
     parser.add_argument("--improved", type=Path)
     parser.add_argument("--question-ids", nargs="+", help="Run specific benchmark IDs with API mode.")
     parser.add_argument("--prioritize-ids", nargs="+", default=[], help="Run these IDs first in API mode.")
+    parser.add_argument("--provider-interval", type=float, default=0.0, help="Seconds between provider requests.")
+    parser.add_argument("--quota-cooldown", type=float, default=0.0, help="Seconds to wait after a provider rate limit.")
     args = parser.parse_args()
+    if args.provider_interval < 0 or args.quota_cooldown < 0:
+        parser.error("Provider pacing values must be nonnegative.")
 
     if args.mode == "probe-gemini":
         from evaluation.phase03_diagnostics import main as diag_main
@@ -674,7 +684,8 @@ def main() -> int:
             }
         else:  # api
             retriever = build_retriever()
-            result = run_api_evaluation(args.base_url, questions, args.split, dataset_sha, retriever=retriever)
+            result = run_api_evaluation(args.base_url, questions, args.split, dataset_sha, retriever=retriever,
+                                        provider_interval=args.provider_interval, quota_cooldown=args.quota_cooldown)
             if suites:
                 per_suite = {}
                 for name, (suite_questions, digest) in suites.items():

@@ -1,0 +1,726 @@
+{
+  "reviewer": "OpenAI Codex, original-PDF semantic audit",
+  "raw_sha256": "76e6026dd3d7a4c8ef19fe004b21589d550e5bf36fa6279af6531d02deeba269",
+  "records": [
+    {
+      "question_id": "U01",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Page 8 supports the learned split point and chosen depth limit."
+    },
+    {
+      "question_id": "U02",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Figure 1.5.1 shows the feedback arrow into training and the deploy/monitor box after final testing."
+    },
+    {
+      "question_id": "U03",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "A structured response was rejected. Page 6 supports the House 5 and House 2 filter, ordered by distance and paired with their prices.",
+      "failure": {
+        "stage": "No public grounded answer",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/llm_provider.py"
+        ],
+        "recommended_action": "Audit the rejected draft for verifiable evidence coverage in a separate future investigation.",
+        "severity": "high",
+        "remaining_risk": "A structured response was rejected. Page 6 supports the House 5 and House 2 filter, ordered by distance and paired with their prices."
+      }
+    },
+    {
+      "question_id": "U04",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Table 1.3.1 gives these training signals in the corresponding rows."
+    },
+    {
+      "question_id": "U05",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "The definition and depth-restricted candidate set are right. The consequence for patterns the model can represent was omitted.",
+      "failure": {
+        "stage": "Incomplete answer",
+        "files": [
+          "app/reasoning/answer_generator.py",
+          "app/reasoning/grounding.py"
+        ],
+        "recommended_action": "Preserve each explicitly requested facet and its supporting source.",
+        "severity": "medium",
+        "remaining_risk": "The definition and depth-restricted candidate set are right. The consequence for patterns the model can represent was omitted."
+      }
+    },
+    {
+      "question_id": "U06",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Page 10 directly verifies the design matrix arrangement."
+    },
+    {
+      "question_id": "U07",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 3,
+      "unsupported_claim": false,
+      "notes": "The plot shows the same zero mean, wider spread and lower peak. The approximate 0.40 and 0.20 peaks agree with the displayed Gaussian curves."
+    },
+    {
+      "question_id": "U08",
+      "class": "incorrect_abstention",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The medical-test example on p. 11 remains applicable. The local relevance route refused despite top-ranked evidence and calculable inputs.",
+      "failure": {
+        "stage": "Early relevance gate",
+        "files": [
+          "app/reasoning/answer_generator.py",
+          "app/retrieval/hybrid_search.py"
+        ],
+        "recommended_action": "Check selected evidence and independently verify the missing reasoning before changing routing.",
+        "severity": "high",
+        "remaining_risk": "The medical-test example on p. 11 remains applicable. The local relevance route refused despite top-ranked evidence and calculable inputs."
+      }
+    },
+    {
+      "question_id": "U09",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 3,
+      "unsupported_claim": false,
+      "notes": "Table 2.3.1 gives both per-step costs and stability descriptions."
+    },
+    {
+      "question_id": "U10",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Page 14 confirms representation and Bayes. The answer mentions minimisation but leaves out the gradient-descent method in the frozen recap.",
+      "failure": {
+        "stage": "Incomplete answer",
+        "files": [
+          "app/reasoning/answer_generator.py",
+          "app/reasoning/grounding.py"
+        ],
+        "recommended_action": "Preserve each explicitly requested facet and its supporting source.",
+        "severity": "medium",
+        "remaining_risk": "Page 14 confirms representation and Bayes. The answer mentions minimisation but leaves out the gradient-descent method in the frozen recap."
+      }
+    },
+    {
+      "question_id": "U11",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Page 18 supports MAE's absolute residuals and robustness. The adjacent p. 19 shares the regression-metrics chunk but supports no extra claim here."
+    },
+    {
+      "question_id": "U12",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The endpoint rejected the draft despite top-ranked visual evidence. The original plot contrasts the oscillating degree-12 fit with the degree-3 fit.",
+      "failure": {
+        "stage": "No public grounded answer",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/llm_provider.py"
+        ],
+        "recommended_action": "Audit the rejected draft for verifiable evidence coverage in a separate future investigation.",
+        "severity": "high",
+        "remaining_risk": "The endpoint rejected the draft despite top-ranked visual evidence. The original plot contrasts the oscillating degree-12 fit with the degree-3 fit."
+      }
+    },
+    {
+      "question_id": "U13",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The local formulas return both the correct prediction and signed residual in dollars, with working and p. 15/16 provenance."
+    },
+    {
+      "question_id": "U14",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The original table verifies both the correlated-feature distinction and both direct-formula cells."
+    },
+    {
+      "question_id": "U15",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The answer correctly diagnoses the gap as overfitting and gives regularisation and a simpler model. Table 5.5.1 is an acceptable alternative citation for both."
+    },
+    {
+      "question_id": "U16",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "Page 21 directly supports observed frequency agreement and the example."
+    },
+    {
+      "question_id": "U17",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Equation 4.1.1 with z = -1.6 gives 0.1679816, verified on the calculation route."
+    },
+    {
+      "question_id": "U18",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The right panel and its caption show a straight line at one half."
+    },
+    {
+      "question_id": "U19",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Table 4.4.1 lists example creation and handling missing values in the stated columns."
+    },
+    {
+      "question_id": "U20",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The binary classifiers and choice rule are right. Softmax converting scores to probabilities is mentioned, but the answer does not explain how the scores are jointly normalised, as required by the rubric.",
+      "failure": {
+        "stage": "Incomplete answer",
+        "files": [
+          "app/reasoning/answer_generator.py",
+          "app/reasoning/grounding.py"
+        ],
+        "recommended_action": "Preserve each explicitly requested facet and its supporting source.",
+        "severity": "medium",
+        "remaining_risk": "The binary classifiers and choice rule are right. Softmax converting scores to probabilities is mentioned, but the answer does not explain how the scores are jointly normalised, as required by the rubric."
+      }
+    },
+    {
+      "question_id": "U21",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "Page 25 supports the two roles and the bias explanation. The response describes the roles but never identifies which is inner and which is outer.",
+      "failure": {
+        "stage": "Incomplete answer",
+        "files": [
+          "app/reasoning/answer_generator.py",
+          "app/reasoning/grounding.py"
+        ],
+        "recommended_action": "Preserve each explicitly requested facet and its supporting source.",
+        "severity": "medium",
+        "remaining_risk": "Page 25 supports the two roles and the bias explanation. The response describes the roles but never identifies which is inner and which is outer."
+      }
+    },
+    {
+      "question_id": "U22",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "Figure 5.2.1 shows the orange middle cell in round 3. Its extra description of the shift also matches the cells."
+    },
+    {
+      "question_id": "U23",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The actual rows show high/high underfitting and low/high overfitting. The response supplies a distinct valid remedy for each."
+    },
+    {
+      "question_id": "U24",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "A provider draft was rejected. Table 5.3.2 defines specificity, and p. 25 supplies the confusion counts needed for the independently verified 95.79 percent.",
+      "failure": {
+        "stage": "No public grounded answer",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/llm_provider.py"
+        ],
+        "recommended_action": "Audit the rejected draft for verifiable evidence coverage in a separate future investigation.",
+        "severity": "high",
+        "remaining_risk": "A provider draft was rejected. Table 5.3.2 defines specificity, and p. 25 supplies the confusion counts needed for the independently verified 95.79 percent."
+      }
+    },
+    {
+      "question_id": "U25",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "Page 26 defines AUC using a positive case ranked ahead of a negative one."
+    },
+    {
+      "question_id": "U26",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The structured draft was rejected. Section 6.1 supplies the neighbour average rule, giving 28 with the user values.",
+      "failure": {
+        "stage": "No public grounded answer",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/llm_provider.py"
+        ],
+        "recommended_action": "Audit the rejected draft for verifiable evidence coverage in a separate future investigation.",
+        "severity": "high",
+        "remaining_risk": "The structured draft was rejected. Section 6.1 supplies the neighbour average rule, giving 28 with the user values."
+      }
+    },
+    {
+      "question_id": "U27",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Figure 6.1.1 confirms k=15 retains the curved boundary and avoids the isolated patches visible at k=1."
+    },
+    {
+      "question_id": "U28",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Table 6.1.1 pairs Hamming with binary codes and cosine with directional document and embedding comparison."
+    },
+    {
+      "question_id": "U29",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Page 31 distinguishes Bernoulli presence from multinomial counts. Page 30 is the adjacent beginning of the same section."
+    },
+    {
+      "question_id": "U30",
+      "class": "incorrect_abstention",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The supplied p. 30 and 31 passages establish the within-class assumption and its overconfidence risk, so a derived income band is answerable.",
+      "failure": {
+        "stage": "Provider abstention",
+        "files": [
+          "app/reasoning/answer_generator.py",
+          "app/retrieval/hybrid_search.py"
+        ],
+        "recommended_action": "Check selected evidence and independently verify the missing reasoning before changing routing.",
+        "severity": "high",
+        "remaining_risk": "The supplied p. 30 and 31 passages establish the within-class assumption and its overconfidence risk, so a derived income band is answerable."
+      }
+    },
+    {
+      "question_id": "U31",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The three plotted curves are zero on both pure endpoints and peak at the even split. The labels and p-values agree with the figure."
+    },
+    {
+      "question_id": "U32",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The local result 0.14 is correct. It uses the printed size-weighted formula and the two stated child groups."
+    },
+    {
+      "question_id": "U33",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The API rejected Gemini's answer. The original table gives deep bagged trees, shallow boosting trees, and learning rate for boosting.",
+      "failure": {
+        "stage": "No public grounded answer",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/llm_provider.py"
+        ],
+        "recommended_action": "Audit the rejected draft for verifiable evidence coverage in a separate future investigation.",
+        "severity": "high",
+        "remaining_risk": "The API rejected Gemini's answer. The original table gives deep bagged trees, shallow boosting trees, and learning rate for boosting."
+      }
+    },
+    {
+      "question_id": "U34",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "Section 7.3 supports the wider, tolerant margin. The answer does not explain that the smaller C lowers the penalty on violations.",
+      "failure": {
+        "stage": "Incomplete answer",
+        "files": [
+          "app/reasoning/answer_generator.py",
+          "app/reasoning/grounding.py"
+        ],
+        "recommended_action": "Preserve each explicitly requested facet and its supporting source.",
+        "severity": "medium",
+        "remaining_risk": "Section 7.3 supports the wider, tolerant margin. The answer does not explain that the smaller C lowers the penalty on violations."
+      }
+    },
+    {
+      "question_id": "U35",
+      "class": "incorrect_abstention",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The book describes both impurity reduction across splits and the accuracy drop after shuffling. The source ranks seventh and the provider abstained.",
+      "failure": {
+        "stage": "Provider abstention",
+        "files": [
+          "app/reasoning/answer_generator.py",
+          "app/retrieval/hybrid_search.py"
+        ],
+        "recommended_action": "Check selected evidence and independently verify the missing reasoning before changing routing.",
+        "severity": "high",
+        "remaining_risk": "The book describes both impurity reduction across splits and the accuracy drop after shuffling. The source ranks seventh and the provider abstained."
+      }
+    },
+    {
+      "question_id": "U36",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Page 39 confirms stacked layers without nonlinear activation collapse to one linear model."
+    },
+    {
+      "question_id": "U37",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The left-of-zero plot shows standard ReLU at zero and the leaky version as a slightly negative sloped line."
+    },
+    {
+      "question_id": "U38",
+      "class": "incorrect_abstention",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Figure 8.1.1 establishes one weight per connection and biases. The modified architecture gives 18 weights plus 5 biases, so an abstention was incorrect.",
+      "failure": {
+        "stage": "Provider abstention",
+        "files": [
+          "app/reasoning/answer_generator.py",
+          "app/retrieval/hybrid_search.py"
+        ],
+        "recommended_action": "Check selected evidence and independently verify the missing reasoning before changing routing.",
+        "severity": "high",
+        "remaining_risk": "Figure 8.1.1 establishes one weight per connection and biases. The modified architecture gives 18 weights plus 5 biases, so an abstention was incorrect."
+      }
+    },
+    {
+      "question_id": "U39",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Both activation table rows match the stated classifier output types."
+    },
+    {
+      "question_id": "U40",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 3,
+      "unsupported_claim": false,
+      "notes": "Section 8.4 supports consistent within-batch mean and spread, adding the input to the output with a skip path, and learning the residual correction."
+    },
+    {
+      "question_id": "U41",
+      "class": "incorrect_abstention",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "Page 43 gives k-means assignment and update. The new inputs yield two centres at 2 and 9, so the refusal was incorrect.",
+      "failure": {
+        "stage": "Provider abstention",
+        "files": [
+          "app/reasoning/answer_generator.py",
+          "app/retrieval/hybrid_search.py"
+        ],
+        "recommended_action": "Check selected evidence and independently verify the missing reasoning before changing routing.",
+        "severity": "high",
+        "remaining_risk": "Page 43 gives k-means assignment and update. The new inputs yield two centres at 2 and 9, so the refusal was incorrect."
+      }
+    },
+    {
+      "question_id": "U42",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The response failed grounding. Page 44 supports density-based clustering for irregular shapes and the Chapter 9 exercise describes the concentric-ring case.",
+      "failure": {
+        "stage": "No public grounded answer",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/llm_provider.py"
+        ],
+        "recommended_action": "Audit the rejected draft for verifiable evidence coverage in a separate future investigation.",
+        "severity": "high",
+        "remaining_risk": "The response failed grounding. Page 44 supports density-based clustering for irregular shapes and the Chapter 9 exercise describes the concentric-ring case."
+      }
+    },
+    {
+      "question_id": "U43",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 3,
+      "unsupported_claim": false,
+      "notes": "The visual legend and paragraph identify the individual bars and the cumulative curve. The cumulative curve gives total retained variation."
+    },
+    {
+      "question_id": "U44",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Table 9.3.1 pairs a learned compact code with autoencoders and compact coordinates with PCA."
+    },
+    {
+      "question_id": "U45",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 3,
+      "unsupported_claim": false,
+      "notes": "The answer covers soft Gaussian memberships, PCA variation directions and feature scaling. It omits that k-means assigns each case to exactly one cluster.",
+      "failure": {
+        "stage": "Incomplete answer",
+        "files": [
+          "app/reasoning/answer_generator.py",
+          "app/reasoning/grounding.py"
+        ],
+        "recommended_action": "Preserve each explicitly requested facet and its supporting source.",
+        "severity": "medium",
+        "remaining_risk": "The answer covers soft Gaussian memberships, PCA variation directions and feature scaling. It omits that k-means assigns each case to exactly one cluster."
+      }
+    },
+    {
+      "question_id": "U46",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Naïve Bayes and random forest are the only rows with all three requested properties."
+    },
+    {
+      "question_id": "U47",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "The response captures the checklist's purpose for a baseline. Page 47 states that it gives a comparison point to judge improvements."
+    },
+    {
+      "question_id": "U48",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The p. 48 checklist calls for test estimate uncertainty, drift monitoring of inputs and performance, and a retraining plan."
+    },
+    {
+      "question_id": "U49",
+      "class": "incorrect_abstention",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The book lists data versions, random seeds, software versions and hyperparameters on p. 48. That evidence was absent from the shortlist.",
+      "failure": {
+        "stage": "Provider abstention",
+        "files": [
+          "app/reasoning/answer_generator.py",
+          "app/retrieval/hybrid_search.py"
+        ],
+        "recommended_action": "Check selected evidence and independently verify the missing reasoning before changing routing.",
+        "severity": "high",
+        "remaining_risk": "The book lists data versions, random seeds, software versions and hyperparameters on p. 48. That evidence was absent from the shortlist."
+      }
+    },
+    {
+      "question_id": "U50",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "The further-reading page identifies Deep Learning and all three cited authors."
+    },
+    {
+      "question_id": "U51",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The provider draft was rejected despite both frozen groups appearing by rank three. The original text connects eigenvectors/eigenvalues to PCA's directions and variation.",
+      "failure": {
+        "stage": "No public grounded answer",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/llm_provider.py"
+        ],
+        "recommended_action": "Audit the rejected draft for verifiable evidence coverage in a separate future investigation.",
+        "severity": "high",
+        "remaining_risk": "The provider draft was rejected despite both frozen groups appearing by rank three. The original text connects eigenvectors/eigenvalues to PCA's directions and variation."
+      }
+    },
+    {
+      "question_id": "U52",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Both training mechanisms are correctly described by the cited sections. The response omits that all dropout units are used at inference.",
+      "failure": {
+        "stage": "Incomplete answer",
+        "files": [
+          "app/reasoning/answer_generator.py",
+          "app/reasoning/grounding.py"
+        ],
+        "recommended_action": "Preserve each explicitly requested facet and its supporting source.",
+        "severity": "medium",
+        "remaining_risk": "Both training mechanisms are correctly described by the cited sections. The response omits that all dropout units are used at inference."
+      }
+    },
+    {
+      "question_id": "U53",
+      "class": "fully_correct",
+      "citation_correct": true,
+      "claims_met": 3,
+      "unsupported_claim": false,
+      "notes": "Pages 21 and 31 support probability-frequency calibration, useful ranking with Naïve Bayes, and overconfidence due to correlated clues."
+    },
+    {
+      "question_id": "U54",
+      "class": "partially_correct",
+      "citation_correct": true,
+      "claims_met": 1,
+      "unsupported_claim": false,
+      "notes": "The correction is grounded in the Ridge row and the chapter summary's description of decorrelated tree averaging. The answer does not explicitly explain variance reduction.",
+      "failure": {
+        "stage": "Incomplete answer",
+        "files": [
+          "app/reasoning/answer_generator.py",
+          "app/reasoning/grounding.py"
+        ],
+        "recommended_action": "Preserve each explicitly requested facet and its supporting source.",
+        "severity": "medium",
+        "remaining_risk": "The correction is grounded in the Ridge row and the chapter summary's description of decorrelated tree averaging. The answer does not explicitly explain variance reduction."
+      }
+    },
+    {
+      "question_id": "U55",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The source defines label-preserving augmentation but prescribes no angle. The API returned a validation failure instead of a useful mixed-scope answer.",
+      "failure": {
+        "stage": "No public grounded answer",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/llm_provider.py"
+        ],
+        "recommended_action": "Audit the rejected draft for verifiable evidence coverage in a separate future investigation.",
+        "severity": "high",
+        "remaining_risk": "The source defines label-preserving augmentation but prescribes no angle. The API returned a validation failure instead of a useful mixed-scope answer."
+      }
+    },
+    {
+      "question_id": "U56",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The API returned no answer. A useful response would ask what metric 0.82 represents and which benchmark, class mix or objective is relevant.",
+      "failure": {
+        "stage": "No public grounded answer",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/llm_provider.py"
+        ],
+        "recommended_action": "Audit the rejected draft for verifiable evidence coverage in a separate future investigation.",
+        "severity": "high",
+        "remaining_risk": "The API returned no answer. A useful response would ask what metric 0.82 represents and which benchmark, class mix or objective is relevant."
+      }
+    },
+    {
+      "question_id": "U57",
+      "class": "correct_abstention",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The worked spam example mentions words and class odds without supplying a vocabulary count. The response correctly gave no sources."
+    },
+    {
+      "question_id": "U58",
+      "class": "correct_abstention",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "The original book gives no DBSCAN neighbourhood size for the exercise, so book-only abstention is correct."
+    },
+    {
+      "question_id": "U59",
+      "class": "correct_abstention",
+      "citation_correct": true,
+      "claims_met": 2,
+      "unsupported_claim": false,
+      "notes": "Appendix A.3 discusses fairness without any numeric approval-rate limit."
+    },
+    {
+      "question_id": "U60",
+      "class": "infrastructure_failure",
+      "citation_correct": false,
+      "claims_met": 0,
+      "unsupported_claim": false,
+      "notes": "The qualified query reached Gemini. Its draft failed validation. The answer should preserve class proportions and acknowledge the absent minimum count.",
+      "failure": {
+        "stage": "No public grounded answer",
+        "files": [
+          "app/reasoning/grounding.py",
+          "app/reasoning/llm_provider.py"
+        ],
+        "recommended_action": "Audit the rejected draft for verifiable evidence coverage in a separate future investigation.",
+        "severity": "high",
+        "remaining_risk": "The qualified query reached Gemini. Its draft failed validation. The answer should preserve class proportions and acknowledge the absent minimum count."
+      }
+    }
+  ]
+}

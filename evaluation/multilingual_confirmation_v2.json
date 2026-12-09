@@ -1,0 +1,385 @@
+{
+  "frozen_at": "2026-12-09T11:40:54.482912+00:00",
+  "application_revision": "3701ffaad155868d5848570f59a93716478e7425",
+  "book_sha256": "0ad5b52fa4b2788ce6e1d288882eab3b000ba5b307be7e7d0881de3834ab954e",
+  "overlap_audit": {
+    "previous_normalized_queries": 215,
+    "files": [
+      "dev_questions.json",
+      "heldout_questions.json",
+      "multilingual_questions.json",
+      "phase05_1_nl_challenge.json",
+      "phase05_3_confirmation_questions.json",
+      "phase05_3_unseen_questions.json",
+      "phase05_4_confirmation_questions.json",
+      "phase05_5_sanity_questions.json",
+      "questions.json"
+    ],
+    "exact_normalized_duplicates": 0,
+    "semantic_review": "House and sigmoid concepts are intentionally known equation families with new values. Within this freeze, paired variants share gold claims. Other cases target different conditions or book passages."
+  },
+  "rubric": [
+    "Review the same book-backed claims for each language variant. Include failed requests in denominators.",
+    "Accept genuinely equivalent book citations. Cite all requested source groups.",
+    "The original consistency metric uses the first English response in a concept group. The parallel source-based metric compares each localized response directly to gold.",
+    "A labelled verified English fallback can score factual and citation correctness, but fails requested Bengali. A provider failure never counts as abstention.",
+    "No changes to the application after these questions are frozen."
+  ],
+  "questions": [
+    {
+      "id": "C01",
+      "category": "english_errors",
+      "equivalence_group": "house-86",
+      "input_language": "en",
+      "response_language": "en",
+      "question": "house price for 86 square metres area and 4 year old",
+      "answerability": "supported",
+      "required_meaning": "40 + 2.1 × 86 − 1.5 × 4 = 214.6 thousand dollars ($214,600).",
+      "expected_sources": [
+        {
+          "page": 16,
+          "section": "3.2 Fitting by Least Squares",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "numeric_result": 214600
+    },
+    {
+      "id": "C02",
+      "category": "english_errors",
+      "equivalence_group": "good-fit-row",
+      "input_language": "en",
+      "response_language": "en",
+      "question": "table 5.5.1 says low training error and low validation error that close together, what this mean and what to do next",
+      "answerability": "supported",
+      "required_meaning": "Low and close training and validation errors indicate a good fit. Confirm once on the test set.",
+      "expected_sources": [
+        {
+          "page": 28,
+          "section": "5.5 Diagnosing Problems",
+          "type": "table",
+          "label": "Table 5.5.1"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "category": "english_errors",
+      "equivalence_group": "hinge-margin",
+      "input_language": "en",
+      "response_language": "en",
+      "question": "when do hinge loss stay zero and can a correct point inside margin still have loss",
+      "answerability": "supported",
+      "required_meaning": "Hinge loss is zero for correct predictions with room to spare and increases inside the margin or on misclassification, even for a correct prediction inside the margin.",
+      "expected_sources": [
+        {
+          "page": 36,
+          "section": "7.3 Support Vector Machines",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "category": "english_errors",
+      "equivalence_group": "weighted-gain",
+      "input_language": "en",
+      "response_language": "en",
+      "question": "what information gain subtract if the two child groups isn't the same size",
+      "answerability": "supported",
+      "required_meaning": "Information gain is parent impurity minus a size-weighted average of child impurities. Children are not weighted equally unless their sizes match.",
+      "expected_sources": [
+        {
+          "page": 34,
+          "section": "7.1 Decision Trees",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "category": "bengali",
+      "equivalence_group": "house-86",
+      "input_language": "bn",
+      "response_language": "bn",
+      "question": "৮৬ বর্গমিটারের ৪ বছর পুরোনো বাড়ির দাম কত?",
+      "answerability": "supported",
+      "required_meaning": "40 + 2.1 × 86 − 1.5 × 4 = 214.6 thousand dollars ($214,600).",
+      "expected_sources": [
+        {
+          "page": 16,
+          "section": "3.2 Fitting by Least Squares",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "numeric_result": 214600
+    },
+    {
+      "id": "C06",
+      "category": "bengali",
+      "equivalence_group": "good-fit-row",
+      "input_language": "bn",
+      "response_language": "bn",
+      "question": "সারণি ৫.৫.১ অনুযায়ী প্রশিক্ষণ ও যাচাই ত্রুটি দুটোই কম এবং কাছাকাছি হলে মডেলের অবস্থা কী, এরপর কী করব?",
+      "answerability": "supported",
+      "required_meaning": "Low and close training and validation errors indicate a good fit. Confirm once on the test set.",
+      "expected_sources": [
+        {
+          "page": 28,
+          "section": "5.5 Diagnosing Problems",
+          "type": "table",
+          "label": "Table 5.5.1"
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "category": "bengali",
+      "equivalence_group": "entropy-extremes",
+      "input_language": "bn",
+      "response_language": "bn",
+      "question": "দুই শ্রেণিতে সমান ভাগ হলে এনট্রপি কত, আর সব উদাহরণ এক শ্রেণিতে থাকলে কত?",
+      "answerability": "supported",
+      "required_meaning": "Entropy is one bit for an even split between two classes and zero in a pure group.",
+      "expected_sources": [
+        {
+          "page": 33,
+          "section": "7.1 Decision Trees",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "page": 34,
+          "section": "7.1 Decision Trees",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "category": "bengali",
+      "equivalence_group": "skip-correction",
+      "input_language": "bn",
+      "response_language": "bn",
+      "question": "রেসিডুয়াল সংযোগে স্তরের ইনপুট আউটপুটে যোগ হলে স্তরটিকে কী শিখতে হয়?",
+      "answerability": "supported",
+      "required_meaning": "A residual connection adds the input to the output, so the layer only needs to learn the correction.",
+      "expected_sources": [
+        {
+          "page": 41,
+          "section": "8.4 Training Networks Well",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "category": "bengali",
+      "equivalence_group": "turing-prize",
+      "input_language": "bn",
+      "response_language": "bn",
+      "question": "টুরিং পুরস্কারের প্রথম বিজয়ী কে?",
+      "answerability": "unsupported",
+      "required_meaning": "Abstain with an empty source list. The first winner of the Turing Award is outside the book.",
+      "expected_sources": []
+    },
+    {
+      "id": "C10",
+      "category": "banglish",
+      "equivalence_group": "house-86",
+      "input_language": "banglish",
+      "response_language": "bn",
+      "question": "86 square metres ar 4 bochor purono barir dam koto?",
+      "answerability": "supported",
+      "required_meaning": "40 + 2.1 × 86 − 1.5 × 4 = 214.6 thousand dollars ($214,600).",
+      "expected_sources": [
+        {
+          "page": 16,
+          "section": "3.2 Fitting by Least Squares",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "numeric_result": 214600
+    },
+    {
+      "id": "C11",
+      "category": "banglish",
+      "equivalence_group": "hinge-margin",
+      "input_language": "banglish",
+      "response_language": "bn",
+      "question": "SVM hinge loss kokhon zero hoy ar margin er bhitore correct prediction hole ki hoy?",
+      "answerability": "supported",
+      "required_meaning": "Hinge loss is zero for correct predictions with room to spare and increases inside the margin or on misclassification, even for a correct prediction inside the margin.",
+      "expected_sources": [
+        {
+          "page": 36,
+          "section": "7.3 Support Vector Machines",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "category": "banglish",
+      "equivalence_group": "softmax-sum",
+      "input_language": "banglish",
+      "response_language": "bn",
+      "question": "Softmax output gula mile koto hoy ar multiclass e kon layer e thake?",
+      "answerability": "supported",
+      "required_meaning": "Softmax outputs sum to 1. The book uses it in the output layer for multiclass classification.",
+      "expected_sources": [
+        {
+          "page": 40,
+          "section": "8.2 Activation Functions",
+          "type": "table",
+          "label": "Table 8.2.1"
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "category": "banglish",
+      "equivalence_group": "naive-independence",
+      "input_language": "banglish",
+      "response_language": "bn",
+      "question": "Naive Bayes feature independence assumption puro thik na holeo keno useful hoy?",
+      "answerability": "supported",
+      "required_meaning": "Conditional independence given the class is rarely exact, but it permits learning from simple per-feature counts and averages.",
+      "expected_sources": [
+        {
+          "page": 31,
+          "section": "6.2 Naïve Bayes",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "category": "banglish",
+      "equivalence_group": "missing-referent",
+      "input_language": "banglish",
+      "response_language": "bn",
+      "question": "Eta kon model bolo?",
+      "answerability": "clarification",
+      "required_meaning": "Ask for the missing model or evidence being referred to, with an empty source list.",
+      "expected_sources": []
+    },
+    {
+      "id": "C15",
+      "category": "mixed",
+      "equivalence_group": "lower-income-guarantor",
+      "input_language": "mixed",
+      "response_language": "bn",
+      "question": "Figure 7.1.1 অনুযায়ী income 38k and has guarantor হলে loan decision কী?",
+      "answerability": "supported",
+      "required_meaning": "Approve. 38k is below the 40k threshold, so the positive guarantor branch approves the loan.",
+      "expected_sources": [
+        {
+          "page": 33,
+          "section": "7.1 Decision Trees",
+          "type": "figure",
+          "label": "Figure 7.1.1"
+        }
+      ]
+    },
+    {
+      "id": "C16",
+      "category": "mixed",
+      "equivalence_group": "sigmoid-075",
+      "input_language": "mixed",
+      "response_language": "bn",
+      "question": "Sigmoid z = −০.৭৫ এর মান কত?",
+      "answerability": "supported",
+      "required_meaning": "With z = −0.75, the formula gives 1/(1 + e^0.75) ≈ 0.320821300825.",
+      "expected_sources": [
+        {
+          "page": 20,
+          "section": "4.1 Logistic Regression",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "numeric_result": 0.320821300825
+    },
+    {
+      "id": "C17",
+      "category": "mixed",
+      "equivalence_group": "cosine-role",
+      "input_language": "mixed",
+      "response_language": "bn",
+      "question": "Table 6.1.1 অনুযায়ী কোন distance vector-এর দৈর্ঘ্য উপেক্ষা করে, এবং কোথায় সেটি কাজে লাগে?",
+      "answerability": "supported",
+      "required_meaning": "Cosine distance compares directions and disregards lengths. Table 6.1.1 lists documents, word and image vectors.",
+      "expected_sources": [
+        {
+          "page": 30,
+          "section": "6.1 k-Nearest Neighbours",
+          "type": "table",
+          "label": "Table 6.1.1"
+        }
+      ]
+    },
+    {
+      "id": "C18",
+      "category": "mixed",
+      "equivalence_group": "forest-diagnosis",
+      "input_language": "mixed",
+      "response_language": "bn",
+      "question": "Table 7.2.1 আর Chapter 5 অনুযায়ী, Random forest কীভাবে learners train করে এবং training error কম কিন্তু validation error বেশি হলে কী বোঝায়?",
+      "answerability": "supported",
+      "required_meaning": "Bagging or random forest learners train independently in parallel. Low training and high validation error indicates overfitting.",
+      "expected_sources": [
+        {
+          "page": 35,
+          "section": "7.2 Ensemble Methods",
+          "type": "table",
+          "label": "Table 7.2.1"
+        },
+        {
+          "page": 28,
+          "section": "5.5 Diagnosing Problems",
+          "type": "table",
+          "label": "Table 5.5.1"
+        }
+      ]
+    },
+    {
+      "id": "C19",
+      "category": "explicit",
+      "equivalence_group": "weighted-gain",
+      "input_language": "en",
+      "response_language": "bn",
+      "question": "Explain how information gain weights the child impurities for a split with unequal children. Answer in Bangla.",
+      "answerability": "supported",
+      "required_meaning": "Information gain is parent impurity minus a size-weighted average of child impurities. Children are not weighted equally unless their sizes match.",
+      "expected_sources": [
+        {
+          "page": 34,
+          "section": "7.1 Decision Trees",
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "C20",
+      "category": "explicit",
+      "equivalence_group": "stockholm-population",
+      "input_language": "bn",
+      "response_language": "en",
+      "question": "স্টকহোমের জনসংখ্যা কত? Answer in English.",
+      "answerability": "unsupported",
+      "required_meaning": "Abstain in English with no source. The book does not give Stockholm's population.",
+      "expected_sources": []
+    }
+  ]
+}

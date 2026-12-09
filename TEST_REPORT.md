@@ -1,5 +1,9 @@
 # DocIntel AI evaluation and test report
 
+## Final multilingual validation
+
+The historical English rerun matched the protected result at 74/76 answers, 74/76 citations, and 76/76 successful requests. The rerun of 32 multilingual questions scored 30/32 factual answers, 31/32 citations and HTTP responses, and 29/32 requested response language. A fresh 20-question confirmation scored 18/20 facts and requested response language, with 20/20 citation and HTTP results. All nine mathematical results across both runs were correct. The full suite passed 204 tests with one optional native FAISS skip. The two reply-language scores remain below acceptance. [Results and release recommendation](docs/MULTILINGUAL_FINAL_ACCEPTANCE_REPORT.md)
+
 ## Experimental multilingual evaluation
 
 On `feature/multilingual-support`, the frozen 32-case capture scored **32/32 language detection**, **25/32 requested reply language**, **27/32 factual answers**, **28/32 citations** and **28/32 HTTP 200**. The experimental historical English run scored **74/76 answers**, **73/76 citations** and **75/76 HTTP 200**. The only case-level change in historical scoring was a provider timeout. All 172 existing tests plus 18 new tests passed, with the expected optional native FAISS skip. The experimental branch missed the multilingual release targets. [Multilingual evaluation](docs/MULTILINGUAL_EVALUATION_REPORT.md)

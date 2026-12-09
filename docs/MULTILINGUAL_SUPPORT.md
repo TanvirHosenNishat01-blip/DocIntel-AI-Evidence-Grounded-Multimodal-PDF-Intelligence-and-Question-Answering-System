@@ -1,5 +1,7 @@
 # Experimental multilingual support
 
+The final experiment runs on port 8776. It adds protected scientific phrases, an in-memory cache for accepted language results, and bounded structured-response correction. It preserves the independently verified English answer as the localization source. Broad numeric phrasing or an unclear referent can need clarification, and Gemini can still cause a marked English fallback. [Final startup and acceptance](MULTILINGUAL_FINAL_ACCEPTANCE_REPORT.md)
+
 The experimental branch accepts English, Bengali, and common Banglish question forms. The reference book, NumPy index, Gemini model, public API, and citation schema are unchanged. The saved HTML files were planning references. The pasted brief defined the implementation scope.
 
 ## From question to answer

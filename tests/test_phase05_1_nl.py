@@ -54,12 +54,23 @@ def test_query_understanding_expands_book_abbreviations_safely():
     cv_expanded, cv_applied = expand_abbreviations("What is CV?")
     assert cv_applied == {}
     assert cv_expanded == "What is CV?"
+    assert expand_abbreviations("Compare nested CV and stratified CV")[0] == (
+        "Compare nested cross-validation and stratified cross-validation"
+    )
 
     assert analyze_query("Talk about the book.").intent == "book_overview"
     assert analyze_query("What is this book about?").intent == "book_overview"
     assert analyze_query("Summarize Chapter 3.").intent == "chapter_summary"
     assert analyze_query("Summarize Chapter 3.").chapter_target == 3
     assert analyze_query("What does the appendix cover?").chapter_target == "A"
+
+
+def test_compound_table_request_does_not_return_a_fragment(api):
+    response = api.post("/ask", json={
+        "question": "In Table 5.5.1 compare low and high validation error, and give a reason for each diagnosis.",
+    })
+    assert response.status_code == 503
+    assert response.headers["X-DocIntel-Route"] == "provider_unconfigured"
 
 
 def test_video_failure_a_what_is_ml_regression(api):

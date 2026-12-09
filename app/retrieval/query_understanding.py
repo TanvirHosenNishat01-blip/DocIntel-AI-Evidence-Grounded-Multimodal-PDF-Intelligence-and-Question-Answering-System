@@ -55,6 +55,7 @@ _CHAPTER_SUMMARY = re.compile(
 )
 
 _CHAPTER_MENTION = re.compile(r"\bchapter\s+([1-9])\b", re.I)
+_QUALIFIED_CV = re.compile(r"\b(nested|stratified|k[- ]fold|leave[- ]one[- ]out)\s+cv\b", re.I)
 
 
 @dataclass(frozen=True)
@@ -77,6 +78,9 @@ def expand_abbreviations(text: str) -> tuple[str, dict[str, str]]:
             if replacement.lower() not in expanded.lower():
                 expanded = pattern.sub(replacement, expanded)
             applied[canonical] = replacement
+    expanded, qualified = _QUALIFIED_CV.subn(r"\1 cross-validation", expanded)
+    if qualified:
+        applied["CV"] = "cross-validation"
     return expanded, applied
 
 

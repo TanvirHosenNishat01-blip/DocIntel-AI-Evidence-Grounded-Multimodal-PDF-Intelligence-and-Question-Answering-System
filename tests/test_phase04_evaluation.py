@@ -195,6 +195,30 @@ def test_sentence_level_hallucination_rejection(runtime):
         validated_support(draft, "What is data leakage?", [chunk], set())
 
 
+def test_verified_table_metadata_does_not_license_numeric_claims(runtime):
+    table = next(c for c in runtime.corpus.chunks if c.public_label == "Table 7.2.1")
+    draft = GroundedDraft(
+        status="answered", answer="Table 7.2.1 reports higher risk and needs early stopping.",
+        support=[Quote(evidence_id=table.chunk_id, quote="higher; needs early stopping")],
+    )
+    assert validated_support(draft, "What is the risk?", [table], {table.chunk_id}) == [table]
+    for answer in (draft.answer.replace("7.2.1", "7.2.9"), draft.answer + " The risk is 90%."):
+        with pytest.raises(GroundingError):
+            validated_support(draft.model_copy(update={"answer": answer}), "What is the risk?", [table], {table.chunk_id})
+
+
+@pytest.mark.parametrize("question,expected", [
+    ("What probability does the sigmoid produce for a score of minus 2?", "0.1192"),
+    ("Using the house-price model, what residual is left if a home of 95 m² and age 8 years sold for $230,000?", "+2,500.00"),
+    ("Calculate information gain when the parent impurity is 0.44. The children have impurities 0.2 and 0.4 and contain 20 and 60 of the 80 examples.", "0.09"),
+])
+def test_natural_language_calculations_use_verified_formulas(api, question, expected):
+    response = api.post("/ask", json={"question": question})
+    assert response.status_code == 200
+    assert response.headers["X-DocIntel-Route"] == "calculation"
+    assert expected in response.json()["answer"]
+
+
 @pytest.mark.parametrize("question", [
     "What is the capital city of France?",
     "How many parameters does GPT-3 have?",

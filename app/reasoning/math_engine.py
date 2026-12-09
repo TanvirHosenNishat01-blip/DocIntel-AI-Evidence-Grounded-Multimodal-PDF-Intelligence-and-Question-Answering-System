@@ -219,6 +219,10 @@ FIELD_ALIASES = {
     "fp": "fp|false positives?", "fn": "fn|false negatives?",
     "weights": "weights?|current weights?", "score_i": "scores|fold scores",
     "distance_to_centroid_i": "distances", "k": "k|number of neighbours",
+    "parent_impurity": "parent impurity|impurity of the parent",
+    "child_impurity_i": "child impurities|child group impurities",
+    "child_count_i": "child counts|child sizes|child group sizes",
+    "total_count": "total count|total examples|total sample count",
 }
 
 
@@ -342,6 +346,15 @@ def _single_match(question: str, pattern: str):
     return parsed[0] if parsed else None
 
 
+def house_sale_price(question: str) -> Decimal | None:
+    label = r"\b(?:sold for|actual sale price(?:\s+(?:is|was|of))?|sale price(?:\s+(?:is|was|of))?)\s*[:=]?\s*"
+    price = _single_match(question, rf"{label}\$\s*(?P<value>{NUMBER})(?!\w|[.,]\d)")
+    dollars = _single_match(question, rf"{label}(?P<value>{NUMBER})\s+dollars?\b")
+    if price is not None and dollars is not None and price != dollars:
+        raise InvalidInputs("Several conflicting sale prices were provided.")
+    return price if price is not None else dollars
+
+
 def local_inputs(key: str, required: list[str], question: str) -> dict:
     if key == "house-price":
         if re.search(r"\b(?:sq\.?\s*(?:ft|feet)|square feet|ft²|ft2|acres?|hectares?|months?)\b", question, re.I):
@@ -373,13 +386,29 @@ def local_inputs(key: str, required: list[str], question: str) -> dict:
         if len(pairs) == 2:
             supplied = dict(zip(("x_i", "y_i"), map(parse_numeric, pairs), strict=True))
     if key == "sigmoid" and not supplied:
+        spoken = re.search(rf"\bscore\s+(?:of\s+|is\s+)?(minus|negative|plus|positive)\s+({NUMBER})"
+                           r"(?!\w|\.\d)", question, re.I)
         match = re.search(
             rf"\bsigmoid(?:\s*\(\s*({NUMBER})\s*\)|\s+(?:of|at|for)\s+({NUMBER})(?!\w|\.\d))",
             question,
             re.I,
         )
-        if match:
+        if spoken:
+            magnitude = parse_scalar(spoken[2])
+            if magnitude < 0 or spoken[2].startswith(("+", "−", "-")):
+                raise InvalidInputs("Please provide the sign of the score once.")
+            supplied["z"] = -magnitude if spoken[1].lower() in {"minus", "negative"} else magnitude
+        elif match:
             supplied["z"] = parse_scalar(match[1] or match[2])
+    if key == "information-gain":
+        pair = rf"({NUMBER})\s*(?:,|\band\b)\s*({NUMBER})(?!\w|\.\d)"
+        for field, phrase in (("child_impurity_i", r"children\s+(?:have\s+)?impurit(?:y|ies)(?:\s+of)?"),
+                              ("child_count_i", r"(?:contain|have)\s+")):
+            if field not in supplied and (match := re.search(rf"\b{phrase}\s*{pair}", question, re.I)):
+                supplied[field] = [parse_scalar(text) for text in match.groups()]
+        if "total_count" not in supplied and "child_count_i" in supplied:
+            explicit = _single_match(question, rf"\bof (?:the )?(?P<value>{NUMBER})\s+examples?\b")
+            supplied["total_count"] = explicit if explicit is not None else sum(supplied["child_count_i"])
     return supplied
 
 

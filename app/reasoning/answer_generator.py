@@ -10,12 +10,15 @@ from app.reasoning.grounding import (
 )
 from app.reasoning.llm_provider import GeminiProvider, ProviderFailure, ProviderMetrics
 from app.reasoning.math_engine import (
-    InvalidInputs, calculate, local_inputs, match_calculation, parse_numeric,
+    InvalidInputs, calculate, house_sale_price, local_inputs, match_calculation, parse_numeric,
 )
 from app.reasoning.table_reasoner import table_answer
 
 BUDGET_LIMIT = "I could not include the complete supporting evidence within the current context budget."
-COMPOUND = re.compile(r"\b(?:also|in addition|as well as|and (?:what|which|how|why|who|does))\b", re.I)
+COMPOUND = re.compile(
+    r"\b(?:also|in addition|as well as|and\s+(?:what|which|how|why|who|does|do|are|is|"
+    r"give|list|name|identify|explain|calculate|provide))\b", re.I,
+)
 DEFINITION = re.compile(r"^Definition ([1-9A]\.\d+\.\d+) \((.+?)\)\.\s+(.+)$", re.S)
 
 
@@ -25,6 +28,8 @@ class AnswerService:
         self.provider = provider
         self.trees = {tree.figure_id: tree for tree in retriever.corpus.decision_trees}
         self.figures = {figure.figure_id: figure for figure in retriever.corpus.figure_descriptions}
+        self.residual_formula = next((chunk for chunk in retriever.corpus.chunks
+                                      if chunk.content_type == "formula" and chunk.chunk_id.endswith(":residual")), None)
 
     def ask(self, question: str, profile: dict | None = None):
         if profile is None:
@@ -81,6 +86,23 @@ class AnswerService:
                 if not found.exact_ids or chunk.chunk_id in found.exact_ids | linked
             ]
             matched = match_calculation(normalized_q, calculation_evidence)
+            by_formula = {chunk.chunk_id.rsplit(":", 1)[-1]: chunk for chunk in matched}
+            if self.residual_formula is not None and "house-price" in by_formula and re.search(r"\bresidual\b", normalized_q, re.I):
+                profile["route"] = "calculation"
+                house, residual = by_formula["house-price"], self.residual_formula
+                try:
+                    sale = house_sale_price(normalized_q)
+                    if sale is None:
+                        return answer_from("Please provide the actual sale price in dollars.", [house, residual])
+                    if sale < 0:
+                        raise InvalidInputs("The sale price must be nonnegative.")
+                    inputs = local_inputs("house-price", house.metadata["required_inputs"], normalized_q)
+                    prediction = calculate(house, inputs)
+                    difference = calculate(residual, {"target": sale, "prediction": prediction.value})
+                    working = f"Residual = actual − predicted = ${sale:,.2f} − ${prediction.value:,.2f} = {difference.value:+,.2f} dollars."
+                    return answer_from(f"{prediction.working} {working}", [house, residual])
+                except InvalidInputs as error:
+                    return answer_from(str(error), [house, residual])
             if len(matched) == 1:
                 chunk = matched[0]
                 start = perf_counter()

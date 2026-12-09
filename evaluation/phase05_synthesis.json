@@ -1,0 +1,73 @@
+[
+  {
+    "question_id": "P05-SYN-01",
+    "split": "synthesis",
+    "category": "text",
+    "difficulty": "hard",
+    "question": "Using Sections 5.1 and 5.2, explain how cross-validation helps choose a model and why the final test set must stay separate.",
+    "expected_answer": "Use held-out folds of the training data to estimate performance during model choice. Reserve the test set for a final estimate after all modelling choices, without tuning on it.",
+    "required_factual_claims": [
+      "training",
+      "fold",
+      "test set",
+      "once"
+    ],
+    "acceptable_alternative_wording": [],
+    "expected_page": 24,
+    "expected_section": "5.1 Splitting the Data",
+    "expected_source_type": "text",
+    "expected_label": "",
+    "numeric_tolerance": null,
+    "gold_evidence": [],
+    "additional_source_groups": [
+      [
+        {
+          "section": "5.2 Cross-Validation",
+          "page": 24,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "5.2 Cross-Validation",
+          "page": 25,
+          "type": "text",
+          "label": ""
+        }
+      ]
+    ],
+    "scoring_criteria": "Credit requires the role of held-out folds within the training data, a one-time final test after model selection, and relevant citations to both sections. Review factual equivalence manually."
+  },
+  {
+    "question_id": "P05-SYN-02",
+    "split": "synthesis",
+    "category": "figure",
+    "difficulty": "hard",
+    "question": "Compare Table 7.2.1 and Figure 5.5.1. Why might early stopping matter for boosting, and what pattern in those curves signals overfitting?",
+    "expected_answer": "Boosting has higher overfitting risk and the table advises early stopping. In the figure, training loss keeps falling while validation loss levels off or improves much less, widening the gap.",
+    "required_factual_claims": [
+      "early stopping",
+      "overfitting",
+      "training",
+      "validation",
+      "gap"
+    ],
+    "acceptable_alternative_wording": [],
+    "expected_page": 35,
+    "expected_section": "7.2 Ensemble Methods",
+    "expected_source_type": "table",
+    "expected_label": "Table 7.2.1",
+    "numeric_tolerance": null,
+    "gold_evidence": [],
+    "additional_source_groups": [
+      [
+        {
+          "section": "5.5 Diagnosing Problems",
+          "page": 27,
+          "type": "figure",
+          "label": "Figure 5.5.1"
+        }
+      ]
+    ],
+    "scoring_criteria": "Credit requires the table's boosting caveat and the curve relationship shown by the figure, with both citations. Exact values are unnecessary. Review factual equivalence manually."
+  }
+]

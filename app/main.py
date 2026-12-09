@@ -1,16 +1,30 @@
 """FastAPI liveness, readiness and evidence-grounded question answering."""
 import logging
+from pathlib import Path
 from threading import Lock
+from typing import Annotated
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.staticfiles import StaticFiles
 from pydantic import ConfigDict, Field
 
 from app.config import Settings
-from app.schemas import AskResponse, StrictModel
+from app.evidence import EvidencePreview, preview
+from app.schemas import AskResponse, Citation, StrictModel
 
 LOG = logging.getLogger(__name__)
+STATIC_DIR = Path(__file__).resolve().with_name("static")
+PREVIEW_HEADERS = {"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"}
+
+
+def verification_headers(profile: dict) -> dict[str, str]:
+    headers = {"X-DocIntel-Route": profile.get("route", "unresolved"),
+               "X-DocIntel-Provider-Calls": str(int("llm" in profile))}
+    if "llm" in profile:
+        headers["Server-Timing"] = f"provider;dur={profile['llm']:.2f}"
+    return headers
 
 
 class AskRequest(StrictModel):
@@ -81,7 +95,8 @@ def load_service(settings):
 
 def create_app(settings: Settings | None = None, *, service_factory=load_service) -> FastAPI:
     settings = settings or Settings()
-    instance = FastAPI(title="DocIntel AI", version="0.3.0")
+    instance = FastAPI(title="DocIntel AI", version="0.5.0")
+    instance.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
     instance.add_middleware(AskBodyLimit, max_bytes=settings.max_request_bytes)
     lock = Lock()
     service = None
@@ -98,15 +113,27 @@ def create_app(settings: Settings | None = None, *, service_factory=load_service
             return service
 
     @instance.exception_handler(RequestValidationError)
-    async def invalid_request(_request: Request, error: RequestValidationError):
+    async def invalid_request(request: Request, error: RequestValidationError):
         # Avoid echoing arbitrary request bodies, secrets, or parser details.
         if any(item["type"] == "json_invalid" for item in error.errors()):
             return JSONResponse({"detail": "Malformed JSON request."}, 400)
+        if request.url.path == "/api/evidence":
+            return JSONResponse({"detail": "Provide a valid section, page, source type, and label."}, 422)
         return JSONResponse({"detail": "Provide a nonempty string question and no additional fields."}, 422)
 
     @instance.get("/health")
     def health() -> dict[str, str]:
         return {"status": "ok", "project": "DocIntel AI"}
+
+    @instance.get("/", include_in_schema=False)
+    def chat_ui():
+        return FileResponse(STATIC_DIR / "index.html", headers={
+            **PREVIEW_HEADERS,
+            "Content-Security-Policy": (
+                "default-src 'self'; img-src 'self' data:; object-src 'none'; "
+                "frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+            ),
+        })
 
     @instance.get("/ready")
     def ready():
@@ -118,7 +145,7 @@ def create_app(settings: Settings | None = None, *, service_factory=load_service
         }
 
     @instance.post("/ask", response_model=AskResponse)
-    def ask(body: AskRequest) -> AskResponse:
+    def ask(body: AskRequest, response: Response) -> AskResponse:
         if len(body.question) > settings.max_question_chars:
             raise HTTPException(413, "Question exceeds the configured character limit.")
         engine = get_service()
@@ -126,13 +153,15 @@ def create_app(settings: Settings | None = None, *, service_factory=load_service
         from app.reasoning.llm_provider import ProviderFailure
         from app.retrieval.embeddings import InputTooLong
 
+        profile = {}
         try:
-            return engine.ask(body.question)
+            result = engine.ask(body.question, profile)
         except InputTooLong:
             raise HTTPException(413, "Question exceeds the embedding model's input limit.") from None
         except GroundingError:
             LOG.warning("Rejected an unverifiable provider response.")
-            raise HTTPException(502, "The provider response failed evidence validation.") from None
+            raise HTTPException(502, "The provider response failed evidence validation.",
+                                headers=verification_headers(profile)) from None
         except ProviderFailure as error:
             LOG.warning("Generation failed (%s).", error.kind)
             status, detail = {
@@ -143,10 +172,36 @@ def create_app(settings: Settings | None = None, *, service_factory=load_service
                 "provider_unavailable": (503, "The provider is temporarily unavailable."),
                 "invalid_provider_response": (502, "The provider returned an invalid response."),
             }[error.kind]
-            raise HTTPException(status, detail) from None
+            raise HTTPException(status, detail, headers=verification_headers(profile)) from None
         except Exception as exc:
             LOG.error("Question processing failed (%s).", type(exc).__name__)
             raise HTTPException(500, "The question could not be processed.") from None
+        response.headers.update(verification_headers(profile))
+        return result
+
+    @instance.get("/api/evidence", response_model=EvidencePreview)
+    def read_evidence(source: Annotated[Citation, Query()], response: Response):
+        result = preview(get_service().retriever.corpus, source)
+        if result is None:
+            raise HTTPException(404, "Citation not found in the verified corpus.")
+        response.headers.update(PREVIEW_HEADERS)
+        return result
+
+    @instance.get("/api/evidence/figures/{image_id}")
+    def read_figure(image_id: str):
+        from app.retrieval.corpus import checked_file
+
+        figure = next(
+            (entry for entry in get_service().retriever.corpus.figure_descriptions
+             if entry.figure_label == f"Figure {image_id}"), None
+        )
+        if figure is None:
+            raise HTTPException(404, "Figure not found in the verified corpus.")
+        try:
+            png = checked_file(settings.data_root, figure.crop_image_path, figure.crop_sha256)
+        except (OSError, ValueError):
+            raise HTTPException(404, "The verified figure crop is unavailable.") from None
+        return Response(png, media_type="image/png", headers=PREVIEW_HEADERS)
 
     return instance
 

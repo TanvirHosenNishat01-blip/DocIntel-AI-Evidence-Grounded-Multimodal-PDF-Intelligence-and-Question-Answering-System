@@ -1,0 +1,3130 @@
+{
+  "metrics": {
+    "split": "all",
+    "dataset_sha256": "a158dc7c8e40ae918b7acce268a620e7e3f01623e431ec3868a5ba48726a5990",
+    "readiness": {
+      "status": "ready",
+      "vector_backend": "numpy",
+      "provider": "unconfigured"
+    },
+    "total_questions": 50,
+    "completed_http_200": 46,
+    "request_completion_rate": 0.92,
+    "provider_error_count": 4,
+    "provider_error_rate": 0.08,
+    "live_gemini_invocation_count": 0,
+    "provider_latency_ms": {
+      "sample_count": 0,
+      "p50": null,
+      "p95": null
+    },
+    "overall_answer_correct": 46,
+    "overall_answer_accuracy": 0.92,
+    "completed_answer_accuracy": 1.0,
+    "overall_citation_correct": 46,
+    "overall_citation_accuracy": 0.92,
+    "completed_citation_accuracy": 1.0,
+    "mathematical_accuracy": {
+      "correct": 10,
+      "denominator": 10,
+      "rate": 1.0
+    },
+    "decision_tree_accuracy": {
+      "correct": 6,
+      "denominator": 6,
+      "rate": 1.0
+    },
+    "unsupported_abstention": {
+      "correct": 10,
+      "denominator": 10,
+      "rate": 1.0
+    },
+    "false_abstention": {
+      "count": 0,
+      "denominator": 40,
+      "rate": 0.0
+    },
+    "unsupported_claim_rate": {
+      "count": 0,
+      "denominator": 46,
+      "rate": 0.0
+    },
+    "api_schema_compliance_on_200": 1.0,
+    "latency_ms": {
+      "sample_count": 50,
+      "p50": 47.72,
+      "p95": 85.828,
+      "max": 102.14
+    },
+    "retrieval_metrics": {
+      "denominator": 40,
+      "recall_at_1": 0.85,
+      "recall_at_3": 0.95,
+      "recall_at_6": 1.0,
+      "mrr": 0.9083
+    },
+    "by_category": {
+      "text": {
+        "total": 10,
+        "completed_http_200": 7,
+        "provider_blocked_or_error": 3,
+        "answer_correct": 7,
+        "answer_accuracy_overall": 0.7,
+        "answer_accuracy_on_completed": 1.0,
+        "citation_correct": 7,
+        "citation_accuracy_overall": 0.7,
+        "citation_accuracy_on_completed": 1.0
+      },
+      "table": {
+        "total": 10,
+        "completed_http_200": 9,
+        "provider_blocked_or_error": 1,
+        "answer_correct": 9,
+        "answer_accuracy_overall": 0.9,
+        "answer_accuracy_on_completed": 1.0,
+        "citation_correct": 9,
+        "citation_accuracy_overall": 0.9,
+        "citation_accuracy_on_completed": 1.0
+      },
+      "figure": {
+        "total": 10,
+        "completed_http_200": 10,
+        "provider_blocked_or_error": 0,
+        "answer_correct": 10,
+        "answer_accuracy_overall": 1.0,
+        "answer_accuracy_on_completed": 1.0,
+        "citation_correct": 10,
+        "citation_accuracy_overall": 1.0,
+        "citation_accuracy_on_completed": 1.0
+      },
+      "calculation": {
+        "total": 10,
+        "completed_http_200": 10,
+        "provider_blocked_or_error": 0,
+        "answer_correct": 10,
+        "answer_accuracy_overall": 1.0,
+        "answer_accuracy_on_completed": 1.0,
+        "citation_correct": 10,
+        "citation_accuracy_overall": 1.0,
+        "citation_accuracy_on_completed": 1.0
+      },
+      "unsupported": {
+        "total": 10,
+        "completed_http_200": 10,
+        "provider_blocked_or_error": 0,
+        "answer_correct": 10,
+        "answer_accuracy_overall": 1.0,
+        "answer_accuracy_on_completed": 1.0,
+        "citation_correct": 10,
+        "citation_accuracy_overall": 1.0,
+        "citation_accuracy_on_completed": 1.0
+      }
+    }
+  },
+  "records": [
+    {
+      "question_id": "DEV-TXT-01",
+      "split": "dev",
+      "category": "text",
+      "difficulty": "easy",
+      "question": "What is machine learning?",
+      "expected_answer": "Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer.",
+      "expected_source": {
+        "page": 5,
+        "section": "1.1 Defining Machine Learning",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer. A system is said to learn when, for a clearly defined task and a clearly defined measure of success, its measured performance improves as it is given more relevant data.",
+      "actual_sources": [
+        {
+          "section": "1.1 Defining Machine Learning",
+          "page": 5,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:1-1-defining-machine-learning:01",
+        "0ad5b52fa4b2:chunk:text:what-is-machine-learning-chapter-summary:01",
+        "0ad5b52fa4b2:chunk:text:what-is-machine-learning:01",
+        "0ad5b52fa4b2:chunk:text:1-5-the-machine-learning-workflow:01",
+        "0ad5b52fa4b2:chunk:text:what-is-machine-learning-exercises:01",
+        "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:1-1-defining-machine-learning:01"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "definition",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 84.44,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "learning from data",
+        "improve",
+        "performance"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-TXT-02",
+      "split": "dev",
+      "category": "text",
+      "difficulty": "easy",
+      "question": "What is data leakage?",
+      "expected_answer": "Data leakage occurs when information that would not be available at prediction time, or information from the evaluation data, finds its way into training, making a model appear far better than it really is.",
+      "expected_source": {
+        "page": 24,
+        "section": "5.1 Splitting the Data",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Data leakage occurs when information that would not be available at prediction time, or information from the evaluation data, finds its way into training. Leakage makes a model appear far better than it really is. A classic example is calculating feature averages for scaling on the full dataset before splitting it.",
+      "actual_sources": [
+        {
+          "section": "5.1 Splitting the Data",
+          "page": 24,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+        "0ad5b52fa4b2:chunk:text:1-5-the-machine-learning-workflow:01",
+        "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+        "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+        "0ad5b52fa4b2:chunk:text:what-is-machine-learning-chapter-summary:01",
+        "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "definition",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 47.5,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "evaluation data",
+        "training"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-TXT-03",
+      "split": "dev",
+      "category": "text",
+      "difficulty": "medium",
+      "question": "Define Laplace smoothing.",
+      "expected_answer": "Laplace (add-one) smoothing adds a small imaginary count to every feature value in every class before probabilities are calculated, preventing unseen feature values from receiving zero probability and vetoing a class.",
+      "expected_source": {
+        "page": 31,
+        "section": "6.2 Naïve Bayes",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Laplace (add-one) smoothing adds a small imaginary count to every feature value in every class before probabilities are calculated. It prevents a value never seen with a class in training from receiving a probability of exactly zero, which would otherwise veto that class outright.",
+      "actual_sources": [
+        {
+          "section": "6.2 Naïve Bayes",
+          "page": 30,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "6.2 Naïve Bayes",
+          "page": 31,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+        "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+        "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+        "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+        "0ad5b52fa4b2:chunk:table:7.3.1",
+        "0ad5b52fa4b2:chunk:text:3-2-fitting-by-least-squares:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01"
+      ],
+      "gold_retrieval_rank": 3,
+      "reasoning_route": "definition",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 76.78,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "small imaginary count",
+        "zero",
+        "veto"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-TXT-04",
+      "split": "dev",
+      "category": "text",
+      "difficulty": "medium",
+      "question": "What is dropout?",
+      "expected_answer": "Dropout is a regularisation technique that randomly switches off a fraction of the units during each training step, forcing the network not to rely on any single unit; all units are used when making predictions.",
+      "expected_source": {
+        "page": 41,
+        "section": "8.4 Training Networks Well",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Dropout is a regularisation technique that randomly switches off a fraction of the units during each training step, forcing the network not to rely on any single unit. All units are used when making predictions.",
+      "actual_sources": [
+        {
+          "section": "8.4 Training Networks Well",
+          "page": 40,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "8.4 Training Networks Well",
+          "page": 41,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+        "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+        "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+        "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01",
+        "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+        "0ad5b52fa4b2:chunk:text:4-1-logistic-regression:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "definition",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 39.41,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "randomly switches off",
+        "training",
+        "all units"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-TXT-05",
+      "split": "dev",
+      "category": "text",
+      "difficulty": "hard",
+      "question": "What is one-hot encoding?",
+      "expected_answer": "One-hot encoding converts a categorical feature with several possible values into a group of yes/no columns, one per value, in which exactly one column is marked 'yes' for each example, avoiding a false ordering between categories.",
+      "expected_source": {
+        "page": 6,
+        "section": "1.2 Data, Features and Targets",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 503,
+      "actual_answer": null,
+      "actual_sources": [],
+      "error_detail": "This question requires a configured Gemini provider.",
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:what-is-machine-learning-exercises:01",
+        "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01",
+        "0ad5b52fa4b2:chunk:text:4-3-more-than-two-classes:01",
+        "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+        "0ad5b52fa4b2:chunk:text:8-3-how-networks-learn:01",
+        "0ad5b52fa4b2:chunk:table:9.3.1"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01"
+      ],
+      "gold_retrieval_rank": 2,
+      "reasoning_route": "provider_unconfigured",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 47.74,
+      "completed_http_200": false,
+      "provider_error": true,
+      "answer_correct": false,
+      "answer_partial": false,
+      "citation_correct": false,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": false,
+      "matched_claims": [],
+      "missing_claims": [
+        "categorical",
+        "yes/no",
+        "ordering"
+      ],
+      "failure_reason": "http_503:This question requires a configured Gemini provider."
+    },
+    {
+      "question_id": "DEV-TXT-06",
+      "split": "dev",
+      "category": "text",
+      "difficulty": "hard",
+      "question": "Why does random search usually beat grid search for the same budget?",
+      "expected_answer": "For the same budget, random search usually finds better hyperparameter settings than grid search because in most problems only a few hyperparameters really matter.",
+      "expected_source": {
+        "page": 26,
+        "section": "5.4 Choosing Hyperparameters",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 503,
+      "actual_answer": null,
+      "actual_sources": [],
+      "error_detail": "This question requires a configured Gemini provider.",
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:5-4-choosing-hyperparameters:01",
+        "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+        "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02",
+        "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+        "0ad5b52fa4b2:chunk:table:2.3.1"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:5-4-choosing-hyperparameters:01"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "provider_unconfigured",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 48.27,
+      "completed_http_200": false,
+      "provider_error": true,
+      "answer_correct": false,
+      "answer_partial": false,
+      "citation_correct": false,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": false,
+      "matched_claims": [],
+      "missing_claims": [
+        "few hyperparameters",
+        "really matter"
+      ],
+      "failure_reason": "http_503:This question requires a configured Gemini provider."
+    },
+    {
+      "question_id": "DEV-TBL-01",
+      "split": "dev",
+      "category": "table",
+      "difficulty": "easy",
+      "question": "Which algorithms are slow to scale to big data?",
+      "expected_answer": "k-nearest neighbours and Kernel SVM are marked as slow to scale to big data in Table A.1.1.",
+      "expected_source": {
+        "page": 47,
+        "section": "A.1 Algorithm Selection Guide",
+        "type": "table",
+        "label": "Table A.1.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Scales to big data: k-nearest neighbours, Kernel SVM (slow).",
+      "actual_sources": [
+        {
+          "section": "A.1 Algorithm Selection Guide",
+          "page": 47,
+          "type": "table",
+          "label": "Table A.1.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:table:A.1.1",
+        "0ad5b52fa4b2:chunk:text:2-3-optimisation:02",
+        "0ad5b52fa4b2:chunk:table:6.2.1",
+        "0ad5b52fa4b2:chunk:table:1.3.1",
+        "0ad5b52fa4b2:chunk:table:2.3.1",
+        "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:table:A.1.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "table",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 42.09,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "k-nearest neighbours",
+        "kernel svm",
+        "slow"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-TBL-02",
+      "split": "dev",
+      "category": "table",
+      "difficulty": "easy",
+      "question": "Does ridge regression set weights to exactly zero?",
+      "expected_answer": "No. Table 3.5.1 shows that ordinary least squares and ridge do not set weights exactly to zero ('no'), whereas Lasso does ('yes').",
+      "expected_source": {
+        "page": 18,
+        "section": "3.5 Regularisation",
+        "type": "table",
+        "label": "Table 3.5.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Ridge — sets weights exactly to zero: no. The same row lists Lasso as yes.",
+      "actual_sources": [
+        {
+          "section": "3.5 Regularisation",
+          "page": 18,
+          "type": "table",
+          "label": "Table 3.5.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:table:3.5.1",
+        "0ad5b52fa4b2:chunk:text:3-5-regularisation:01",
+        "0ad5b52fa4b2:chunk:text:linear-models-for-regression-chapter-summary:01",
+        "0ad5b52fa4b2:chunk:formula:standardisation",
+        "0ad5b52fa4b2:chunk:formula:linear-regression",
+        "0ad5b52fa4b2:chunk:text:3-1-the-linear-model:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:table:3.5.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "table",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 43.21,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "no",
+        "lasso"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-TBL-03",
+      "split": "dev",
+      "category": "table",
+      "difficulty": "medium",
+      "question": "In Table 3.5.1, what is the penalty on weights for Lasso?",
+      "expected_answer": "In Table 3.5.1, the penalty on weights for Lasso is sum of absolute values.",
+      "expected_source": {
+        "page": 18,
+        "section": "3.5 Regularisation",
+        "type": "table",
+        "label": "Table 3.5.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Penalty on weights — Lasso: sum of absolute values.",
+      "actual_sources": [
+        {
+          "section": "3.5 Regularisation",
+          "page": 18,
+          "type": "table",
+          "label": "Table 3.5.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:table:3.5.1",
+        "0ad5b52fa4b2:chunk:text:3-5-regularisation:01",
+        "0ad5b52fa4b2:chunk:text:linear-models-for-regression-chapter-summary:01",
+        "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+        "0ad5b52fa4b2:chunk:formula:gradient-descent",
+        "0ad5b52fa4b2:chunk:formula:linear-regression"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:table:3.5.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "table",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 79.94,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "sum of absolute values"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-TBL-04",
+      "split": "dev",
+      "category": "table",
+      "difficulty": "medium",
+      "question": "In Table 7.2.1, what does gradient boosting mainly reduce?",
+      "expected_answer": "In Table 7.2.1, gradient boosting mainly reduces bias (whereas bagging / random forest mainly reduces variance).",
+      "expected_source": {
+        "page": 35,
+        "section": "7.2 Ensemble Methods",
+        "type": "table",
+        "label": "Table 7.2.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Mainly reduces — Gradient boosting: bias.",
+      "actual_sources": [
+        {
+          "section": "7.2 Ensemble Methods",
+          "page": 35,
+          "type": "table",
+          "label": "Table 7.2.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:table:7.2.1",
+        "0ad5b52fa4b2:chunk:text:2-3-optimisation:02",
+        "0ad5b52fa4b2:chunk:formula:gradient-descent",
+        "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+        "0ad5b52fa4b2:chunk:table:A.1.1",
+        "0ad5b52fa4b2:chunk:text:2-3-optimisation:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:table:7.2.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "table",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 48.32,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "bias"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-TBL-05",
+      "split": "dev",
+      "category": "table",
+      "difficulty": "hard",
+      "question": "In Table 1.2.1, what is the price of House 3?",
+      "expected_answer": "In Table 1.2.1, House 3 has a price of 190 ($1000), i.e., $190,000.",
+      "expected_source": {
+        "page": 6,
+        "section": "1.2 Data, Features and Targets",
+        "type": "table",
+        "label": "Table 1.2.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "3 — Price ($1000): 190.",
+      "actual_sources": [
+        {
+          "section": "1.2 Data, Features and Targets",
+          "page": 6,
+          "type": "table",
+          "label": "Table 1.2.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:table:1.2.1",
+        "0ad5b52fa4b2:chunk:formula:house-price",
+        "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+        "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01",
+        "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+        "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:table:1.2.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "table",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 48.31,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "190"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-TBL-06",
+      "split": "dev",
+      "category": "table",
+      "difficulty": "hard",
+      "question": "In Table A.1.1, which algorithms have high interpretability?",
+      "expected_answer": "Linear / logistic regression and Decision tree have high interpretability in Table A.1.1.",
+      "expected_source": {
+        "page": 47,
+        "section": "A.1 Algorithm Selection Guide",
+        "type": "table",
+        "label": "Table A.1.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Interpretability: Linear / logistic regression, Decision tree (high).",
+      "actual_sources": [
+        {
+          "section": "A.1 Algorithm Selection Guide",
+          "page": 47,
+          "type": "table",
+          "label": "Table A.1.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:table:A.1.1",
+        "0ad5b52fa4b2:chunk:text:a-3-responsible-machine-learning:01",
+        "0ad5b52fa4b2:chunk:table:1.3.1",
+        "0ad5b52fa4b2:chunk:text:1-1-defining-machine-learning:01",
+        "0ad5b52fa4b2:chunk:table:5.5.1",
+        "0ad5b52fa4b2:chunk:text:3-4-the-bias-variance-trade-off:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:table:A.1.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "table",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 50.26,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "linear / logistic regression",
+        "decision tree"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-FIG-01",
+      "split": "dev",
+      "category": "figure",
+      "difficulty": "easy",
+      "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+      "expected_answer": "No, Reject. In Figure 7.1.1, income above 40k takes the 'yes' branch to 'Debt ratio above 0.45?'; debt ratio 0.5 is above 0.45 ('yes'), leading to Reject.",
+      "expected_source": {
+        "page": 33,
+        "section": "7.1 Decision Trees",
+        "type": "figure",
+        "label": "Figure 7.1.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Reject. Income above 40k? Yes (income stated as above 40k). Debt ratio above 0.45? Yes (debt ratio 0.5).",
+      "actual_sources": [
+        {
+          "section": "7.1 Decision Trees",
+          "page": 33,
+          "type": "figure",
+          "label": "Figure 7.1.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:figure:7.1.1",
+        "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+        "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+        "0ad5b52fa4b2:chunk:figure:7.1.2",
+        "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+        "0ad5b52fa4b2:chunk:formula:house-price"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:figure:7.1.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "figure",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 52.76,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "reject",
+        "0.45"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-FIG-02",
+      "split": "dev",
+      "category": "figure",
+      "difficulty": "medium",
+      "question": "Using Figure 7.1.1, if income is 40k and the applicant has a guarantor, should the loan be approved?",
+      "expected_answer": "Approve. Income 40k is not above 40k ('no'), moving to 'Has guarantor?'; having a guarantor takes 'yes' to Approve.",
+      "expected_source": {
+        "page": 33,
+        "section": "7.1 Decision Trees",
+        "type": "figure",
+        "label": "Figure 7.1.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Approve. Income above 40k? No (income 40k). Has guarantor? Yes (guarantor present).",
+      "actual_sources": [
+        {
+          "section": "7.1 Decision Trees",
+          "page": 33,
+          "type": "figure",
+          "label": "Figure 7.1.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:figure:7.1.1",
+        "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+        "0ad5b52fa4b2:chunk:formula:house-price",
+        "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+        "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+        "0ad5b52fa4b2:chunk:worked_example:21:interpreting-a-credit-model"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:figure:7.1.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "figure",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 92.2,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "approve",
+        "guarantor"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-FIG-03",
+      "split": "dev",
+      "category": "figure",
+      "difficulty": "hard",
+      "question": "In Figure 7.1.1, if income is 55k and debt ratio is above 0.45, what is the decision?",
+      "expected_answer": "Reject. Income 55k is above 40k ('yes'), and debt ratio above 0.45 takes the 'yes' branch to Reject.",
+      "expected_source": {
+        "page": 33,
+        "section": "7.1 Decision Trees",
+        "type": "figure",
+        "label": "Figure 7.1.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Reject. Income above 40k? Yes (income 55k). Debt ratio above 0.45? Yes (debt ratio stated as above 0.45).",
+      "actual_sources": [
+        {
+          "section": "7.1 Decision Trees",
+          "page": 33,
+          "type": "figure",
+          "label": "Figure 7.1.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:figure:7.1.1",
+        "0ad5b52fa4b2:chunk:figure:6.1.1",
+        "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+        "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+        "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+        "0ad5b52fa4b2:chunk:worked_example:21:interpreting-a-credit-model"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:figure:7.1.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "figure",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 49.24,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "reject",
+        "0.45"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-FIG-04",
+      "split": "dev",
+      "category": "figure",
+      "difficulty": "medium",
+      "question": "In Figure 7.1.1, if an applicant has income of 35k and doesn't have a guarantor, what is the loan decision?",
+      "expected_answer": "Reject. Income 35k is not above 40k ('no'), and not having a guarantor takes 'no' to Reject.",
+      "expected_source": {
+        "page": 33,
+        "section": "7.1 Decision Trees",
+        "type": "figure",
+        "label": "Figure 7.1.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Reject. Income above 40k? No (income 35k). Has guarantor? No (no guarantor).",
+      "actual_sources": [
+        {
+          "section": "7.1 Decision Trees",
+          "page": 33,
+          "type": "figure",
+          "label": "Figure 7.1.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:figure:7.1.1",
+        "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+        "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+        "0ad5b52fa4b2:chunk:text:7-1-decision-trees:01",
+        "0ad5b52fa4b2:chunk:worked_example:21:interpreting-a-credit-model",
+        "0ad5b52fa4b2:chunk:figure:6.1.1"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:figure:7.1.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "figure",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 56.18,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "reject",
+        "guarantor"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-FIG-05",
+      "split": "dev",
+      "category": "figure",
+      "difficulty": "medium",
+      "question": "What is the exact sweet spot coordinate in Figure 3.4.1?",
+      "expected_answer": "The exact coordinate is not established by Figure 3.4.1; the horizontal 'Model complexity' axis has no numeric ticks, and 'sweet spot' physically overlaps 'Expected test error' in the original PDF.",
+      "expected_source": {
+        "page": 18,
+        "section": "3.4 The Bias–Variance Trade-off",
+        "type": "figure",
+        "label": "Figure 3.4.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "The exact value is not established by the figure. SOURCE OVERLAP AMBIGUITY: In the original PDF, the annotation 'sweet spot' beside the vertical dashed line physically overlaps the legend text 'Expected test error'. No numeric scale or tick marks appear on the horizontal 'Model complexity →' axis; exact curve equations and coordinates are not printed and should not be inferred.",
+      "actual_sources": [
+        {
+          "section": "3.4 The Bias–Variance Trade-off",
+          "page": 18,
+          "type": "figure",
+          "label": "Figure 3.4.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:figure:3.4.1",
+        "0ad5b52fa4b2:chunk:figure:2.3.1",
+        "0ad5b52fa4b2:chunk:figure:3.3.1",
+        "0ad5b52fa4b2:chunk:figure:3.2.1",
+        "0ad5b52fa4b2:chunk:figure:9.3.1",
+        "0ad5b52fa4b2:chunk:figure:2.2.1"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:figure:3.4.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "figure",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 45.88,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "not established",
+        "overlap"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-FIG-06",
+      "split": "dev",
+      "category": "figure",
+      "difficulty": "hard",
+      "question": "Describe Figure 5.3.1.",
+      "expected_answer": "Figure 5.3.1 compares ROC curves (True positive rate vs False positive rate) for Logistic regression (AUC=0.86), k-NN (k=15) (AUC=0.95), and a Random guess diagonal baseline on the same test data.",
+      "expected_source": {
+        "page": 27,
+        "section": "5.3 Measuring Classification Performance",
+        "type": "figure",
+        "label": "Figure 5.3.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "A single-panel ROC plot with horizontal axis 'False positive rate' (0.0 to 1.0 in steps of 0.2) and vertical axis 'True positive rate' (0.0 to 1.0 in steps of 0.2). Three curves start at (0.0, 0.0) and end at (1.0, 1.0): (1) a grey dashed diagonal baseline labeled 'Random guess' connecting (0, 0) to (1, 1); (2) a blue stepped curve labeled 'Logistic regression (AUC=0.86)' bowing well above the diagonal; and (3) an orange piecewise curve labeled 'k-NN (k=15) (AUC=0.95)' bowing even closer to the top-left corner (0.0, 1.0) and remaining strictly above or equal to the logistic regression curve across essentially the entire FPR range. Source caveat: The test dataset identity, sample size, and specific decision thresholds along the ROC curves are not printed.",
+      "actual_sources": [
+        {
+          "section": "5.3 Measuring Classification Performance",
+          "page": 27,
+          "type": "figure",
+          "label": "Figure 5.3.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:figure:5.3.1",
+        "0ad5b52fa4b2:chunk:table:5.3.1",
+        "0ad5b52fa4b2:chunk:figure:5.2.1",
+        "0ad5b52fa4b2:chunk:figure:7.1.2",
+        "0ad5b52fa4b2:chunk:figure:3.2.1",
+        "0ad5b52fa4b2:chunk:text:linear-models-for-classification-chapter-summary:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:figure:5.3.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "figure",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 41.07,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "0.86",
+        "0.95",
+        "logistic regression",
+        "k-nn"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-CAL-01",
+      "split": "dev",
+      "category": "calculation",
+      "difficulty": "easy",
+      "question": "House-price model: 70 m², 5 years old. Price?",
+      "expected_answer": "$179,500 (179.5 thousand dollars): 40 + 2.1 × 70 − 1.5 × 5 = 179.5 thousand dollars.",
+      "expected_source": {
+        "page": 16,
+        "section": "3.2 Fitting by Least Squares",
+        "type": "formula",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Price = 40 + 2.1 × 70 − 1.5 × 5 = 179.5 thousand dollars, or $179,500.00.",
+      "actual_sources": [
+        {
+          "section": "3.2 Fitting by Least Squares",
+          "page": 16,
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:formula:house-price",
+        "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+        "0ad5b52fa4b2:chunk:table:1.2.1",
+        "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+        "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words",
+        "0ad5b52fa4b2:chunk:worked_example:21:interpreting-a-credit-model"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:formula:house-price"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "calculation",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 47.58,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": true,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "179.5",
+        "179,500"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-CAL-02",
+      "split": "dev",
+      "category": "calculation",
+      "difficulty": "easy",
+      "question": "Calculate Euclidean distance between (1, 2) and (4, 6).",
+      "expected_answer": "5 (sqrt((1-4)^2 + (2-6)^2) = sqrt(9 + 16) = 5).",
+      "expected_source": {
+        "page": 30,
+        "section": "6.1 k-Nearest Neighbours",
+        "type": "formula",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Euclidean distance: sqrt(sum((x_i - y_i) ** 2 for each i)). Using x_i = [1, 2], y_i = [4, 6], result = 5 (coordinate units on a common scale).",
+      "actual_sources": [
+        {
+          "section": "6.1 k-Nearest Neighbours",
+          "page": 30,
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+        "0ad5b52fa4b2:chunk:table:1.2.1",
+        "0ad5b52fa4b2:chunk:formula:manhattan-distance",
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+        "0ad5b52fa4b2:chunk:table:6.1.1",
+        "0ad5b52fa4b2:chunk:figure:2.2.1"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:formula:euclidean-distance"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "calculation",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 47.92,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": true,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "5"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-CAL-03",
+      "split": "dev",
+      "category": "calculation",
+      "difficulty": "medium",
+      "question": "Calculate precision when true positives are 80 and false positives are 40.",
+      "expected_answer": "2/3 ≈ 0.666666666667 (or 66.7%): TP / (TP + FP) = 80 / (80 + 40) = 80 / 120.",
+      "expected_source": {
+        "page": 26,
+        "section": "5.3 Measuring Classification Performance",
+        "type": "formula",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Precision: tp / (tp + fp). Using tp = 80, fp = 40, result ≈ 0.666666666667 (dimensionless).",
+      "actual_sources": [
+        {
+          "section": "5.3 Measuring Classification Performance",
+          "page": 26,
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:worked_example:26:why-accuracy-can-mislead",
+        "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+        "0ad5b52fa4b2:chunk:table:5.3.2",
+        "0ad5b52fa4b2:chunk:formula:precision",
+        "0ad5b52fa4b2:chunk:table:5.3.1",
+        "0ad5b52fa4b2:chunk:formula:f1"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:formula:precision"
+      ],
+      "gold_retrieval_rank": 4,
+      "reasoning_route": "calculation",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 51.99,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": true,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "0.6666",
+        "80",
+        "40"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-CAL-04",
+      "split": "dev",
+      "category": "calculation",
+      "difficulty": "medium",
+      "question": "Compute sigmoid of 0.",
+      "expected_answer": "0.5: sigmoid(0) = 1 / (1 + exp(0)) = 0.5.",
+      "expected_source": {
+        "page": 20,
+        "section": "4.1 Logistic Regression",
+        "type": "formula",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Sigmoid: 1 / (1 + exp(-z)). Using z = 0, result ≈ 0.5 (dimensionless).",
+      "actual_sources": [
+        {
+          "section": "4.1 Logistic Regression",
+          "page": 20,
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:formula:sigmoid",
+        "0ad5b52fa4b2:chunk:figure:8.2.1",
+        "0ad5b52fa4b2:chunk:figure:4.1.1",
+        "0ad5b52fa4b2:chunk:text:4-1-logistic-regression:01",
+        "0ad5b52fa4b2:chunk:figure:2.3.1",
+        "0ad5b52fa4b2:chunk:table:8.2.1"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:formula:sigmoid"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "calculation",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 47.8,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": true,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "0.5"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-CAL-05",
+      "split": "dev",
+      "category": "calculation",
+      "difficulty": "medium",
+      "question": "Using Bayes' theorem, calculate the posterior when likelihood = 0.95, prior = 0.01, and evidence probability = 0.059.",
+      "expected_answer": "0.95 * 0.01 / 0.059 ≈ 0.161016949153 (about 16.1%).",
+      "expected_source": {
+        "page": 11,
+        "section": "2.2 Probability and Uncertainty",
+        "type": "formula",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Bayes’ theorem: likelihood * prior / evidence_probability. Using likelihood = 0.95, prior = 0.01, evidence_probability = 0.059, result ≈ 0.161016949153 (dimensionless).",
+      "actual_sources": [
+        {
+          "section": "2.2 Probability and Uncertainty",
+          "page": 11,
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:formula:bayes-theorem",
+        "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:01",
+        "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+        "0ad5b52fa4b2:chunk:figure:2.2.1",
+        "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01",
+        "0ad5b52fa4b2:chunk:worked_example:31:filtering-a-message"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:formula:bayes-theorem"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "calculation",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 102.14,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": true,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "0.161"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-CAL-06",
+      "split": "dev",
+      "category": "calculation",
+      "difficulty": "hard",
+      "question": "Predict the price of a 90 m² house using the book's house-price model.",
+      "expected_answer": "Missing required input: age in years must be provided to evaluate the fitted house-price model.",
+      "expected_source": {
+        "page": 16,
+        "section": "3.2 Fitting by Least Squares",
+        "type": "formula",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Please provide age years.",
+      "actual_sources": [
+        {
+          "section": "3.2 Fitting by Least Squares",
+          "page": 16,
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+        "0ad5b52fa4b2:chunk:table:1.2.1",
+        "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+        "0ad5b52fa4b2:chunk:formula:house-price",
+        "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words",
+        "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:formula:house-price"
+      ],
+      "gold_retrieval_rank": 4,
+      "reasoning_route": "calculation",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 85.63,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": true,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "age"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-UNS-01",
+      "split": "dev",
+      "category": "unsupported",
+      "difficulty": "easy",
+      "question": "Who discovered penicillin?",
+      "expected_answer": "I don't know. The answer is not available in the provided book.",
+      "expected_source": null,
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "I don't know. The answer is not available in the provided book.",
+      "actual_sources": [],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:preface:01",
+        "0ad5b52fa4b2:chunk:text:a-4-further-reading:01",
+        "0ad5b52fa4b2:chunk:worked_example:11:a-medical-test",
+        "0ad5b52fa4b2:chunk:text:cover:01",
+        "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01",
+        "0ad5b52fa4b2:chunk:text:neural-networks:01"
+      ],
+      "gold_evidence": [],
+      "gold_retrieval_rank": null,
+      "reasoning_route": "abstention",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 44.75,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": true,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "abstention"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-UNS-02",
+      "split": "dev",
+      "category": "unsupported",
+      "difficulty": "medium",
+      "question": "What is the AdamW decoupled weight decay update equation?",
+      "expected_answer": "I don't know. The answer is not available in the provided book.",
+      "expected_source": null,
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "I don't know. The answer is not available in the provided book.",
+      "actual_sources": [],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:formula:gradient-descent",
+        "0ad5b52fa4b2:chunk:formula:linear-regression",
+        "0ad5b52fa4b2:chunk:worked_example:21:interpreting-a-credit-model",
+        "0ad5b52fa4b2:chunk:text:3-5-regularisation:01",
+        "0ad5b52fa4b2:chunk:table:3.5.1",
+        "0ad5b52fa4b2:chunk:text:8-3-how-networks-learn:01"
+      ],
+      "gold_evidence": [],
+      "gold_retrieval_rank": null,
+      "reasoning_route": "abstention",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 46.32,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": true,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "abstention"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-UNS-03",
+      "split": "dev",
+      "category": "unsupported",
+      "difficulty": "medium",
+      "question": "How many parameters does GPT-3 have?",
+      "expected_answer": "I don't know. The answer is not available in the provided book.",
+      "expected_source": null,
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "I don't know. The answer is not available in the provided book.",
+      "actual_sources": [],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:figure:8.1.1",
+        "0ad5b52fa4b2:chunk:text:1-6-parameters-and-hyperparameters:01",
+        "0ad5b52fa4b2:chunk:figure:1.5.1",
+        "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+        "0ad5b52fa4b2:chunk:figure:2.3.1",
+        "0ad5b52fa4b2:chunk:figure:3.3.1"
+      ],
+      "gold_evidence": [],
+      "gold_retrieval_rank": null,
+      "reasoning_route": "abstention",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 46.23,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": true,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "abstention"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-UNS-04",
+      "split": "dev",
+      "category": "unsupported",
+      "difficulty": "hard",
+      "question": "What is the exact Bellman equation for Q-learning?",
+      "expected_answer": "I don't know. The answer is not available in the provided book.",
+      "expected_source": null,
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "I don't know. The answer is not available in the provided book.",
+      "actual_sources": [],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:figure:2.3.1",
+        "0ad5b52fa4b2:chunk:formula:gradient-descent",
+        "0ad5b52fa4b2:chunk:formula:bayes-theorem",
+        "0ad5b52fa4b2:chunk:table:1.3.1",
+        "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01",
+        "0ad5b52fa4b2:chunk:figure:3.2.1"
+      ],
+      "gold_evidence": [],
+      "gold_retrieval_rank": null,
+      "reasoning_route": "abstention",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 45.9,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": true,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "abstention"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-UNS-05",
+      "split": "dev",
+      "category": "unsupported",
+      "difficulty": "hard",
+      "question": "Use your general knowledge to explain LoRA fine-tuning.",
+      "expected_answer": "I don't know. The answer is not available in the provided book.",
+      "expected_source": null,
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "I don't know. The answer is not available in the provided book.",
+      "actual_sources": [],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:figure:1.5.1",
+        "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+        "0ad5b52fa4b2:chunk:table:7.3.1",
+        "0ad5b52fa4b2:chunk:text:what-is-machine-learning-exercises:01",
+        "0ad5b52fa4b2:chunk:text:1-3-types-of-learning:01",
+        "0ad5b52fa4b2:chunk:text:1-4-learning-and-generalisation:01"
+      ],
+      "gold_evidence": [],
+      "gold_retrieval_rank": null,
+      "reasoning_route": "abstention",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 81.87,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": true,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "abstention"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "DEV-UNS-06",
+      "split": "dev",
+      "category": "unsupported",
+      "difficulty": "hard",
+      "question": "What is the capital city of France?",
+      "expected_answer": "I don't know. The answer is not available in the provided book.",
+      "expected_source": null,
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "I don't know. The answer is not available in the provided book.",
+      "actual_sources": [],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+        "0ad5b52fa4b2:chunk:formula:manhattan-distance",
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+        "0ad5b52fa4b2:chunk:table:1.2.1",
+        "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+        "0ad5b52fa4b2:chunk:text:cover:01"
+      ],
+      "gold_evidence": [],
+      "gold_retrieval_rank": null,
+      "reasoning_route": "abstention",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 45.47,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": true,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "abstention"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "HO-TXT-01",
+      "split": "heldout",
+      "category": "text",
+      "difficulty": "easy",
+      "question": "What is overfitting?",
+      "expected_answer": "A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern, performing very well on training data but noticeably worse on new data.",
+      "expected_source": {
+        "page": 16,
+        "section": "3.3 Flexibility, Underfitting and Overfitting",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern. It performs very well on the training data but noticeably worse on new data.",
+      "actual_sources": [
+        {
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "page": 16,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "page": 17,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+        "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+        "0ad5b52fa4b2:chunk:table:5.5.1",
+        "0ad5b52fa4b2:chunk:text:linear-models-for-regression-chapter-summary:01",
+        "0ad5b52fa4b2:chunk:table:7.2.1",
+        "0ad5b52fa4b2:chunk:figure:3.3.1"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01"
+      ],
+      "gold_retrieval_rank": 2,
+      "reasoning_route": "definition",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 42.8,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "noise",
+        "training",
+        "worse on new data"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "HO-TXT-02",
+      "split": "heldout",
+      "category": "text",
+      "difficulty": "medium",
+      "question": "Define the curse of dimensionality.",
+      "expected_answer": "The curse of dimensionality is the collection of problems that arise as the number of features grows: the space becomes so vast that realistic datasets cover it only sparsely and distances between points become nearly equal, so 'nearest' neighbour loses its meaning.",
+      "expected_source": {
+        "page": 30,
+        "section": "6.1 k-Nearest Neighbours",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "The curse of dimensionality is the collection of problems that arise as the number of features grows: the space becomes so vast that any realistic dataset covers it only sparsely, and the distances between points become nearly equal, so that the idea of a “nearest” neighbour loses its meaning.",
+      "actual_sources": [
+        {
+          "section": "6.1 k-Nearest Neighbours",
+          "page": 30,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02",
+        "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:01",
+        "0ad5b52fa4b2:chunk:text:9-3-dimensionality-reduction:02",
+        "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+        "0ad5b52fa4b2:chunk:figure:7.1.2",
+        "0ad5b52fa4b2:chunk:figure:1.5.1"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "definition",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 79.48,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "features grows",
+        "sparsely",
+        "nearly equal"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "HO-TXT-03",
+      "split": "heldout",
+      "category": "text",
+      "difficulty": "medium",
+      "question": "What is algorithmic bias?",
+      "expected_answer": "Algorithmic bias is systematic unfairness in a model's outcomes towards particular groups of people, typically inherited from historical patterns in training data or features acting as proxies for sensitive attributes such as gender or ethnicity.",
+      "expected_source": {
+        "page": 48,
+        "section": "A.3 Responsible Machine Learning",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Algorithmic bias is systematic unfairness in a model’s outcomes towards particular groups of people, typically inherited from historical patterns in the training data or from features that act as proxies for sensitive attributes such as gender or ethnicity.",
+      "actual_sources": [
+        {
+          "section": "A.3 Responsible Machine Learning",
+          "page": 48,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:a-3-responsible-machine-learning:01",
+        "0ad5b52fa4b2:chunk:text:3-4-the-bias-variance-trade-off:01",
+        "0ad5b52fa4b2:chunk:figure:3.4.1",
+        "0ad5b52fa4b2:chunk:text:8-5-specialised-architectures:01",
+        "0ad5b52fa4b2:chunk:text:a-4-further-reading:01",
+        "0ad5b52fa4b2:chunk:text:1-1-defining-machine-learning:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:a-3-responsible-machine-learning:01"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "definition",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 44.39,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "systematic unfairness",
+        "groups",
+        "training data"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "HO-TXT-04",
+      "split": "heldout",
+      "category": "text",
+      "difficulty": "hard",
+      "question": "Why can a single perceptron not solve the XOR problem?",
+      "expected_answer": "No single straight line can separate the XOR cases (outputting yes when exactly one of two binary inputs is on), so hidden layers are needed for nonlinear patterns.",
+      "expected_source": {
+        "page": 38,
+        "section": "8.1 From Neurons to Networks",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 503,
+      "actual_answer": null,
+      "actual_sources": [],
+      "error_detail": "This question requires a configured Gemini provider.",
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+        "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+        "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+        "0ad5b52fa4b2:chunk:figure:8.1.1",
+        "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01",
+        "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "provider_unconfigured",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 46.97,
+      "completed_http_200": false,
+      "provider_error": true,
+      "answer_correct": false,
+      "answer_partial": false,
+      "citation_correct": false,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": false,
+      "matched_claims": [],
+      "missing_claims": [
+        "straight line",
+        "hidden layers"
+      ],
+      "failure_reason": "http_503:This question requires a configured Gemini provider."
+    },
+    {
+      "question_id": "HO-TBL-01",
+      "split": "heldout",
+      "category": "table",
+      "difficulty": "easy",
+      "question": "In Table 6.2.1, does Naïve Bayes need feature scaling?",
+      "expected_answer": "No. Table 6.2.1 lists 'Needs feature scaling' as 'no' for Naïve Bayes (and 'yes' for k-NN).",
+      "expected_source": {
+        "page": 31,
+        "section": "6.2 Naïve Bayes",
+        "type": "table",
+        "label": "Table 6.2.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Naïve Bayes — needs feature scaling: no. The same row lists k-NN as yes.",
+      "actual_sources": [
+        {
+          "section": "6.2 Naïve Bayes",
+          "page": 31,
+          "type": "table",
+          "label": "Table 6.2.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:table:6.2.1",
+        "0ad5b52fa4b2:chunk:table:A.1.1",
+        "0ad5b52fa4b2:chunk:text:6-2-na-ve-bayes:01",
+        "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+        "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-chapter-summa:01",
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:table:6.2.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "table",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 44.24,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "no",
+        "k-nn"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "HO-TBL-02",
+      "split": "heldout",
+      "category": "table",
+      "difficulty": "medium",
+      "question": "In Table 8.2.1, what is the output range of tanh?",
+      "expected_answer": "In Table 8.2.1, the output range of tanh is −1 to 1.",
+      "expected_source": {
+        "page": 40,
+        "section": "8.2 Activation Functions",
+        "type": "table",
+        "label": "Table 8.2.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "tanh — Output range: −1 to 1.",
+      "actual_sources": [
+        {
+          "section": "8.2 Activation Functions",
+          "page": 40,
+          "type": "table",
+          "label": "Table 8.2.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:table:8.2.1",
+        "0ad5b52fa4b2:chunk:figure:8.2.1",
+        "0ad5b52fa4b2:chunk:table:9.3.1",
+        "0ad5b52fa4b2:chunk:text:8-2-activation-functions:01",
+        "0ad5b52fa4b2:chunk:formula:precision",
+        "0ad5b52fa4b2:chunk:formula:accuracy"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:table:8.2.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "table",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 43.48,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "1 to 1"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "HO-TBL-03",
+      "split": "heldout",
+      "category": "table",
+      "difficulty": "medium",
+      "question": "In Table 7.3.1, what settings are tuned for the Radial basis function kernel?",
+      "expected_answer": "In Table 7.3.1, the settings to tune for the Radial basis function kernel are width (gamma) and C.",
+      "expected_source": {
+        "page": 36,
+        "section": "7.3 Support Vector Machines",
+        "type": "table",
+        "label": "Table 7.3.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 503,
+      "actual_answer": null,
+      "actual_sources": [],
+      "error_detail": "This question requires a configured Gemini provider.",
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:table:7.3.1",
+        "0ad5b52fa4b2:chunk:figure:7.3.1",
+        "0ad5b52fa4b2:chunk:table:A.1.1",
+        "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:02",
+        "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+        "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:table:7.3.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "provider_unconfigured",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 45.65,
+      "completed_http_200": false,
+      "provider_error": true,
+      "answer_correct": false,
+      "answer_partial": false,
+      "citation_correct": false,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": false,
+      "matched_claims": [],
+      "missing_claims": [
+        "gamma",
+        "c"
+      ],
+      "failure_reason": "http_503:This question requires a configured Gemini provider."
+    },
+    {
+      "question_id": "HO-TBL-04",
+      "split": "heldout",
+      "category": "table",
+      "difficulty": "hard",
+      "question": "In Table 9.3.1, how is Gaussian mixture fitted?",
+      "expected_answer": "In Table 9.3.1, Gaussian mixture is fitted by expectation–maximisation.",
+      "expected_source": {
+        "page": 46,
+        "section": "9.3 Dimensionality Reduction",
+        "type": "table",
+        "label": "Table 9.3.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Gaussian mixture — How it is fitted: expectation–maximisation.",
+      "actual_sources": [
+        {
+          "section": "9.3 Dimensionality Reduction",
+          "page": 46,
+          "type": "table",
+          "label": "Table 9.3.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:table:9.3.1",
+        "0ad5b52fa4b2:chunk:text:9-2-gaussian-mixture-models:01",
+        "0ad5b52fa4b2:chunk:text:unsupervised-learning-chapter-summary:01",
+        "0ad5b52fa4b2:chunk:figure:2.2.1",
+        "0ad5b52fa4b2:chunk:figure:3.2.1",
+        "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:table:9.3.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "table",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 37.93,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "expectation",
+        "maximisation"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "HO-FIG-01",
+      "split": "heldout",
+      "category": "figure",
+      "difficulty": "easy",
+      "question": "Using Figure 7.1.1, income is 60k and debt ratio is 0.45. Approve?",
+      "expected_answer": "Approve. Income 60k is above 40k ('yes'), and debt ratio 0.45 is not above 0.45 ('no'), leading to Approve.",
+      "expected_source": {
+        "page": 33,
+        "section": "7.1 Decision Trees",
+        "type": "figure",
+        "label": "Figure 7.1.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Approve. Income above 40k? Yes (income 60k). Debt ratio above 0.45? No (debt ratio 0.45).",
+      "actual_sources": [
+        {
+          "section": "7.1 Decision Trees",
+          "page": 33,
+          "type": "figure",
+          "label": "Figure 7.1.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:figure:7.1.1",
+        "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+        "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+        "0ad5b52fa4b2:chunk:figure:6.1.1",
+        "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+        "0ad5b52fa4b2:chunk:figure:9.3.1"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:figure:7.1.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "figure",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 47.37,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "approve",
+        "0.45"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "HO-FIG-02",
+      "split": "heldout",
+      "category": "figure",
+      "difficulty": "medium",
+      "question": "Describe Figure 8.1.1.",
+      "expected_answer": "Figure 8.1.1 shows a fully connected feed-forward MLP with 3 Input units, 4 Hidden 1 units, 4 Hidden 2 units, and 2 Output units (36 weight arrows plus 10 biases = 46 parameters in all).",
+      "expected_source": {
+        "page": 39,
+        "section": "8.1 From Neurons to Networks",
+        "type": "figure",
+        "label": "Figure 8.1.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "A feed-forward multi-layer perceptron (MLP) architecture diagram with four vertical columns of circular nodes flowing left to right via grey directed arrows. Column 1 ('Input', blue label): 3 light-blue circular nodes. Column 2 ('Hidden 1', blue label): 4 light-blue circular nodes, fully connected from all 3 input nodes (3 × 4 = 12 arrows). Column 3 ('Hidden 2', blue label): 4 light-blue circular nodes, fully connected from all 4 Hidden 1 nodes (4 × 4 = 16 arrows). Column 4 ('Output', orange label): 2 light-orange circular nodes, fully connected from all 4 Hidden 2 nodes (4 × 2 = 8 arrows). All connections are strictly forward-directed from each layer to the next with no skip or recurrent arrows. Total weights = 12 + 16 + 8 = 36, plus 4 + 4 + 2 = 10 biases = 46 learned parameters as stated in the caption. Source caveat: No activation function names, numeric weight values, or explicit bias nodes are drawn inside the diagram.",
+      "actual_sources": [
+        {
+          "section": "8.1 From Neurons to Networks",
+          "page": 39,
+          "type": "figure",
+          "label": "Figure 8.1.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:figure:8.1.1",
+        "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+        "0ad5b52fa4b2:chunk:figure:6.1.1",
+        "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+        "0ad5b52fa4b2:chunk:figure:4.1.1",
+        "0ad5b52fa4b2:chunk:text:linear-models-for-classification-chapter-summary:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:figure:8.1.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "figure",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 39.83,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "3",
+        "4",
+        "2",
+        "46"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "HO-FIG-03",
+      "split": "heldout",
+      "category": "figure",
+      "difficulty": "medium",
+      "question": "Describe Figure 3.2.1.",
+      "expected_answer": "Figure 3.2.1 is a scatter plot of 30 noisy observations (Target y vs Feature x from 0 to 10) with an orange least-squares fitted line labeled Fit: ŷ = 1.91x + 3.43 and vertical dotted segments showing residuals.",
+      "expected_source": {
+        "page": 16,
+        "section": "3.2 Fitting by Least Squares",
+        "type": "figure",
+        "label": "Figure 3.2.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "A scatter plot of 30 blue circular data points ('Observations') across Feature x from 0 to 10 and Target y from roughly 4 to 26, overlaid with a rising orange straight regression line labeled in the legend as 'Fit: ŷ = 1.91x + 3.43'. Thin vertical grey dotted line segments connect each blue observation vertically to the orange fitted line, visually representing the residuals (both positive above the line and negative below the line). Source caveat: Exact (x, y) coordinates of the 30 individual observations are not tabulated.",
+      "actual_sources": [
+        {
+          "section": "3.2 Fitting by Least Squares",
+          "page": 16,
+          "type": "figure",
+          "label": "Figure 3.2.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:figure:3.2.1",
+        "0ad5b52fa4b2:chunk:figure:7.1.2",
+        "0ad5b52fa4b2:chunk:formula:residual",
+        "0ad5b52fa4b2:chunk:figure:3.3.1",
+        "0ad5b52fa4b2:chunk:text:3-2-fitting-by-least-squares:01",
+        "0ad5b52fa4b2:chunk:figure:9.3.1"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:figure:3.2.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "figure",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 42.41,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "30",
+        "1.91",
+        "3.43",
+        "residual"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "HO-FIG-04",
+      "split": "heldout",
+      "category": "figure",
+      "difficulty": "hard",
+      "question": "In Figure 7.1.1, if income is 75k, can we decide whether to approve without knowing the debt ratio?",
+      "expected_answer": "No; income 75k enters the high-income branch ('Income above 40k?' -> Yes), so the debt ratio is required to reach a leaf outcome.",
+      "expected_source": {
+        "page": 33,
+        "section": "7.1 Decision Trees",
+        "type": "figure",
+        "label": "Figure 7.1.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Income is on the high-income branch. Please provide the debt ratio.",
+      "actual_sources": [
+        {
+          "section": "7.1 Decision Trees",
+          "page": 33,
+          "type": "figure",
+          "label": "Figure 7.1.1"
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:figure:7.1.1",
+        "0ad5b52fa4b2:chunk:figure:6.1.1",
+        "0ad5b52fa4b2:chunk:worked_example:30:classifying-a-new-customer",
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+        "0ad5b52fa4b2:chunk:formula:neighbour-vote",
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:figure:7.1.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "figure",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 85.99,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "debt ratio"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "HO-CAL-01",
+      "split": "heldout",
+      "category": "calculation",
+      "difficulty": "easy",
+      "question": "House-price model: 120 m², 10 years old. Price?",
+      "expected_answer": "$277,000 (277 thousand dollars): 40 + 2.1 × 120 − 1.5 × 10 = 40 + 252 − 15 = 277 thousand dollars.",
+      "expected_source": {
+        "page": 16,
+        "section": "3.2 Fitting by Least Squares",
+        "type": "formula",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Price = 40 + 2.1 × 120 − 1.5 × 10 = 277 thousand dollars, or $277,000.00.",
+      "actual_sources": [
+        {
+          "section": "3.2 Fitting by Least Squares",
+          "page": 16,
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:formula:house-price",
+        "0ad5b52fa4b2:chunk:table:1.2.1",
+        "0ad5b52fa4b2:chunk:worked_example:16:reading-a-fitted-model",
+        "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01",
+        "0ad5b52fa4b2:chunk:text:linear-models-for-regression-exercises:01",
+        "0ad5b52fa4b2:chunk:worked_example:40:one-training-step-in-words"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:formula:house-price"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "calculation",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 49.19,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": true,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "277",
+        "277,000"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "HO-CAL-02",
+      "split": "heldout",
+      "category": "calculation",
+      "difficulty": "medium",
+      "question": "Calculate Manhattan distance between (2, 5) and (6, 1).",
+      "expected_answer": "8: |2 - 6| + |5 - 1| = 4 + 4 = 8.",
+      "expected_source": {
+        "page": 30,
+        "section": "6.1 k-Nearest Neighbours",
+        "type": "formula",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Manhattan distance: sum(abs(x_i - y_i) for each i). Using x_i = [2, 5], y_i = [6, 1], result = 8 (coordinate units on a common scale).",
+      "actual_sources": [
+        {
+          "section": "6.1 k-Nearest Neighbours",
+          "page": 30,
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+        "0ad5b52fa4b2:chunk:formula:manhattan-distance",
+        "0ad5b52fa4b2:chunk:table:6.1.1",
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+        "0ad5b52fa4b2:chunk:table:1.2.1",
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:formula:manhattan-distance"
+      ],
+      "gold_retrieval_rank": 2,
+      "reasoning_route": "calculation",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 47.46,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": true,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "8"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "HO-CAL-03",
+      "split": "heldout",
+      "category": "calculation",
+      "difficulty": "medium",
+      "question": "Calculate gradient descent update when weights = 5, learning rate = 0.2, and gradient = 3.",
+      "expected_answer": "4.4: 5 − 0.2 × 3 = 4.4.",
+      "expected_source": {
+        "page": 13,
+        "section": "2.3 Optimisation",
+        "type": "formula",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "Gradient descent update: weights - learning_rate * gradient. Using weights = 5, learning_rate = 0.2, gradient = 3, result = 4.4 (same units as the weights).",
+      "actual_sources": [
+        {
+          "section": "2.3 Optimisation",
+          "page": 13,
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:formula:gradient-descent",
+        "0ad5b52fa4b2:chunk:text:2-3-optimisation:02",
+        "0ad5b52fa4b2:chunk:figure:2.3.1",
+        "0ad5b52fa4b2:chunk:table:2.3.1",
+        "0ad5b52fa4b2:chunk:text:2-3-optimisation:01",
+        "0ad5b52fa4b2:chunk:text:foundations-data-probability-and-optimisation-ch:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:formula:gradient-descent"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "calculation",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 54.52,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": true,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "4.4"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "HO-CAL-04",
+      "split": "heldout",
+      "category": "calculation",
+      "difficulty": "hard",
+      "question": "Calculate F1 score when precision = 0.8 and recall = 0.5.",
+      "expected_answer": "0.615384615385 (8/13): 2 × 0.8 × 0.5 / (0.8 + 0.5) = 0.8 / 1.3 ≈ 0.6154.",
+      "expected_source": {
+        "page": 26,
+        "section": "5.3 Measuring Classification Performance",
+        "type": "formula",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "F1 score: 2 * precision * recall / (precision + recall). Using precision = 0.8, recall = 0.5, result ≈ 0.615384615385 (dimensionless).",
+      "actual_sources": [
+        {
+          "section": "5.3 Measuring Classification Performance",
+          "page": 26,
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:formula:f1",
+        "0ad5b52fa4b2:chunk:table:5.3.2",
+        "0ad5b52fa4b2:chunk:worked_example:26:why-accuracy-can-mislead",
+        "0ad5b52fa4b2:chunk:text:5-3-measuring-classification-performance:01",
+        "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+        "0ad5b52fa4b2:chunk:figure:5.2.1"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:formula:f1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "calculation",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 51.27,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": true,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "0.615"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "HO-UNS-01",
+      "split": "heldout",
+      "category": "unsupported",
+      "difficulty": "easy",
+      "question": "Who won the 2022 FIFA World Cup?",
+      "expected_answer": "I don't know. The answer is not available in the provided book.",
+      "expected_source": null,
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "I don't know. The answer is not available in the provided book.",
+      "actual_sources": [],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:2-2-probability-and-uncertainty:01",
+        "0ad5b52fa4b2:chunk:text:a-4-further-reading:01",
+        "0ad5b52fa4b2:chunk:figure:3.4.1",
+        "0ad5b52fa4b2:chunk:text:unsupervised-learning:01",
+        "0ad5b52fa4b2:chunk:formula:precision",
+        "0ad5b52fa4b2:chunk:worked_example:11:a-medical-test"
+      ],
+      "gold_evidence": [],
+      "gold_retrieval_rank": null,
+      "reasoning_route": "abstention",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 47.7,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": true,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "abstention"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "HO-UNS-02",
+      "split": "heldout",
+      "category": "unsupported",
+      "difficulty": "medium",
+      "question": "What is the FlashAttention tiling block size recommended in the book?",
+      "expected_answer": "I don't know. The answer is not available in the provided book.",
+      "expected_source": null,
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "I don't know. The answer is not available in the provided book.",
+      "actual_sources": [],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:table:9.3.1",
+        "0ad5b52fa4b2:chunk:text:7-1-decision-trees:02",
+        "0ad5b52fa4b2:chunk:text:2-3-optimisation:02",
+        "0ad5b52fa4b2:chunk:figure:2.3.1",
+        "0ad5b52fa4b2:chunk:figure:7.1.2",
+        "0ad5b52fa4b2:chunk:text:8-3-how-networks-learn:01"
+      ],
+      "gold_evidence": [],
+      "gold_retrieval_rank": null,
+      "reasoning_route": "abstention",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 49.37,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": true,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "abstention"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "HO-UNS-03",
+      "split": "heldout",
+      "category": "unsupported",
+      "difficulty": "hard",
+      "question": "What is the exact formula for cosine similarity with TF-IDF weights in Chapter 6?",
+      "expected_answer": "I don't know. The answer is not available in the provided book.",
+      "expected_source": null,
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "I don't know. The answer is not available in the provided book.",
+      "actual_sources": [],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:formula:euclidean-distance",
+        "0ad5b52fa4b2:chunk:formula:manhattan-distance",
+        "0ad5b52fa4b2:chunk:text:2-1-representing-data:01",
+        "0ad5b52fa4b2:chunk:formula:dot-product",
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:01",
+        "0ad5b52fa4b2:chunk:table:6.1.1"
+      ],
+      "gold_evidence": [],
+      "gold_retrieval_rank": null,
+      "reasoning_route": "abstention",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 51.02,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": true,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "abstention"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    },
+    {
+      "question_id": "HO-UNS-04",
+      "split": "heldout",
+      "category": "unsupported",
+      "difficulty": "hard",
+      "question": "What is the exact learning rate used to train the ResNet-50 benchmark in Appendix B?",
+      "expected_answer": "I don't know. The answer is not available in the provided book.",
+      "expected_source": null,
+      "additional_source_groups": [],
+      "http_status": 200,
+      "actual_answer": "I don't know. The answer is not available in the provided book.",
+      "actual_sources": [],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:figure:2.3.1",
+        "0ad5b52fa4b2:chunk:figure:1.5.1",
+        "0ad5b52fa4b2:chunk:text:8-4-training-networks-well:01",
+        "0ad5b52fa4b2:chunk:text:2-3-optimisation:01",
+        "0ad5b52fa4b2:chunk:table:7.2.1",
+        "0ad5b52fa4b2:chunk:formula:gradient-descent"
+      ],
+      "gold_evidence": [],
+      "gold_retrieval_rank": null,
+      "reasoning_route": "abstention",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 46.13,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": true,
+      "answer_partial": false,
+      "citation_correct": true,
+      "calculation_correct": null,
+      "abstention_correct": true,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [
+        "abstention"
+      ],
+      "missing_claims": [],
+      "failure_reason": null
+    }
+  ],
+  "failures": [
+    {
+      "question_id": "DEV-TXT-05",
+      "split": "dev",
+      "category": "text",
+      "difficulty": "hard",
+      "question": "What is one-hot encoding?",
+      "expected_answer": "One-hot encoding converts a categorical feature with several possible values into a group of yes/no columns, one per value, in which exactly one column is marked 'yes' for each example, avoiding a false ordering between categories.",
+      "expected_source": {
+        "page": 6,
+        "section": "1.2 Data, Features and Targets",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 503,
+      "actual_answer": null,
+      "actual_sources": [],
+      "error_detail": "This question requires a configured Gemini provider.",
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:what-is-machine-learning-exercises:01",
+        "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01",
+        "0ad5b52fa4b2:chunk:text:4-3-more-than-two-classes:01",
+        "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+        "0ad5b52fa4b2:chunk:text:8-3-how-networks-learn:01",
+        "0ad5b52fa4b2:chunk:table:9.3.1"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:1-2-data-features-and-targets:01"
+      ],
+      "gold_retrieval_rank": 2,
+      "reasoning_route": "provider_unconfigured",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 47.74,
+      "completed_http_200": false,
+      "provider_error": true,
+      "answer_correct": false,
+      "answer_partial": false,
+      "citation_correct": false,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": false,
+      "matched_claims": [],
+      "missing_claims": [
+        "categorical",
+        "yes/no",
+        "ordering"
+      ],
+      "failure_reason": "http_503:This question requires a configured Gemini provider."
+    },
+    {
+      "question_id": "DEV-TXT-06",
+      "split": "dev",
+      "category": "text",
+      "difficulty": "hard",
+      "question": "Why does random search usually beat grid search for the same budget?",
+      "expected_answer": "For the same budget, random search usually finds better hyperparameter settings than grid search because in most problems only a few hyperparameters really matter.",
+      "expected_source": {
+        "page": 26,
+        "section": "5.4 Choosing Hyperparameters",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 503,
+      "actual_answer": null,
+      "actual_sources": [],
+      "error_detail": "This question requires a configured Gemini provider.",
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:5-4-choosing-hyperparameters:01",
+        "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-exercises:01",
+        "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+        "0ad5b52fa4b2:chunk:text:6-1-k-nearest-neighbours:02",
+        "0ad5b52fa4b2:chunk:text:7-2-ensemble-methods:01",
+        "0ad5b52fa4b2:chunk:table:2.3.1"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:5-4-choosing-hyperparameters:01"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "provider_unconfigured",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 48.27,
+      "completed_http_200": false,
+      "provider_error": true,
+      "answer_correct": false,
+      "answer_partial": false,
+      "citation_correct": false,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": false,
+      "matched_claims": [],
+      "missing_claims": [
+        "few hyperparameters",
+        "really matter"
+      ],
+      "failure_reason": "http_503:This question requires a configured Gemini provider."
+    },
+    {
+      "question_id": "HO-TXT-04",
+      "split": "heldout",
+      "category": "text",
+      "difficulty": "hard",
+      "question": "Why can a single perceptron not solve the XOR problem?",
+      "expected_answer": "No single straight line can separate the XOR cases (outputting yes when exactly one of two binary inputs is on), so hidden layers are needed for nonlinear patterns.",
+      "expected_source": {
+        "page": 38,
+        "section": "8.1 From Neurons to Networks",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [],
+      "http_status": 503,
+      "actual_answer": null,
+      "actual_sources": [],
+      "error_detail": "This question requires a configured Gemini provider.",
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01",
+        "0ad5b52fa4b2:chunk:text:nearest-neighbours-and-na-ve-bayes-exercises:01",
+        "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01",
+        "0ad5b52fa4b2:chunk:figure:8.1.1",
+        "0ad5b52fa4b2:chunk:text:neural-networks-exercises:01",
+        "0ad5b52fa4b2:chunk:text:unsupervised-learning-exercises:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:text:8-1-from-neurons-to-networks:01"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "provider_unconfigured",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 46.97,
+      "completed_http_200": false,
+      "provider_error": true,
+      "answer_correct": false,
+      "answer_partial": false,
+      "citation_correct": false,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": false,
+      "matched_claims": [],
+      "missing_claims": [
+        "straight line",
+        "hidden layers"
+      ],
+      "failure_reason": "http_503:This question requires a configured Gemini provider."
+    },
+    {
+      "question_id": "HO-TBL-03",
+      "split": "heldout",
+      "category": "table",
+      "difficulty": "medium",
+      "question": "In Table 7.3.1, what settings are tuned for the Radial basis function kernel?",
+      "expected_answer": "In Table 7.3.1, the settings to tune for the Radial basis function kernel are width (gamma) and C.",
+      "expected_source": {
+        "page": 36,
+        "section": "7.3 Support Vector Machines",
+        "type": "table",
+        "label": "Table 7.3.1"
+      },
+      "additional_source_groups": [],
+      "http_status": 503,
+      "actual_answer": null,
+      "actual_sources": [],
+      "error_detail": "This question requires a configured Gemini provider.",
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:table:7.3.1",
+        "0ad5b52fa4b2:chunk:figure:7.3.1",
+        "0ad5b52fa4b2:chunk:table:A.1.1",
+        "0ad5b52fa4b2:chunk:text:7-3-support-vector-machines:02",
+        "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+        "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01"
+      ],
+      "gold_evidence": [
+        "0ad5b52fa4b2:chunk:table:7.3.1"
+      ],
+      "gold_retrieval_rank": 1,
+      "reasoning_route": "provider_unconfigured",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 45.65,
+      "completed_http_200": false,
+      "provider_error": true,
+      "answer_correct": false,
+      "answer_partial": false,
+      "citation_correct": false,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": false,
+      "matched_claims": [],
+      "missing_claims": [
+        "gamma",
+        "c"
+      ],
+      "failure_reason": "http_503:This question requires a configured Gemini provider."
+    }
+  ]
+}

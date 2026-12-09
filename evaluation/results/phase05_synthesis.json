@@ -1,0 +1,386 @@
+{
+  "metrics": {
+    "split": "synthesis",
+    "dataset_sha256": "849638c88c90d1bed6c7021d78fe1117b528e31e9c7ac903218c8dd37bb04d8d",
+    "readiness": {
+      "status": "ready",
+      "vector_backend": "numpy",
+      "provider": "unconfigured"
+    },
+    "total_questions": 2,
+    "completed_http_200": 1,
+    "request_completion_rate": 0.5,
+    "provider_error_count": 1,
+    "provider_error_rate": 0.5,
+    "live_gemini_invocation_count": 0,
+    "provider_latency_ms": {
+      "sample_count": 0,
+      "p50": null,
+      "p95": null
+    },
+    "overall_answer_correct": 0,
+    "overall_answer_accuracy": 0.0,
+    "completed_answer_accuracy": 0.0,
+    "overall_citation_correct": 0,
+    "overall_citation_accuracy": 0.0,
+    "completed_citation_accuracy": 0.0,
+    "mathematical_accuracy": {
+      "correct": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "decision_tree_accuracy": {
+      "correct": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "unsupported_abstention": {
+      "correct": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "false_abstention": {
+      "count": 1,
+      "denominator": 2,
+      "rate": 0.5
+    },
+    "unsupported_claim_rate": {
+      "count": 0,
+      "denominator": 1,
+      "rate": 0.0
+    },
+    "api_schema_compliance_on_200": 1.0,
+    "latency_ms": {
+      "sample_count": 2,
+      "p50": 99.715,
+      "p95": 106.38,
+      "max": 107.12
+    },
+    "retrieval_metrics": {
+      "denominator": 0,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_6": null,
+      "mrr": null
+    },
+    "by_category": {
+      "text": {
+        "total": 1,
+        "completed_http_200": 1,
+        "provider_blocked_or_error": 0,
+        "answer_correct": 0,
+        "answer_accuracy_overall": 0.0,
+        "answer_accuracy_on_completed": 0.0,
+        "citation_correct": 0,
+        "citation_accuracy_overall": 0.0,
+        "citation_accuracy_on_completed": 0.0
+      },
+      "table": {
+        "total": 0,
+        "completed_http_200": 0,
+        "provider_blocked_or_error": 0,
+        "answer_correct": 0,
+        "answer_accuracy_overall": null,
+        "answer_accuracy_on_completed": null,
+        "citation_correct": 0,
+        "citation_accuracy_overall": null,
+        "citation_accuracy_on_completed": null
+      },
+      "figure": {
+        "total": 1,
+        "completed_http_200": 0,
+        "provider_blocked_or_error": 1,
+        "answer_correct": 0,
+        "answer_accuracy_overall": 0.0,
+        "answer_accuracy_on_completed": null,
+        "citation_correct": 0,
+        "citation_accuracy_overall": 0.0,
+        "citation_accuracy_on_completed": null
+      },
+      "calculation": {
+        "total": 0,
+        "completed_http_200": 0,
+        "provider_blocked_or_error": 0,
+        "answer_correct": 0,
+        "answer_accuracy_overall": null,
+        "answer_accuracy_on_completed": null,
+        "citation_correct": 0,
+        "citation_accuracy_overall": null,
+        "citation_accuracy_on_completed": null
+      },
+      "unsupported": {
+        "total": 0,
+        "completed_http_200": 0,
+        "provider_blocked_or_error": 0,
+        "answer_correct": 0,
+        "answer_accuracy_overall": null,
+        "answer_accuracy_on_completed": null,
+        "citation_correct": 0,
+        "citation_accuracy_overall": null,
+        "citation_accuracy_on_completed": null
+      }
+    }
+  },
+  "records": [
+    {
+      "question_id": "P05-SYN-01",
+      "split": "synthesis",
+      "category": "text",
+      "difficulty": "hard",
+      "question": "Using Sections 5.1 and 5.2, explain how cross-validation helps choose a model and why the final test set must stay separate.",
+      "expected_answer": "Use held-out folds of the training data to estimate performance during model choice. Reserve the test set for a final estimate after all modelling choices, without tuning on it.",
+      "expected_source": {
+        "page": 24,
+        "section": "5.1 Splitting the Data",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [
+        [
+          {
+            "section": "5.2 Cross-Validation",
+            "page": 24,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "5.2 Cross-Validation",
+            "page": 25,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      ],
+      "http_status": 200,
+      "actual_answer": "I don't know. The answer is not available in the provided book.",
+      "actual_sources": [],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+        "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+        "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+        "0ad5b52fa4b2:chunk:figure:5.2.1",
+        "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+        "0ad5b52fa4b2:chunk:formula:cross-validation-mean"
+      ],
+      "gold_evidence": [],
+      "gold_retrieval_rank": null,
+      "reasoning_route": "abstention",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 107.12,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": false,
+      "answer_partial": false,
+      "citation_correct": false,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": true,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [],
+      "missing_claims": [
+        "training",
+        "fold",
+        "test set",
+        "once"
+      ],
+      "failure_reason": "false_abstention"
+    },
+    {
+      "question_id": "P05-SYN-02",
+      "split": "synthesis",
+      "category": "figure",
+      "difficulty": "hard",
+      "question": "Compare Table 7.2.1 and Figure 5.5.1. Why might early stopping matter for boosting, and what pattern in those curves signals overfitting?",
+      "expected_answer": "Boosting has higher overfitting risk and the table advises early stopping. In the figure, training loss keeps falling while validation loss levels off or improves much less, widening the gap.",
+      "expected_source": {
+        "page": 35,
+        "section": "7.2 Ensemble Methods",
+        "type": "table",
+        "label": "Table 7.2.1"
+      },
+      "additional_source_groups": [
+        [
+          {
+            "section": "5.5 Diagnosing Problems",
+            "page": 27,
+            "type": "figure",
+            "label": "Figure 5.5.1"
+          }
+        ]
+      ],
+      "http_status": 503,
+      "actual_answer": null,
+      "actual_sources": [],
+      "error_detail": "This question requires a configured Gemini provider.",
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:table:7.2.1",
+        "0ad5b52fa4b2:chunk:figure:5.5.1",
+        "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+        "0ad5b52fa4b2:chunk:table:5.5.1",
+        "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+        "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01"
+      ],
+      "gold_evidence": [],
+      "gold_retrieval_rank": null,
+      "reasoning_route": "provider_unconfigured",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 92.31,
+      "completed_http_200": false,
+      "provider_error": true,
+      "answer_correct": false,
+      "answer_partial": false,
+      "citation_correct": false,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": false,
+      "matched_claims": [],
+      "missing_claims": [
+        "early stopping",
+        "overfitting",
+        "training",
+        "validation",
+        "gap"
+      ],
+      "failure_reason": "http_503:This question requires a configured Gemini provider."
+    }
+  ],
+  "failures": [
+    {
+      "question_id": "P05-SYN-01",
+      "split": "synthesis",
+      "category": "text",
+      "difficulty": "hard",
+      "question": "Using Sections 5.1 and 5.2, explain how cross-validation helps choose a model and why the final test set must stay separate.",
+      "expected_answer": "Use held-out folds of the training data to estimate performance during model choice. Reserve the test set for a final estimate after all modelling choices, without tuning on it.",
+      "expected_source": {
+        "page": 24,
+        "section": "5.1 Splitting the Data",
+        "type": "text",
+        "label": ""
+      },
+      "additional_source_groups": [
+        [
+          {
+            "section": "5.2 Cross-Validation",
+            "page": 24,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "5.2 Cross-Validation",
+            "page": 25,
+            "type": "text",
+            "label": ""
+          }
+        ]
+      ],
+      "http_status": 200,
+      "actual_answer": "I don't know. The answer is not available in the provided book.",
+      "actual_sources": [],
+      "error_detail": null,
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:text:5-2-cross-validation:01",
+        "0ad5b52fa4b2:chunk:text:model-evaluation-and-selection-chapter-summary:01",
+        "0ad5b52fa4b2:chunk:text:5-1-splitting-the-data:01",
+        "0ad5b52fa4b2:chunk:figure:5.2.1",
+        "0ad5b52fa4b2:chunk:text:a-2-project-checklist:01",
+        "0ad5b52fa4b2:chunk:formula:cross-validation-mean"
+      ],
+      "gold_evidence": [],
+      "gold_retrieval_rank": null,
+      "reasoning_route": "abstention",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 107.12,
+      "completed_http_200": true,
+      "provider_error": false,
+      "answer_correct": false,
+      "answer_partial": false,
+      "citation_correct": false,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": true,
+      "unsupported_claim_detected": false,
+      "schema_valid": true,
+      "matched_claims": [],
+      "missing_claims": [
+        "training",
+        "fold",
+        "test set",
+        "once"
+      ],
+      "failure_reason": "false_abstention"
+    },
+    {
+      "question_id": "P05-SYN-02",
+      "split": "synthesis",
+      "category": "figure",
+      "difficulty": "hard",
+      "question": "Compare Table 7.2.1 and Figure 5.5.1. Why might early stopping matter for boosting, and what pattern in those curves signals overfitting?",
+      "expected_answer": "Boosting has higher overfitting risk and the table advises early stopping. In the figure, training loss keeps falling while validation loss levels off or improves much less, widening the gap.",
+      "expected_source": {
+        "page": 35,
+        "section": "7.2 Ensemble Methods",
+        "type": "table",
+        "label": "Table 7.2.1"
+      },
+      "additional_source_groups": [
+        [
+          {
+            "section": "5.5 Diagnosing Problems",
+            "page": 27,
+            "type": "figure",
+            "label": "Figure 5.5.1"
+          }
+        ]
+      ],
+      "http_status": 503,
+      "actual_answer": null,
+      "actual_sources": [],
+      "error_detail": "This question requires a configured Gemini provider.",
+      "retrieved_chunk_ids": [
+        "0ad5b52fa4b2:chunk:table:7.2.1",
+        "0ad5b52fa4b2:chunk:figure:5.5.1",
+        "0ad5b52fa4b2:chunk:text:5-5-diagnosing-problems:01",
+        "0ad5b52fa4b2:chunk:table:5.5.1",
+        "0ad5b52fa4b2:chunk:text:3-3-flexibility-underfitting-and-overfitting:01",
+        "0ad5b52fa4b2:chunk:text:trees-ensembles-and-support-vector-machines-exer:01"
+      ],
+      "gold_evidence": [],
+      "gold_retrieval_rank": null,
+      "reasoning_route": "provider_unconfigured",
+      "live_gemini_invoked": false,
+      "provider_invocations": 0,
+      "provider_ms": null,
+      "latency_ms": 92.31,
+      "completed_http_200": false,
+      "provider_error": true,
+      "answer_correct": false,
+      "answer_partial": false,
+      "citation_correct": false,
+      "calculation_correct": null,
+      "abstention_correct": null,
+      "false_abstention": false,
+      "unsupported_claim_detected": false,
+      "schema_valid": false,
+      "matched_claims": [],
+      "missing_claims": [
+        "early stopping",
+        "overfitting",
+        "training",
+        "validation",
+        "gap"
+      ],
+      "failure_reason": "http_503:This question requires a configured Gemini provider."
+    }
+  ]
+}

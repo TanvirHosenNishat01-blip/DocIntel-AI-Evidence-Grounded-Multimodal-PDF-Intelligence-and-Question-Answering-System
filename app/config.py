@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     data_root: Path = Path("data")
     corpus_manifest: Path = Path("data/chunks/phase02/289bab1e0d429903/manifest.json")
     vector_index_path: Path = Path("data/indexes/phase03")
-    vector_backend: Literal["auto", "faiss", "numpy"] = "auto"
+    vector_backend: Literal["auto", "faiss", "numpy"] = "numpy"
     embedding_model: str = BGE_MODEL
     embedding_revision: str = ""
     embedding_query_prefix: str | None = None

@@ -1,36 +1,37 @@
-# Architecture
-
-FastAPI exposes `GET /health`, `GET /ready`, and `POST /ask`. Offline ingestion and multimodal knowledge-corpus preparation (Phases 01–02) produce hashed, Pydantic-validated local artifacts for retrieval and grounded answering.
-
-- **Ingestion & Multimodal Intelligence (Phases 01–02, implemented):** Extracts text, tables, vector figure crops, and formulas from `Machine_Learning_Essentials.pdf`, verifies figure descriptions and decision trees offline, normalizes table line-wrap hyphens without mutating raw tables, and builds a structure-aware parent-child knowledge corpus with explicit evidence relationships and exact-label lookup.
-- **Retrieval (Phases 03–04):** Combines BM25 over 176 chunks, exact dense search over 157 normalized BGE vectors (`search_scored()` exposing top cosine similarity), exact label lookup, complete parent expansion, and precomputed corpus vocabulary for relevance gating. The Windows run uses the verified NumPy exact inner-product backend after native FAISS DLLs were blocked by Application Control.
-- **Reasoning, Grounding, and API (Phases 03–04):** Uses deterministic local handlers for all 49 numbered definitions, unit-aware table lookups (with key-header binding on numeric row IDs), figure facts, operator- and contraction-aware Figure 7.1.1 decision-tree traversal, and 29 audited Decimal formula handlers (including `variance` mean consistency validation). Gemini handles structured synthesis when configured; `validated_support()` enforces exact verbatim quotes, numeric grounding, and sentence-level claim overlap. Backend citations come exclusively from `chunk.all_citations()`.
-- **Evaluation and interface (Phase 04):** Independent 50-question benchmark (`30` dev + `20` frozen held-out), 5-strategy retrieval ablation, dev parameter sweep, security/hallucination/math/performance audits, and `139` passing automated tests. Live Gemini synthesis remains blocked pending credentials; UI polish belongs to Phase 05.
-
-## Phase 00.1 baseline
-
-The Phase 00.1 checkpoint restored the health endpoint, its test, and placeholders for later phases. The service binds to loopback through the Windows launchers. Original PDFs live under the ignored paths `data/raw/` and `docs/task/`, and provider credentials belong in local environment variables or an ignored `.env` file.
-
-## Phase 01–02 offline multimodal document pipeline
+# DocIntel AI architecture
 
 ```mermaid
-flowchart LR
-    Book["Local reference PDF (48 pp)"] --> P1["Phase 01: PyMuPDF + pdfplumber extraction"]
-    P1 --> Records["416 Pydantic records & 70 hashed artifacts"]
-    Records --> Verify["Phase 02: Hash & schema verification"]
-    Curated["Committed data/verified/*.json\n(18 figure descriptions, Figure 7.1.1 tree, table/formula audits)"] --> Verify
-    Verify --> Chunk["Structure-aware chunker\n(atomic tables/figures/formulas/examples + semantic text)"]
-    Chunk --> Corpus["KnowledgeCorpus (176 chunks, 163 relationships, 129 labels)"]
-    Corpus --> Reports["Quality report, 4/4 diagnostic checks & Phase 02 manifest"]
+flowchart TB
+    PDF["Verified reference PDF"] --> Extract["PyMuPDF text, vector crops, formulas<br/>pdfplumber structured table cells"]
+    Assets["Audited table corrections<br/>Figure descriptions and decision tree"] --> Chunk["Structure-aware corpus and labels"]
+    Extract --> Chunk
+    Chunk --> Dense["CPU BGE → checked NumPy float32 vectors"]
+    Chunk --> Sparse["BM25 and exact labels"]
+    Browser["Chat UI / POST /ask"] --> Fuse["Rank fusion and parent recovery"]
+    Dense --> Fuse
+    Sparse --> Fuse
+    Fuse --> Local["Tables, definitions, figures,<br/>Python formulas and decision tree"]
+    Fuse --> Gemini["Gemini evidence synthesis"]
+    Gemini --> Guard["Structured draft, quotation,<br/>calculation and citation validation"]
+    Guard --> API["FastAPI answer + sources"]
+    Local --> API
+    API --> Browser
+    Browser --> Evidence["Separate evidence preview API"]
+    Chunk --> Evidence
 ```
 
-### Evidence & Citation Invariants
+## Ingestion and retrieval
 
-- **Physical page preservation:** Every chunk records all contributing one-based physical PDF pages (`pages: list[int]`) and printed folios; 23 cross-page chunks preserve multi-page provenance intact.
-- **Atomic parent + linked child pattern:** Complete tables (15), verified figures (18), formulas (29), and worked examples (10) are never destructively split. Oversized atomic parents (all 18 full figure descriptions and `Table A.1.1`, `> 450` est. tokens) remain whole and link to compact `figure_facts` and header-preserving `table_rows` child chunks (`<= 430` est. tokens) via `parent_chunk_id` and `parent_child` edges.
-- **Deterministic public citations:** `chunk.citation()` emits validated `app.schemas.Citation` objects (`section`, `page`, `type`, `label`) directly from backend metadata rather than LLM guesses.
-- **Source isolation:** `docs/task/NidusLab_AI_Software_Engineer_Intern_Task.pdf` and evaluator gold answers are strictly excluded from ingestion and verified absent by automated tests.
+Only the 48-page **Machine Learning Essentials** PDF enters extraction. Its expected SHA-256, Phase 01 and Phase 02 manifests, and audited JSON assets establish provenance. Physical pages and printed folios are tracked separately. PyMuPDF extracts layout-aware text and renders vector figures. pdfplumber plus audited geometry reconstructs tables without flattening their cells. Figure descriptions and the loan decision tree are tracked offline. The reviewed descriptions support retrieval without a vision API at query time.
 
-See [PDF_EXTRACTION.md](docs/PDF_EXTRACTION.md), [CHUNKING_REPORT.md](docs/CHUNKING_REPORT.md), and [PHASE_02_HANDOFF.md](docs/PHASE_02_HANDOFF.md).
+Phase 02 organizes 416 source records into 176 chunks while keeping tables, formulas, figures, and worked examples intact. Contents navigation is explicitly excluded. Parent-child retrieval keeps smaller representations searchable without losing the original evidence. The build uses the actual BGE tokenizer rather than estimated lengths. This snapshot has 157 normalized 384-dimensional vectors, with a 473-token maximum input against a 512-token effective limit.
 
-See [the Phase 03 runtime architecture](docs/RAG_ARCHITECTURE.md) for the index, ranked fusion, evidence selection, provider boundary, and API flow.
+NumPy computes exact inner products on normalized vectors, equivalent to cosine similarity. With this corpus size, exact search is simple and preserves rankings without a native dependency on the verified Windows host. The manifest binds vector bytes to the corpus, model revision, tokenizer settings and chunk mapping. FAISS is optional. BM25 covers all chunks, including full parents. Reciprocal rank fusion combines ranks rather than incompatible raw scores, and exact labels handle stable figure, table, section and equation identifiers. The retrieval budget keeps essential atomic evidence complete.
+
+## Answers and evidence
+
+Deterministic routes answer structured lookups, trace the audited Figure 7.1.1 tree, and use allowlisted Python calculations with explicit inputs and units. The provider route sends only retrieved reference evidence and the question. It requests structured output with evidence IDs and quotations; backend checks validate the sources, numeric claims and calculation bindings. Invalid provider responses and network failures remain distinct from insufficient book evidence. A source cannot be invented by the model because citations are assembled from verified physical pages and labels.
+
+FastAPI keeps the required `POST /ask` body. The UI resolves each citation through a separate read-only endpoint. Table previews preserve real rows and headers. A figure request selects a registered ID, then verifies the path stays under the data root and verifies the PNG hash. Text previews show the chunks that share the cited page and section, which can be broader than an individual answer phrase. Runtime route and provider-call measurements travel in HTTP headers. Pages render question, answer, caption and preview text through DOM text nodes.
+
+The lexical relevance gate can miss heavy paraphrases. Figure 3.4.1 retains source ambiguity, generic mathematical phrasing can require clarification, and evidence checks cannot prove general entailment. Native FAISS and live Gemini must be verified independently of the local result. For reproducible configuration, see [README](README.md), [RAG architecture](docs/RAG_ARCHITECTURE.md), and [Phase 05 verification](docs/FINAL_VERIFICATION_REPORT.md).

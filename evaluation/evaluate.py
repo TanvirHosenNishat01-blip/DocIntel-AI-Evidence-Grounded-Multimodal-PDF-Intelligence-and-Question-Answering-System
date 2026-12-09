@@ -27,6 +27,7 @@ from app.schemas import AskResponse
 DEV_PATH = Path("evaluation/dev_questions.json")
 HELDOUT_PATH = Path("evaluation/heldout_questions.json")
 ALL_PATH = Path("evaluation/questions.json")
+SYNTHESIS_PATH = Path("evaluation/phase05_synthesis.json")
 
 _NUM_RX = re.compile(r"(?<![A-Za-z0-9])[-+−]?\d+(?:,\d{3})*(?:\.\d+)?%?")
 
@@ -154,6 +155,12 @@ def score_response(item: dict, http_status: int, body: dict) -> dict:
         t == exp_type and p in allowed_pages and lbl == exp_label
         for (t, p, lbl) in actual_tuples
     )
+    additional = item.get("additional_source_groups", [])
+    if additional:
+        actual_sources = [source.model_dump() for source in sources]
+        citation_correct = citation_correct and all(
+            any(candidate in actual_sources for candidate in group) for group in additional
+        )
 
     reason = None
     if abstained:
@@ -181,7 +188,7 @@ def score_response(item: dict, http_status: int, body: dict) -> dict:
 
 
 def load_questions(split: str) -> tuple[list[dict], str]:
-    path = {"dev": DEV_PATH, "heldout": HELDOUT_PATH, "all": ALL_PATH}[split]
+    path = {"dev": DEV_PATH, "heldout": HELDOUT_PATH, "all": ALL_PATH, "synthesis": SYNTHESIS_PATH}[split]
     raw = path.read_bytes()
     return json.loads(raw.decode("utf-8")), sha256(raw).hexdigest()
 
@@ -405,10 +412,12 @@ def run_api_evaluation(
                 elif srcs:
                     route_hint = f"local_or_provider_{srcs[0].get('type', 'unknown')}"
 
-            live_gemini_invoked = (
-                readiness.get("provider") == "configured"
-                and route_hint not in {"local_abstention", "provider_blocked_unconfigured"}
+            route_hint = resp.headers.get("X-DocIntel-Route", route_hint)
+            calls = resp.headers.get("X-DocIntel-Provider-Calls")
+            invocation_count = int(calls) if calls in {"0", "1"} else (
+                0 if readiness.get("provider") == "unconfigured" else None
             )
+            provider_timing = re.search(r"(?:^|,)\s*provider;dur=(\d+(?:\.\d+)?)", resp.headers.get("Server-Timing", ""))
             scored = score_response(item, resp.status_code, body)
             records.append({
                 "question_id": qid,
@@ -417,6 +426,11 @@ def run_api_evaluation(
                 "difficulty": item["difficulty"],
                 "question": question,
                 "expected_answer": item["expected_answer"],
+                "expected_source": {
+                    "page": item["expected_page"], "section": item["expected_section"],
+                    "type": item["expected_source_type"], "label": item["expected_label"],
+                } if item["expected_page"] else None,
+                "additional_source_groups": item.get("additional_source_groups", []),
                 "http_status": resp.status_code,
                 "actual_answer": body.get("answer") if resp.status_code == 200 else None,
                 "actual_sources": body.get("sources") if resp.status_code == 200 else [],
@@ -425,7 +439,9 @@ def run_api_evaluation(
                 "gold_evidence": item["gold_evidence"],
                 "gold_retrieval_rank": gold_rank,
                 "reasoning_route": route_hint,
-                "live_gemini_invoked": live_gemini_invoked,
+                "live_gemini_invoked": bool(invocation_count) if invocation_count is not None else None,
+                "provider_invocations": invocation_count,
+                "provider_ms": float(provider_timing[1]) if provider_timing else None,
                 "latency_ms": latency_ms,
                 **scored,
             })
@@ -438,6 +454,8 @@ def run_api_evaluation(
     calc_rows = [r for r in records if r["category"] == "calculation"]
     tree_qids = {q["question_id"] for q in questions if q.get("expected_label") == "Figure 7.1.1"}
     tree_records = [r for r in records if r["question_id"] in tree_qids]
+    invocations = [r["provider_invocations"] for r in records if r["provider_invocations"] is not None]
+    provider_times = [r["provider_ms"] for r in records if r["provider_ms"] is not None]
 
     by_category = {}
     for cat in ("text", "table", "figure", "calculation", "unsupported"):
@@ -477,6 +495,12 @@ def run_api_evaluation(
         "request_completion_rate": round(len(completed) / total, 4) if total else None,
         "provider_error_count": len(provider_errors),
         "provider_error_rate": round(len(provider_errors) / total, 4) if total else None,
+        "live_gemini_invocation_count": sum(invocations) if len(invocations) == total else None,
+        "provider_latency_ms": {
+            "sample_count": len(provider_times),
+            "p50": _percentile(provider_times, 50),
+            "p95": _percentile(provider_times, 95),
+        },
         "overall_answer_correct": sum(1 for r in records if r["answer_correct"]),
         "overall_answer_accuracy": round(sum(1 for r in records if r["answer_correct"]) / total, 4) if total else None,
         "completed_answer_accuracy": round(sum(1 for r in completed if r["answer_correct"]) / len(completed), 4) if completed else None,
@@ -556,12 +580,13 @@ def compare_runs(baseline_path: Path, improved_path: Path) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=["retrieval", "ablation", "tune", "api", "compare", "probe-gemini"], required=True)
-    parser.add_argument("--split", choices=["dev", "heldout", "all"], default="dev")
+    parser.add_argument("--split", choices=["dev", "heldout", "all", "synthesis"], default="dev")
     parser.add_argument("--base-url", default="http://127.0.0.1:8765")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--failures-output", type=Path)
     parser.add_argument("--baseline", type=Path)
     parser.add_argument("--improved", type=Path)
+    parser.add_argument("--question-ids", nargs="+", help="Run specific benchmark IDs with API mode.")
     args = parser.parse_args()
 
     if args.mode == "probe-gemini":
@@ -576,6 +601,11 @@ def main() -> int:
         result = compare_runs(args.baseline, args.improved)
     else:
         questions, dataset_sha = load_questions(args.split)
+        if args.question_ids:
+            requested = set(args.question_ids)
+            if args.mode != "api" or not requested.issubset({q["question_id"] for q in questions}):
+                parser.error("--question-ids requires API mode and IDs present in the selected split.")
+            questions = [item for item in questions if item["question_id"] in requested]
         if args.mode == "ablation":
             retriever = build_retriever()
             result = {"split": args.split, "dataset_sha256": dataset_sha, **run_ablation(retriever, questions)}

@@ -35,6 +35,7 @@ models/
 *.[pP][dD][fF]
 /docs/task/*
 !/docs/task/.gitkeep
+/docs/screenshots/local/
 /data/raw/*
 !/data/raw/.gitkeep
 /confidential/

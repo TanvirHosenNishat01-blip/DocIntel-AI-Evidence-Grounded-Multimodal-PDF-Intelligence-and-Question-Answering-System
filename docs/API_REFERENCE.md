@@ -29,3 +29,11 @@ The only public citation types are text, table, figure, and formula. Page means 
 | 504 | Provider timeout after configured retries |
 
 Defaults are 1,500 question characters and 16,384 request bytes. `MAX_QUESTION_CHARS` and `MAX_REQUEST_BYTES` configure those limits. Streamed request bodies are also size-checked before decoding. Blocking retrieval and synchronous HTTP calls run in FastAPI's threadpool. The model is shared per process with serialized encoding. This local app binds to loopback with the supplied launchers. The API uses the exact success schema and emits no internal evidence ID, trace, prompt, or credentials.
+
+## Browser and read-only evidence API
+
+- `GET /` serves the local chatbot.
+- `GET /api/evidence` accepts the exact citation fields `section`, `page`, `type`, and `label`. It matches complete corpus parents or section chunks. It returns native table rows, figure metadata, formula details, or text excerpts. An unknown citation returns 404 and invalid fields return 422.
+- `GET /api/evidence/figures/{image_id}` accepts registered IDs such as `7.1.1`. It serves a PNG only after a data-root containment check and SHA-256 verification. Missing, modified or unregistered images return a controlled 404. Evidence responses use `Cache-Control: no-store`.
+
+`POST /ask` retains its original JSON body. The separate `X-DocIntel-Route` and `X-DocIntel-Provider-Calls` response headers report the recorded route and logical provider invocations per evaluated request. A provider attempt includes `Server-Timing: provider;dur=...` with elapsed adapter time including retries. These metrics carry no key, prompt, or evidence body.

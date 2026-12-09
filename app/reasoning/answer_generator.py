@@ -29,13 +29,16 @@ class AnswerService:
         if profile is None:
             profile = {}
         if INJECTION.search(question):
+            profile["route"] = "abstention"
             return answer_from(UNKNOWN, [])
         found = self.retriever.search(question)
         profile.update(found.profile_ms)
         if not found.evidence and found.omitted_for_budget:
+            profile["route"] = "evidence_limit"
             return answer_from(BUDGET_LIMIT, [])
         evidence = found.evidence
         if not self._plausibly_relevant(question, found):
+            profile["route"] = "abstention"
             return answer_from(UNKNOWN, [])
 
         # Exact references constrain standalone local answers. Multi-source
@@ -82,14 +85,16 @@ class AnswerService:
                     profile["route"] = "calculation"
 
         if self.provider is None:
+            profile["route"] = "provider_unconfigured"
             raise ProviderFailure("provider_unconfigured")
+        payload = prompt_for(question, evidence)
         started = perf_counter()
         try:
-            draft = self.provider.generate(prompt_for(question, evidence))
-            support = validated_support(draft, question, evidence, found.exact_ids)
+            draft = self.provider.generate(payload)
         finally:
             profile["llm"] = (perf_counter() - started) * 1000
             profile["route"] = "provider"
+        support = validated_support(draft, question, evidence, found.exact_ids)
 
         if draft.status == "insufficient":
             return answer_from(UNKNOWN, [])

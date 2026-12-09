@@ -1,0 +1,7 @@
+# The Phase 02 run identity includes exact bytes of these audited inputs.
+/data/verified/*.json text eol=lf
+# Benchmarks use committed byte-level hashes and historical result snapshots.
+/evaluation/*.json text eol=lf
+/evaluation/results/*.json text eol=lf
+# The published checksum of the combined Phase 04 dataset uses CRLF bytes.
+/evaluation/questions.json text eol=crlf

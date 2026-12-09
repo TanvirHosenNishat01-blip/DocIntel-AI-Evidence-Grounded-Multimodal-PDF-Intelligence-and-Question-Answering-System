@@ -43,3 +43,16 @@ Google Antigravity executed the independent baseline verification, live Gemini c
 3. **Phase 03 baseline defects independently uncovered and fixed:** `_definition()` failed on 13 of 49 numbered definitions due to single-newline metadata headers; `figure_reasoner.py` missed operator-qualified debt ratios and contracted guarantor negations; `math_engine.py` missed plural `"are"` and `"sigmoid of X"` and unchecked `variance` `mean_value`; `grounding.py` lacked sentence-level claim verification; `_plausibly_relevant()` allowed out-of-book proper-noun queries through on single incidental words.
 
 See [TEST_REPORT.md](TEST_REPORT.md), [docs/FAILURE_ANALYSIS.md](docs/FAILURE_ANALYSIS.md), and [docs/PHASE_04_REPORT.md](docs/PHASE_04_REPORT.md).
+
+## Phase 05
+
+OpenAI Codex Desktop integrated the existing chatbot with the plain HTML/CSS/JavaScript interface, added verified citation previews and response telemetry, and authored the browser and evidence tests and final documentation. Codex exercised clean Windows installation, ran the real localhost UI and regression checks, and captured the screenshots from Chrome. Live Gemini generation was unavailable because no authorized runtime key or model was configured.
+
+The first clean checkout exposed a reproducibility mistake. Earlier work depended on byte hashes without preserving the relevant newline styles in Git. Windows checkout converted the audited assets and some benchmark datasets to CRLF, which changed corpus identity and failed the frozen dataset check. Codex added path-specific Git attributes and verified the original byte hashes. An early browser assertion also looked for wording the saved MLP description did not use. It now checks the source-specific result of 46 learned parameters. See [the final verification report](docs/FINAL_VERIFICATION_REPORT.md).
+
+### Applicant confirmation before submission
+
+- Confirm the actual Google Antigravity model names and reasoning variants used in Phases 02 and 04. Phase 02 records Gemini 4 Neon. The Phase 04 project history identifies Antigravity without establishing an exact model variant. List Gemini 4 Neon High, Claude Opus 5.5 Medium, or another tool only if you actually used it.
+- State which code and documents you personally wrote or changed and which answers, figures, tables and calculations you independently checked. The project record documents AI-produced modules and automated checks. Your own review belongs here after you perform it.
+- Name one AI suggestion you personally rejected and explain why. Earlier engineering notes list decisions such as preserving the original table JSON and using saved figure descriptions instead of a runtime vision API. Use one of those only if it reflects your own decision.
+- Read the attribution and observed-error notes above, then put your verified account in your own words before submission.

@@ -126,3 +126,39 @@ Independent evaluation of the unmodified Phase 03 baseline uncovered **seven dis
 # Compare baseline vs improved dev runs
 .\.venv\Scripts\python.exe -X utf8 -m evaluation.evaluate --mode compare --baseline evaluation/results/baseline_dev_api.json --improved evaluation/results/improved_dev_api.json
 ```
+
+---
+
+## Phase 05 final regression · 9 December 2026
+
+The final configuration reused the unchanged Phase 04 scoring rules and 50 questions. These results are a **regression run** because the development and formerly held-out questions were already inspected. Use the [50-case record](evaluation/results/phase05_regression.json) for every question, expected answer and source, actual answer and sources, route, HTTP status and latency. The original [development baseline](evaluation/results/baseline_dev_api.json), [improved development run](evaluation/results/improved_dev_api.json) and [held-out run](evaluation/results/heldout_api.json) remain intact.
+
+| Run | Overall answers | Overall citations | Completed / requested | Local HTTP p50 / p95 |
+| --- | ---: | ---: | ---: | ---: |
+| Original development baseline | 17/30 (56.67%) | 21/30 (70.00%) | 21/30 | 68.98 / 88.56 ms |
+| Improved Phase 04 development | 28/30 (93.33%) | 28/30 (93.33%) | 28/30 | 49.41 / 62.36 ms |
+| Phase 04 held-out | 18/20 (90.00%) | 18/20 (90.00%) | 18/20 | 79.08 / 120.19 ms |
+| Phase 05 development regression | 28/30 (93.33%) | 28/30 (93.33%) | 28/30 | 48.095 / 89.243 ms |
+| Phase 05 previously held-out regression | 18/20 (90.00%) | 18/20 (90.00%) | 18/20 | 47.170 / 79.806 ms |
+| **Phase 05 combined** | **46/50 (92.00%)** | **46/50 (92.00%)** | **46/50 (92.00%)** | **47.720 / 85.828 ms** |
+
+| Phase 05 category | Correct answers | Correct citations | Returned HTTP 200 |
+| --- | ---: | ---: | ---: |
+| Text | 7/10 | 7/10 | 7/10 |
+| Table | 9/10 | 9/10 | 9/10 |
+| Figure | 10/10 | 10/10 | 10/10 |
+| Calculation | 10/10 | 10/10 | 10/10 |
+| Unsupported | 10/10 | 10/10 | 10/10 |
+
+Completed-response accuracy and citation accuracy were each **46/46**. A separate check also matched the expected section alongside page, type and label, or verified an empty source list for abstentions, in **46/46** completed cases. Decision-tree accuracy was **6/6** and unsupported abstention was **10/10**. Retrieval Recall@6 was **40/40**, with MRR **0.9083** over questions with gold evidence. Maximum measured local HTTP latency was **102.14 ms**. The automatic unsupported-claim indicator flagged **0/46** completed responses. It mainly checks unsupported-question abstention and does not review every supported answer sentence for entailment.
+
+The four blocked requests were **DEV-TXT-05**, **DEV-TXT-06**, **HO-TXT-04** and **HO-TBL-03**. All reached the unconfigured provider route and returned HTTP 503 with no answer. This was an **8% provider configuration failure rate** and **0 live Gemini invocations**, with zero live provider latency samples. The configured runtime model was unset. Mocked timeout, rate-limit, malformed output and secret-redaction tests are separate from this result.
+
+### Additional synthesis probes
+
+Two source-checked synthesis prompts were frozen separately before execution. They are outside the 50-case regression. [Frozen questions](evaluation/phase05_synthesis.json) · [Raw responses](evaluation/results/phase05_synthesis.json)
+
+- **P05-SYN-01, cross-validation and the final test set. FAIL.** The HTTP 200 response incorrectly abstained even though direct retrieval returned chunks from Sections 5.1 and 5.2. The pre-provider relevance gate rejected a supported multi-section query. The output remains in the record and this set was not used for tuning.
+- **P05-SYN-02, boosting and early stopping. BLOCKED.** The retriever found the intended Table 7.2.1 and Figure 5.5.1. The request returned HTTP 503 because Gemini was unconfigured. No answer or source claim was recorded.
+
+Run a new live verification after configuring Gemini, retaining separate output paths. Use the [final verification report](docs/FINAL_VERIFICATION_REPORT.md) for the blocked-case commands and browser coverage.

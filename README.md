@@ -12,9 +12,17 @@ Ordinary text search can separate table values from their headers, miss vector d
 
 ## Set up on Windows
 
-Use 64-bit Python 3.13 and PowerShell. The initial package and model downloads need internet access. Use the original PDF supplied with the task at `data/raw/Machine_Learning_Essentials.pdf`. The assignment PDF can be placed at `docs/task/NidusLab_AI_Software_Engineer_Intern_Task.pdf` for local review. Only the reference book enters the index. Both PDFs and generated evidence stay out of Git.
+1. Install 64-bit Python 3.13 with the Python launcher or `python.exe` available on PATH.
+2. Put the original `Machine_Learning_Essentials.pdf` supplied with the task in `data/raw/`.
+3. Double-click [Open DocIntel AI.bat](Open%20DocIntel%20AI.bat).
 
-Run from the repository root:
+On the first run, the launcher creates `.venv`, installs the pinned packages, extracts the book, downloads the embedding model and builds the local index. These downloads require internet access. It opens the browser once the app is ready. The app uses loopback port 8000 or the next free port up to 8010. Double-click again to reopen the server started by the launcher for this checkout. The launcher logs are in `logs/`.
+
+Local answers work without a Gemini key. The task PDF is optional and can be placed at `docs/task/NidusLab_AI_Software_Engineer_Intern_Task.pdf` for local review. Only the reference book enters the index. Both PDFs and generated evidence stay out of Git.
+
+### Manual setup
+
+Run from the repository root in PowerShell:
 
 ```powershell
 python -m venv .venv
@@ -33,7 +41,7 @@ The server binds to loopback. Open [the chat](http://127.0.0.1:8000/) or [Swagge
 
 ### Configuration
 
-After changing code or `.env`, stop the previous server and start a fresh one with `.\scripts\run.ps1`. The PowerShell script displays the checkout and refuses to start over an occupied port. Check `/ready` and `/api/status` on the new process. The optional launcher can reopen a running instance.
+After changing code or `.env`, stop the previous server before relaunching. For a foreground run, use `.\scripts\run.ps1`. It displays the checkout and refuses to start over an occupied port. Check `/ready` and `/api/status` on the new process.
 
 Copy `.env.example` to the ignored `.env` if you need to override defaults. For synthesis, set an authorized `GEMINI_API_KEY` and a model available to your account. Phase 05.5 verified `GEMINI_MODEL=gemini-3.5-flash-lite`. Verify access before sending book evidence:
 

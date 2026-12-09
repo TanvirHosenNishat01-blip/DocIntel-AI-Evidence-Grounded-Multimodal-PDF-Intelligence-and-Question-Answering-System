@@ -10,3 +10,5 @@
 /evaluation/results/phase05_3_duplicate_audit.json -text whitespace=cr-at-eol
 /evaluation/results/phase05_3_unseen_raw.json -text whitespace=cr-at-eol
 /evaluation/results/phase05_3_unseen_review.json -text whitespace=cr-at-eol
+# Windows uses CRLF when checking out the double-click launcher.
+"/Open DocIntel AI.bat" text eol=crlf

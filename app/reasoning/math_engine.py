@@ -342,6 +342,22 @@ def parse_scalar(text: str) -> Decimal:
     return number(text.rstrip("%").strip()) / (100 if text.endswith("%") else 1)
 
 
+def parse_bound_scalar(text: str) -> Decimal:
+    """Parse literal scalar bindings without evaluating expressions."""
+    value = " ".join(text.casefold().split())
+    value = re.sub(r"\s+per cent$|\s+percent$", "%", value)
+    if match := re.fullmatch(r"(?:(minus|negative|plus|positive)\s+)?(.+)", value):
+        sign, value = match.groups()
+        words = "zero one two three four five six seven eight nine ten".split()
+        percent = "%" if value.endswith("%") else ""
+        if value.removesuffix("%") in words:
+            value = str(words.index(value.removesuffix("%"))) + percent
+        if sign and value.startswith(("-", "−", "+")):
+            raise InvalidInputs("Supply a numeric sign once.")
+        return parse_scalar(("-" if sign in {"minus", "negative"} else "") + value)
+    raise InvalidInputs("Supply a literal numeric value.")
+
+
 def _single_match(question: str, pattern: str):
     values = {match.group("value") for match in re.finditer(pattern, question, flags=re.I)}
     parsed = [parse_numeric(value) for value in sorted(values)]

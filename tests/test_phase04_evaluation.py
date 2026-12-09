@@ -254,6 +254,73 @@ def test_chapter_metadata_cannot_exempt_factual_numbers(runtime):
                           "What do eigenvalues measure?", [chunk], set())
 
 
+@pytest.mark.parametrize("question,bindings,expected", [
+    ("Calculate specificity: our system tested 320 payments. Actual class positives numbered 40. It flagged 50 and had 22 true positives.",
+     {"total": "tested 320 payments", "actual_positive": "Actual class positives numbered 40", "predicted_positive": "flagged 50",
+      "true_positive": "22 true positives"}, "90.0000%"),
+    ("For one iteration of 1D k-means, choose -5 and 9 as starting centres, and the observations are -6, -2, 5 and 13. Where do they move?",
+     {"centres": "-5 and 9 as starting centres", "points": "observations are -6, -2, 5 and 13"}, "moves to -4"),
+])
+def test_structured_math_fallback_uses_role_labelled_user_input(settings, runtime, question, bindings, expected):
+    class Binder:
+        def generate(self, payload):
+            rule = json.loads(payload)["calculation_rule"]
+            return GroundedDraft.model_validate({"status": "calculate", "calculation": {
+                "evidence_id": rule["evidence_id"], "operation": rule["operation"],
+                "bindings": [{"input_name": k, "user_quote": v} for k, v in bindings.items()],
+            }})
+
+    with TestClient(create_app(settings, service_factory=lambda _: AnswerService(runtime, Binder()))) as client:
+        response = client.post("/ask", json={"question": question})
+    assert response.status_code == 200
+    assert expected in response.json()["answer"]
+    assert response.json()["sources"]
+
+
+def test_structured_math_rejects_invented_or_relabelled_values(settings, runtime):
+    question = "Calculate specificity. We tested 310 payments. Actual class positives numbered 24. We flagged 35 and had 18 true positives."
+
+    class Binder:
+        def generate(self, payload):
+            rule = json.loads(payload)["calculation_rule"]
+            return GroundedDraft.model_validate({"status": "calculate", "calculation": {
+                "evidence_id": rule["evidence_id"], "operation": rule["operation"], "bindings": [
+                    {"input_name": "actual_positive", "user_quote": "flagged 35"},
+                    {"input_name": "true_positive", "user_quote": "17 true positives"},
+                ],
+            }})
+
+    with TestClient(create_app(settings, service_factory=lambda _: AnswerService(runtime, Binder()))) as client:
+        assert client.post("/ask", json={"question": question}).status_code == 502
+
+
+def test_invalid_gemini_draft_gets_one_corrective_generation(settings, runtime):
+    captured = []
+
+    def generate_content(**kwargs):
+        captured.append(json.loads(kwargs["contents"]))
+        return SimpleNamespace(text='{"status":"partial","answer":"Unsupported", "missing_information":["method"]}')
+
+    client = SimpleNamespace(models=SimpleNamespace(generate_content=generate_content))
+    provider = GeminiProvider(settings, client=client, pause=lambda _: None)
+    with TestClient(create_app(settings, service_factory=lambda _: AnswerService(runtime, provider))) as api_client:
+        response = api_client.post("/ask", json={"question": "What is one-hot encoding?"})
+    assert response.status_code == 502
+    assert response.headers["X-DocIntel-Provider-Generations"] == "2"
+    assert response.headers["X-DocIntel-Provider-Attempts"] == "2"
+    assert captured[1]["validation_feedback"]
+    assert captured[1]["evidence"] == captured[0]["evidence"]
+
+
+def test_binary_property_lookup_uses_table_columns(api):
+    result = api.post("/ask", json={"question": "In Table 3.5.1, which methods have a direct formula available?"})
+    assert result.status_code == 200
+    assert result.headers["X-DocIntel-Route"] == "table"
+    assert "Ordinary least squares" in result.json()["answer"]
+    assert "Ridge" in result.json()["answer"]
+    assert "Lasso" not in result.json()["answer"]
+
+
 @pytest.mark.parametrize("question", [
     "What is the capital city of France?",
     "How many parameters does GPT-3 have?",

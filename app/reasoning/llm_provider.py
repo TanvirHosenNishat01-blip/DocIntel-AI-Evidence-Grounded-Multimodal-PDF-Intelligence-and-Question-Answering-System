@@ -24,6 +24,7 @@ class Provider(Protocol):
 
 @dataclass
 class ProviderMetrics:
+    generations: int = 0
     attempts: int = 0
     sdk_responses: int = 0
     sdk_ms: float = 0.0
@@ -49,8 +50,10 @@ class GeminiProvider:
             ),
         )
 
-    def generate(self, payload: str, *, metrics: ProviderMetrics | None = None) -> GroundedDraft:
+    def generate(self, payload: str, *, metrics: ProviderMetrics | None = None, repair: bool = False) -> GroundedDraft:
         stats = metrics if metrics is not None else ProviderMetrics()
+        stats.generations += 1
+        retry_limit = 0 if repair else self.settings.llm_max_retries
         config = types.GenerateContentConfig(
             system_instruction=SYSTEM, temperature=self.settings.llm_temperature,
             max_output_tokens=self.settings.llm_max_output_tokens,
@@ -58,7 +61,7 @@ class GeminiProvider:
             response_json_schema=GroundedDraft.model_json_schema(),
             automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
         )
-        for attempt in range(self.settings.llm_max_retries + 1):
+        for attempt in range(retry_limit + 1):
             retry = False
             try:
                 stats.attempts += 1
@@ -73,9 +76,10 @@ class GeminiProvider:
                 started = perf_counter()
                 try:
                     usage = getattr(result, "usage_metadata", None)
-                    stats.input_tokens = getattr(usage, "prompt_token_count", None)
-                    stats.output_tokens = getattr(usage, "candidates_token_count", None)
-                    stats.thought_tokens = getattr(usage, "thoughts_token_count", None)
+                    for name, field in (("input_tokens", "prompt_token_count"), ("output_tokens", "candidates_token_count"),
+                                        ("thought_tokens", "thoughts_token_count")):
+                        if (count := getattr(usage, field, None)) is not None:
+                            setattr(stats, name, (getattr(stats, name) or 0) + count)
                     return GroundedDraft.model_validate_json(result.text or "")
                 finally:
                     stats.validation_ms += (perf_counter() - started) * 1000
@@ -100,7 +104,7 @@ class GeminiProvider:
             except (ValidationError, ValueError, TypeError):
                 kind = "invalid_provider_response"
             stats.errors.append(kind)
-            if not retry or attempt == self.settings.llm_max_retries:
+            if not retry or attempt == retry_limit:
                 raise ProviderFailure(kind) from None
             self.pause(min(0.25 * 2 ** attempt, 1))
         raise AssertionError("Retry loop ended unexpectedly.")

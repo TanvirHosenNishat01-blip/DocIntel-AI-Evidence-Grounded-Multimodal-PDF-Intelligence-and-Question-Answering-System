@@ -357,7 +357,12 @@ def summarize_scored(rows):
         },
         "live_llm_invocations": len(providers),
         "llm_attempts": sum(attempted) if attempted else None,
-        "llm_retries": sum(max(0, n - 1) for n in attempted) if attempted else None,
+        "llm_generations": sum(int(r["headers"].get("x-docintel-provider-generations", "1")) for r in providers),
+        "llm_grounding_repairs": sum(max(0, int(r["headers"].get("x-docintel-provider-generations", "1")) - 1)
+                                     for r in providers),
+        "llm_retries": sum(max(0, int(r["headers"]["x-docintel-provider-attempts"])
+                               - int(r["headers"].get("x-docintel-provider-generations", "1")))
+                           for r in providers if "x-docintel-provider-attempts" in r["headers"]) if attempted else None,
         "llm_http_error_rate": rate(sum(r["http_status"] != 200 for r in providers), len(providers)),
         "provider_attempt_error_codes": dict(Counter(code for r in providers for code in
                                               r["headers"].get("x-docintel-provider-errors", "").split(",") if code)),
@@ -396,10 +401,12 @@ def score(raw_path, review_path, output):
             response = None
         headers = record["headers"]
         count = headers.get("x-docintel-provider-attempts")
+        generations = int(headers.get("x-docintel-provider-generations", "1")) if count else None
         execution = {"route": headers.get("x-docintel-route"),
                      "llm_invoked": headers.get("x-docintel-provider-calls") == "1",
                      "sdk_attempts": int(count) if count else None,
-                     "retries": max(0, int(count) - 1) if count else None,
+                     "generations": generations,
+                     "retries": max(0, int(count) - generations) if count else None,
                      "errors": [e for e in headers.get("x-docintel-provider-errors", "").split(",") if e]}
         rows.append({**item, **record, "execution": execution,
                      "automated": automated_check(item, record, response), "semantic": review_row})

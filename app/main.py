@@ -25,6 +25,7 @@ def verification_headers(profile: dict) -> dict[str, str]:
     if "llm" in profile:
         headers["Server-Timing"] = f"provider;dur={profile['llm']:.2f}"
     if (metrics := profile.get("provider_metrics")) is not None:
+        headers["X-DocIntel-Provider-Generations"] = str(metrics.generations)
         headers["X-DocIntel-Provider-Attempts"] = str(metrics.attempts)
         headers["X-DocIntel-Provider-Responses"] = str(metrics.sdk_responses)
         headers["Server-Timing"] += (

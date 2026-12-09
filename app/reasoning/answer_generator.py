@@ -4,14 +4,14 @@ import re
 
 from app.retrieval.keyword_search import terms
 from app.retrieval.query_understanding import analyze_query, chapter_title_for, expand_abbreviations
-from app.reasoning.book_calculations import derived_answer
+from app.reasoning.book_calculations import RULE_INPUTS, derived_answer, find_rule, missing_inputs, planned_derivation
 from app.reasoning.figure_reasoner import describe_figure, loan_answer
 from app.reasoning.grounding import (
     GroundingError, INJECTION, UNKNOWN, answer_from, prompt_for, validated_support,
 )
 from app.reasoning.llm_provider import GeminiProvider, ProviderFailure, ProviderMetrics
 from app.reasoning.math_engine import (
-    InvalidInputs, calculate, house_sale_price, local_inputs, match_calculation, parse_numeric,
+    InvalidInputs, calculate, house_sale_price, local_inputs, match_calculation, parse_bound_scalar, parse_numeric,
 )
 from app.reasoning.table_reasoner import table_answer
 
@@ -56,11 +56,11 @@ class AnswerService:
         # A retrieved, explicit book rule can anchor a calculation even when
         # the scenario uses terminology absent from the original example.
         compound = COMPOUND.search(question)
-        result = derived_answer(normalized_q, evidence, compound=bool(compound))
-        if result is not None:
+        rule = find_rule(normalized_q, evidence, compound=bool(compound or question.count("?") > 1))
+        if rule is not None and (result := derived_answer(normalized_q, rule)) is not None:
             profile["route"] = "calculation"
             return result
-        if not self._plausibly_relevant(question, found):
+        if rule is None and not self._plausibly_relevant(question, found):
             profile["route"] = "abstention"
             return answer_from(UNKNOWN, [])
 
@@ -134,26 +134,51 @@ class AnswerService:
                     profile["route"] = "calculation"
 
         if self.provider is None:
+            if rule is not None:
+                profile["route"] = "calculation"
+                return missing_inputs(rule[1], RULE_INPUTS[rule[0]])
             profile["route"] = "provider_unconfigured"
             raise ProviderFailure("provider_unconfigured")
-        payload = prompt_for(question, evidence)
+        if isinstance(self.provider, GeminiProvider):
+            profile["provider_metrics"] = ProviderMetrics()
+        option = None
+        if rule is not None:
+            kind, source = rule
+            option = {"operation": kind, "evidence_id": source.chunk_id, "input_names": list(RULE_INPUTS[kind])}
+        draft = self._generate(question, evidence, profile, option)
+        try:
+            return self._complete_draft(draft, question, evidence, found.exact_ids, profile, rule, bool(compound))
+        except GroundingError as error:
+            if not isinstance(self.provider, GeminiProvider) or INJECTION.search(draft.answer):
+                raise
+            draft = self._generate(question, evidence, profile, option, feedback=str(error))
+            return self._complete_draft(draft, question, evidence, found.exact_ids, profile, rule, bool(compound))
+
+    def _generate(self, question, evidence, profile, option, *, feedback=None):
+        payload = prompt_for(question, evidence, calculation_rule=option, correction=feedback)
         started = perf_counter()
         try:
             if isinstance(self.provider, GeminiProvider):
-                metrics = profile["provider_metrics"] = ProviderMetrics()
-                draft = self.provider.generate(payload, metrics=metrics)
-            else:
-                draft = self.provider.generate(payload)
+                return self.provider.generate(payload, metrics=profile["provider_metrics"], repair=feedback is not None)
+            return self.provider.generate(payload)
         finally:
-            profile["llm"] = (perf_counter() - started) * 1000
+            profile["llm"] = profile.get("llm", 0) + (perf_counter() - started) * 1000
             profile["route"] = "provider"
-        support = validated_support(draft, question, evidence, found.exact_ids)
+
+    def _complete_draft(self, draft, question, evidence, exact_ids, profile, rule, compound):
+        support = validated_support(draft, question, evidence, exact_ids, calculation_rule=rule)
+        if rule and draft.status not in {"calculate", "needs_input"}:
+            raise GroundingError("Use the supplied book rule and bind literal inputs or indicate which inputs are missing.")
 
         if draft.status == "insufficient":
             return answer_from(UNKNOWN, [])
         if draft.status == "calculate":
+            if rule is None and (compound or question.count("?") > 1):
+                raise GroundingError("A single calculation plan must not discard other requested parts.")
             start = perf_counter()
             try:
+                if rule is not None:
+                    return planned_derivation(question, draft.calculation, support[0])
                 return self._planned_calculation(question, draft.calculation, support[0])
             finally:
                 profile["calculation"] = (perf_counter() - start) * 1000
@@ -333,11 +358,13 @@ class AnswerService:
         inputs = {}
         for binding in plan.bindings:
             quote = binding.user_quote.strip()
-            expression = rf"(?<![\w.,+−-]){re.escape(quote)}(?!\w|[.,]\d|\s*%)"
-            if binding.input_name in inputs or not re.search(expression, question):
+            expression = rf"(?<![\w.,+−-]){re.escape(quote)}(?!\w|[.,]\d|\s*(?:%|per cent\b|percent\b))"
+            match = re.search(expression, question, re.I)
+            if (binding.input_name in inputs or not match
+                    or re.search(r"\b(?:minus|negative|plus|positive)\s+$", question[:match.start()], re.I)):
                 raise GroundingError("Calculation inputs must come directly from the question.")
             try:
-                inputs[binding.input_name] = parse_numeric(quote)
+                inputs[binding.input_name] = parse_numeric(quote) if quote.startswith(("[", "(")) else parse_bound_scalar(quote)
             except InvalidInputs:
                 raise GroundingError("Calculation binding is not an explicit numeric value.") from None
         if chunk.chunk_id.endswith(":house-price"):

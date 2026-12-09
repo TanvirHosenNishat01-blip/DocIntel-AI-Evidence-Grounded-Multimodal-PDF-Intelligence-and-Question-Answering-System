@@ -435,7 +435,7 @@ def run_api_evaluation(
             )
             timings = dict(re.findall(r"([a-z_]+);dur=(\d+(?:\.\d+)?)", resp.headers.get("Server-Timing", "")))
             provider_metrics = {}
-            for name in ("provider-attempts", "provider-responses", "input-tokens", "output-tokens", "thought-tokens"):
+            for name in ("provider-attempts", "provider-responses", "provider-generations", "input-tokens", "output-tokens", "thought-tokens"):
                 value = resp.headers.get(f"X-DocIntel-{name}")
                 if value and value.isdecimal():
                     provider_metrics[name.replace("-", "_")] = int(value)
@@ -540,7 +540,9 @@ def summarize_api(records: list[dict], questions: list[dict], split: str, datase
             "instrumented_calls": len(attempted),
             "sdk_attempts": sum(r["provider_attempts"] for r in attempted),
             "sdk_responses": sum(r["provider_responses"] for r in attempted),
-            "retries": sum(max(0, r["provider_attempts"] - 1) for r in attempted),
+            "generations": sum(r.get("provider_generations", 1) for r in attempted),
+            "grounding_repairs": sum(max(0, r.get("provider_generations", 1) - 1) for r in attempted),
+            "retries": sum(max(0, r["provider_attempts"] - r.get("provider_generations", 1)) for r in attempted),
             "accepted_http_200": sum(r["completed_http_200"] for r in provider_rows),
             "http_error_rate": round(sum(not r["completed_http_200"] for r in provider_rows) / len(provider_rows), 4)
             if provider_rows else None,

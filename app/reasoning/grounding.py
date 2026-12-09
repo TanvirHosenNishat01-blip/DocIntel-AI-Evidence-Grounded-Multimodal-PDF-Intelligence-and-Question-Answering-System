@@ -29,13 +29,19 @@ Keep enough heading or row context to connect it to the question. Use separate q
 for non-contiguous passages and preserve punctuation. Every number must be in a quote.
 Put internal evidence IDs only in evidence_id. The answer is plain prose without inline
 citations or evidence IDs. For partial, put only supported facts in answer, and name
-the unavailable fields only in missing_information. The application displays the limit.
+the unavailable fields only in missing_information, as short noun phrases without full
+sentences, punctuation, or quotes. The application displays the limit.
 
-If the requested fact or method is absent, return only {"status":"insufficient"}.
-Related concepts alone do not establish a requested fact or method.
+If none of the requested facts or methods is present, return only {"status":"insufficient"}.
+A broader or neighbouring concept alone does not answer a requested specific technique.
+For comparisons with tables, quote the header or labelled cell as well as the row values.
 For arithmetic return calculate with the exact supplied formula ID and bindings quoting
 only explicit user numbers, percentages or vectors. Never compute or infer inputs or
-coefficients. For missing inputs return needs_input with formula support and field names."""
+coefficients. When calculation_rule is offered, use that exact operation and evidence ID.
+For each input in that rule, copy one literal, contiguous phrase from the user question
+including its role label and explicit number or list. Never calculate a missing input.
+Omit any missing bindings. For other formulas with missing inputs, return needs_input
+with formula support and short field names."""
 
 
 class Quote(StrictModel):
@@ -51,6 +57,7 @@ class Binding(StrictModel):
 class CalculationRequest(StrictModel):
     evidence_id: str = Field(min_length=1, max_length=200)
     bindings: list[Binding] = Field(max_length=20)
+    operation: Literal["medical", "specificity", "neighbours", "network", "centroids", "leave_one_out", "batch"] | None = None
 
 
 class GroundedDraft(StrictModel):
@@ -73,21 +80,26 @@ def answer_from(answer: str, chunks) -> AskResponse:
     return AskResponse(answer=answer, sources=list(unique.values()))
 
 
-def prompt_for(question, evidence) -> str:
-    return json.dumps({
+def prompt_for(question, evidence, *, calculation_rule=None, correction=None) -> str:
+    payload = {
         "question": question,
         "evidence": [
             {"id": item.chunk_id, "type": item.content_type, "content": item.searchable_text}
             for item in evidence
         ],
-    }, ensure_ascii=False, separators=(",", ":"))
+    }
+    if calculation_rule is not None:
+        payload["calculation_rule"] = calculation_rule
+    if correction is not None:
+        payload["validation_feedback"] = correction
+    return json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
 
 
 def _compact(text: str) -> str:
     return " ".join(text.split())
 
 
-def validated_support(draft: GroundedDraft, question: str, evidence, exact_ids: set[str]):
+def validated_support(draft: GroundedDraft, question: str, evidence, exact_ids: set[str], *, calculation_rule=None):
     by_id = {chunk.chunk_id: chunk for chunk in evidence}
     selected = {}
     for support in draft.support:
@@ -105,7 +117,11 @@ def validated_support(draft: GroundedDraft, question: str, evidence, exact_ids: 
         if draft.calculation is None or draft.answer or draft.missing_information:
             raise GroundingError("Calculation planning must contain bindings and no drafted result.")
         formula = by_id.get(draft.calculation.evidence_id)
-        if formula is None or formula.content_type != "formula":
+        if calculation_rule is not None:
+            operation, allowed = calculation_rule
+            if draft.calculation.operation != operation or formula is not allowed:
+                raise GroundingError("Use the offered calculation operation and its exact evidence ID.")
+        elif formula is None or formula.content_type != "formula" or draft.calculation.operation is not None:
             raise GroundingError("Calculation selected a formula outside the supplied evidence.")
         return [formula]
     if draft.calculation or not selected:

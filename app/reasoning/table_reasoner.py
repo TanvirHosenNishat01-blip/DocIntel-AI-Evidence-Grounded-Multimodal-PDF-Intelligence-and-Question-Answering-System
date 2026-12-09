@@ -38,6 +38,17 @@ def table_answer(question: str, chunk) -> str | None:
     column_hits = [i for i, header in enumerate(headers) if i and _label_terms(header)
                    and _label_terms(header) <= query]
 
+    if not column_hits and re.search(r"\bwhich\s+(?:methods?|models?|algorithms?)\b", question, re.I):
+        if not {"not", "never", "approximately", "almost", "nearly"} & query and not re.search(r"n['’]t\b", question, re.I):
+            candidates = [row for row in rows if len(row) == len(headers) and len(row) > 1
+                          and set(row[1:]) <= {"yes", "no"}
+                          and (labels := _label_terms(row[0]) - {"exactly"}) and labels <= query]
+            if len(candidates) == 1:
+                row, = candidates
+                matching = [name for name, value in zip(headers[1:], row[1:], strict=True) if value == "yes"]
+                if matching:
+                    return f"{row[0]}: " + ", ".join(matching) + " (yes)."
+
     if len(column_hits) == 1 and not row_hits and re.search(r"\b(?:which|list)\b", question, re.I):
         column, = column_hits
         observed = {row[column] for row in rows}

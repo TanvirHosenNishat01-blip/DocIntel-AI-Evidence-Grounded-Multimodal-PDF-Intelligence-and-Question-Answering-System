@@ -10,7 +10,9 @@ from app.reasoning.figure_reasoner import describe_figure, loan_answer
 from app.reasoning.grounding import (
     GroundingError, INJECTION, UNKNOWN, answer_from, prompt_for, validated_support,
 )
-from app.reasoning.language import BN_UNKNOWN, LanguageCache, detect_language, localize_answer, prepare_query
+from app.reasoning.language import (
+    BN_UNKNOWN, CLARIFY_REFERENT, LanguageCache, detect_language, localize_answer, missing_referent, prepare_query,
+)
 from app.reasoning.llm_provider import GeminiProvider, ProviderFailure, ProviderMetrics
 from app.reasoning.math_engine import (
     InvalidInputs, calculate, house_sale_price, local_inputs, match_calculation, parse_bound_scalar, parse_numeric,
@@ -52,6 +54,9 @@ class AnswerService:
         if INJECTION.search(question):
             profile["route"] = "abstention"
             return answer_from(BN_UNKNOWN if intent.response == "bn" else UNKNOWN, [])
+        if missing_referent(intent.question):
+            profile["route"] = "clarification"
+            return answer_from(CLARIFY_REFERENT[intent.response], [])
         metrics = ProviderMetrics()
         if intent.detected in {"bn", "banglish", "mixed"} or intent.response == "bn":
             profile["language_metrics"] = metrics

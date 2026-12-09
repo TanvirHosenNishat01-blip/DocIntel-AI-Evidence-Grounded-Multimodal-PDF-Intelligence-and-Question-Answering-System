@@ -45,14 +45,26 @@ try {
         throw 'Another launch is in progress, or the launcher lock cannot be opened. Check the other launcher window and try again.'
     }
 
+    $revision = $null
+    if (Get-Command git -ErrorAction SilentlyContinue) {
+        $checkout = git rev-parse --verify HEAD 2>$null
+        if ($LASTEXITCODE -eq 0) {
+            $pendingSource = git status --porcelain -- app scripts/launch.ps1 'requirements*.txt' 2>$null
+            if ($LASTEXITCODE -eq 0 -and -not $pendingSource) { $revision = $checkout }
+        }
+    }
     if (Test-Path -LiteralPath $state -PathType Leaf) {
         try {
             $previous = Get-Content -LiteralPath $state -Raw | ConvertFrom-Json
             $existing = Get-Process -Id $previous.server_id -ErrorAction SilentlyContinue
             $sameProcess = $existing -and $existing.StartTime.ToFileTimeUtc() -eq $previous.started_at
             if ($sameProcess -and (Test-ServerListener $previous.port $existing.Id)) {
-                $server = $existing
-                $port = $previous.port
+                if ($revision -and $previous.revision -eq $revision) {
+                    $server = $existing
+                    $port = $previous.port
+                } else {
+                    Write-Host 'The active launcher instance belongs to an unverified or different revision. Starting a separate instance.'
+                }
             }
         } catch {
             Write-Host 'The previous launcher state could not be read. Starting a separate local instance.'
@@ -121,7 +133,7 @@ try {
             PassThru = $true
         }
         $server = Start-Process @launch
-        @{ port = $port; server_id = $server.Id; started_at = [string]$server.StartTime.ToFileTimeUtc() } |
+        @{ port = $port; server_id = $server.Id; started_at = [string]$server.StartTime.ToFileTimeUtc(); revision = $revision } |
             ConvertTo-Json | Set-Content -LiteralPath $state -Encoding Ascii
     }
 

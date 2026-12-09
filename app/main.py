@@ -29,6 +29,7 @@ def verification_headers(profile: dict) -> dict[str, str]:
     headers["X-DocIntel-Language-Calls"] = str(language.generations if language else 0)
     headers["X-DocIntel-Language-Attempts"] = str(language.attempts if language else 0)
     headers["X-DocIntel-Language-Cache-Hits"] = str(language.cache_hits if language else 0)
+    headers["X-DocIntel-Language-Transport-Retries"] = str(language.language_transport_retries if language else 0)
     if language and language.errors:
         headers["X-DocIntel-Language-Errors"] = ",".join(language.errors)
     if language and language.validation_failures:

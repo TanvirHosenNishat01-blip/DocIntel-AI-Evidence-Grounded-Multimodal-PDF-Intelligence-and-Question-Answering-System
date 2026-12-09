@@ -43,12 +43,14 @@ class ProviderMetrics:
     finish_reasons: list[str] = field(default_factory=list)
     schema_repairs: int = 0
     cache_hits: int = 0
+    language_transport_retries: int = 0
 
 
 @dataclass
 class RequestBudget:
     deadline: float
     remaining_attempts: int = 6
+    language_transport_retries: int = 1
 
 
 def _retry_after(error) -> float | None:
@@ -175,7 +177,9 @@ class GeminiProvider:
             return self._generate(instruction, GroundedDraft, payload, stats, retry_limit=0)
 
     def language_json(self, system, schema, payload: str, *, metrics: ProviderMetrics):
-        return self._generate(system, schema, payload, metrics, retry_limit=0)
+        budget = self._budget.get()
+        limit = int(bool(budget and budget.language_transport_retries))
+        return self._generate(system, schema, payload, metrics, retry_limit=limit, language=True)
 
     def _parse(self, result, schema, stats):
         usage = getattr(result, "usage_metadata", None)
@@ -205,7 +209,7 @@ class GeminiProvider:
         stats.validation_failures.append(failure)
         raise ProviderFailure("invalid_provider_response", failure) from None
 
-    def _generate(self, system, schema, payload, stats, *, retry_limit):
+    def _generate(self, system, schema, payload, stats, *, retry_limit, language=False):
         stats.generations += 1
         config = types.GenerateContentConfig(
             system_instruction=system, temperature=self.settings.llm_temperature,
@@ -246,5 +250,13 @@ class GeminiProvider:
             stats.errors.append(kind)
             if not retry or attempt == retry_limit or delay > min(1.5, self._remaining()):
                 raise ProviderFailure(kind) from None
+            if language:
+                # Reserve time for validation or safe fallback. All language
+                # stages share a single opportunity to recover a transport error.
+                budget = self._budget.get()
+                if budget is None or budget.remaining_attempts < 2 or self._remaining() < delay + 3:
+                    raise ProviderFailure(kind) from None
+                budget.language_transport_retries -= 1
+                stats.language_transport_retries += 1
             self.pause(delay)
         raise AssertionError("Retry loop ended unexpectedly.")

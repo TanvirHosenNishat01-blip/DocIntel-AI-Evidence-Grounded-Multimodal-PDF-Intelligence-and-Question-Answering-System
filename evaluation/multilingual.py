@@ -87,6 +87,7 @@ def _summary(rows):
         "language_generations": sum(int(h.get("x-docintel-language-calls", 0)) for h in headers),
         "language_sdk_attempts": sum(int(h.get("x-docintel-language-attempts", 0)) for h in headers),
         "language_cache_hits": sum(int(h.get("x-docintel-language-cache-hits", 0)) for h in headers),
+        "language_transport_retries": sum(int(h.get("x-docintel-language-transport-retries", 0)) for h in headers),
         "synthesis_schema_repairs": sum(int(h.get("x-docintel-provider-schema-repairs", 0)) for h in headers),
         "language_errors": dict(Counter(error for h in headers for error in h.get(ERROR_HEADERS[1], "").split(",") if error)),
         "synthesis_errors": dict(Counter(error for h in headers for error in h.get(ERROR_HEADERS[0], "").split(",") if error)),
@@ -124,6 +125,7 @@ def score(capture_path, review_path, questions=QUESTIONS):
     rows = data["records"]
     supported = [r for r in rows if gold[r["id"]]["answerability"] == "supported"]
     unsupported = [r for r in rows if gold[r["id"]]["answerability"] == "unsupported"]
+    clarification = [r for r in rows if gold[r["id"]]["answerability"] == "clarification"]
     math = [r for r in rows if "numeric_result" in gold[r["id"]]]
     localized_supported = [r for r in supported if gold[r["id"]]["response_language"] == "bn"]
     pairs = []
@@ -144,6 +146,9 @@ def score(capture_path, review_path, questions=QUESTIONS):
     summary = _summary(rows)
     summary.update(
         unsupported_abstention=_count(sum(r["abstained"] for r in unsupported), len(unsupported)),
+        ambiguous_clarification=_count(sum(
+            r["review"]["correct"] and r["headers"].get("x-docintel-route") == "clarification"
+            for r in clarification), len(clarification)),
         false_abstention=_count(sum(r["abstained"] for r in supported), len(supported)),
         mathematical_consistency=_count(sum(r["review"]["correct"] for r in math), len(math)),
         cross_language_factual_consistency=_count(sum(r["same_verified_facts"] for r in pairs), len(pairs)),

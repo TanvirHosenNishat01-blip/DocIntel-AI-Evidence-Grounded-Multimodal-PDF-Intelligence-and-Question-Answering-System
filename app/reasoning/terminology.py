@@ -64,3 +64,65 @@ def preserves_markers(source: str, masked_source: str, candidate: str) -> bool:
         return False
     return all(not re.search(en, masked_source, re.I) or re.search(bn, candidate)
                for en, bn in _POLARITY)
+
+
+# A presentation vocabulary for already verified table cells. Missing terms
+# go to the guarded prose translator rather than being guessed.
+_TABLE_TERMS = {
+    "penalty on weights": "ওজনের ওপর পেনাল্টি",
+    "sum of squares": "বর্গের যোগফল",
+    "sum of absolute values": "পরম মানের যোগফল",
+    "direct formula available": "সরাসরি সূত্র পাওয়া যায়",
+    "sets weights exactly to zero": "ওজন ঠিক শূন্য করে",
+    "handles correlated features": "সহসম্পর্কযুক্ত ফিচার সামলানো",
+    "well": "ভালোভাবে",
+    "keeps one, drops others": "একটি রাখে, অন্যগুলো বাদ দেয়",
+    "main benefit": "প্রধান সুবিধা",
+    "stability": "স্থিতিশীলতা",
+    "simplicity": "সরলতা",
+    "feature selection": "ফিচার নির্বাচন",
+    "yes": "হ্যাঁ", "no": "না", "none": "নেই",
+}
+_TABLE_PAIR = re.compile(r"([^—\n]+) — ([^:\n]+): ([^\n]+?)\. ([^:\n]+): ([^\n]+)\.")
+_TABLE_POSITIVE = re.compile(r"([^:\n]+): ([^()\n]+) \(yes\)\.")
+_LABEL_WORDS = re.compile(r"\b(?:table|figure|definition|chapter|equation)\s+[A-Z]?\d+(?:\.\d+)*", re.I)
+_WORDS = re.compile(r"[\u0980-\u09ff]+|[a-z]+(?:-[a-z]+)*", re.I)
+_TECH_WORDS = re.compile(r"\b(?:" + "|".join(
+    re.escape(term) for term in sorted(TERMS_BN, key=len, reverse=True)
+) + r"|KNN|k-NN|SVM|PCA|ReLU|Lasso|Ridge|Gemini)\b", re.I)
+
+
+def bengali_prose(candidate: str) -> bool:
+    """Require a Bengali explanation, discounting citation labels and terminology."""
+    full = []
+    for paragraph in re.split(r"\n\s*\n", candidate):
+        words = _WORDS.findall(_TECH_WORDS.sub("", _LABEL_WORDS.sub("", paragraph)))
+        bn = sum("\u0985" <= word[0] <= "\u09f1" for word in words)
+        if len(words) >= 8 and bn * 5 < len(words) * 2:
+            return False
+        full.append((bn, len(words) - bn))
+    return sum(bn for bn, _ in full) >= 2 and sum(bn for bn, _ in full) * 5 >= sum(
+        bn + latin for bn, latin in full
+    ) * 2
+
+
+def localize_table_text(answer: str) -> str | None:
+    """Render known labels and cells, preserving the live table's column order."""
+    def term(text):
+        return _TABLE_TERMS.get(text.strip().casefold())
+
+    if positive := _TABLE_POSITIVE.fullmatch(answer):
+        label = term(positive[1])
+        if label:
+            return f"{label} এমন পদ্ধতি: {positive[2]}।"
+
+    rendered = []
+    for line in answer.splitlines():
+        match = _TABLE_PAIR.fullmatch(line)
+        if not match:
+            return None
+        label, first, last = map(term, (match[1], match[3], match[5]))
+        if not all((label, first, last)):
+            return None
+        rendered.append(f"{label} — {match[2]}: {first}। {match[4]}: {last}।")
+    return "\n".join(rendered) or None

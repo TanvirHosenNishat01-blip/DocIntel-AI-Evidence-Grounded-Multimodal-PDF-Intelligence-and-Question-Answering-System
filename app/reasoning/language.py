@@ -12,7 +12,9 @@ from pydantic import Field
 
 from app.reasoning.grounding import INJECTION, UNKNOWN
 from app.schemas import AskResponse, StrictModel
-from app.reasoning.terminology import TERMS_BN, locked_translation, preserves_markers, restore_translation
+from app.reasoning.terminology import (
+    TERMS_BN, bengali_prose, localize_table_text, locked_translation, preserves_markers, restore_translation,
+)
 
 InputLanguage = Literal["en", "bn", "banglish", "mixed", "ambiguous"]
 ResponseLanguage = Literal["en", "bn"]
@@ -34,6 +36,7 @@ _BANGLISH = {
     "koto", "kon", "konta", "hobe", "dorkar", "jodi", "jonno", "bochor",
     "purono", "dam", "dhorle", "amake", "ekta", "ache", "hoy", "mane", "kobe", "jonmo", "shale",
     "bolte", "bujhay", "komanor", "upay", "hole",
+    "eta", "etar", "eita", "eitar", "ota", "otar", "oita", "oitar", "sheta", "shetar",
 }
 _STRONG_ROMAN = _BANGLISH - {"ki", "kee", "kaj", "kon", "mane", "ache"}
 _TECH = re.compile(
@@ -104,6 +107,46 @@ class LanguageIntent:
     question: str
 
 
+# A bare pointer or comparison has no usable referent in a stateless API.
+# The vocabulary is grammatical, not a list of supported topics.
+_ANAPHORA = set("""
+    it its this that these those one ones they them
+    এটা এটার এটি এটির ওটা ওটার ওটি ওটির সেটা সেটার সেটি সেটির
+    eta etar eita eitar ota otar oita oitar sheta shetar
+""".split())
+_REFERENT_WORDS = set("""
+    how does do why is are what which who was were work works use used choose
+    picks pick prefer better best compare difference mean calculate formula
+    the a an me tell about explain please can i you show and between
+    algorithm algorithms model models method methods formulae equation
+    কী কি কোন কোনটা কেন কীভাবে কিভাবে কেমন কাজ করে করো করো করে কেনো
+    হয় হবে ব্যবহার ব্যবহারটি সূত্র ফর্মুলা ভালো ভাল সেরা অ্যালগরিদম মডেল পদ্ধতি
+    ব্যাখ্যা বলুন বলো আমাকে একটু বোঝাও হয় গুলো
+    ki kee kon konta kibhabe kivabe kebabe kemon kaj kore korbe keno koto
+    use formula kaj hoy hobe bolo bolun bole bujhao bujhiye amake ektu
+    konti better bhalo valo model algorithm method parthokko ta gulo
+""".split()) | _ANAPHORA
+_REFERENT_TOKEN = re.compile(r"[A-Za-z]+|[\u0980-\u09ff]+")
+
+
+def missing_referent(question: str) -> bool:
+    tokens = {normalize("NFC", word.casefold()) for word in _REFERENT_TOKEN.findall(question)}
+    # Numbers or a specific named topic may supply context. Leave them to
+    # normal retrieval or the existing math-input checks.
+    if any(char.isdigit() for char in question):
+        return False
+    return bool(
+        tokens <= _REFERENT_WORDS
+        and ((tokens & _ANAPHORA) or ({"which", "better"} <= tokens) or ({"konta", "bhalo"} <= tokens))
+    )
+
+
+CLARIFY_REFERENT = {
+    "bn": "আপনি কোন অ্যালগরিদম বা বিষয় সম্পর্কে জানতে চাচ্ছেন, সেটি একটু নির্দিষ্ট করে বলবেন?",
+    "en": "Which algorithm, method, or topic are you referring to?",
+}
+
+
 class NormalizedQuestion(StrictModel):
     detected_language: InputLanguage
     response_language: ResponseLanguage
@@ -149,7 +192,7 @@ answer so multi-part coverage is checked. Uncertainty requires false. Use no out
 def detect_language(question: str) -> LanguageIntent:
     if not BENGALI.search(question) and not any(word in question.lower() for word in ("in english", "in bangla", "in bengali")):
         # The usual English path never performs any LLM language work.
-        if not re.search(r"\b(?:ki|kee|kibhabe|kivabe|kebabe|kaj|kore|jinis|moddhe|bujhao|koto|bochor|keno|hobe|bolo|dorkar|kobe|jonmo|shale|bolte|bujhay|komanor|upay)\b", question, re.I):
+        if not re.search(r"\b(?:ki|kee|kibhabe|kivabe|kebabe|kaj|kore|jinis|moddhe|bujhao|koto|bochor|keno|hobe|bolo|dorkar|kobe|jonmo|shale|bolte|bujhay|komanor|upay|eta|etar|eita|eitar|ota|otar|oita|oitar|sheta|shetar)\b", question, re.I):
             return LanguageIntent("en" if len(question.split()) > 1 else "ambiguous", "en", question)
     content = normalize("NFC", question)
     preference = _PREFERENCE.search(content)
@@ -213,6 +256,11 @@ def normalize_locally(intent: LanguageIntent) -> str | None:
     match = _DIFFERENCE.fullmatch(cleaned)
     if match:
         left, right = (_gloss(part).strip() for part in match.groups())
+        if BENGALI.search(right):
+            for suffix in ("ের", "র"):
+                if right.endswith(suffix) and right[:-len(suffix)] in _TERMS:
+                    right = _TERMS[right[:-len(suffix)]]
+                    break
         if not BENGALI.search(left + right):
             return f"What is the difference between {left} and {right}?"
     for ending, prefix, suffix in ((_HOW, "How does ", " work?"), (_WHAT, "What is ", "?")):
@@ -263,7 +311,7 @@ def _technical(text: str) -> set[str]:
 
 class LanguageCache:
     """Per-service LRU containing only validated outputs."""
-    VERSION = "bn-localization-v2"
+    VERSION = "bn-localization-v3"
 
     def __init__(self, corpus, max_entries=128):
         self.corpus = (getattr(corpus, "source_pdf_sha256", ""), getattr(corpus, "phase02_run_id", ""))
@@ -291,7 +339,7 @@ class LanguageCache:
 
 
 def prepare_query(intent: LanguageIntent, provider, metrics, *, cache=None) -> str | None:
-    if re.fullmatch(r"(?:এটা|ওটা|এটি|ওটি|সেটা|eta|ota|eita)\s+(?:কী|কি|ki|kee)[?!।]*", intent.question.strip(), re.I):
+    if missing_referent(intent.question):
         return None
     if (local := normalize_locally(intent)) is not None:
         return local
@@ -359,6 +407,8 @@ def _local_answer(answer: str, route: str) -> str | None:
         for english, bengali in substitutions.items():
             rendered = rendered.replace(english, bengali)
         return rendered
+    if route == "table" and (localized := localize_table_text(answer)) is not None:
+        return localized
     if route == "calculation" and (" = " in answer or " ≈ " in answer):
         if answer.startswith("Price ="):
             return "বইয়ের সূত্রে আয়তন ও বয়স বসিয়ে আনুমানিক দাম পাওয়া যায়।\n\n" + answer.replace(
@@ -394,7 +444,7 @@ def localize_answer(result: AskResponse, route: str, provider, metrics, *, cache
                 _TRANSLATE_SYSTEM, LocalizedAnswer, json.dumps(request, ensure_ascii=False), metrics=metrics,
             )
             candidate = restore_translation(draft.answer.strip(), slots)
-            if (candidate and BENGALI.search(candidate) and not INJECTION.search(candidate)
+            if (candidate and bengali_prose(candidate) and not INJECTION.search(candidate)
                     and Counter(_numbers(source)) == Counter(_numbers(candidate))
                     and _references(source) == _references(candidate)
                     and _technical(source) == _technical(candidate)

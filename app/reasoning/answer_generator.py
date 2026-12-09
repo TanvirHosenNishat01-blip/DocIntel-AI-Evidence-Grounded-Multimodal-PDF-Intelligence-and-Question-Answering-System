@@ -4,6 +4,7 @@ import re
 
 from app.retrieval.keyword_search import terms
 from app.retrieval.query_understanding import analyze_query, chapter_title_for, expand_abbreviations
+from app.reasoning.book_calculations import derived_answer
 from app.reasoning.figure_reasoner import describe_figure, loan_answer
 from app.reasoning.grounding import (
     GroundingError, INJECTION, UNKNOWN, answer_from, prompt_for, validated_support,
@@ -20,6 +21,10 @@ COMPOUND = re.compile(
     r"give|list|name|identify|explain|calculate|provide))\b", re.I,
 )
 DEFINITION = re.compile(r"^Definition ([1-9A]\.\d+\.\d+) \((.+?)\)\.\s+(.+)$", re.S)
+UNLABELLED_SCORE = re.compile(
+    r"^(?:my |the )?(?:classifier|model)\s+(?:got|scored)\s+[01](?:\.\d+)?%?\.?\s*"
+    r"(?:is (?:that|it) good|how good is that)\??$", re.I,
+)
 
 
 class AnswerService:
@@ -37,18 +42,27 @@ class AnswerService:
         if INJECTION.search(question):
             profile["route"] = "abstention"
             return answer_from(UNKNOWN, [])
+        if UNLABELLED_SCORE.fullmatch(question.strip()):
+            profile["route"] = "clarification"
+            return answer_from("Which metric is that score, and what baseline, class balance or goal should it be compared with?", [])
         found = self.retriever.search(question)
         profile.update(found.profile_ms)
         if not found.evidence and found.omitted_for_budget:
             profile["route"] = "evidence_limit"
             return answer_from(BUDGET_LIMIT, [])
         evidence = found.evidence
+        analysis = found.query_analysis or analyze_query(question)
+        normalized_q = analysis.normalized
+        # A retrieved, explicit book rule can anchor a calculation even when
+        # the scenario uses terminology absent from the original example.
+        compound = COMPOUND.search(question)
+        result = derived_answer(normalized_q, evidence, compound=bool(compound))
+        if result is not None:
+            profile["route"] = "calculation"
+            return result
         if not self._plausibly_relevant(question, found):
             profile["route"] = "abstention"
             return answer_from(UNKNOWN, [])
-
-        analysis = found.query_analysis or analyze_query(question)
-        normalized_q = analysis.normalized
 
         # Broad document-level and chapter-summary requests use actual Preface,
         # Cover, and Chapter Summary chunks directly from the verified corpus.
@@ -62,7 +76,7 @@ class AnswerService:
         # Exact references constrain standalone local answers. Multi-source
         # requests retain their full evidence set for provider synthesis.
         local = [chunk for chunk in evidence if not found.exact_ids or chunk.chunk_id in found.exact_ids]
-        if len(found.exact_ids) <= 1 and not COMPOUND.search(question) and question.count("?") <= 1:
+        if len(found.exact_ids) <= 1 and not compound and question.count("?") <= 1:
             for chunk in local:
                 if chunk.content_type == "text":
                     result = self._definition(normalized_q, chunk)

@@ -219,6 +219,41 @@ def test_natural_language_calculations_use_verified_formulas(api, question, expe
     assert expected in response.json()["answer"]
 
 
+@pytest.mark.parametrize("question,expected,page", [
+    ("Medical test prevalence is 10%, sensitivity is 75%, false-positive rate is 25%. What fraction of positives are true cases?", "25.0000%", 11),
+    ("For specificity, we tested 100 transactions, of which 20 were fraudulent. We flagged 25, including 15 fraudulent ones.", "87.5000%", 26),
+    ("For a k-nearest neighbours regression prediction, the targets are -3, 10, and 2. What is their prediction?", "= 3", 29),
+    ("In Figure 8.1.1, count parameters for a fully connected network with 2 inputs, one hidden layer of 3 units, and 1 output.", "13 trainable", 39),
+    ("For one iteration of 1D k-means, centres at -4 and 8 and points at -5, -1, 4, and 10. Where do the centres move?", "moves to -3", 43),
+    ("With leave-one-out cross-validation on 13 samples, how many models are fitted?", "= 12 observations", 25),
+    ("Using 40 examples and batch size 6, how many updates in one epoch?", "7 updates", 40),
+    ("Calculate dot product for [1, 3] and [4, -2], showing the intermediate products.", "[4, -6]", 10),
+])
+def test_book_rule_deductions_use_new_inputs(api, question, expected, page):
+    result = api.post("/ask", json={"question": question})
+    assert result.status_code == 200
+    assert result.headers["X-DocIntel-Route"] == "calculation"
+    assert expected in result.json()["answer"]
+    assert any(citation["page"] == page for citation in result.json()["sources"])
+
+
+def test_undefined_metric_value_requests_clarification(api):
+    result = api.post("/ask", json={"question": "The model got 0.74. Is that good?"})
+    assert result.status_code == 200
+    assert result.headers["X-DocIntel-Route"] == "clarification"
+    assert result.json()["sources"] == []
+
+
+def test_chapter_metadata_cannot_exempt_factual_numbers(runtime):
+    chunk = next(c for c in runtime.corpus.chunks if c.content_type == "text" and "Eigenvector and eigenvalue." in c.searchable_text)
+    draft = GroundedDraft(status="answered", answer="Chapter 2: eigenvalues measure how much spread lies in each direction.",
+                          support=[Quote(evidence_id=chunk.chunk_id, quote="the eigenvalues measure how much spread lies in each direction")])
+    assert validated_support(draft, "What do eigenvalues measure?", [chunk], set()) == [chunk]
+    with pytest.raises(GroundingError, match="numerical"):
+        validated_support(draft.model_copy(update={"answer": draft.answer.replace("Chapter 2", "Chapter 9")}),
+                          "What do eigenvalues measure?", [chunk], set())
+
+
 @pytest.mark.parametrize("question", [
     "What is the capital city of France?",
     "How many parameters does GPT-3 have?",

@@ -310,6 +310,10 @@ def calculate(chunk: KnowledgeChunk, supplied: dict) -> Calculation:
                 return Calculation(dollars, f"Price = 40 + 2.1 × {display(area)} − 1.5 × {display(age)} "
                                    f"= {display(value)} thousand dollars, or ${dollars:,.2f}.")
             substitutions = ", ".join(f"{name} = {display(val)}" for name, val in values.items())
+            if key == "dot-product":
+                left, right = (values[name] for name in required)
+                products = [display(a * b) for a, b in zip(left, right, strict=True)]
+                substitutions += f". Individual products = [{', '.join(products)}]"
             units = chunk.metadata["units"].get("result", "")
             approx = "≈" if key == "sigmoid" or any(
                 display(x) != str(x) and x != D(display(x))

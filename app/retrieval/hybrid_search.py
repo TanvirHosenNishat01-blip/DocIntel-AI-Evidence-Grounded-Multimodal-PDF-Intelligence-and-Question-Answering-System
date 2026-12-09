@@ -7,7 +7,7 @@ from time import perf_counter
 from app.ingestion.chunker import lookup_by_label
 from app.ingestion.phase02_schemas import KnowledgeChunk
 from app.retrieval.keyword_search import KeywordIndex, terms, tokenize
-from app.retrieval.query_understanding import QueryAnalysis, analyze_query, chapter_title_for
+from app.retrieval.query_understanding import QueryAnalysis, analyze_query, chapter_title_for, extract_chapter_mentions
 
 LABEL = re.compile(
     r"\b(?P<kind>Tables?|Figures?|Definitions?|Equations?|Sections?)\s+"
@@ -17,6 +17,10 @@ LABEL = re.compile(
 )
 _LABEL_NUM = re.compile(r"[A1-9]\.\d+(?:\.\d+)?")
 RRF_K = 60
+PAIRED_TOPICS = re.compile(
+    r"\bboth ([\w-]+(?: [\w-]+){0,2}) and ([\w-]+(?: [\w-]+){0,2}) "
+    r"(?:get|use|reduce|increase|have|need|learn|work|are)\b", re.I,
+)
 
 
 def reciprocal_rank_fusion(*rankings: list[str]) -> list[str]:
@@ -130,6 +134,20 @@ class HybridRetriever:
         exact = parents(explicit)
         fused = reciprocal_rank_fusion(parents(semantic), parents(lexical))
         ranked = list(dict.fromkeys(exact + parents(overview) + fused))
+        if not exact and (pair := PAIRED_TOPICS.search(question)):
+            # Give each explicit comparison subject one candidate. Append the
+            # other fused results within the existing cap and byte budget.
+            focus = []
+            for subject in pair.groups():
+                ids = parents(self.keywords.search(subject, self.settings.lexical_candidates))
+                if ids and any(terms(subject) <= self.term_sets[cid] for cid in ids):
+                    focus.append(next(cid for cid in ids if terms(subject) <= self.term_sets[cid]))
+            ranked = list(dict.fromkeys(focus + ranked))
+        if not exact and len(extract_chapter_mentions(question)) == 1 and re.search(r"\band\s+what\b", question, re.I):
+            title = chapter_title_for(extract_chapter_mentions(question)[0])
+            matching = next((cid for cid in ranked if self.by_id[cid].chapter == title and self.by_id[cid].content_type == "text"), None)
+            if matching:
+                ranked = list(dict.fromkeys(ranked[:2] + [matching] + ranked[2:]))
         if len(exact) > self.settings.retrieval_top_k:
             return RetrievalResult([], set(exact), self._profile(started, embedded, semantic_done, lexical_done),
                                    True, ranked, max_semantic, analysis)

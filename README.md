@@ -1,7 +1,7 @@
 # DocIntel AI
-Project Live Demo (Vercel) : https://doc-intel-ai-evidence-grounded-mult.vercel.app (Deployed, but has some issues.)
-
 An evidence-grounded PDF chatbot built for the NidusLab AI Software Engineer Intern Home Task. It answers questions about **Machine Learning Essentials**, cites the physical PDF page, and lets reviewers inspect the supporting text, tables, figures, and formulas.
+
+[Architecture](ARCHITECTURE.md) · [Grouped evaluation and documented mistakes](TEST_REPORT.md) · [AI usage](AI_USAGE.md)
 
 ![DocIntel AI homepage captured in Chrome](docs/screenshots/phase05-overview.png)
 
@@ -13,13 +13,16 @@ Ordinary text search can separate table values from their headers, miss vector d
 
 ## Set up on Windows
 
-1. Install 64-bit Python 3.13 with the Python launcher or `python.exe` available on PATH.
-2. Put the original `Machine_Learning_Essentials.pdf` supplied with the task in `data/raw/`.
-3. Double-click [Open DocIntel AI.bat](Open%20DocIntel%20AI.bat).
+1. Clone the private repository and use its default branch, `main`.
+2. Install 64-bit Python 3.13 with the Python launcher or `python.exe` available on PATH.
+3. Copy the original book supplied with the task to `data/raw/Machine_Learning_Essentials.pdf`. The launcher verifies the edition by SHA-256.
+4. Double-click [Open DocIntel AI.bat](Open%20DocIntel%20AI.bat) in the cloned folder.
 
-On the first run, the launcher creates `.venv`, installs the pinned packages, extracts the book, downloads the embedding model and builds the local index. These downloads require internet access. It opens the browser once the app is ready. The app uses loopback port 8000 or the next free port up to 8010. Double-click again to reopen the server started by the launcher for this checkout. The launcher logs are in `logs/`.
+On the first run, allow several minutes and keep the launcher window open. It creates `.venv`, installs the pinned packages, extracts the book, downloads the embedding model and builds the local index. These downloads require internet access. It prints the local URL and opens the browser once the app is ready. The app uses loopback port 8000 or the next free port up to 8010. Double-click again to reopen the server started by the launcher for this checkout. The launcher logs are in `logs/`.
 
 Local answers work without a Gemini key. The task PDF is optional and can be placed at `docs/task/NidusLab_AI_Software_Engineer_Intern_Task.pdf` for local review. Only the reference book enters the index. Both PDFs and generated evidence stay out of Git.
+
+Use the Windows setup for the working Q&A demo. The Vercel homepage loads, but the deployment currently returns HTTP 503 on `/ready` because retrieval assets are unavailable. [Vercel preview](https://doc-intel-ai-evidence-grounded-mult.vercel.app/)
 
 ### Manual setup
 
@@ -55,8 +58,11 @@ Local definitions, matching table rows, saved figures, calculations, and abstent
 ### Call the API
 
 ```powershell
+$baseUrl = 'http://127.0.0.1:8000' # Use the URL printed by the launcher.
+Invoke-RestMethod -Uri "$baseUrl/health"
+Invoke-RestMethod -Uri "$baseUrl/ready"
 $body = @{ question = 'Loan tree: income above 40k, debt ratio 0.5. Approve?' } | ConvertTo-Json
-Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/ask -ContentType 'application/json' -Body $body
+Invoke-RestMethod -Method Post -Uri "$baseUrl/ask" -ContentType 'application/json' -Body $body
 ```
 
 The successful response contains `answer` and `sources`. Each source carries `section`, `page`, `type` and `label`. For the loan, the source is `{"section":"7.1 Decision Trees","page":33,"type":"figure","label":"Figure 7.1.1"}`. Pages are one-based physical PDF pages. See [API reference](docs/API_REFERENCE.md).
@@ -70,7 +76,9 @@ The successful response contains `answer` and `sources`. Each source carries `se
 
 ## Verification and limitations
 
-Phase 05.5 restored **74/76 answers**, **74/76 citations** and **76/76 HTTP 200** on the historical regression with live Gemini. The frozen 12-question sanity check earned **7/12 strict answers**, **9/12 citations** and **10/12 HTTP 200**. Two requests failed at the provider, one incorrectly abstained on batch arithmetic, and two were incomplete. Automated verification passed 172 tests with one optional native FAISS skip. On the verification machine the selected release is on [port 8774](http://127.0.0.1:8774/), started with `.\scripts\run.ps1 -Port 8774`. [Phase 05.5 release report](docs/PHASE_05_5_FINAL_RELEASE_REPORT.md)
+The Windows launcher was exercised from a fresh GitHub clone with the original reference PDF. A clean environment built the local index and passed the chat and API smoke checks without Gemini credentials. The same release also passed a separate live Gemini synthesis check. [Submission verification](docs/FINAL_VERIFICATION_REPORT.md#submission-verification--11-december-2026)
+
+Phase 05.5 restored **74/76 answers**, **74/76 citations** and **76/76 HTTP 200** on the historical regression with live Gemini. The frozen 12-question sanity check earned **7/12 strict answers**, **9/12 citations** and **10/12 HTTP 200**. Two requests failed at the provider, one incorrectly abstained on batch arithmetic, and two were incomplete. Automated verification passed 172 tests with one optional native FAISS skip. [Phase 05.5 release report](docs/PHASE_05_5_FINAL_RELEASE_REPORT.md)
 
 Phase 05.4 added book-backed deterministic deductions, targeted evidence coverage and safer startup diagnostics. The new untouched confirmation scored **12/20 answers** and **12/20 citations**. The internal targets remain unmet. [Phase 05.4 report](docs/PHASE_05_4_REPORT.md)
 

@@ -1,6 +1,6 @@
 # Demo script · about four minutes
 
-Before recording, place the reference PDF, build the index, start the app, and open the chat at `http://127.0.0.1:8000/`. Warm `/ready` first. Use a clean browser tab and keep your `.env`, keys, and other tabs offscreen.
+Before recording, place the reference PDF and run the Windows launcher. Use the local URL it prints after `/ready` passes. Use a clean browser tab and keep your `.env`, keys, and other tabs offscreen. [Windows setup](../README.md#set-up-on-windows)
 
 | Time | Say and show |
 | --- | --- |

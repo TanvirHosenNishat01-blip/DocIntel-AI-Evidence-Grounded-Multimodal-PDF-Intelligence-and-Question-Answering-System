@@ -1,10 +1,30 @@
 # DocIntel AI release verification
 
+## Submission verification · 11 December 2026
+
+A fresh authenticated GitHub clone of `main` at `5406f6a` was tested on Windows with Python 3.13.15 and a new `.venv`. With the reference PDF absent, the launcher reported its required path and exited with code 1. The first install selected `regex` 2026.12.10 and scikit-learn 1.10.0. Windows Application Control blocked both native imports even though `pip check` passed. The release pins the previously verified `regex` 2026.12.6 and scikit-learn 1.9.1 wheels. The launcher then passed with the Windows policy in place.
+
+- With the original 48-page PDF present, the launcher built 176 chunks, downloaded BGE, and built and verified a NumPy index of 157 vectors. The isolated clone had no `.env`.
+- `/health` and `/ready` returned HTTP 200. The API contract, definition (page 5), table (page 47), decision tree (page 33), house-price calculation (page 16), abstention, and cited evidence previews passed over HTTP. A synthesis-only question returned the expected HTTP 503 without credentials.
+- Chrome passed the browser smoke at widths of 360, 768, 1024, and 1440 pixels. The isolated install passed `pip check` and 172 automated tests. One optional native FAISS test was skipped under Windows Application Control. The experimental multilingual branch passed 222 tests with the same skip.
+- The configured local checkout separately answered a live cross-validation question with Gemini 3.5 Flash-Lite in one provider request. It returned HTTP 200 and cited Sections 5.1 and 5.2 on physical pages 24–25.
+- GitHub confirmed a private repository with `main` as default. Review of the tracked branch tips found neither original PDF nor any match for the checked credential patterns. GitHub reported zero direct non-owner collaborators and zero pending invitations.
+- The Vercel homepage returned HTTP 200 and `/ready` returned HTTP 503 because retrieval assets were unavailable. Reviewers can use the [verified Windows setup](../README.md#set-up-on-windows).
+
+```powershell
+cmd.exe /d /c 'call "Open DocIntel AI.bat" -NoBrowser < NUL'
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -X utf8 -m app.retrieval.vector_store verify
+.\.venv\Scripts\python.exe -X utf8 -m pytest -q -ra
+```
+
+Reviewer access, the accessible demo video, and the applicant's personal AI disclosure are tracked in the [submission checklist](SUBMISSION_CHECKLIST.md).
+
 ## Phase 05.5 selected release
 
 The verified application checkpoint is `aeb345bee7cb190d6060d8fa1cc6f69c758ef1f9`. Live Gemini, exact API schema, source retrieval, table and figure answers, local mathematical working, abstention, original PDF fingerprints, the NumPy index and Chrome smoke checks passed. The full automated run passed **172 tests** with one optional native FAISS skip. The selected application was verified at **127.0.0.1:8774** after Windows command policy blocked replacing the older listener on port 8000. [Current release report](PHASE_05_5_FINAL_RELEASE_REPORT.md)
 
-The historical verification returned **74/76 answers**, **74/76 citations** and **76/76 HTTP 200**. The separate sanity check recorded **7/12 answers**, **9/12 citations** and **10/12 HTTP 200** with two provider failures. The previous untouched **60%** result remains below internal reliability targets. The technical deliverables are ready for applicant review. The final push, AI disclosure confirmation, private reviewer access, demo and submission remain pending. [Applicant checklist](SUBMISSION_CHECKLIST.md)
+The historical verification returned **74/76 answers**, **74/76 citations** and **76/76 HTTP 200**. The separate sanity check recorded **7/12 answers**, **9/12 citations** and **10/12 HTTP 200** with two provider failures. The previous untouched **60%** result remained below internal reliability targets. [Applicant checklist](SUBMISSION_CHECKLIST.md)
 
 ## Phase 05.4 technical verification
 
@@ -44,7 +64,7 @@ The pre-Gemini 50-question regression scored **46/50 answers and citations** ove
 | --- | --- |
 | Mandatory response and citations | **PASS**. Successful body has only `answer` and `sources`. Citations use an allowed type, physical page, section, and table/figure label when applicable. |
 | Secret management and evidence isolation | **PASS**. Configuration reads ignored local environment values. Missing credentials are reported without printing secrets. The evidence API matches corpus citations and accepts only registered figure IDs with contained paths and verified checksums. |
-| Repository privacy | **PASS for privacy**. An authenticated GitHub metadata read on 9 December showed a private repository with default branch `main`. **BLOCKED for final sharing** until the applicant authorizes push and grants reviewer access. |
+| Repository privacy | **PASS for privacy**. An authenticated GitHub metadata read on 9 December showed a private repository with default branch `main`. The applicant checklist tracks reviewer access. |
 | README and architecture | **PASS**. Setup instructions were exercised in an isolated Windows checkout and environment, and the diagram describes the implemented runtime. |
 | Test report | **PASS**. Historical outputs and the final run are available with expected and actual answers, expected and returned sources, failures and latency. |
 | AI disclosure | **BLOCKED for applicant confirmation**. Engineering provenance and observed errors are recorded. The applicant must confirm personal changes, review, and a personally rejected AI suggestion. |

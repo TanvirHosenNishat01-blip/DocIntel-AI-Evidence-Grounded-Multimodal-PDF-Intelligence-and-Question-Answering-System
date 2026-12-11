@@ -1,4 +1,5 @@
 # DocIntel AI
+Project Live Demo (Vercel) : https://doc-intel-ai-evidence-grounded-mult.vercel.app
 
 An evidence-grounded PDF chatbot built for the NidusLab AI Software Engineer Intern Home Task. It answers questions about **Machine Learning Essentials**, cites the physical PDF page, and lets reviewers inspect the supporting text, tables, figures, and formulas.
 
